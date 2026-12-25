@@ -33,3 +33,6 @@
 This folder holds `main.tex` and `main.pdf`, kept as a historical record (the
 only change is a comment-only notice at the top of `main.tex`; `main.pdf` is
 unchanged). The notice above governs how they should be read.
+
+*2026-12-25: `main.pdf`, which does not show the notice above, was removed from
+the current version.*

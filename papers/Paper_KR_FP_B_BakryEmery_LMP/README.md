@@ -47,7 +47,7 @@
 **Date** : 26 May 2026
 **License** : CC-BY-4.0
 **Target** : Letters in Mathematical Physics (LMP) / Annals of Mathematics
-**Files** : `main.tex` (945 lines), `main.pdf` (9 pages, 507 KB)
+**Files** : `main.tex` (945 lines), `main.pdf` (9 pages, 507 KB; removed from the current version on 2026-12-25, because it does not show the notice above)
 
 ## Abstract
 

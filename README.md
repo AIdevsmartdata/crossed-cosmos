@@ -1,5 +1,13 @@
 # crossed-cosmos — ECI v7.0.2.0 (2026-05-21)
 
+> **This repository is a dated record. It contains no proof of the Yang–Mills
+> mass gap.** The corrected archive is v10.0.1 (25 December 2026,
+> [doi:10.5281/zenodo.25625566](https://doi.org/10.5281/zenodo.25625566)); its
+> page lists what has been withdrawn. The six technical notes added in October
+> and November 2026 have their own DOIs. The files removed on 2026-12-25 are
+> listed by group in the [CHANGELOG](CHANGELOG.md); they remain in the git
+> history.
+
 > **⚠️ STATUS UPDATE (2026-07-12).** The ECI-era claims below are a historical
 > snapshot (last edited 2026-05-27); active research has since moved to a
 > separate track and this README is no longer the current state of the project.
@@ -77,7 +85,7 @@
 
 ## ⭐ Headline results (v7.0.1.0 — 2026-05-21)
 
-**Mass Gap Formula — Tier 2 calibrated phenomenological fit** *(announced 2026-05-21 as ~~"First-Principles Mass Gap Formula"~~; requalified 2026-10-04, see note below)* ([`Paper_Mass_Gap_First_Principles_PRL/main.pdf`](papers/Paper_Mass_Gap_First_Principles_PRL/main.pdf), 4pp PRL Letter draft) :
+**Mass Gap Formula — Tier 2 calibrated phenomenological fit** *(announced 2026-05-21 as ~~"First-Principles Mass Gap Formula"~~; requalified 2026-10-04, see note below)* ([`papers/Paper_Mass_Gap_First_Principles_PRL/`](papers/Paper_Mass_Gap_First_Principles_PRL/), 4pp PRL Letter draft; PDF removed 2026-12-25) :
 
 ```
 m²(J,P,C,ex,N)/σ₀ = (2π·e·ξ★) · (9/10)²(1+1/N²)² ·
@@ -145,7 +153,7 @@ This repository contains LaTeX sources, compiled PDFs, PARI/GP scripts, Python v
 
 | Paper | Pages | PDF Path |
 |---|---|---|
-| **Unified M142 hierarchy** (10 PROVED theorems) | 19 | [`papers/Paper_unified_M142_hierarchy/main.pdf`](papers/Paper_unified_M142_hierarchy/main.pdf) |
+| **Unified M142 hierarchy** (10 PROVED theorems) | 19 | [`papers/Paper_unified_M142_hierarchy/main.tex`](papers/Paper_unified_M142_hierarchy/main.tex) (source; PDF removed 2026-12-25) |
 | **Paper 3 — M183 three lemmas** | 13 | [`papers/Paper_3_M183_3lemmas/main.pdf`](papers/Paper_3_M183_3lemmas/main.pdf) |
 | **ClK orbit structure** | 8 | [`papers/Paper_ClK_orbit/main.pdf`](papers/Paper_ClK_orbit/main.pdf) |
 | **M187 period identity** | 11 | [`papers/Paper_M187_period_identity/main.pdf`](papers/Paper_M187_period_identity/main.pdf) |

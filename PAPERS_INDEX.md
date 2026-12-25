@@ -14,8 +14,8 @@ These are the PDFs you can download directly from this release. Each lives in it
 
 | # | Paper | Pages | Size | PDF Path | Source `.tex` |
 |---|---|---|---|---|---|
-| 1 | **Unified M142 hierarchy** (10 PROVED theorems) | 19 | 604K | [`papers/Paper_unified_M142_hierarchy/main.pdf`](papers/Paper_unified_M142_hierarchy/main.pdf) | `papers/Paper_unified_M142_hierarchy/main.tex` |
-| 1b | **Unified M142 hierarchy v2** (revised) | 19 | 591K | [`papers/Paper_unified_M142_hierarchy/main_v2.pdf`](papers/Paper_unified_M142_hierarchy/main_v2.pdf) | `papers/Paper_unified_M142_hierarchy/main_v2.tex` |
+| 1 | **Unified M142 hierarchy** (10 PROVED theorems) | 19 | 604K | removed 2026-12-25 | `papers/Paper_unified_M142_hierarchy/main.tex` |
+| 1b | **Unified M142 hierarchy v2** (revised) | 19 | 591K | removed 2026-12-25 | `papers/Paper_unified_M142_hierarchy/main_v2.tex` |
 | 2 | **Paper 3 — M183 three lemmas** | 13 | 404K | [`papers/Paper_3_M183_3lemmas/main.pdf`](papers/Paper_3_M183_3lemmas/main.pdf) | `papers/Paper_3_M183_3lemmas/main.tex` |
 | 3 | **ClK orbit structure** | 8 | 321K | [`papers/Paper_ClK_orbit/main.pdf`](papers/Paper_ClK_orbit/main.pdf) | `papers/Paper_ClK_orbit/main.tex` |
 | 4 | **M187 period identity** | 11 | 287K | [`papers/Paper_M187_period_identity/main.pdf`](papers/Paper_M187_period_identity/main.pdf) | `papers/Paper_M187_period_identity/main.tex` |

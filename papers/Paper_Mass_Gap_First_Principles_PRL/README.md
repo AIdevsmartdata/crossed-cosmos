@@ -229,7 +229,7 @@ P(at least one G1/G2/G3 closes in 10 years) ≈ 75% honest
 - `main.tex` -- REVTeX 4.2 PRL source (v5, 5 pages compiled)
 - `main.tex.backup_v4` -- v4 source backup (21 May 2026)
 - `main.tex.backup_v3` -- v3 source backup
-- `main.pdf` -- Compiled PDF (5 pages, ~377KB)
+- `main.pdf` -- Compiled PDF (5 pages, ~377KB); removed from the current version on 2026-12-25, because it does not show the correction above
 - `references.bib` -- BibTeX (companion; main.tex uses `\thebibliography` inline)
 - `compile.sh` -- Build script
 

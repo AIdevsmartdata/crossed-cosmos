@@ -8,6 +8,86 @@ v1–v3 were private drafts and are not archived here.
 
 ---
 
+## [removal-2026-12-25] — 2026-12-25 (files removed from the current version; no new result)
+
+The archive of this repository was corrected on Zenodo on the same day:
+**v10.0.1**, [doi:10.5281/zenodo.25625566](https://doi.org/10.5281/zenodo.25625566),
+replaces v10.0.0, and its page lists what is withdrawn. This entry removes from
+the repository the files that v10.0.1 leaves out, and files of the same kinds
+that were never in v10.0.0: 269 files in all. **The files remain in the git
+history** and under the earlier tags.
+
+### Removed: files left out of v10.0.1 (229)
+- **Exchanges with researchers of which the project has no record** (16): files,
+  or whole paper folders, that thank or quote researchers for discussions,
+  correspondence, encouragement or a reply
+  (`papers/OP_A1_HOLDER_LSI_LEDOUX_2026-05-24.md`,
+  `papers/OP_FP_UNIFORM_BOUND_ATTACK_2026-05-24.md`, `papers/Paper_NoGo_PRL/`,
+  `papers/Paper_Hurwitz_7disc_JNT/`, `papers/morn39_compiled/AN2_YagerSchertz/`).
+  These statements must not be relied on.
+- **Letters and texts that use researchers' names** (7): five drafts of a message
+  to a researcher (`papers/PITCH_BAUERSCHMIDT_*`, `papers/pitch_bauerschmidt_*`),
+  a text written by a language model playing the role of a researcher
+  (`papers/2026-05-24-session/synthesis/bauerschmidt_extension_attempt.md`), and
+  a note that names researchers as co-authors of planned papers
+  (`papers/OP_PISTE_E_DEEPEN_2026-05-24.md`). No agreement is documented.
+- **Cover letters and submission plans** (28).
+- **Copies of an article by other authors** (2): arXiv:2503.14738, in
+  `derivations/_cache/`.
+- **Raw outputs of language models** (53): `derivations/_mistral_responses/`,
+  `papers/DS_BOT_LANE_OUTPUTS_2026-05-23/`.
+- **Drafts that the project had rejected or replaced** (85): `papers/archive/`.
+- **SU(2) entanglement-entropy results of 25 May 2026** (18): three drafts (with
+  their PDF files and time stamps) and nine data files in
+  `papers/2026-05-24-session/`. Some come from sampling code that had bugs; the
+  others were never validated. They must not be used.
+- **PDF files** (13): ten that do not show the notice or correction given in
+  their source or in the README of their folder, and three others that v10.0.1
+  also leaves out (`papers/Paper_PRL_Theoreme_A_LMP/`,
+  `papers/Paper_unified_M142_hierarchy/`). The LaTeX sources remain.
+- **Internal documents** (7): two files and one memory file under `docs/`,
+  `papers/morn39_compiled/ECI_v14_spec/`, and the outdated `.zenodo.json` of
+  v10.0.0.
+
+### Removed: files of the same kinds that were never in v10.0.0 (40)
+- **Full texts of articles by other authors** (27): `paper/_rag/*.txt`. The index
+  and the short records and abstracts remain.
+- **Submission plans that name researchers as hoped-for endorsers or referees**
+  (6), in `submission/M41_FINALIZE/`, `submission/M79_ARXIV_STRATEGY/` and
+  `submission/epjc/`. They are not evidence of any contact or support.
+- **Contact and account details** (7): the compiled `paper/eci.pdf` (its source
+  remains) and six raw service responses in `paper/_peer_review_v2/raw/` and
+  `paper/_peer_review_v3/raw/` (the `.md` files remain).
+
+### Changed
+- `README.md`: a statement at the top (dated record, no proof of the Yang–Mills
+  mass gap, pointer to v10.0.1).
+- Mentions of removed files are corrected, or marked "removed 2026-12-25", in
+  `README.md`, `PAPERS.md`, `PAPERS_INDEX.md`, `paper/_rag/INDEX.md`,
+  `submission/epjc/README.md` and the README of nine paper folders. Other files
+  that name a removed file are left as they are.
+
+### Not changed
+- The six folders of technical notes published in October and November 2026,
+  which have their own DOIs: `papers/Paper_AreaLaw_SU2_4D/`,
+  `papers/Paper_Dobrushin_SU2_Wilson/`,
+  `papers/Paper_GapVanishes_SU2_WeakCoupling/`,
+  `papers/Paper_ScalarCriterion_SU2/`, `papers/Paper_TubeBridge_SU2/` and
+  `papers/Paper_Verification_OpenAI_YM/`.
+- Lean files, git tags and GitHub releases.
+
+This settles two points left open on 2026-10-04 (below): point 2 as regards the
+pitch files, and point 10, since the corrected Zenodo version is v10.0.1. The
+other points remain open. As on the page of v10.0.1, the reference "Hairer &
+Steele (2024, in preparation)", cited in two Lean files, once as a "personal
+communication", is withdrawn: no such work was found and no such communication
+is documented. **This is not a full audit of the repository.** Some files that
+remain still contain drafts of messages to researchers, or mention planned
+contacts, endorsements or collaborations: these are plans of the author, not
+evidence of any exchange, agreement or support.
+
+---
+
 ## [integrity-2026-10-04] — 2026-10-04 (integrity correction; no new result, no theorem statement changed)
 
 Corrects three over-statements missed by the 2026-07-12 README audit (which

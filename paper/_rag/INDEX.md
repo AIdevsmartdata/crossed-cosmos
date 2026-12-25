@@ -1,5 +1,10 @@
 # RAG Source Cache — Crossed Cosmos (eci.tex)
 
+> **2026-12-25.** The full-text files of articles by other authors were removed
+> from this folder. The short quotations and the arXiv numbers below remain:
+> read the articles on arXiv. The `.txt` files that remain hold only records and
+> abstracts.
+
 Primary-source cache for editing agents working on Dark Dimension, Swampland, NMC-PPN,
 DESI DR2 covariance, crossed-product dS, persistent homology, and thawing-quintessence
 claims in `paper/eci.tex`.

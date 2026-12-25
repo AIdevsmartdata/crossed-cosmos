@@ -21,8 +21,8 @@ Alternates considered: J. Number Theory, Trans. AMS, Compositio Math.
 - `main.tex` — LaTeX source (amsart, 10pp typeset)
 - `refs.bib` — bibliography (12 verified entries, no new arXiv IDs)
 - `main.pdf` — compiled PDF (10 pages)
-- `cover_letter.md` — cover letter for JFA submission
-- `pre_submission_checklist.md` — complete pre-submission audit
+- `cover_letter.md` — cover letter for JFA submission (removed 2026-12-25)
+- `pre_submission_checklist.md` — complete pre-submission audit (removed 2026-12-25)
 - `ADVERSARIAL_REVIEW.md` — original adversarial review (REJECT verdict on §8 Theorem 8.1 over-claim) + Path Beta resolution appendix
 - `README.md` — this file
 

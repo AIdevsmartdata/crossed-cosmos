@@ -8,7 +8,7 @@
 
 Total active papers: **32** organized in three corpora.
 
-**🆕 Latest (2026-05-21)** — `Paper_Mass_Gap_First_Principles_PRL/main.pdf` (4pp). ~~First-principles~~ closed-form for m²(J,P,C,ex,N)/σ₀ with K, F, ξ★ Lean-PROVED + two new rational constants η_∞ = 1/2 and c_η = -β/3 = -16/21 discovered from AT2021 cross-N fit. ~~Zero free parameters at N→∞.~~ *Requalified 2026-10-04: a Tier 2 calibrated phenomenological fit (F(3) = 1 convention, TH3b; the rational constants were identified post hoc against AT2021; the formula contains no Bianchi eigenvalue — the "tautological under λ₁ = 1" caveat, EMP9, concerns the surrogate m_arith). "Lean-PROVED" for K means the identity K² = 2πe·ξ★ for a defined K, not a uniqueness or a derivation (see README).* Cross-N validation 78 channels SU(N) N∈{3,4,5,6,8}, mean 14% off (comparable to AT2021 systematics).
+**🆕 Latest (2026-05-21)** — `Paper_Mass_Gap_First_Principles_PRL/` (4pp; PDF removed 2026-12-25). ~~First-principles~~ closed-form for m²(J,P,C,ex,N)/σ₀ with K, F, ξ★ Lean-PROVED + two new rational constants η_∞ = 1/2 and c_η = -β/3 = -16/21 discovered from AT2021 cross-N fit. ~~Zero free parameters at N→∞.~~ *Requalified 2026-10-04: a Tier 2 calibrated phenomenological fit (F(3) = 1 convention, TH3b; the rational constants were identified post hoc against AT2021; the formula contains no Bianchi eigenvalue — the "tautological under λ₁ = 1" caveat, EMP9, concerns the surrogate m_arith). "Lean-PROVED" for K means the identity K² = 2πe·ξ★ for a defined K, not a uniqueness or a derivation (see README).* Cross-N validation 78 channels SU(N) N∈{3,4,5,6,8}, mean 14% off (comparable to AT2021 systematics).
 
 ---
 
@@ -32,7 +32,7 @@ Empirical observations on the SU(N) Yang-Mills mass gap, with the $K_{\mathrm{AS
 | 5 | **Per-character spectral decomposition of the Selberg pretrace formula on Bianchi 3-orbifolds via genus-character action** (TIER 1, PROVED UNCONDITIONAL, Path Beta scope restricted) | [`Paper_Lemma_A32_Selberg_JFA`](papers/Paper_Lemma_A32_Selberg_JFA/) | 10 | J. Functional Analysis |
 | 6 | An empirical nine-invariant $\Q$-rational lattice for CM newforms over imaginary… | [`Paper_NINE_INVARIANT_LATTICE`](papers/Paper_NINE_INVARIANT_LATTICE/) | 15 | TBD |
 | 7 | A Newton—Dickson recursion for Hecke eigenvalues of CM newforms over imaginary q… | [`Paper_NewtonDickson_Note`](papers/Paper_NewtonDickson_Note/) | 5 | TBD |
-| 8 | No-Go Theorems for the Arithmetic Determination of the Yang—Mills Mass Gap Absol… | [`Paper_NoGo_PRL`](papers/Paper_NoGo_PRL/) | 7 | Phys. Rev. Lett. |
+| 8 | No-Go Theorems for the Arithmetic Determination of the Yang—Mills Mass Gap Absol… | `Paper_NoGo_PRL` (removed 2026-12-25) | 7 | Phys. Rev. Lett. |
 | 9 | Rational cross-orbit ratios for weight-$3$ CM newforms at imaginary quadratic an… | [`Paper_P4W3_MathAnn`](papers/Paper_P4W3_MathAnn/) | 17 | Math. Ann. |
 | 10 | An empirical scaling relation between SU($N$) lattice glueball masses and class-… | [`Paper_PRL_Theoreme_A_LMP`](papers/Paper_PRL_Theoreme_A_LMP/) | 9 | Phys. Rev. Lett. |
 | 11 | A one-parameter $Sp(2N)$ glueball mass formula from lattice data | [`Paper_Sp2N_mini`](papers/Paper_Sp2N_mini/) | 4 | TBD |
@@ -62,7 +62,7 @@ CM newforms over imaginary quadratic fields, rational L-values (M142 hierarchy),
 | 4 | A closed-form ratio identity for canonical pairs of weight-three and weight-five… | [`Paper_Beilinson_qD_Note`](papers/Paper_Beilinson_qD_Note/) | 8 | TBD |
 | 5 | Galois orbit structure of rational CM weight-5 newforms over imaginary quadratic… | [`Paper_ClK_orbit`](papers/Paper_ClK_orbit/) | 9 | TBD |
 | 6 | The number of $\mathbb{Q}$-rational weight-5 CM newforms attached to an imaginar… | [`Paper_HSH_v3_letter_JNT_v2`](papers/Paper_HSH_v3_letter_JNT_v2/) | 8 | J. Number Theory |
-| 7 | Real quadratic discriminants with integer Hurwitz ratio $D^{2}/B_{2,\chi_D}$: a … | [`Paper_Hurwitz_7disc_JNT`](papers/Paper_Hurwitz_7disc_JNT/) | 9 | J. Number Theory |
+| 7 | Real quadratic discriminants with integer Hurwitz ratio $D^{2}/B_{2,\chi_D}$: a … | `Paper_Hurwitz_7disc_JNT` (removed 2026-12-25) | 9 | J. Number Theory |
 | 8 | On the Q-rationality of cross-Galois $L$-value ratios at h_K=2 imaginary quadrat… | [`Paper_P7_qD_Q_Rationality`](papers/Paper_P7_qD_Q_Rationality/) | 13 | TBD |
 | 9 | The empirical hierarchy of rational $L$-values for CM newforms over class number… | [`Paper_unified_M142_hierarchy`](papers/Paper_unified_M142_hierarchy/) | 20 | TBD |
 
@@ -73,8 +73,8 @@ CM newforms over imaginary quadratic fields, rational L-values (M142 hierarchy),
 
 | # | Title | Folder | Pages | Target |
 |---|---|---|---:|---|
-| 1 | AN2 Theorem 8.2: Triangulation of the Yager 1982 + Schertz 2010 Discharge Path | [`morn39/AN2_YagerSchertz`](papers/morn39/AN2_YagerSchertz/) | 15 | TBD |
-| 2 | ECI v14 specification: Geometric-Algebraic-Arithmetic core for the SM gauge sect… | [`morn39/ECI_v14_spec`](papers/morn39/ECI_v14_spec/) | 25 | TBD |
+| 1 | AN2 Theorem 8.2: Triangulation of the Yager 1982 + Schertz 2010 Discharge Path | `morn39/AN2_YagerSchertz` (removed 2026-12-25) | 15 | TBD |
+| 2 | ECI v14 specification: Geometric-Algebraic-Arithmetic core for the SM gauge sect… | `morn39/ECI_v14_spec` (removed 2026-12-25) | 25 | TBD |
 | 3 | The Hodge conjecture for the canonical Hecke eigencomponent of the four-fold sel… | [`morn39/Hodge_fourfolds`](papers/morn39/Hodge_fourfolds/) | 19 | TBD |
 | 4 | K3$ \times F_{\mathrm{SM}}$ Heat-Kernel Corrected: Bridge H Re-evaluation | [`morn39/K3_F_SM`](papers/morn39/K3_F_SM/) | 20 | TBD |
 | 5 | Formalization of the Mumford—Tate Torus Framework: Algebraicity of Hodge Cycles … | [`morn39/MumfordTate`](papers/morn39/MumfordTate/) | 9 | TBD |
@@ -97,7 +97,7 @@ See [`paper/`](paper/), [`paper/v6/`](paper/v6/), [`paper/v7_note/`](paper/v7_no
 
 ## Archived papers (anti-fabrication discipline)
 
-17 papers were archived after a thorough fact-check pass (DS Pro V4 high-reasoning + Opus adversarial review) on 2026-05-19, due to math errors, scope overclaims, fabricated references, or unjustified physical derivations. They are preserved at [`papers/archive/`](papers/archive/) for provenance, each with a short `ARCHIVED.md` note explaining the rejection reasons.
+17 papers were archived after a thorough fact-check pass (DS Pro V4 high-reasoning + Opus adversarial review) on 2026-05-19, due to math errors, scope overclaims, fabricated references, or unjustified physical derivations. They were kept in `papers/archive/` until 2026-12-25, when they were removed from the current version; they remain in the git history.
 
 These are **NOT** part of the publication corpus. Examples of issues caught:
 - `Paper_M187_period_identity` — Kronecker symbol wrong, Gauss factor of $i$ mistake
@@ -126,7 +126,7 @@ Full anti-fab catch ledger: 110+ catches accumulated over the pipeline. See [rep
 }
 ```
 
-Per-paper BibTeX entries: see each folder's `cover_letter.tex` or accompanying metadata.
+Per-paper BibTeX entries: see each folder's accompanying metadata (the cover letters were removed on 2026-12-25).
 
 ## Build
 

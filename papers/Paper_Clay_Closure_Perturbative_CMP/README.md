@@ -47,7 +47,7 @@
 **Date**: 26 May 2026
 **Target journal**: Communications in Mathematical Physics
 **License**: CC-BY-4.0
-**Files**: `main.tex` (~1100 lines), `main.pdf` (12 pages, ~680 KB)
+**Files**: `main.tex` (~1100 lines), `main.pdf` (12 pages, ~680 KB; removed from the current version on 2026-12-25, because it does not show the notice above)
 
 ## Mission of this paper
 

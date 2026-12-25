@@ -52,7 +52,8 @@
 
 This paper closes (in the perturbative regime) the **last named technical
 obstruction** identified in the Bauerschmidt extension attempt
-(`bauerschmidt_extension_attempt.md`, 2026-05-26) for the proof of the
+(`bauerschmidt_extension_attempt.md`, 2026-05-26; removed on 2026-12-25: a
+text written by a language model, not R. Bauerschmidt's work) for the proof of the
 4D pure Yang--Mills mass gap on T^4 via the Polchinski / BBD route.
 
 Specifically, it proves the **Uniform FP Hessian Bound** lemma:

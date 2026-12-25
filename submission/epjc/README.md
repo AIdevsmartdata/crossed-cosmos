@@ -35,11 +35,11 @@ Compile test: `latexmk -pdf eci_svjour3.tex` with `svjour3.cls` + `spphys.bst` f
 
 ## (b) Cover letter
 
-See `cover_letter.tex`. Compile standalone (`\documentclass{article}`) → PDF upload at submission step "Cover Letter".
+See `cover_letter.tex` (removed 2026-12-25). Compile standalone (`\documentclass{article}`) → PDF upload at submission step "Cover Letter".
 
 ## (c) Suggested referees
 
-See `suggested_referees.md` — 5 names with rationale tied to `eci.bib` entries.
+See `suggested_referees.md` (removed 2026-12-25) — 5 names with rationale tied to `eci.bib` entries.
 
 ## (d) Submission URL
 

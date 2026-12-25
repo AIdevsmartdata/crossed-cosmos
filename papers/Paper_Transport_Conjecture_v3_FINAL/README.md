@@ -42,4 +42,4 @@
 
 # Transport Conjecture, v3 (2026)
 
-This folder holds `main.tex`, `main.pdf` and `refs.bib`, kept as a historical record (the only change is a comment-only notice at the top of `main.tex`; `main.pdf` is unchanged). The probabilities it states (e.g. "P(Transport PROVED within 30y)", "P(Clay YM 15y)") are withdrawn. The Transport Conjecture remains open (THEOREMS_INDEX OPEN-Transport).
+This folder holds `main.tex`, `main.pdf` and `refs.bib`, kept as a historical record (the only change is a comment-only notice at the top of `main.tex`; `main.pdf` is unchanged). The probabilities it states (e.g. "P(Transport PROVED within 30y)", "P(Clay YM 15y)") are withdrawn. The Transport Conjecture remains open (THEOREMS_INDEX OPEN-Transport). *2026-12-25: `main.pdf`, which does not show the notice above, was removed from the current version.*

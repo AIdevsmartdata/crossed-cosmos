@@ -14,7 +14,7 @@ The archive of this repository was corrected on Zenodo on the same day:
 **v10.0.1**, [doi:10.5281/zenodo.25625566](https://doi.org/10.5281/zenodo.25625566),
 replaces v10.0.0, and its page lists what is withdrawn. This entry removes from
 the repository the files that v10.0.1 leaves out, and files of the same kinds
-that were never in v10.0.0: 269 files in all. **The files remain in the git
+that were never in v10.0.0: 276 files in all. **The files remain in the git
 history** and under the earlier tags.
 
 ### Removed: files left out of v10.0.1 (229)
@@ -49,7 +49,7 @@ history** and under the earlier tags.
   `papers/morn39_compiled/ECI_v14_spec/`, and the outdated `.zenodo.json` of
   v10.0.0.
 
-### Removed: files of the same kinds that were never in v10.0.0 (40)
+### Removed: files of the same kinds that were never in v10.0.0 (47)
 - **Full texts of articles by other authors** (27): `paper/_rag/*.txt`. The index
   and the short records and abstracts remain.
 - **Submission plans that name researchers as hoped-for endorsers or referees**
@@ -58,6 +58,12 @@ history** and under the earlier tags.
 - **Contact and account details** (7): the compiled `paper/eci.pdf` (its source
   remains) and six raw service responses in `paper/_peer_review_v2/raw/` and
   `paper/_peer_review_v3/raw/` (the `.md` files remain).
+
+- **A grant-application draft and a private exchange** (7):
+  `templeton_ofi_2026_08_14/`, which names researchers as paid consultants without
+  any documented agreement, and a message from the HAL moderation with its reply
+  (`submission/hal/`). A plan of contact is also cut from
+  `paper/bec_steinhauer_krylov/notes_g8_closure.md`.
 
 ### Changed
 - `README.md`: a statement at the top (dated record, no proof of the Yang–Mills

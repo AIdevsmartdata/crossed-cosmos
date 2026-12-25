@@ -2,7 +2,6 @@
 
 **Author**: Kévin Rémondière - Independent Researcher, Oloron-Sainte-Marie, France
 **ORCID**: 0009-0008-2443-7166
-**Email**: kevin.remondiere@gmail.com
 **License**: CC-BY-4.0
 **Date**: 23 May 2026 (v5)
 **Status**: PRL Letter v5 (5-page Letter incl. bibliography)
@@ -270,7 +269,7 @@ Session 2026-05-23 worksheets:
 - PDF: **5 pages exactly** (PRL letter format limit met)
 - Compile: clean (0 errors; minor cosmetic underfull/overfull warnings only)
 - Bibliography: 24 references, all arXiv IDs verified live session
-- Author identity: ORCID 0009-0008-2443-7166, kevin.remondiere@gmail.com
+- Author identity: ORCID 0009-0008-2443-7166
 - Affiliation: Independent Researcher, Oloron-Sainte-Marie, France
 - License: CC-BY-4.0
 - Status: **READY for arXiv + PRL submission**

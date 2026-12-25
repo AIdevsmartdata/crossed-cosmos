@@ -3,7 +3,6 @@ title: "Higgs mass from cross-N entanglement entropy law of pure SU(N) lattice g
 author: "Kévin Rémondière"
 orcid: "0009-0008-2443-7166"
 affiliation: "Independent researcher, Oloron-Sainte-Marie, France"
-email: "kevin.remondiere@gmail.com"
 date: 2026-05-26
 target_journal: "Physical Review Letters"
 length_corps: "4 pages"
@@ -18,7 +17,7 @@ zenodo_doi: "10.5281/zenodo.[reserved post-submission]"
 **Kévin Rémondière**$^{1,*}$
 $^{1}$ Independent researcher, Oloron-Sainte-Marie, France
 ORCID: 0009-0008-2443-7166
-$^{*}$ kevin.remondiere@gmail.com
+$^{*}$ ORCID 0009-0008-2443-7166
 
 ---
 
@@ -347,6 +346,5 @@ Raw configurations for SU(2) at $\beta = 2.4$, $L = 16$ are $\sim 12$ GB; for SU
 5. CrossRef DOI registration after PRL acceptance
 
 **Author** : Kévin Rémondière, ORCID 0009-0008-2443-7166, Oloron-Sainte-Marie, France.
-**Email** : kevin.remondiere@gmail.com
 **Repository** : github.com/Kvr1976/crossed-cosmos (Zenodo DOI TBD).
 **Date drafted** : 2026-05-26 (TIER 1 publishable, ready for RevTeX conversion).

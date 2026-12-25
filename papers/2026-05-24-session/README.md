@@ -2,7 +2,6 @@
 
 **Author** : Kévin Rémondière (Independent Researcher, Oloron-Sainte-Marie, France)
 **ORCID** : [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-**Email** : kevin.remondiere@gmail.com
 **Date** : 2026-05-24 (00h00 close → 2026-05-25 patch round)
 **Methodology** : SOTA-2026 LLM-assisted research workflow (see `AI_USE.md` at repository root for full disclosure)
 

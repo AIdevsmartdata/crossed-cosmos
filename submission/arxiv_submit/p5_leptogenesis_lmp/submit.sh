@@ -21,7 +21,6 @@ cp "${SRC_DIR}/leptogenesis_csd_LMP.tex" "${STAGE_DIR}/"
 cat > "${STAGE_DIR}/README.txt" << 'README'
 P5 — CSD(1+sqrt6) leptogenesis: structural fingerprint from S'_4 at tau=i (3-6pp)
 Author: Kévin Remondière (K. Remondière), Independent researcher, Tarbes, France
-Email: kevin.remondiere@gmail.com
 Target: Letters in Mathematical Physics (Springer) [hep-ph sector]
 arXiv category: hep-ph
 Compile: pdflatex leptogenesis_csd_LMP && bibtex leptogenesis_csd_LMP && pdflatex x2

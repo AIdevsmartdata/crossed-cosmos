@@ -3,7 +3,6 @@ title: "PySR refit propre κ_lattice(N) cross-N post-finding SU(6) THERM5000"
 author: "Kévin Rémondière"
 orcid: "0009-0008-2443-7166"
 affiliation: "Independent researcher, Oloron-Sainte-Marie, France"
-email: "kevin.remondiere@gmail.com"
 date: 2026-05-26
 status: "ANALYSE PROPRE — refit symbolic regression rigoureux 5 datapoints"
 ---

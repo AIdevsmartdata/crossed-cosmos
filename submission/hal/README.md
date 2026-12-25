@@ -4,7 +4,7 @@ Programmatic deposit of the ECI v4 framework paper on [HAL](https://hal.science)
 
 ## Prerequisites
 
-1. **HAL account** — create one at https://hal.science/user/create (email = `kevin.remondiere@gmail.com`, affiliation = "Chercheur indépendant / Independent Researcher"). Link your ORCID in the account settings afterwards.
+1. **HAL account** — create one at https://hal.science/user/create (email = your own address, affiliation = "Chercheur indépendant / Independent Researcher"). Link your ORCID in the account settings afterwards.
 2. **Compiled PDF** — `paper/eci.pdf` must exist. Run `cd paper && latexmk -pdf eci.tex` first.
 3. **Local tools** — `curl` and `zip` (standard on Ubuntu).
 

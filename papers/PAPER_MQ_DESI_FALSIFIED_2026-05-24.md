@@ -3,7 +3,6 @@
 **Author**: Kévin Rémondière
 **Affiliation**: Independent researcher, Oloron-Sainte-Marie, France
 **ORCID**: [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-**E-mail**: kevin.remondiere@gmail.com
 **Date**: 2026-05-24
 **Target journal**: *Journal of Cosmology and Astroparticle Physics* (JCAP) Letter, or *Physical Review D* (PRD) Brief Report
 **License**: CC-BY-4.0

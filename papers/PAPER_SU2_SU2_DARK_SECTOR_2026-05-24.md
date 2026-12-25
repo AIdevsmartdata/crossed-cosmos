@@ -6,7 +6,7 @@
 
 *ORCID: 0009-0008-2443-7166*
 
-*Contact: kevin.remondiere@gmail.com*
+*Contact: ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)*
 
 *Date: 24 May 2026*
 

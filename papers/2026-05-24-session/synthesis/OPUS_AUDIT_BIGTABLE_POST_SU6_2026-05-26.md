@@ -3,7 +3,6 @@ title: "Audit forensique BIG_MASS_TABLE post-finding SU(6) THERM5000 : matrice d
 author: "Kévin Rémondière"
 orcid: "0009-0008-2443-7166"
 affiliation: "Independent researcher, Oloron-Sainte-Marie, France"
-email: "kevin.remondiere@gmail.com"
 date: 2026-05-26
 status: "AUDIT post-falsification"
 ---

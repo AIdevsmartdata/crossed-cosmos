@@ -21,7 +21,6 @@ cp "${SRC_DIR}/cassini_palatini_prd.tex" "${STAGE_DIR}/"
 cat > "${STAGE_DIR}/README.txt" << 'README'
 P6 — ECI Cassini-clean scalar field: Palatini sub-branch + real-data posterior (3-6pp)
 Author: Kévin Remondière (K. Remondière), Independent researcher, Tarbes, France
-Email: kevin.remondiere@gmail.com
 Target: Physical Review D Letters (PRD)
 arXiv categories: gr-qc (primary), hep-ph, astro-ph.CO
 Compile: pdflatex cassini_palatini_prd && bibtex cassini_palatini_prd && pdflatex x2

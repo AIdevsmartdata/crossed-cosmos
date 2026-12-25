@@ -26,7 +26,6 @@ cp "${SRC_DIR}/proton_decay_prediction_PRD.tex" "${STAGE_DIR}/"
 cat > "${STAGE_DIR}/README.txt" << 'README'
 P7 — Proton-decay B-ratio from modular S'_4 SU(5) at tau=i (4pp)
 Author: Kévin Remondière (K. Remondiere), Independent researcher, Tarbes, France
-Email: kevin.remondiere@gmail.com
 Target: Physical Review D Letters (PRD)
 arXiv categories: hep-ph (primary), hep-th
 Compile: pdflatex proton_decay_prediction_PRD && bibtex ... && pdflatex x2

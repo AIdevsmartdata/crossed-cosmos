@@ -2,7 +2,6 @@
 
 **Author**: Kévin Rémondière — Independent Researcher, Oloron-Sainte-Marie, France
 **ORCID**: [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-**Email**: kevin.remondiere@gmail.com
 **License**: CC-BY-4.0
 **Concept DOI**: [10.5281/zenodo.19686398](https://doi.org/10.5281/zenodo.19686398)
 
@@ -137,6 +136,5 @@ cd papers/<paper_folder> && latexmk -pdf main.tex
 ## Contact
 
 **Kévin Rémondière** — Independent Researcher  
-Email: kevin.remondiere@gmail.com  
 ORCID: [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)  
 GitHub: [AIdevsmartdata](https://github.com/AIdevsmartdata)

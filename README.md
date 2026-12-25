@@ -229,5 +229,4 @@ cd notes/eci_v7_aspiration/M45_BIANCHI_IX_PAPER && pdflatex bianchi_ix_modular_s
 
 **Kévin Rémondière** — Independent researcher, Oloron-Sainte-Marie, France
 ORCID: [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-Email: kevin.remondiere@gmail.com
 GitHub: [AIdevsmartdata](https://github.com/AIdevsmartdata)

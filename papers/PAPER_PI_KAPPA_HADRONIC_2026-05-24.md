@@ -3,7 +3,6 @@
 **Author:** Kévin Rémondière
 **Affiliation:** Independent researcher, Oloron-Sainte-Marie, France
 **ORCID:** 0009-0008-2443-7166
-**Email:** kevin.remondiere@gmail.com
 **Date:** 2026-05-24
 **License:** CC-BY 4.0
 **Target journal:** Physics Letters B (PLB), alt. Physical Review Letters (PRL)

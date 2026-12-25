@@ -13,8 +13,7 @@ Canonical format chosen per paper-style:
   - Multi-line author block (most common):
     \author{K\'evin R\'emondi\`ere\\
     \small Independent Researcher, Oloron-Sainte-Marie, France\\
-    \small ORCID: \href{https://orcid.org/0009-0008-2443-7166}{0009-0008-2443-7166}\\
-    \small \texttt{kevin.remondiere@gmail.com}}
+    \small ORCID: \href{https://orcid.org/0009-0008-2443-7166}{0009-0008-2443-7166}}
 """
 import os
 import re
@@ -25,7 +24,6 @@ CANONICAL_NAME = r"K\'evin R\'emondi\`ere"
 CANONICAL_AFFIL = r"Independent Researcher, Oloron-Sainte-Marie, France"
 CANONICAL_ORCID_URL = "https://orcid.org/0009-0008-2443-7166"
 CANONICAL_ORCID_ID = "0009-0008-2443-7166"
-CANONICAL_EMAIL = "kevin.remondiere@gmail.com"
 
 PAPERS_ROOT = "/root/cc-private/papers"
 
@@ -55,14 +53,12 @@ def get_canonical_author_block(style="multiline"):
         return (
             f"\\author{{{CANONICAL_NAME}\\\\\n"
             f"\\small Independent Researcher, Oloron-Sainte-Marie, France\\\\\n"
-            f"\\small ORCID: \\href{{{CANONICAL_ORCID_URL}}}{{{CANONICAL_ORCID_ID}}}\\\\\n"
-            f"\\small \\texttt{{{CANONICAL_EMAIL}}}}}"
+            f"\\small ORCID: \\href{{{CANONICAL_ORCID_URL}}}{{{CANONICAL_ORCID_ID}}}}}"
         )
     elif style == "compact":
         return (
             f"\\author{{{CANONICAL_NAME}\\\\\\small {CANONICAL_AFFIL}"
-            f"\\\\\\small ORCID: \\href{{{CANONICAL_ORCID_URL}}}{{{CANONICAL_ORCID_ID}}}"
-            f"\\\\\\small \\texttt{{{CANONICAL_EMAIL}}}}}"
+            f"\\\\\\small ORCID: \\href{{{CANONICAL_ORCID_URL}}}{{{CANONICAL_ORCID_ID}}}}}"
         )
     return None
 
@@ -116,9 +112,9 @@ def normalize_file(path):
     # And \affiliation{...} that conflicts
     new_content = content[:start] + new_block + content[end:]
 
-    # Remove standalone \email{kevin.remondiere@gmail.com} that immediately follows
+    # Remove a standalone \email{...} that immediately follows
     new_content = re.sub(
-        r"(}\s*\n)\\email\{" + re.escape(CANONICAL_EMAIL) + r"\}\s*\n",
+        r"(}\s*\n)\\email\{[^}]*\}\s*\n",
         r"\1",
         new_content,
     )

@@ -3,7 +3,6 @@
 **Kévin Rémondière**
 Independent researcher, Oloron-Sainte-Marie, France
 ORCID: 0009-0008-2443-7166
-`kevin.remondiere@gmail.com`
 
 **Date:** 2026-05-24
 **Target:** Letters in Mathematical Physics / JHEP letter (8-10 pages)

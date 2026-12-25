@@ -45,7 +45,6 @@
 **Version** : v2 (2026-05-24) — supersedes v1
 **Author** : Kévin Rémondière (independent researcher, Oloron-Sainte-Marie, France)
 **ORCID** : [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-**Email** : kevin.remondiere@gmail.com
 **Date** : 2026-05-24
 **Target venue** : invited synthesis / *Comptes Rendus Physique* short review / pre-print on arXiv `math-ph` + `hep-lat`
 **License** : CC-BY-4.0

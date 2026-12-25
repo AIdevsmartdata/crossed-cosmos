@@ -30,7 +30,6 @@ rm -rf "${STAGE_DIR}" && mkdir -p "${STAGE_DIR}"
 cat > "${STAGE_DIR}/README.txt" << 'README'
 P8 — Steinberg-edge obstruction to 2-adic L-functions for 4.5.b.a (22pp planned)
 Author: Kévin Remondière, Independent researcher, Tarbes, France
-Email: kevin.remondiere@gmail.com
 Target: Algebra & Number Theory (MSP)
 arXiv category: math.NT
 STATUS: SKELETON ONLY — 11 [TBD:prove] markers

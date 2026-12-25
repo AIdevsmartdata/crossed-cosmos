@@ -2,7 +2,7 @@
 
 **Title** : Conditional log-Sobolev inequality and mass gap for Wilson SU(N) lattices under an explicit concentration axiom
 
-**Author** : Kévin Rémondière (Independent researcher, Oloron-Sainte-Marie, France) — ORCID 0009-0008-2443-7166 — kevin.remondiere@gmail.com
+**Author** : Kévin Rémondière (Independent researcher, Oloron-Sainte-Marie, France) — ORCID 0009-0008-2443-7166
 
 **License** : CC-BY 4.0
 

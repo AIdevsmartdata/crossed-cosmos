@@ -18,7 +18,7 @@ Replace preamble:
 Main adaptations (not 1-click — do by hand, use `eci_svjour3_skeleton.tex` as scaffold):
 
 1. **Author block**: RevTeX `\author{...}\affiliation{...}\email{...}` → svjour3
-   `\author{Kevin Remondi\`ere\thanks{\email{kevin.remondiere@gmail.com}}}`
+   `\author{Kevin Remondi\`ere\thanks{\email{...}}}`
    followed by `\institute{Independent Researcher \at ORCID 0009-0008-2443-7166}`.
 2. **`\thanks{}`**: RevTeX free-floating `\thanks` → move inside `\title[short]{...}\thanks{...}` or first author footnote.
 3. **Abstract**: svjour3 uses `\abstract{...}` **before** `\maketitle` (not `\begin{abstract}...\end{abstract}` after title as in RevTeX).

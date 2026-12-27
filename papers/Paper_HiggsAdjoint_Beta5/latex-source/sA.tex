@@ -1,0 +1,109 @@
+\section{Two combinatorial tools}\label{sec:A}
+This appendix contains two standard facts with complete proofs. It uses nothing from the other sections.
+
+\subsection{A hard-core polymer bound}\label{sec:A.1}
+Let $\cP$ be a finite or countable set with a symmetric and reflexive relation $\not\sim$. We say that $P$ and $P'$ are \emph{incompatible} if $P\not\sim P'$, and \emph{compatible} otherwise. So each $P$ is incompatible with itself. For $P_1,\dots,P_n\in\cP$ let
+\begin{equation}\label{eq:248}
+\phi^T(P_1,\dots,P_n)=\sum_g(-1)^{|g|},
+\end{equation}
+where $g$ runs over the connected graphs on $\{1,\dots,n\}$ such that $P_i\not\sim P_j$ for each edge $\{i,j\}$ of $g$, and $|g|$ is the number of edges; $\phi^T(P_1)=1$.
+
+\begin{lemma}[Hard-core gas]\label{lem:A.1}
+Let $w:\cP\to\C$ and $\sW,\sbt:\cP\to[0,\infty)$ satisfy $|w|\le\sW$ and
+\begin{equation}\label{eq:249}
+\sum_{P'\not\sim P}\sW(P')\,e^{\sbt(P')}\le\sbt(P)\qquad\text{for all }P\in\cP.
+\end{equation}
+\begin{enumerate}
+\item[(i)] $|\phi^T(P_1,\dots,P_n)|$ is at most the number of those trees on $\{1,\dots,n\}$ for which $P_i\not\sim P_j$ for each edge $\{i,j\}$.
+\item[(ii)] For each $P_1\in\cP$
+\begin{equation}\label{eq:250}
+\sum_{n\ge1}\frac1{(n-1)!}\sum_{P_2,\dots,P_n}|\phi^T(P_1,\dots,P_n)|\prod_{i=2}^n\sW(P_i)\le e^{\sbt(P_1)},
+\end{equation}
+and the part $n\ge2$ of the left side is at most $e^{\sbt(P_1)}-1$.
+\item[(iii)] For each subset $\cQ\subset\cP$
+\begin{equation}\label{eq:251}
+\sum_{n\ge1}\frac1{n!}\sum_{\substack{(P_1,\dots,P_n)\\P_i\in\cQ\text{ for some }i}}|\phi^T(P_1,\dots,P_n)|\prod_{i=1}^n\sW(P_i)\le\sum_{P\in\cQ}\sW(P)e^{\sbt(P)}.
+\end{equation}
+\item[(iv)] Let also $\sum_P\sW(P)<\infty$. Then
+\begin{equation}\label{eq:252}
+\sum_{n\ge0}\frac1{n!}\sum_{P_1,\dots,P_n}\prod_iw(P_i)\prod_{i<j}\mathbf1[P_i\sim P_j]=\exp\Bigl(\sum_{n\ge1}\frac1{n!}\sum_{P_1,\dots,P_n}\phi^T(P_1,\dots,P_n)\prod_iw(P_i)\Bigr).
+\end{equation}
+Both sums converge absolutely, also if $w$ is replaced by $\sW$ and $\phi^T$ by $|\phi^T|$. By reflexivity the left side is the sum of $\prod_iw(P_i)$ over the finite sets of pairwise compatible elements; it is not $0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $H$ be the graph on $\{1,\dots,n\}$ of all pairs with $P_i\not\sim P_j$. If $H$ is not connected, $\phi^T=0$. Let $H$ be connected, and order its edges. For a connected graph $g\subset H$ on all $n$ vertices, let $T(g)$ be the spanning tree which the greedy algorithm finds: go through the edges of $g$ in increasing order, and keep an edge if and only if its two ends are in different components of the graph of the edges kept before. For a spanning tree $\mathfrak t$ of $H$ let $\cE(\mathfrak t)$ be the set of the edges $e$ of $H$, $e\notin\mathfrak t$, which are larger than all edges of the path in $\mathfrak t$ between the ends of $e$. We claim:
+\begin{equation*}
+T(g)=\mathfrak t\iff\mathfrak t\subset g\subset\mathfrak t\cup\cE(\mathfrak t).
+\end{equation*}
+Let the right side hold. By induction along the order, the edges kept are those of $\mathfrak t$: an edge of $\mathfrak t$ joins two components of the edges of $\mathfrak t$ kept before, so it is kept; the ends of an edge $e\in\cE(\mathfrak t)$ are joined by smaller edges of $\mathfrak t$, which were kept, so $e$ is rejected. Conversely let $T(g)=\mathfrak t$. Then $\mathfrak t\subset g$. An edge $e\in g\setminus\mathfrak t$ was rejected; so its ends were joined by smaller kept edges. These are edges of $\mathfrak t$, so they contain the path in $\mathfrak t$, and $e\in\cE(\mathfrak t)$. Hence
+\begin{equation*}
+\sum_g(-1)^{|g|}=\sum_{\mathfrak t}(-1)^{n-1}\sum_{F\subset\cE(\mathfrak t)}(-1)^{|F|}=(-1)^{n-1}\#\{\mathfrak t:\ \cE(\mathfrak t)=\emptyset\},
+\end{equation*}
+and its modulus is at most the number of spanning trees of $H$.
+
+(ii) By (i) the left side of \eqref{eq:250} is at most $B(P_1)$, where
+\begin{equation*}
+B(P_1)=\sum_{n\ge1}\frac1{(n-1)!}\sum_{P_2,\dots,P_n}\ \sum_{\mathfrak t}\ \prod_{\{i,j\}\in\mathfrak t}\mathbf1[P_i\not\sim P_j]\prod_{i=2}^n\sW(P_i),
+\end{equation*}
+$\mathfrak t$ running over all trees on $\{1,\dots,n\}$. Let $B_D(P_1)$ be the same sum over the trees in which each vertex has a distance at most $D$ from the vertex $1$. So $B_0=1$. We claim
+\begin{equation}\label{eq:253}
+B_{D+1}(P)=\exp\Bigl(\sum_{P'\not\sim P}\sW(P')B_D(P')\Bigr).
+\end{equation}
+Let the vertex $1$ have $k$ neighbours in $\mathfrak t$. If we remove the vertex $1$, there remain $k$ trees on disjoint sets $A_1,\dots,A_k$ of sizes $n_1,\dots,n_k\ge1$, $n_1+\dots+n_k=n-1$, each with one vertex which was a neighbour of $1$. We number these trees in all $k!$ ways and divide by $k!$. There are $(n-1)!/\prod n_i!$ choices of the sets $(A_1,\dots,A_k)$, and $\prod n_i$ choices of the neighbours of $1$. With the factor $1/(n-1)!$ we get $\prod_i1/(n_i-1)!$. So $B_{D+1}(P)=\sum_k\frac1{k!}\bigl(\sum_{P'\not\sim P}\sW(P')B_D(P')\bigr)^k$, which is \eqref{eq:253}. By induction and \eqref{eq:249}, $B_D(P)\le e^{\sbt(P)}$ for all $D$. Let $D\to\infty$. The term $n=1$ is $1$.
+
+(iii) Because of the symmetry of $\phi^T$, the left side is at most
+\begin{equation*}
+\sum_{n\ge1}\frac n{n!}\sum_{P_1\in\cQ}\ \sum_{P_2,\dots,P_n}|\phi^T(P_1,\dots,P_n)|\prod_{i=1}^n\sW(P_i).
+\end{equation*}
+Use (ii).
+
+(iv) The left side converges absolutely, with the bound $\exp\sum_P\sW(P)$. For the right side choose a finite set $\cF\subset\cP$ with $e\sum_{P\notin\cF}\sW(P)\le1$. By (iii) the terms in which some $P_i\in\cF$ have the absolute sum at most $\sum_{P\in\cF}\sW(P)e^{\sbt(P)}<\infty$. The other terms are those of the set $\cP\setminus\cF$. There \eqref{eq:249} holds with the constant function $1$ in the place of $\sbt$. By (iii) these terms have the absolute sum at most $e\sum_{P\notin\cF}\sW(P)\le1$.
+
+Now expand $\prod_{i<j}\mathbf1[P_i\sim P_j]=\prod_{i<j}(1-\mathbf1[P_i\not\sim P_j])$ into a sum over all graphs on $\{1,\dots,n\}$, and collect the graphs with the same connected components. The product equals $\sum_\pi\prod_{A\in\pi}\phi^T((P_i)_{i\in A})$, where $\pi$ runs over the partitions of $\{1,\dots,n\}$. Let $u_k=\sum_{P_1,\dots,P_k}\phi^T(P_1,\dots,P_k)\prod_iw(P_i)$. The number of partitions with $n_k$ blocks of size $k$, $k=1,2,\dots$, is $n!/\prod_k\bigl((k!)^{n_k}n_k!\bigr)$. So the left side of \eqref{eq:252} is $\prod_k\sum_{n_k\ge0}\frac1{n_k!}\bigl(\frac{u_k}{k!}\bigr)^{n_k}=\exp\sum_k\frac{u_k}{k!}$. All rearrangements are allowed by the absolute convergence.
+\end{proof}
+
+If $w=w_\theta$ depends on a parameter $\theta$ and $|w_\theta|\le\sW$ for all $\theta$, the exponent in \eqref{eq:252} converges uniformly in $\theta$, by (iv). So it is continuous, or analytic, in $\theta$ if all $w_\theta(P)$ are. The assumption \eqref{eq:249} is the condition of Koteck\'y and Preiss \cite{r31} (with $d=0$ there). They prove the convergence without trees; we use the bound (i) by trees because it gives \eqref{eq:250} directly.
+
+\subsection{A forest formula}\label{sec:A.2}
+Lemma~\ref{lem:A.2} is classical. Part (a) is the forest formula of Brydges and Kennedy in the form of \cite[Theorem~III.1]{r1}; part (b) is contained in \cite[Theorem~IV.5]{r1}. We give short proofs.
+
+Let $n\ge1$ and let $\cP_n$ be the set of the pairs $\{i,j\}$, $1\le i<j\le n$. A \emph{forest} on $\{1,\dots,n\}$ is a set $\mathfrak F\subset\cP_n$ without cycles; the empty set is a forest. The \emph{components} of $\mathfrak F$ are the vertex sets of the connected components of the graph with the vertices $1,\dots,n$ and the edges $\mathfrak F$. A \emph{tree} is a forest with one component. For a forest $\mathfrak F$ and $t=(t_e)_{e\in\mathfrak F}\in[0,1]^{\mathfrak F}$ define the symmetric matrix $\sigma^{\mathfrak F}(t)$ by
+\begin{equation}\label{eq:254}
+\sigma^{\mathfrak F}_{ii}(t)=1,\qquad\sigma^{\mathfrak F}_{ij}(t)=\begin{cases}\min\{t_e:\ e\text{ on the path of }\mathfrak F\text{ from }i\text{ to }j\},\\0\quad\text{if }\mathfrak F\text{ has no path from }i\text{ to }j,\end{cases}\qquad(i\ne j).
+\end{equation}
+
+\begin{lemma}\label{lem:A.2}
+\begin{enumerate}
+\item[(a)] Let $F$ be a function of class $C^{n-1}$ on a neighbourhood of $[0,1]^{\cP_n}$. Then
+\begin{equation}\label{eq:255}
+F(1,\dots,1)=\sum_{\mathfrak F}\int_{[0,1]^{\mathfrak F}}\Bigl(\prod_{e\in\mathfrak F}\frac\partial{\partial\sigma_e}F\Bigr)\bigl(\sigma^{\mathfrak F}(t)\bigr)\,dt,
+\end{equation}
+where $\mathfrak F$ runs over all forests on $\{1,\dots,n\}$. The empty forest gives the term $F(0,\dots,0)$.
+\item[(b)] Let $\sC$ be a symmetric operator on a Euclidean space of finite dimension, $\sC\ge0$, possibly singular, and let $S_1,\dots,S_n$ be vectors of this space. Then, for each forest $\mathfrak F$ and each $t\in[0,1]^{\mathfrak F}$, $\sum_{i,j=1}^n\sigma^{\mathfrak F}_{ij}(t)\,(S_i,\sC S_j)\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\pi$ be a partition of $\{1,\dots,n\}$, let $\mu=(\mu_e)$ be numbers in $[0,1]$ for the pairs $e$ inside a block of $\pi$, and let $\tau\in[0,1]$. Let $[\pi,\mu;\tau]\in[0,1]^{\cP_n}$ be the point whose coordinate is $\mu_e$ if $e$ is inside a block, and $\tau$ if $e$ joins two different blocks. For a function $H$ of class $C^1$ the fundamental theorem of calculus gives
+\begin{equation}\label{eq:256}
+H([\pi,\mu;\tau])=H([\pi,\mu;0])+\sum_e\int_0^\tau\Bigl(\frac{\partial H}{\partial\sigma_e}\Bigr)([\pi,\mu;\tau'])\,d\tau',
+\end{equation}
+where the sum is over the pairs $e$ which join two different blocks. For such a pair $e$ let $\pi_e$ be the partition in which these two blocks are united, and let $\mu_e'$ be the extension of $\mu$ by the value $\tau'$ on all pairs between the two blocks. Then $[\pi,\mu;\tau']=[\pi_e,\mu_e';\tau']$. So \eqref{eq:256} can be applied again, to $\partial H/\partial\sigma_e$, to the partition $\pi_e$ and to $\tau'$ in place of $\tau$.
+
+Start with $H=F$, the partition into $n$ single points and $\tau=1$, and iterate. The number of the blocks decreases by one in each step. For one block no pair joins two blocks and the procedure stops. So at most $n-1$ derivatives occur, and
+\begin{equation*}
+F(1,\dots,1)=\sum_{k=0}^{n-1}\ \sum_{(e_1,\dots,e_k)}\ \int_{1\ge\tau_1\ge\dots\ge\tau_k\ge0}\Bigl(\prod_{m=1}^k\frac\partial{\partial\sigma_{e_m}}F\Bigr)([\pi_k,\mu_k;0])\,d\tau_1\cdots d\tau_k.
+\end{equation*}
+Here $(e_1,\dots,e_k)$ runs over the sequences for which each $e_m$ joins two different components of the graph $\{e_1,\dots,e_{m-1}\}$. These are the sequences of different pairs for which $\mathfrak F=\{e_1,\dots,e_k\}$ is a forest. The blocks of $\pi_k$ are the components of $\mathfrak F$.
+
+We compute the coordinate of $[\pi_k,\mu_k;0]$ at $\{i,j\}$. If $i,j$ are in different components, it is $0$. Otherwise it is $\tau_m$, where $m$ is the step in which the blocks of $i$ and $j$ were united. Then $i,j$ are connected in $\{e_1,\dots,e_m\}$ and not in $\{e_1,\dots,e_{m-1}\}$. So the path of $\mathfrak F$ from $i$ to $j$ uses only pairs from $e_1,\dots,e_m$ and contains $e_m$. As $\tau_1\ge\dots\ge\tau_m$, $\tau_m$ is the smallest $\tau$ on this path. With $t_{e_m}=\tau_m$ this says $[\pi_k,\mu_k;0]=\sigma^{\mathfrak F}(t)$.
+
+Fix a forest $\mathfrak F$ with $k$ edges. Its $k!$ orders correspond to the $k!$ sets $\{t\in[0,1]^{\mathfrak F}:t_{e_1}\ge\dots\ge t_{e_k}\}$. These sets cover the cube, and two of them meet in a set of measure $0$. The sum over the orders is the integral over the cube. This is \eqref{eq:255}.
+
+(b) For $\tau\in(0,1]$ let $\pi_\tau$ be the partition of $\{1,\dots,n\}$ into the components of the forest $\{e\in\mathfrak F:t_e\ge\tau\}$. Two different points $i,j$ are in the same block of $\pi_\tau$ if and only if $\mathfrak F$ has a path from $i$ to $j$ and $t_e\ge\tau$ on all its edges, because a path between two points of a forest is unique. That is the condition $\tau\le\sigma^{\mathfrak F}_{ij}(t)$. Hence $\sigma^{\mathfrak F}_{ij}(t)=\int_0^1\mathbf1\{i,j\text{ in the same block of }\pi_\tau\}\,d\tau$, also for $i=j$. With $S_b=\sum_{i\in b}S_i$,
+\begin{equation*}
+\sum_{i,j}\sigma^{\mathfrak F}_{ij}(t)(S_i,\sC S_j)=\int_0^1\sum_{b\in\pi_\tau}(S_b,\sC S_b)\,d\tau\ge0.\qedhere
+\end{equation*}
+\end{proof}

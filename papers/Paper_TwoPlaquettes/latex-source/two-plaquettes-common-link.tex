@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\calA}{\mathcal A}
+
+\title{Two plaquettes on a common link\\
+A loss of correlation uniform in the coupling\\
+for SU(2), and none for U(1)}
+\author{Kévin Rémondière}
+\date{27 December 2026. Preprint, not refereed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose two plaquettes sharing a link in three-dimensional Wilson lattice gauge theory.
+Freeze every other link. How well can a function of one trace predict a function of the other?
+For $\SU$ the conditional maximal correlation $\rho$ satisfies
+$\PP(1-\rho^2\le u)\le C u^{3/2}$ for $0<u\le1$, uniformly over inverse couplings
+$\beta\ge0$ and even tori of periods at least four. Both this estimate and a matching lower bound hold for the periodic law and for the mixture of all eight centre twists. The probability is over the frozen environment. For $\Uone$ the supremum equals one in every environment at finite coupling.
+The contrast appears to reflect the number of internal components rather than confinement. In our
+numerical samples a free massless field with three components shows a similar loss.
+No decay of correlations with distance and no spectral gap follows.
+\end{abstract}
+
+\paragraph{Status.} Language models wrote the argument. Two further language models, working
+separately, redid the proofs and checked the sources. No human expert has reviewed it.
+The accompanying programs are numerical checks and prove nothing.
+
+\section{The question}
+
+Let $e$ be the common link. Fix the two plaquettes in advance. They may lie in one plane
+or meet at a right angle. In the conditional law given the environment $\mathcal F$,
+write $X,Y$ for their normalised real traces, including any twist signs. Define
+\begin{equation}\label{eq:rho}
+ \rho=\sup_{f,g}\E[f(X)g(Y)\mid\mathcal F],
+\end{equation}
+where both variables in the product have conditional mean zero and conditional variance one.
+The functions may depend on the environment. Centring and scaling polynomials
+with rational coefficients gives the same supremum by density, so $\rho$ is measurable.
+This is the maximal correlation of Hirschfeld, Gebelein and R\'enyi \cite{Hi,Ge,Re}. Equivalently, $1-\rho^2$ is the infimum of the mean square prediction error
+over all such $f$ and all square-integrable predictors of $f(X)$ from $Y$.
+
+\paragraph{What this does not say.} The estimate concerns the two traces in a frozen
+environment. The full plaquette holonomies determine each other once the other links are fixed.
+The theorem gives no decay of correlations with distance and no spectral gap.
+A bound on products of local coefficients would still leave the changes of environment
+and the sum over possible paths to be controlled.
+
+Nor does the loss signal a gap. It appears to reflect the number of internal components. For large $\beta$
+the link fluctuates in a three-dimensional tangent space, almost like a Gaussian vector $g$,
+and the two traces measure the distances of $g$ to two points $d_1,d_2$. A free massless field with
+three components has the same property, and Table~\ref{tab:tail} shows a similar loss. With one component
+and $d_1\ne d_2$ the two distances share the function $\cos(\pi(g-d_1)/(d_2-d_1))$, which is even about $d_1$ and about $d_2$, and nothing is lost.
+Conversely, G\"opfert and Mack \cite{GM} prove that compact $\Uone$ gauge theory with the Villain
+action confines in three dimensions at every coupling, although $\rho=1$ there by
+Proposition~\ref{pr:haar}.
+
+\paragraph{Why the average matters.}
+When the two products of the other three links are nearly equal, the traces can be almost identical. No positive loss holds
+uniformly over the frozen links. We first estimate the loss at a fixed field by a
+rotation preserving $Y$. We then show that the small angles which defeat this
+estimate have a controlled probability, even when the field grows with $\beta$.
+
+\section{Wilson measure and main result}
+Let $\Lambda=\prod_{i=1}^3\Z/L_i\Z$ with even $L_i\ge4$, and $N=|\Lambda|$.
+A positively oriented nearest-neighbour link carries a matrix in $\SU$, with inverse
+on reversal. Write $U_p$ for the ordered product around an elementary square.
+For signs $\epsilon_p=\pm1$ whose product on each elementary cube is one, put
+\[
+ d_p=1-\epsilon_p\half\tr U_p,\qquad
+ S=\sum_p d_p,\qquad Z_\epsilon(\beta)=\int e^{-\beta S}\prod_e dU_e ,
+\]
+using Haar probability. The product of signs over a coordinate plane is independent
+of its translate. These three products specify the twist $\kappa\in\{\pm1\}^3$.
+Changing link signs removes any difference between two representatives of the same twist
+(Section~\ref{sec:chess}). Write $Z_0$ for the periodic partition function, with all signs positive.
+For $W=2^{-3}\sum_\kappa Z_\kappa$ we first choose a twist with probability
+$Z_\kappa/(8W)$ and then sample its normalised Wilson measure. The environment
+$\mathcal F$ contains the twist and all links except $e$.
+
+\begin{theorem}\label{thm:main}
+For either the periodic law or the mixture $W$, for all $\beta\ge0$ and $0<u\le1$,
+\begin{equation}\label{eq:main}
+ c_*u^{3/2}\le\PP(1-\rho^2\le u)\le C u^{3/2},\qquad \E(1-\rho^2)^{-1}\le C'.
+\end{equation}
+The constants are absolute and positive. In particular $\E(1-\rho^2)^{-3/2}=\infty$. For $\Uone$, with the real part in place of the half-trace,
+$\rho=1$ for every fixed environment at any finite coupling.
+\end{theorem}
+
+We do not claim the estimate for one fixed non-trivial twist. Our argument compares with
+$Z_0$ and would lose the factor $Z_0/Z_\kappa$.
+
+\paragraph{Related estimates.}
+At $h=0$ in the notation of Section~\ref{sec:disk} the two traces are uniform on an elliptical disk
+of correlation $c$, and the value of $\rho$ in Proposition~\ref{pr:haar} is known. R\'enyi \cite[p.~447]{Re} credits the
+value $1/3$ at $c=0$ to P.~B\'artfai. Cs\'aki and Fischer \cite[Theorem~3 and Example~5]{CF} give a
+method and treat a larger family of domains. Buja and Kass \cite[pp.~603--604]{BK} state the optimal
+functions for every $c$, with the change from degree two to degree one at $|c|=1/4$.
+We include a short proof. For spherically symmetric vectors with finite variance, Dembo, Kagan and Shepp \cite[Section~3]{DKS}
+show that maximal correlation equals the absolute correlation for all pairs of linear forms only in the Gaussian case.
+
+Bhattacharjee et al.~\cite[Definition 14.2]{BB} consider maximal correlation between the
+gauge-invariant observables of the two outer parts of a box, with the middle part integrated
+out and the exterior fixed. The proofs of their Lemma~20.4 and Theorem~20.5 give the tree coordinates
+and a chessboard estimate for rough cells in four dimensions. We use these coordinates
+and estimate the three remaining holonomies in dimension three.
+Yates~\cite[Lemma 6]{YG} gives a small-cap estimate for a single link. The harmonic analysis of two
+coupled spins in \cite[Proposition 10]{YS} concerns two distinct quaternions. For two links sharing one plaquette,
+\cite{Y3} proves $1-\rho^2\ge1/(1+\beta)$ in every environment. Here both traces
+depend on the same link, and no such uniform bound holds.
+
+We have not found an estimate for $h\ne0$, or the averaged bound \eqref{eq:main}, in the
+sources that we consulted. This does not establish priority.
+
+\section{A circle and a disk}\label{sec:disk}
+Identify $\SU$ with the unit quaternions in $\R^4$, so $\Rea U=\half\tr U$.
+Start the four plaquettes through $e$ with $U=U_e$ in the same orientation.
+Write their signed products as $P_j=Ua_j^{-1}$, with the three other links
+and the sign absorbed in the unit quaternion $a_j$. Put
+\[
+ a=a_1,\quad b=a_2,\quad c=a\cdot b,\quad s=\sqrt{1-c^2},\quad
+ X=a\cdot U,\quad Y=b\cdot U,\quad h=\beta\sum_{j=1}^4 a_j .
+\]
+The conditional law is $d\mu_h(U)=e^{h\cdot U}dU/Z(h)$,
+$Z(h)=2I_1(|h|)/|h|$ by angular integration, with $Z(0)=1$.
+If $P_i=(\cos\alpha_i,n_i\sin\alpha_i)$, then
+\[
+ \Rea(P_1P_2^{-1})=c=XY+\sin\alpha_1\sin\alpha_2\,n_1\cdot n_2,\qquad
+ \Rea(P_1P_2)=2XY-c .
+\]
+Thus $c$ depends on the other links even when the geometric angle is fixed.
+
+For $s>0$ the two coordinates $X,(Y-cX)/s$ have the uniform disk law under Haar.
+Indeed, normalise four independent standard Gaussians. The squared radius is the
+ratio of one of two independent exponentials to their sum, with independent uniform angle.
+In these coordinates $(x,x')$ the tilted density on the disk is
+\begin{equation}\label{eq:disk}
+ \frac{e^{h_1 x+h_2 x'}}{\pi Z(h)}
+ I_0\!\left(|h_\perp|\sqrt{1-x^2-x'^2}\right),
+\end{equation}
+where $h_1,h_2$ are the components along $a,(b-ca)/s$ and $h_\perp$ is the
+orthogonal remainder. This follows by averaging over the remaining uniform angle.
+For $\Uone$ the same two coordinates lie on the unit circle. If $s=0$, then $Y=cX$.
+
+\begin{proposition}\label{pr:haar}
+For $\SU$ at $h=0$,
+$\rho=\max\{|c|,|4c^2-1|/3\}$. For $\Uone$ the value is one even after any
+tilt by a density bounded above and bounded away from zero.
+\end{proposition}
+\begin{proof}
+For $\SU$, the polynomials $U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$
+form an orthonormal basis for the law of $X$ by the Fourier sine basis.
+They are the characters of dimension $j+1$ evaluated at a quaternion of real part $X$.
+Since $P_2=P_1ab^{-1}$, Schur orthogonality gives
+\[
+ \E_0[U_j(X)U_k(Y)]=\mathbf1_{\{j=k\}}\,U_j(c)/(j+1).
+\]
+The supremum is the largest absolute diagonal entry for $j\ge1$.
+Every integer $j+1\ge2$ is a sum of twos and threes, so
+$|\sin(\theta+\theta')|\le|\sin\theta|+|\sin\theta'|$ reduces the supremum to $j=1,2$.
+
+For $\Uone$, write $c=\cos\theta$. The cosines of order $j$ in the two angles
+are polynomials in the two real parts and give correlation $\cos(j\theta)$ under Haar.
+Some positive multiples of $\theta$ approach zero modulo $2\pi$, by the pigeonhole
+principle. Along this sequence the squared distance between the normalised cosines
+tends to zero also under the tilted law. Their tilted variances stay bounded below,
+by minimising the squared distance to constants. Centring and normalising in that law
+therefore gives correlations tending to one.
+\end{proof}
+
+\section{A rotation that fixes the second trace}\label{sec:rotation}
+
+All expectations in this section are for the single link with law $\mu_h$.
+Let $A=h\cdot a$, $H=|h-Aa|$ and $B=1+4\beta-A$.
+We first bound the prediction error in an arbitrary field. For the Wilson field
+we will need the second inequality below when $B$ is small.
+
+\begin{proposition}\label{pr:loss}
+If $s>0$ then
+\begin{equation}\label{eq:det}
+ \frac1{1-\rho^2}\le\frac{69+4H}{s^2},\qquad
+ \frac1{1-\rho^2}\le\frac{122000\,B^3}{\beta s^2}
+ \quad\text{if } h=\beta\sum_{j=1}^4 a_j,\ \beta\ge1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $e_*=(a-cb)/s$ and choose a unit vector $z$ orthogonal to $a,b,h$ in $\R^4$.
+Set $\xi=e_*\cdot U$ and $\zeta=z\cdot U$. Then $X=cY+s\xi$.
+
+\paragraph{The conditional moments.}
+Given $X=x$, put $r=(1-x^2)^{1/2}$ and $t=Hr$.
+On the remaining two-sphere of radius $r$, the axial coordinate divided by $r$
+has density proportional to $e^{tT}$ on $-1<T<1$. If $H=0$, take the axis
+perpendicular to $z$. Given $T$, $\zeta=r(1-T^2)^{1/2}\cos\vartheta$ with uniform $\vartheta$.
+Writing $b_0(t)=\half\E_t(1-T^2)$, we have
+\begin{equation}\label{eq:m}
+ m(x)=\E[\zeta^2\mid X=x]=r^2 b_0(t)\ge\frac{r^2}{3+t},\qquad
+ \E[\zeta^4\mid X=x]\le3m(x)^2 .
+\end{equation}
+Indeed, integrate the derivative of $T(1-T^2)e^{tT}$ to get
+$1=3b_0+\tfrac t2\E_t[T(1-T^2)]\le(3+t)b_0$.
+Also $b_0'\le0$, since the density of $|T|$ is proportional to $\cosh(t|T|)$
+and $|T|\tanh(t|T|)$ increases with $|T|$. Integrating the derivatives of
+$(1-T^2)e^{tT}$ and $(1-T^2)^2e^{tT}$ gives
+\[
+ \E_t T=tb_0,\qquad
+ \tfrac38\E_t(1-T^2)^2=\frac{3}{2t}\E_t[T(1-T^2)]
+     =3b_0^2+3b_0'/t\le3b_0^2 .
+\]
+Limits at $t=0$ are understood throughout.
+
+\paragraph{The marginal.}
+The density $p=e^{-V}$ of $X$ is proportional to $e^{Ax}r\sinh(t)/t$. Hence
+\[
+ V'=-A+xt\coth(t)/r^2,\qquad
+ V''=\frac{t\coth t+x^2t^2/\sinh^2t}{r^4}\ge\frac{\max(1,t)}{r^4}.
+\]
+Take $f$ smooth of compact support in $(-1,1)$, centred and of variance one under $p$.
+Then $\varphi(x)=p(x)^{-1}\int_{-1}^x pf$ has compact support and $\varphi'-V'\varphi=f$.
+Squaring and integrating by parts gives
+\begin{equation}\label{eq:ibp}
+ \int ((\varphi')^2+V''\varphi^2)p=1,\qquad
+ \int (V')^2\varphi^2p=\int(\varphi'-f)^2p\le4 .
+\end{equation}
+
+\paragraph{Two prescribed conditional expectations.}
+Let $\Theta$ generate rotation in the $(e_*,z)$ plane with $\Theta\xi=\zeta$, $\Theta\zeta=-\xi$.
+It fixes $Y$, and $\Theta X=s\zeta$. Write $\chi=\varphi/m$ and define
+\[
+ \calA=e^{-h\cdot U}\Theta\big(e^{h\cdot U}\zeta\chi(X)/s\big)
+       =\zeta^2 \chi'(X)+\frac{\chi(X)}s\big((h\cdot e_*)\zeta^2-\xi\big).
+\]
+Rotation invariance of Haar gives $\E[\calA\mid Y]=0$. For any smooth test function $\psi$,
+\[
+ \E[\calA\psi(X)]=-\E[\zeta^2 \chi(X)\psi'(X)]
+   =-\int p\varphi\,\psi'=\int pf\,\psi ,
+\]
+so $\E[\calA\mid X]=f(X)$. Consequently, for every square-integrable $g(Y)$,
+\begin{equation}\label{eq:witness}
+ 1=\E[\calA(f(X)-g(Y))]\le \|\calA\|_2\,\|f(X)-g(Y)\|_2 .
+\end{equation}
+Minimising the squared error over $g$ gives $1-\|\E[f(X)\mid Y]\|_2^2$.
+The test functions are dense after centring by a fixed smooth bump of integral one
+against $p$ and renormalising. Thus a uniform upper bound for $\E\calA^2$ bounds
+$(1-\rho^2)^{-1}$.
+
+\paragraph{The cost of the rotation.}
+With $J=\zeta^2/m(X)$ and $\bar\xi=\E[\xi\mid X]$, elimination of $\chi'$ yields
+\[
+ \calA=Jf(X)+\frac{\varphi(X)}{s m(X)}(\bar\xi J-\xi).
+\]
+Given $X$, $J$ has mean one and variance at most two by \eqref{eq:m}.
+In conditional $L^2$ the norm of $\bar\xi J-\xi$ is at most
+$\sqrt2|\bar\xi|+\sqrt{\E[\xi^2\mid X]-\bar\xi^2}\le\sqrt{3\E[\xi^2\mid X]}$.
+The mean square of $\calA$ is one plus that of $\calA-f(X)$, and $(y_1+y_2)^2\le4y_1^2+4y_2^2/3$. This gives
+\begin{equation}\label{eq:cost}
+ \E\calA^2\le9+\frac4{s^2}\int \E[\xi^2\mid X=x]\,\frac{\varphi^2}{m^2}\,p .
+\end{equation}
+Since $|\xi|\le1$ and $1/(m^2 V'')\le(3+t)^2/\max(1,t)\le15+H$,
+\eqref{eq:ibp} gives the first assertion.
+
+\paragraph{The Wilson field.}
+Here $B=1+\beta\sum_j(1-a\cdot a_j)$, so $\beta s^2\le2B$ and $H^2\le6\beta B$
+by Cauchy--Schwarz on the other three staples. If $A<2\beta$, then $B>2\beta$
+and $H\le3\beta$, so the first bound suffices. Otherwise $A\ge2\beta$.
+Since $e_*\cdot a=s$, we have $|\xi|\le s+r$. Put $\tau=\beta r^2$. Then
+\[
+ \frac{s^2+r^2}{m^2(V''+(V')^2)}
+ \le\frac{(2B+\tau)(3+\sqrt{6B\tau})^2}{\beta(1+(Ar^2-xt\coth t)^2)}
+ \le\frac{3042 B^3}{\beta}.
+\]
+For $\tau\le16B$ the numerator is at most $18B(13B)^2$.
+Otherwise $t\coth t\le1+t\le\tau$, so $Ar^2-xt\coth t\ge\tau$,
+$2B+\tau\le2\tau$ and $3+\sqrt{6B\tau}\le4\sqrt{B\tau}$.
+Use \eqref{eq:ibp} in \eqref{eq:cost} with $\xi^2\le2(s^2+r^2)$.
+This gives $9+8\cdot5\cdot3042 B^3/(\beta s^2)$, as required.
+\end{proof}
+
+\section{The cost of a prescribed set of cubes}\label{sec:chess}
+
+Constants $C,c_0>0$ below are absolute and may change from line to line.
+We need the bound at fixed volume even when $\beta$ is arbitrarily large.
+We first estimate the periodic partition function. The three holonomies left over in tree gauge
+account for a factor $\beta^{-2}$ in both directions.
+
+\begin{lemma}\label{lem:z}
+For $N$ sites, $\beta\ge1$ and the periodic law,
+\[
+ c_0^N\beta^{-(3N-1)}\le Z_0(\beta)\le C^N\beta^{-(3N-1)} .
+\]
+\end{lemma}
+\begin{proof}
+Fix a spanning tree by setting the frame at the origin and integrating out successive
+frames using Haar invariance. There are $r_0=3N-(N-1)=2N+1$ remaining Haar links.
+The proof of \cite[Lemma 20.4]{BB} gives $r_0-3$ independent plaquette products and three
+remaining wrapping links. With the origin as root at every stage, these are the three straight coordinate loops
+$G_i$ at the origin. All are independent under Haar.
+
+Here are details of this choice. Start with the first coordinate circle, setting
+all its links except the wrapping link to one. Extend the tree to the base plane
+by all nonwrapping links in direction two, then to the torus by all nonwrapping
+links in direction three. At each extension, the plaquettes along the new direction
+away from the wrap recover each successive layer of transverse links from the preceding
+one. Keep the wrapping link at the origin in the new direction. The plaquettes across
+the wrap along the previous tree recover the other wrapping links in tree order.
+Each change replaces one fresh Haar link by a translate of it or its inverse.
+The three retained links are the $G_i$.
+
+For independent Haar $G_i$ let $\Delta=\max_{i<j}|[G_i,G_j]-1|$. For $0<\delta\le1$,
+\begin{equation}\label{eq:comm}
+ c_0\delta^4\le\PP_{\rm Haar}(\Delta\le\delta)\le C\delta^4 .
+\end{equation}
+Write $\Ima G_i=r_i n_i$ with independent uniform axes and radial density
+$4r^2/(\pi\sqrt{1-r^2})$ on $(0,1)$. The distance for one commutator is
+$2r_i r_j|n_i\times n_j|$. For the lower bound take the last two axes within
+$\delta/4$ of the first. For the upper bound sum over the index of the largest
+radius, say $r_1=\lambda$. Given $G_1$, for each other radius keep the restriction
+$r\le\lambda$ and the commutator with $G_1$. The probability is bounded by
+\[
+ C\int_0^\lambda\frac{r^2}{\sqrt{1-r^2}}
+       \min\left(1,\frac{\delta^2}{\lambda^2r^2}\right)dr
+ \le C\delta^2\,\frac{\arcsin\lambda}{\lambda^2}\le C'\delta^2/\lambda .
+\]
+Its square is integrable against the radial density with integral at most $C\delta^4$.
+
+Each commutator is the holonomy around an unfolded coordinate rectangle. Moving one path across
+the rectangle one face at a time bounds its distance to one by the sum of
+$|U_p-1|$ on that plane, by bi-invariance. Thus $\Delta^2\le2NS$.
+Use half the action on the independent faces and half on the commutators.
+The one-face Haar integral at $\beta/2$ is at most $C\beta^{-3/2}$ by angular
+integration. By \eqref{eq:comm}, $\E_{\rm Haar}e^{-t\Delta^2}\le C t^{-2}$
+for $t>0$. Hence
+\[
+ Z_0(\beta)\le (C\beta^{-3/2})^{r_0-3} C' N^2\beta^{-2}.
+\]
+Absorb $N^2$ into $C^N$. For the reverse bound return to the original free links.
+Impose $\Delta\le\delta=\beta^{-1/2}$ on the three retained ones. Use the background
+with every wrapping link in direction $i$ equal to $G_i$ and other links equal to one.
+Every face is then trivial or a commutator up to conjugacy and inversion.
+Keep the other $r_0-3$ free links within $\delta$ of this background. Each such cap
+has Haar mass at least $c_0\delta^3$, and every face has distance at most $5\delta$
+from one. Thus $\beta S\le75N/2$. Apply the lower bound in \eqref{eq:comm}.
+\end{proof}
+
+\begin{lemma}\label{lem:chess}
+Let $\beta\ge1$. For a cube $Q$ put $S_Q=\sum_{p\subset\partial Q}d_p$. Under either law and for
+any set $\mathcal D$ of distinct cubes,
+\begin{equation}\label{eq:chess}
+ \E\exp\left(\frac\beta4\sum_{Q\in\mathcal D} S_Q\right)
+ \le 8\left(\frac{Z_0(\beta/2)}{Z_0(\beta)}\right)^{|\mathcal D|/N}
+ \le 8 C^{|\mathcal D|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Comparisons of twisted and untwisted partition functions by reflection positivity are not new.
+We give the argument, including the signs, for arbitrary even periods.
+See \cite{FILS} for the chessboard method.
+Let $I(\epsilon,\mathcal D)$ be the unnormalised integral with the insertion in
+\eqref{eq:chess}. Cut at opposite planes of sites. The halves share only the links
+in the planes. Divide the action of faces in the planes equally and assign each insertion
+to its cube. By Cauchy--Schwarz on the shared links,
+\[
+ I(\epsilon,\mathcal D)^2
+ \le I(\epsilon_1,\mathcal D_1)I(\epsilon_2,\mathcal D_2),
+\]
+where each new torus consists of a half and its reflection, with signs and markings
+copied. Signs stay closed and $|\mathcal D_1|+|\mathcal D_2|=2|\mathcal D|$.
+
+With no markings a maximiser over closed signs remains maximal under either copying.
+Copying in direction $i$ cancels both fluxes on planes containing $i$, by pairing
+the faces. The flux on the perpendicular plane is preserved. Two directions therefore
+give trivial flux. Such signs can be removed by link sign changes. Indeed, they form a closed
+two-cochain modulo two. The second cohomology group of the three-torus with coefficients in
+$\Z/2\Z$ has dimension three and is detected by the three coordinate planes, so a closed cochain
+with trivial fluxes is a coboundary. This proves
+$\max_\epsilon Z_\epsilon=Z_0$ at any coupling.
+
+Now maximise $I(\epsilon,\mathcal D)$ divided by
+$Z_0(\beta)^{1-|\mathcal D|/N}Z_0(\beta/2)^{|\mathcal D|/N}$.
+Again both copies of a maximiser maximise. If the maximum exceeds one, some cube
+is marked. Copy a marked interval of cubes at one end to double its length until
+it covers a half-period, then copy a fully marked half in that direction.
+Doing this successively along all axes fills the torus. Every face now occurs twice,
+giving the coupling $\beta/2$, a contradiction. Sum the resulting bounds on the
+eight numerators and use $\sum_\kappa Z_\kappa\ge Z_0$. Lemma~\ref{lem:z} gives
+the last inequality, using $Z_0(\beta/2)\le1$ for $1\le\beta\le2$.
+\end{proof}
+
+In particular all fixed moments of $\beta d_p$ are uniformly bounded. Since
+$1-a\cdot a_j\le2(d_1+d_j)$ by comparison with $U$, where $d_j=1-U\cdot a_j$,
+the same holds for $B=1+\beta\sum_j(1-a\cdot a_j)$.
+
+\section{Small angles and the sharp exponent}\label{sec:tail}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $\beta\ge1$. Use as auxiliary variable $v$ the link opposite $e$ in the second plaquette.
+It occurs in no other staple through $e$. Condition on the twist and all links
+except $v$, \emph{including} $U$. In this conditioning $c(v)=u_0\cdot v$
+for a fixed unit vector $u_0$, since multiplication and inversion are orthogonal
+on quaternions. The conditional field at $v$ is $k=\beta\sum_{j=1}^4 q_j$
+for its four signed staples, with $|k|\le4\beta$. In particular $s=0$ has probability zero.
+Put $R=(1-\rho^2)^{-1}$ and $w=\beta(1-c^2)$.
+
+\paragraph{Upper bound.}
+For $w\ge1/4$, \eqref{eq:det} and the moment of order $9/2$ of $B$ give
+$\PP(R\ge1/u,\ w\ge1/4)\le C u^{3/2}$. For smaller $w$ we need a cap estimate
+that retains its conditional probability. For $\sigma=\pm1$ write
+\[
+ D_\sigma=\{v:|v-\sigma u_0|\le1/\sqrt\beta\},\qquad B_\sigma=B(\sigma u_0).
+\]
+On $D_\sigma$, $|B-B_\sigma|\le1/2$, as only the term $\beta(1-c)$ varies.
+When $w<1/4$ and $\sigma$ is the sign of $c$, we have
+$|v-\sigma u_0|^2=2(1-|c|)\le2w/\beta<1/(2\beta)$.
+At such a point the conditional density relative to Haar is bounded by
+\begin{equation}\label{eq:localcap}
+ C\beta^{3/2}\mu_k(D_\sigma).
+\end{equation}
+Indeed, the cap of radius $1/(4\sqrt\beta)$ about $v$ lies in $D_\sigma$.
+Its Haar barycentre is parallel to $v$ and within $1/(32\beta)$ of it.
+By Jensen the average density there is at least $e^{-1/8}$ times the density at $v$.
+The cap has Haar measure at least $c_0\beta^{-3/2}$.
+
+If also $R\ge1/u$, then $w\le122000\,u(3B_\sigma/2)^3$ by \eqref{eq:det}.
+The Haar volume in question is at most $C(u B_\sigma^3/\beta)^{3/2}$ by the
+cubic cap volume on the three-sphere. Multiply by \eqref{eq:localcap} and use
+$B_\sigma\le2B$ throughout $D_\sigma$. Summing over signs and integrating
+gives $C u^{3/2}\E B^{9/2}$. This proves the upper bound without independence
+of the staples.
+
+\paragraph{Matching lower bound.}
+For a single tilted link, in the order of quadratic forms,
+\begin{equation}\label{eq:cov}
+ \frac{c_0}{(1+|h|)^2}I\le\operatorname{Cov}_{\mu_h}(U)
+ \le\frac{C}{1+|h|}I .
+\end{equation}
+For $|h|\le1$ compare with Haar. For $l=|h|\ge1$, let $T=h\cdot U/l$.
+The density of $Q=l(1-T)$ is proportional to
+$e^{-q}\sqrt{q(2-q/l)}$ on $(0,2l)$. Its normalising integral is bounded above
+and below. Its second moment is bounded and each of $[1/8,1/4]$ and $[3/4,1]$
+has probability bounded below. Thus $\Var Q$ is bounded above and away from zero.
+The three transverse variances equal $\E[Q(2-Q/l)]/(3l)$, of order $1/l$,
+and the mixed covariances vanish. This proves \eqref{eq:cov}.
+Predicting $X$ by $Y$ plus a constant gives
+\[
+ 1-\rho^2\le\frac{\Var_{\mu_h}(X-Y)}{\Var_{\mu_h} X}
+ \le C\beta(1-c).
+\]
+In the auxiliary conditioning let $M=\beta\sum_j(1-u_0\cdot q_j)$.
+Its expectation is bounded, since
+$M\le8\beta(1-c)+2\beta\sum_j(1-v\cdot q_j)$ and $1-c\le2(d_1+d_2)$.
+Choose an absolute $K$ with $\PP(M\le K)\ge1/2$. On this event take
+$\beta(1-c)\le\eta u$ with $\eta>0$ small and fixed. This forces
+$1-\rho^2\le u$, and $4\beta-k\cdot v\le2M+8\beta(1-c)\le2K+8$.
+By symmetry $Z(k)$ increases with $|k|$, so the same axial integral as above gives
+$Z(k)\le C e^{4\beta}\beta^{-3/2}$. The density is at least $c_0\beta^{3/2}$
+on a cap of Haar mass at least $c_0(\eta u/\beta)^{3/2}$. After averaging over $M\le K$ this proves the lower bound for $\beta\ge1$.
+
+\paragraph{Small couplings.}
+Let $0\le\beta\le1$. Then $H\le3\beta\le3$, and the first bound in \eqref{eq:det} gives $R\le81/s^2$.
+In the auxiliary conditioning $|k|\le4$, so the density of $v$ relative to Haar lies between $e^{-8}$ and $e^4$.
+For $0<t\le1$ the Haar probabilities of $1-c^2\le t$ and of $1-c\le t$ lie between two positive multiples of $t^{3/2}$.
+The upper bound follows. For the lower bound, $|h|\le4$ in \eqref{eq:cov} gives $1-\rho^2\le C(1-c)$.
+
+Integrating the two tails gives the moment statement at every $\beta$. Proposition~\ref{pr:haar}
+settles $\Uone$.
+\end{proof}
+
+\section{Numerical checks}
+
+Let $\rho_d$ denote the supremum in \eqref{eq:rho} restricted to polynomials of degree
+at most $d$ in each variable separately. These values increase to $\rho$ by density.
+The script \texttt{fold\_check.py} uses \eqref{eq:disk} for $\SU$ and the tilted
+circle for $\Uone$. It orthonormalises the two lists of Chebyshev polynomials by
+weighted QR, starting with the constant. After removing that column, the largest
+singular value of the cross Gram matrix estimates $\rho_d$.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Field and angle & Group & $d=1$ & $d=2$ & $d=8$ & $d=32$\\
+\midrule
+$h=0,\ c=0$ & $\SU$ &0&0.333333&0.333333&0.333333\\
+ & $\Uone$ &0&1&1&1\\
+$h=3(a+b),\ c=c_{\mathrm{test}}$ & $\SU$ &0.607288&0.696101&0.701055&0.701055\\
+ & $\Uone$ &0.806964&0.987677&0.999232&0.999951\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $c_{\mathrm{test}}=\cos(\pi(\sqrt5-1)/2)$. In the first two rows, degree one misses
+the dependence completely. On the circle $X^2+Y^2=1$ in this example.
+In the last row the angle is an irrational multiple of $\pi$, so no finite degree attains one.
+Indeed, equality would force a common nonconstant function of the two projections.
+It would be invariant under both reflections about their axes and hence under an
+irrational rotation, which leaves only constant functions in $L^2$ of the circle.
+
+The two grids use 128 and 192 equally spaced angles and, for the disk, 32 and 48
+Gauss--Legendre nodes in the squared radius. Agreement to $2\cdot10^{-10}$
+on the test cases is a numerical check. It certifies neither quadrature error
+nor the error from the degree cutoff. These fixed fields do not test Theorem~\ref{thm:main}.
+
+\paragraph{Sampled fields.}
+Table~\ref{tab:tail} does. The program \texttt{fold\_sampler.c} draws fields of the periodic Wilson law on
+a $4\times4\times4$ lattice by a heat bath, and \texttt{fold\_tail.py} computes $\rho_{10}$ for randomly chosen
+links and pairs of plaquettes, half of them in one plane and half at a right angle. Half of the draws move the link $v$ of
+Section~\ref{sec:tail} close to the dangerous points $c=\pm1$, with exact weights, so small losses are
+reached. The last line replaces the Wilson law by a free massless field with three components, whose traces
+become squared distances. Both bounds of Theorem~\ref{thm:main} also hold for $\rho_d$ with $d\ge1$, since
+$\rho_d\le\rho$ and the lower bound uses a linear predictor. The ratio in the table stays of order one at four
+thresholds spanning three decades and between $\beta=0.5$ and $\beta=1000$. The free field has a similar median.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{$\PP(1-\rho_{10}^2\le u)/u^{3/2}$} & median\\
+Field & $u=10^{-4}$ & $10^{-3}$ & $10^{-2}$ & $10^{-1}$ & loss\\
+\midrule
+$\SU$, $\beta=0.5$ & 0.41(1) & 0.41(2) & 0.40(1) & 0.41(1) & 0.82\\
+$\SU$, $\beta=1$ & 0.37(1) & 0.35(2) & 0.37(1) & 0.40(2) & 0.79\\
+$\SU$, $\beta=6$ & 0.20(2) & 0.33(5) & 0.30(7) & 0.28(3) & 0.75\\
+$\SU$, $\beta=50$ & 0.31(3) & 0.27(4) & 0.24(3) & 0.33(2) & 0.76\\
+$\SU$, $\beta=1000$ & 0.32(5) & 0.38(5) & 0.32(4) & 0.33(2) & 0.76\\
+\midrule
+Free massless, three components & & & & & 0.77\\
+\bottomrule
+\end{tabular}
+\caption{Sampled losses on $4\times4\times4$ lattices, 24\,000 draws per line for $\SU$. Parentheses give one statistical
+standard error in the last digit. The median loss is that of $1-\rho_{10}^2$ for $\SU$ and of $1-\rho_8^2$ for the free field. At $\beta=0$ the ratio tends to $4/(3\pi)\approx0.424$ as $u\to0$, by Proposition~\ref{pr:haar}.
+These are Monte Carlo estimates.}
+\label{tab:tail}
+\end{table}
+
+\begin{thebibliography}{99}\small
+\bibitem{BB} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov,
+I. J. Sessford and S. Singha Roy, \emph{Lattice Yang--Mills at weak coupling}, research revision v2,
+19 November 2026, 198 pp., pp.~97, 131--132,
+\href{https://github.com/anaxia-research/4Y-M/blob/df315270aafd456068783359cf0d07e6f3d76de8/Paper-2/YangMills.pdf}{file
+\texttt{Paper-2/YangMills.pdf} at commit \texttt{df315270} of \texttt{github.com/anaxia-research/4Y-M}}.
+\bibitem{BK} A. Buja and R. E. Kass, \emph{Comment} on a paper of Breiman and Friedman,
+J. Amer. Statist. Assoc. \textbf{80} (1985), no.~391, 602--607,
+\href{https://doi.org/10.1080/01621459.1985.10478159}{doi:10.1080/01621459.1985.10478159}.
+\bibitem{CF} P. Cs\'aki and J. Fischer, \emph{Contributions to the problem of maximal correlation},
+Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl. \textbf{5} (1960), no.~3, 325--337,
+\href{https://real.mtak.hu/200976/}{real.mtak.hu/200976}.
+\bibitem{DKS} A. Dembo, A. Kagan and L. A. Shepp, \emph{Remarks on the maximum correlation coefficient},
+Bernoulli \textbf{7} (2001), no.~2, 343--350,
+\href{https://doi.org/10.2307/3318742}{doi:10.2307/3318742}.
+\bibitem{FILS} J. Fr\"ohlich, R. Israel, E. H. Lieb and B. Simon,
+\emph{Phase transitions and reflection positivity. I. General theory and long range lattice models},
+Commun. Math. Phys. \textbf{62} (1978), 1--34,
+\href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}.
+\bibitem{Ge} H. Gebelein, \emph{Das statistische Problem der Korrelation als Variations- und Eigenwertproblem
+und sein Zusammenhang mit der Ausgleichsrechnung}, Z. Angew. Math. Mech. \textbf{21} (1941), 364--379,
+\href{https://doi.org/10.1002/zamm.19410210604}{doi:10.1002/zamm.19410210604}.
+\bibitem{GM} M. G\"opfert and G. Mack, \emph{Proof of confinement of static quarks in $3$-dimensional
+$U(1)$ lattice gauge theory for all values of the coupling constant}, Commun. Math. Phys. \textbf{82} (1982), 545--606,
+\href{https://doi.org/10.1007/BF01961240}{doi:10.1007/BF01961240}.
+\bibitem{Hi} H. O. Hirschfeld, \emph{A connection between correlation and contingency},
+Proc. Cambridge Philos. Soc. \textbf{31} (1935), 520--524,
+\href{https://doi.org/10.1017/S0305004100013517}{doi:10.1017/S0305004100013517}.
+\bibitem{Re} A. R\'enyi, \emph{On measures of dependence}, Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 441--451,
+\href{https://doi.org/10.1007/BF02024507}{doi:10.1007/BF02024507}.
+\bibitem{YG} B. Yates, \emph{Gradients of gauge-invariant functions nearly satisfy Gauss's law
+in the average box at weak coupling}, 22 December 2026, pp.~5--6,
+\href{https://doi.org/10.5281/zenodo.25556329}{doi:10.5281/zenodo.25556329}.
+\bibitem{YS} B. Yates, \emph{The sharp power law for the number of slow modes of a Gibbs sampler},
+23 December 2026, pp.~10--11,
+\href{https://doi.org/10.5281/zenodo.25582823}{doi:10.5281/zenodo.25582823}.
+\bibitem{Y3} B. Yates, \emph{Two coupled spins on a sphere in arbitrary fields: the correlation gap
+is at least $m/(\beta+m)$, with $m$ counting the free directions}, 23 December 2026,
+\href{https://doi.org/10.5281/zenodo.25565497}{doi:10.5281/zenodo.25565497}.
+\end{thebibliography}
+\end{document}

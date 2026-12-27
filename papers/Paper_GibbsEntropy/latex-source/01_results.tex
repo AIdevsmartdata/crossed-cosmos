@@ -1,0 +1,145 @@
+\section{Results}
+
+\subsection{Setting}
+
+Let $X=X_1\times\cdots\times X_N$, where each $X_i$ is a complete connected Riemannian manifold without boundary and of finite dimension.
+The main examples are $X_i=\R^{n_i}$ and compact Lie groups. Let $d$ be the product distance, $d(x,y)^2=\sum_i d_i(x_i,y_i)^2$.
+For a set $B\subseteq\{1,\ldots,N\}$ we write $x=(x_B,x_{-B})$, and for $x,y\in X$ we denote by $x^{B\to y}$ the point with the coordinates
+$y_i$, $i\in B$, and $x_i$, $i\notin B$. Let $V\in C^2(X)$ with $Z=\int e^{-V}\,\mathrm dx<\infty$, where $\mathrm dx$ is the product
+of the Riemannian volumes, and let $\mu=Z^{-1}e^{-V}\,\mathrm dx$.
+
+Let $\nu$ be a probability measure with $\KL(\nu|\mu)<\infty$, and let $\nu_{-B},\mu_{-B}$ be the laws of $x_{-B}$. Put
+\begin{equation}
+D_B(\nu)=\KL(\nu|\mu)-\KL(\nu_{-B}|\mu_{-B})\ \ge 0.
+\end{equation}
+This is the mean, under $\nu_{-B}$, of the relative entropy of the conditional law of $x_B$ given $x_{-B}$ under $\nu$ with respect to that under $\mu$.
+It is the decrease of the entropy in a Gibbs update of the block $B$. Indeed, if $\nu P_B$ is the law obtained by resampling $x_B$ from
+$\mu(\,\cdot\,|x_{-B})$, then $\KL(\nu P_B|\mu)=\KL(\nu_{-B}|\mu_{-B})$. We write $D_i$ and $P_i$ if $B=\{i\}$.
+The random scan Gibbs sampler is $P=\frac1N\sum_i P_i$. An inequality $\KL(\nu|\mu)\le C\sum_i D_i(\nu)$ for all $\nu$ is called
+approximate tensorisation of the entropy with constant $C$~\cite{r5}.
+
+The interaction between the coordinates enters through one number $\kappa\ge0$. We assume that
+\begin{equation}
+V(y)-V(x)-\sum_{i=1}^N\bigl[V(x^{i\to y})-V(x)\bigr]\ \ge\ -\frac{\kappa}{2}\,d(x,y)^2
+\qquad (x,y\in X).
+\end{equation}
+A function of one coordinate can be added to $V$ without any change in (2). There is no condition on the second derivatives in one coordinate,
+and $V$ need not be convex.
+
+\begin{lemma}
+\begin{enumerate}
+\item[(a)] Condition (2) implies $\sum_{i\ne j}\nabla_i\nabla_j V(x)[u_i,u_j]\ge-\kappa\sum_i|u_i|^2$ for all $x\in X$,
+$u_i\in T_{x_i}X_i$.
+\item[(b)] Let $m_{ij}=\sup_x\|\nabla_i\nabla_j V(x)\|$ for $i\ne j$ and $m_{ii}=0$. If all $m_{ij}$ are finite, (2) holds when
+$\kappa$ is the largest eigenvalue of $(m_{ij})$, and so also when $\kappa$ is its largest row sum.
+\item[(c)] Let $X_i=\R^{n_i}$ and $V=V_0(x)+\sum_i V_i(x_i)$. If $V_0$ is $\ell$-convex, $\ell\in\R$, and
+$V_0(x^{i\to y})\le V_0(x)+\nabla_i V_0(x)\cdot(y_i-x_i)+\frac L2|y_i-x_i|^2$ for all $x,y,i$, then (2) holds with $\kappa=L-\ell$.
+\item[(d)] Let $X_i=\R^n$ and $V=\sum_i V_i(x_i)+\frac12\sum_{i\ne j}J_{ij}\,x_i\cdot x_j$ with a symmetric matrix $J$ with zero diagonal.
+Then (2) holds with $\kappa=-\lambda_{\min}(J)$.
+\end{enumerate}
+\end{lemma}
+
+The converse of (a) is false, and (2) cannot be replaced in Theorem~2 by the differential condition in (a) with the same $\kappa$ (Remark~13).
+
+\subsection{The Gibbs sampler and one minimising movement step}
+
+Let $\Ptwo(X)$ be the set of the probability measures on $X$ with finite second moment, and let $W_2$ be the Wasserstein distance for $d$.
+
+\begin{theorem}
+Assume (2). Let $\nu,\nu'\in\Ptwo(X)$ have finite entropy relative to $\mu$. Then
+\begin{equation}
+\sum_{i=1}^N D_i(\nu)\ \ge\ \KL(\nu|\mu)-\KL(\nu'|\mu)-\frac{\kappa}{2}\,W_2(\nu,\nu')^2.
+\end{equation}
+\end{theorem}
+
+If $\kappa>0$, the best $\nu'$ minimises $\KL(\nu'|\mu)+\frac{\kappa}{2}W_2(\nu,\nu')^2$. It is one step of size $1/\kappa$, started at $\nu$,
+of the scheme of Jordan, Kinderlehrer and Otto~\cite{r13}, a variational time discretisation of the Langevin diffusion with generator
+$\Delta-\nabla V\cdot\nabla$. So the decreases of the entropy in the separate Gibbs updates, each applied to $\nu$, add up to at least
+the difference between $\KL(\nu|\mu)$ and this minimum. The decrease of the entropy itself in the step from $\nu$ to $\nu'$ can be larger,
+for example in Remark~5. If $\kappa=0$, the infimum of $\KL(\nu'|\mu)$ over $\Ptwo(X)$ is zero, by conditioning $\mu$ on increasing balls.
+It is attained only if $\mu\in\Ptwo(X)$.
+
+\begin{corollary}
+Assume (2) and the logarithmic Sobolev inequality
+\begin{equation}
+\KL(\nu|\mu)\ \le\ \frac{1}{2\rho}\,I(\nu|\mu),\qquad
+I(\nu|\mu)=4\int\bigl|\nabla\sqrt r\bigr|^2\,\mathrm d\mu,\quad r=\frac{\mathrm d\nu}{\mathrm d\mu},
+\end{equation}
+with $\rho>0$, for all $\nu$ with $\sqrt r\in W^{1,2}(\mu)$. Then for every $\nu$ with $\KL(\nu|\mu)<\infty$
+\begin{equation}
+\KL(\nu|\mu)\ \le\ \Bigl(1+\frac{\kappa}{\rho}\Bigr)\sum_{i=1}^N D_i(\nu),\qquad
+\KL(\nu P|\mu)\ \le\ \Bigl(1-\frac1N\,\frac{\rho}{\rho+\kappa}\Bigr)\KL(\nu|\mu).
+\end{equation}
+\end{corollary}
+
+\begin{remark}[Parallel updates]
+The coordinates $x_i$ may have any dimension. Suppose that the variables of a model are divided into $k$ classes such that two variables of one class
+do not interact in $V$. If the classes are taken as the coordinates, then (2) holds with the same $\kappa$ as for the single variables, since
+$V(x^{B\to y})-V(x)=\sum_{i\in B}[V(x^{i\to y})-V(x)]$ for a class $B$. An update of a class resamples all its variables independently.
+If the class is chosen uniformly at random, one update contracts the relative entropy by the factor $1-\frac1k\frac{\rho}{\rho+\kappa}$.
+This does not depend on the number of variables.
+\end{remark}
+
+\begin{remark}[Gaussian measures]
+Let $V=\frac12 x\cdot Qx$ on $\R^N$ with $Q$ symmetric, $Q_{ii}=1$ and smallest eigenvalue $\lambda\in(0,1)$.
+Then $\kappa=1-\lambda$ by Lemma~1(d), and (4) holds with $\rho=\lambda$. The constant in the first inequality in (5) is $1/\lambda$.
+It is attained when $\nu$ is the translate of $\mu$ by an eigenvector $v$ with eigenvalue $\lambda$, since
+$\KL(\nu|\mu)=\frac{\lambda}{2}|v|^2$ and $\sum_i D_i(\nu)=\frac12|Qv|^2=\frac{\lambda^2}{2}|v|^2$.
+There is also equality in (3) for this $\nu$ and for the translate $\nu'$ by $(1-\lambda)v$.
+\end{remark}
+
+\begin{remark}[Log-concave measures]
+Let $V$ be as in Lemma~1(c) with $\ell>0$ and convex $V_i$. Then $\rho\ge\ell$ by the criterion of Bakry and \'Emery,
+$\kappa=L-\ell$, and the constant in the first inequality in (5) is at most $L/\ell$. This is a case of the theorems of Ascolani, Lavenant and Zanella,
+\cite[Theorem~3.1]{r2} for the tensorisation and \cite[Theorem~3.2]{r2} for the contraction. They also allow a different smoothness constant for each coordinate.
+Their proof uses a triangular map. In \cite[Remark~5.6]{r2} they consider the optimal map $T$ and write that they cannot find a sign for the quantity
+$\log\det DT-\sum_i\log\det[DT]_{ii}$. Since $DT$ is symmetric and positive definite, Fischer's inequality says that it is at most zero, which is the sign needed.
+With the optimal map the Wasserstein distance appears, and convexity is no longer needed.
+
+If $V_0$ and the $V_i$ are only convex and $\nu\in\Ptwo(X)$, take for $\nu'$ the point $\nu_t$ of the geodesic from $\nu$ to $\mu$ in (3).
+Then $\KL(\nu_t|\mu)\le(1-t)\KL(\nu|\mu)$, and the right side is at least $t\KL(\nu|\mu)-\frac L2 t^2 W_2(\nu,\mu)^2$.
+\end{remark}
+
+\begin{remark}[Spectral gap]
+By linearisation (5) gives $\Var_\mu(f)\le(1+\frac{\kappa}{\rho})\int\sum_i\Var_i f\,\mathrm d\mu$. A stronger statement is known.
+If the mixed part of the Hessian of $V$ is at least $-\kappa$ with $\kappa>0$, then $H\ge A(A+\kappa)^{-1}$ on $L^2(\mu)$, where
+$H=\sum_i(1-P_i)$ and $-A=\Delta-\nabla V\cdot\nabla$. In particular a Poincar\'e inequality with constant $1/\lambda$ gives the constant
+$1+\kappa/\lambda$ for the variance. This was published by Yates~\cite[Theorem~1]{r22}, \cite[Theorem~2]{r23} a few days before this note was written.
+Theorem~2 is an analogue for the entropy. Formally, its expansion to second order at $\nu=\mu$ is the inequality $H\ge A(A+\kappa)^{-1}$.
+\end{remark}
+
+\begin{remark}[Converse]
+If the conditional laws of one coordinate given the others satisfy a logarithmic Sobolev inequality with a common constant $\rho_1$, then approximate
+tensorisation with constant $C$ implies (4) with $\rho=\rho_1/C$. This is elementary and well known. So, for families of measures with bounded $\kappa$
+and with $\rho_1$ bounded away from zero, a logarithmic Sobolev inequality uniform in $N$ is equivalent to approximate tensorisation uniform in $N$.
+\end{remark}
+
+\subsection{Overlapping blocks and hit-and-run}
+
+Let $w_B\ge0$ be weights of the sets $B\subseteq\{1,\ldots,N\}$ such that $\sum_{B\ni i}w_B=1$ for each $i$. For example $w_B$ is constant on the translates
+of a cube in a periodic lattice. Assume that, with a number $\kappa_w\ge0$,
+\begin{equation}
+V(y)-V(x)-\sum_B w_B\bigl[V(x^{B\to y})-V(x)\bigr]\ \ge\ -\frac{\kappa_w}{2}\,d(x,y)^2
+\qquad (x,y\in X).
+\end{equation}
+
+\begin{theorem}
+Assume (6). Then (3) holds with $\sum_i D_i$ replaced by $\sum_B w_B D_B$ and $\kappa$ by $\kappa_w$.
+If moreover (4) holds with $\rho>0$, the first inequality in (5) holds with the same replacements.
+\end{theorem}
+
+Suppose that $V$ contains only interactions of pairs of coordinates, and let $m_{ij}$ be as in Lemma~1(b).
+The left side of (6) contains the pair $\{i,j\}$ with the weight $1-\sum_{B\supseteq\{i,j\}}w_B$.
+So if all $m_{ij}$ are finite, (6) holds when $\kappa_w$ is the largest eigenvalue of the matrix with the entries
+$m_{ij}\bigl(1-\sum_{B\supseteq\{i,j\}}w_B\bigr)$, and this is at most the value of Lemma~1(b).
+For the translates of a cube of side $m$ in a larger periodic lattice and for interactions of nearest neighbours the weight is $1/m$.
+
+Now let $X=\R^n$. The hit-and-run sampler chooses $\theta$ uniformly on the unit sphere and resamples $x$ from $\mu$ conditioned on the line
+$x+\R\theta$. Let $P_{\mathrm{HR}}$ be its transition operator.
+
+\begin{corollary}
+Let $V\in C^2(\R^n)$ with $-\alpha\le\nabla^2 V\le L$, and assume (4). Then
+\[
+\KL(\nu P_{\mathrm{HR}}|\mu)\ \le\ \Bigl(1-\frac1n\,\frac{\rho}{\rho+L+\alpha}\Bigr)\KL(\nu|\mu).
+\]
+\end{corollary}

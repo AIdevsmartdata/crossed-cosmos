@@ -1,0 +1,648 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\hS}{\widehat S}
+\newcommand{\hZ}{\widehat Z}
+\newcommand{\hmu}{\widehat\mu}
+\newcommand{\hh}{\widehat h}
+\newcommand{\hF}{\widehat F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\half}{\tfrac12}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\title{Mass gap for the SU(2) lattice gauge theory\\ with a frozen doublet Higgs field\\ at coupling $K\ge C(\beta\ln\beta)^{1/2}$}
+\author{Kévin Rémondière}
+\date{27 December 2026. Preprint, not refereed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the SU(2) lattice gauge theory in dimension $d\ge2$ with the Wilson weight at inverse coupling $\beta$, coupled to a Higgs
+field of unit length in the fundamental representation with coupling $K$. For all $\beta>0$ and all
+$K\ge C_0[(1+\beta)\ln(2+\beta)]^{1/2}$ we prove that the transfer operator has a gap on every periodic cubic section whose side is a
+power of two and is large enough. The logarithmic gap is at least $\frac18\min(1,(c_1K/\beta)^{1/2})$, uniformly in the section. For $K\le\beta$ this bound
+has the order of the classical mass. The states of the cubic tori with side $2^k$ converge, and correlations decay exponentially in the limit.
+In dimension three $C_0=500\,000$ is sufficient. For $K\ge C\beta$ results of this kind are known. The proof uses no cluster expansion: a
+chessboard estimate removes the large fields, a convex modification of the action gives decay of correlations with exponential weights, and a
+doubling argument for partition functions passes from one box to larger dyadic cubes. Nothing is said about the theory without Higgs field.
+\end{abstract}
+
+\paragraph{Status.} The proof was written and checked by language models of two companies. No competent person has reviewed it yet. Nothing in this text is
+verified in Lean. The numerical inequalities of Section~\ref{sec:explicit} were also checked in interval arithmetic, by the program
+\texttt{check\_constants.py} which is deposited with this note.
+
+\section{Introduction and result}
+\subsection{The model}
+\paragraph{Lattice.} Let $d\ge2$, let $L_0,\dots,L_{d-1}\ge1$ be integers and $\Lambda=\prod_{i=0}^{d-1}\Z/L_i$, $N=|\Lambda|$. We also write
+$\Lambda=(L_0,\dots,L_{d-1})$. A \emph{link} is a pair $(x,i)$; it goes from $x$ to $x+\hat e_i$, its \emph{origin} is $x$, and we write $e=(x,y)$
+with $y=x+\hat e_i$. A \emph{plaquette} is a triple $(x;i,j)$ with $i<j$. There are $dN$ links and $\frac{d(d-1)}2N$ plaquettes. These labels are
+used for all $L_i\ge1$.
+
+\paragraph{Fields and weight.} Each link carries $U_e\in\SU$ and each site carries $\varphi_x\in\SU$. A doublet of unit length is a unit vector of
+$\R^4$, and we write it as an element of $\SU$; then $\half\tr(\varphi^{-1}\varphi')=\langle\varphi,\varphi'\rangle_{\R^4}$. For $p=(x;i,j)$ put
+$U_p=U_{(x,i)}U_{(x+\hat e_i,j)}U_{(x+\hat e_j,i)}^{-1}U_{(x,j)}^{-1}$. Let $\beta>0$, $K>0$ and
+\begin{equation}\label{eq:action}
+S(U,\varphi)=\beta\sum_p\bigl(1-\half\tr U_p\bigr)+K\sum_{e=(x,y)}\bigl(1-\half\tr(\varphi_x^{-1}U_e\varphi_y)\bigr),\qquad
+Z(\Lambda)=\int e^{-S}\prod_e dU_e\prod_x d\varphi_x,
+\end{equation}
+where $dU$, $d\varphi$ are the normalised Haar measure. $\E_\Lambda$ is the mean for the probability measure $Z(\Lambda)^{-1}e^{-S}\prod dU\prod d\varphi$.
+
+\paragraph{Boxes.} A box of side $R\ge1$ is a translate of $\{0,\dots,R\}^d$. A function \emph{reads} a box if it depends only on the sites of the box and
+on the links with both ends in the box. If all sides of $\Lambda$ are larger than $R+1$, the box is embedded in $\Lambda$. $\tau_t$ is the translation by
+$t$ steps along the axis $0$, and $f\circ\tau_t$ reads the fields $t$ steps later.
+
+\paragraph{Transfer operator.} Let $\Sigma=\prod_{i=1}^{d-1}\Z/b_i$ and let $X$ be the space of the $\xi=(U,\varphi)$ on the links and the sites of
+$\Sigma$, with the normalised product measure $d\xi$. For $W=(W_x)_{x\in\Sigma}$ put $R_W\xi=((W_xU_eW_y^{-1})_{e=(x,y)},(W_x\varphi_x)_x)$. Let
+$S_\Sigma(\xi)$ be the sum \eqref{eq:action} over the plaquettes and the links of $\Sigma$ and
+\begin{equation}\label{eq:kernel}
+k(\xi,\xi')=\prod_e e^{-\beta(1-\frac12\tr(U_eU_e'^{-1}))}\prod_x e^{-K(1-\frac12\tr(\varphi_x^{-1}\varphi'_x))}.
+\end{equation}
+The transfer operator $T_\Sigma$ on $L^2(X,d\xi)$ has the kernel
+\begin{equation}\label{eq:transfer}
+T_\Sigma(\xi,\xi')=e^{-S_\Sigma(\xi)/2}\Bigl(\int k(\xi,R_W\xi')\prod_x dW_x\Bigr)e^{-S_\Sigma(\xi')/2}.
+\end{equation}
+Section~\ref{sec:volumes} shows that $T_\Sigma$ is positive and Hilbert--Schmidt, that its largest eigenvalue $y_0$ is simple, and that
+$Z(a,b_1,\dots,b_{d-1})=\Tr T_\Sigma^a$ for $a\ge2$.
+
+\subsection{Result}
+\begin{theorem}\label{thm:main}
+Let $d\ge2$. There are constants $C_0\ge1$ and $c_1\in(0,1]$, which depend only on $d$, with the following property. Let $\beta>0$,
+\begin{equation}\label{eq:regime}
+K\ge C_0\bigl[(1+\beta)\ln(2+\beta)\bigr]^{1/2},\qquad n=\beta+K,\qquad \omega=\min\bigl(1,(c_1K/\beta)^{1/2}\bigr).
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item Let $l'$ be a power of $2$ with $l'\ge C_0\ln(n)/\omega$, and $\Sigma=(\Z/l')^{d-1}$. Each eigenvalue $y\ne y_0$ of $T_\Sigma$ satisfies
+$y\le e^{-\omega/8}y_0$.
+\item There is a probability measure $\nu$ on the fields $(U,\varphi)$ on $\Z^d$ such that $\E_{(\Z/2^k)^d}(f)\to\nu(f)$ as $k\to\infty$, for each
+bounded measurable $f$ which reads a finite box. The convergence on each finite box is in total variation. $\nu$ is invariant under the translations
+and the permutations of the axes.
+\item Let $f,g$ be bounded measurable functions which read finite boxes contained in $\{0\le x_0\le R\}$. For all integers $t\ge R$,
+\[
+|\nu(f\cdot g\circ\tau_t)-\nu(f)\nu(g)|\le\norm f_\infty\norm g_\infty e^{-(\omega/8)(t-R)}.
+\]
+The same holds for the other axes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Dimension three, with numbers]\label{thm:explicit}
+For $d=3$, Theorem~\ref{thm:main} holds with $C_0=500\,000$ and $c_1=1/130.5728$. In (i) it suffices to take any power of
+two $l'\ge144\ln(n)/\omega$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ratio}
+For each $\eta>0$ there is $\beta_0(\eta,d)$ such that (i)--(iii) hold for all $\beta\ge\beta_0$ and $K\ge\beta^{1/2+\eta}$. So the ratio $K/\beta$ may
+tend to $0$ as $\beta\to\infty$.
+\end{corollary}
+
+For $K\le\beta$ the quadratic part of the action in unitary gauge is $\frac K2|a|^2+\frac\beta2|da|^2$. Its mass is of the order $(K/\beta)^{1/2}$, so
+$\omega$ has the expected order. The numbers of Theorem~\ref{thm:explicit} are not optimised; see Remark~\ref{rem:size}.
+
+\subsection{Related work, and what is not claimed}
+One doublet breaks SU(2) completely, and there is no massless particle in perturbation theory. For Higgs fields with this property Osterwalder and
+Seiler~\cite[Theorem 4.1]{OS} proved the convergence of a cluster expansion for all values of the gauge coupling if the Higgs potential is strong enough.
+Their statement is qualitative; our reading of its proof gives a condition $K\ge C\beta$. Seiler~\cite[Theorem 3.18]{Seiler} proves a mass gap when
+$K/\beta$ is large enough; this book was not accessible to us, and we quote it from~\cite[p.~9]{SZZ}. Eriksson~\cite[Theorem 3.1]{Eriksson}
+states, for the model of this note, uniqueness of the infinite volume state and exponential decay with explicit constants under a Dobrushin condition, which at large
+$\beta$ requires $K\ge C_d\beta^2$. For the gauge group $\mathrm{SO}(N)$, $N>2$, Shen, Zhu and Zhu~\cite[Theorem 1.4]{SZZ} prove exponential
+decay of correlations under small-coupling conditions for bounded Higgs fields. See also~\cite{BIJB} for the weakly coupled abelian model on the unit lattice, and~\cite{FS} for the phase diagram.
+
+Chatterjee~\cite[Theorem 3.2]{Chatterjee} proves for SU(2) that a scaling limit is a Gaussian field with a mass (the Proca field); as noted there (p.~13),
+this gives exponential decay only in the limit. Rajasekaran, Yakir and Zhou~\cite{RYZ} extend this to compact connected matrix groups with complete
+breaking. For the group U(1), Chatterjee and Yakir~\cite[Theorem 1.1]{CY} prove exponential decay on the lattice when $K/\beta$ is a fixed positive number
+and $\beta$ is large; their Remark 1.2 says that $K/\beta\ge1/\ln\beta$ is enough. Alcock~\cite[Theorem 1.1]{Alcock} carries this expansion over to the
+model of the present note with free boundary conditions: for each fixed value of $K/\beta$, however small, and $\beta$ large, the covariances of the link
+coordinates in unitary gauge decay exponentially, uniformly in the box. The rate and the threshold degenerate as $K/\beta\to0$.
+
+All the tools of the proof are known: the chessboard estimate~\cite{FILS},~\cite[Section 5]{Biskup}; the representation of covariances for convex
+actions~\cite{HS}; exponential weights in the manner of Combes and Thomas~\cite{CT}; the doubling argument for partition functions, which goes back to
+manuscripts of OpenAI~\cite[Proposition 2.2]{OpenAI} and was used for other models in~\cite{Grover,DWR}. We claim no priority. We have not found a statement
+with $K/\beta\to0$ for a non-abelian group at fixed lattice spacing; a search does not show that there is none.
+
+The condition in \eqref{eq:regime} is sufficient. In dimension three the proof also gives the refinement in Remark~\ref{rem:size}. The argument does not cover
+fixed $K$ as $\beta\to\infty$ or the theory with $K=0$. No continuum limit is considered. Statement (ii) concerns the tori with side $2^k$; no uniqueness for other boundary conditions is claimed.
+
+\subsection{Idea of the proof}
+In unitary gauge the action is $\frac K2\sum_e|V_e-1|^2+\frac\beta2\sum_p|V_p-1|^2$. In coordinates $a_e\in\R^3$ the plaquette variable is the curl of $a$ plus
+terms of higher order, among them a commutator. The curl gives a convex quadratic term. The other terms contribute to the second derivative of the action with no
+fixed sign. The proof restricts the link variables to a fixed chart and the plaquette defects to $|V_p-1|\le\rho$ with $\rho^2=2^{d-1}M\ln(n)/\beta$. The potentially
+negative part of the plaquette Hessian then costs at most a constant times $\beta\rho$. We choose $K$ large enough to absorb this loss. The logarithm allows us to
+control all plaquettes in a box of polynomial volume in $n$. In this box we replace the action by a uniformly convex one. Its correlations decay at the rate $\omega$,
+uniformly in the volume. We use this to compare the partition functions of two boxes. The doubling argument then gives the result on larger dyadic cubes.
+
+\paragraph{Conventions.} $C$ is a constant which depends only on $d$; it may change from line to line. $C_1,C_2,c_1,c_2,A,M,C_0$ are fixed; they are chosen
+in this order: $d$, then $A=4(2d+3)$ and $M=\frac A2+3d+1$, then a cut-off function and with it $C_1,C_2$, then $c_1,c_2$, and at the end $C_0$. A number
+is \emph{dyadic} if it is a power of $2$.
+
+\section{Unitary gauge and a chart}\label{sec:chart}
+For $V\in\SU$ put $|V-1|^2:=2-\tr V=\half\tr((V-1)^*(V-1))$. This is the restriction of a norm, and the norm is invariant under multiplication by elements
+of $\SU$ on both sides. So $|VW-1|\le|V-1|+|W-1|$ and $|V^{-1}-1|=|WVW^{-1}-1|=|V-1|$.
+
+Substitute $V_e=\varphi_x^{-1}U_e\varphi_y$ for $e=(x,y)$. For given $\varphi$ this preserves the Haar measure of the links, and
+$V_p=\varphi_x^{-1}U_p\varphi_x$. So
+\begin{equation}\label{eq:unitary}
+S=\frac K2\sum_e|V_e-1|^2+\frac\beta2\sum_p|V_p-1|^2,\qquad Z(\Lambda)=\int e^{-S(V)}\prod_e dV_e.
+\end{equation}
+Let $\mu=\mu_\Lambda$ be the probability measure $Z^{-1}e^{-S(V)}\prod dV_e$. For a link $e$ traversed backwards we use the variable $V_e^{-1}$.
+
+\paragraph{Chart.} For $a\in\R^3$, $|a|<2$, put $V(a)=(1-\frac{|a|^2}2)+i(1-\frac{|a|^2}4)^{1/2}a\cdot\sigma$, where $\sigma$ are the Pauli matrices. This is
+a diffeomorphism onto $\SU\setminus\{-1\}$, with $|V(a)-1|=|a|$ and $V(a)^{-1}=V(-a)$. The Haar measure is
+\begin{equation}\label{eq:haar}
+dV=\frac1{2\pi^2}\Bigl(1-\frac{|a|^2}4\Bigr)^{1/2}d^3a.
+\end{equation}
+Indeed, if $V$ has the eigenvalues $e^{\pm i\psi}$, then $|a|=r=2\sin(\psi/2)$, the Haar measure is $\frac1{2\pi^2}\sin^2\!\psi\,d\psi$ times the surface
+measure of $S^2$, and $\sin^2\!\psi\,d\psi=r^2\cos(\psi/2)\,dr$. In particular, for $0<t\le1$, the Haar measure of $\{|V-1|\le t\}$ is at least
+$\frac1{2\pi^2}(\frac34)^{1/2}\frac{4\pi}3t^3\ge\frac{t^3}6$.
+
+\begin{lemma}\label{lem:Z}
+If $n=\beta+K\ge1$, then $Z(\Lambda)^{-1/N}\le Cn^{3d/2}$.
+\end{lemma}
+\begin{proof}
+Restrict the integral to $|V_e-1|\le n^{-1/2}$ for all $e$. Then $|V_p-1|\le4n^{-1/2}$ and
+$S\le N\bigl[\frac d2\frac Kn+\frac{d(d-1)}2\cdot\frac{16\beta}{2n}\bigr]\le4d^2N$. So $Z\ge(n^{-3/2}/6)^{dN}e^{-4d^2N}$.
+\end{proof}
+
+\section{The chessboard estimate and small fields}\label{sec:chess}
+Let the sides of $\Lambda$ be dyadic and $\ge2$. Let $m$ be a probability measure on the link fields $(V_e)$ whose density with respect to a product measure
+$\prod_e\varrho(dV_e)$, $\varrho$ $\sigma$-finite and invariant under $V\mapsto V^{-1}$, is a product of factors $w_1(V_e)$ and
+$w_2(V_{e_1},V_{e_2},V_{e_3},V_{e_4})$, one for each link and one for each plaquette. We assume that $w_1,w_2\ge0$ are bounded, that $w_1(V)=w_1(V^{-1})$,
+and that $w_2$ takes the same value for the eight ways to go around the plaquette (four starting corners, two directions). Then $m$ is invariant under the
+translations and under the reflections $x_i\mapsto2s-x_i$, $s\in\Z$.
+
+Let $c_0=[0,1]^d$, and let $B$ be an event which reads only the $d2^{d-1}$ edges of $c_0$. Here a cube is a cube of $\Z^d$: if $L_i=2$, the two links between
+$0$ and $\hat e_i$ are different links, and only the one with origin $0$ is an edge of $c_0$. For $z\in\Lambda$ and the cube $c=c_0+z$ let $B^c$ be the image
+of $B$ under the map $c_0\to c$ which acts on the coordinate $i$ by $u\mapsto z_i+u$ if $z_i$ is even and $u\mapsto z_i+1-u$ if $z_i$ is odd. This is well
+defined since $L_i$ is even. If two cubes have a common face, their events are images of each other under the reflection in the plane of this face.
+
+\begin{lemma}[Chessboard estimate]\label{lem:chess}
+$m(B)\le m\bigl(\bigcap_cB^c\bigr)^{1/N}$.
+\end{lemma}
+\begin{proof}
+Let $\theta$ be the reflection in the plane $\{x_i=s\}$; it is also the reflection in $\{x_i=s+L_i/2\}$. These two planes divide the torus into two closed
+halves. No link and no plaquette crosses a plane. Let $P$ be the fields of the links in the two planes and $A_\pm$ the fields of the other links of the two
+halves. The density has the form $w_P(P)\,w(P,A_-)\,w(P,\theta A_+)$. So for bounded real measurable functions $F,G$ of the
+fields of one closed half
+\[
+\E[F\cdot\theta F]=\int w_P(P)\Bigl(\int w(P,A_-)F(P,A_-)\,dA_-\Bigr)^2dP\ge0,\qquad \E[F\cdot\theta G]^2\le\E[F\cdot\theta F]\,\E[G\cdot\theta G].
+\]
+For a block $Q=\prod_i[0,2^{j_i}]$ let $B_Q=\bigcap_{c\subset Q}B^c$. If $2^{j_i}\le L_i/2$, then $Q$ lies in one of the two halves for $s=2^{j_i}$. With
+$F=\mathbf 1_{B_Q}$ and $G=1$ we get $m(B_Q)\le m(B_Q\cap\theta B_Q)^{1/2}=m(B_{Q'})^{1/2}$, where $Q'$ is $Q$ doubled in the direction $i$. After $\log_2N$
+doublings the block is the torus.
+\end{proof}
+
+Fix $r_0=\frac18$ and let $\rho>0$. Put
+\begin{equation}\label{eq:Gamma}
+\Gamma=\{|V_e-1|\le r_0\text{ for all links }e,\ |V_p-1|\le\rho\text{ for all plaquettes }p\}.
+\end{equation}
+
+\begin{lemma}[Small fields]\label{lem:small}
+Let the sides of $\Lambda$ be dyadic and $\ge2$, and $n\ge1$. Then
+$1-\mu(\Gamma)\le CNn^{3d/2}\bigl(e^{-Kr_0^2/2^{d+1}}+e^{-\beta\rho^2/2^{d-1}}\bigr)$.
+\end{lemma}
+\begin{proof}
+The density of $\mu$ has the required form by \eqref{eq:unitary}. Let $B=\{|V_e-1|>r_0\}$ for an edge $e$ of $c_0$ in the direction $i$. The images of $e$ are
+the links in the direction $i$ whose other $d-1$ coordinates have a fixed parity: $N/2^{d-1}$ links. If all are bad, $S\ge\frac K2r_0^2N/2^{d-1}$. By
+Lemmas~\ref{lem:chess} and~\ref{lem:Z}, $\mu(B)\le(Z^{-1}e^{-Kr_0^2N/2^d})^{1/N}\le Cn^{3d/2}e^{-Kr_0^2/2^d}$. For a plaquette of $c_0$ and $B=\{|V_p-1|>\rho\}$
+there are $N/2^{d-2}$ images and $S\ge\frac\beta2\rho^2N/2^{d-2}$, so $\mu(B)\le Cn^{3d/2}e^{-\beta\rho^2/2^{d-1}}$. Each link and each plaquette of the torus
+is the translate of one in $c_0$. We sum over the $dN+\frac{d(d-1)}2N$ links and plaquettes.
+\end{proof}
+
+\section{The modified action}\label{sec:modified}
+We extend the energy of the small fields to all $a\in(\R^3)^E$, $E$ the set of the links. The links stay unitary everywhere, and the defect of a plaquette is
+measured in $\R^4$.
+
+\paragraph{Cut-off of the links.} Let $\chi:[0,\infty)\to[0,1]$ be smooth, equal to $1$ on $[0,\frac18]$ and to $0$ on $[\frac14,\infty)$. Let $h(0)=0$,
+$h'(0)=1$ and
+\[
+h''(r)=\chi(r)\,\frac r4\Bigl(1-\frac{r^2}4\Bigr)^{-3/2}\quad(r<\tfrac14),\qquad h''(r)=0\quad(r\ge\tfrac14).
+\]
+So $h(r)=2\arcsin(r/2)$ on $[0,\frac18]$. For $r=|a|$ and $u=a/r$ put $b(a)=h(r)u$, $b(0)=0$, and $W(a)=\exp(i\,b(a)\cdot\sigma)\in\SU$. This is a smooth map
+with $W(-a)=W(a)^{-1}$, and $W(a)=V(a)$ if $|a|\le r_0$, since $\cos h(r)=1-\frac{r^2}2$ and $\sin h(r)=r(1-\frac{r^2}4)^{1/2}$ there.
+
+\paragraph{Plaquettes.} Choose one of the eight readings of a plaquette $p$ (a starting corner and a direction). Let $e_1,\dots,e_4$ be the successive links and
+$\varepsilon_\kappa=\pm1$ their traversal signs. Put
+\begin{equation}\label{eq:F}
+\hF_p=W(\varepsilon_1a_{e_1})W(\varepsilon_2a_{e_2})W(\varepsilon_3a_{e_3})W(\varepsilon_4a_{e_4})-1\in\R^4,
+\end{equation}
+where $2\times2$ matrices of the form $q_0+iq\cdot\sigma$ are identified with $(q_0,q)\in\R^4$; the Euclidean norm is the norm of Section~\ref{sec:chart}.
+Another reading of $p$ replaces the product by a conjugate of the product or of its inverse, so $|\hF_p|$ does not depend on the reading. If $|a_e|\le r_0$ on the four links,
+then $|\hF_p|=|V_p-1|$.
+
+\begin{lemma}\label{lem:derivatives}
+$\hF_p$ is a smooth map $\R^{12}\to\R^4$ with $\hF_p(0)=0$, all its derivatives of order $\ge1$ are bounded, and everywhere
+\begin{equation}\label{eq:C1C2}
+|D\hF_p|\le C_1,\qquad|D^2\hF_p(u,w)|\le C_2|u||w|,\qquad C_1=2.02,\quad C_2=4.26 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{One link.} For $r\le\frac14$ integration gives $1\le h'\le(1-\frac1{64})^{-1/2}=(\frac{64}{63})^{1/2}<1.01$ and $0\le h''\le\frac1{16}(\frac{64}{63})^{3/2}<0.065$, and
+$h'$ is constant for $r\ge\frac14$. The eigenvalues of $Db$ are $h'$ and $h/r$, so $|Db|\le1.01$. For $v=v_ru+v_\perp$ and $w=w_ru+w_\perp$
+\begin{gather*}
+D^2b[v,w]=h''v_rw_ru+\frac{h'-h/r}r\bigl((v_\perp\cdot w_\perp)u+v_rw_\perp+w_rv_\perp\bigr),\\
+\frac{h'-h/r}r=\frac1{r^2}\int_0^rt\,h''(t)\,dt\le\frac{0.065}2 .
+\end{gather*}
+So $|D^2b|\le2.5\cdot0.065$. For $X$ antihermitian, $D\exp_X[H]=\int_0^1e^{(1-s)X}He^{sX}ds$, and the second derivative $D^2\exp_X[H,J]$ is the sum over the two
+orders of $H,J$ of an integral over a simplex of volume $\half$. The exponentials are unitary. So $|D\exp_X[H]|\le|H|$ and $|D^2\exp_X[H,J]|\le|H||J|$, in the
+operator norm, which is the norm of $\R^4$ on these matrices. Hence $|DW|\le1.01$ and $|D^2W|\le1.01^2+2.5\cdot0.065<1.19$. The higher derivatives are bounded
+in the same way, since $b$ is smooth at the origin and $b(a)=ca+c'a/|a|$ for $|a|\ge\frac14$, with constants $c,c'$.
+
+\emph{The product.} By Cauchy--Schwarz over the four links $|D\hF_p|\le1.01\cdot2$. In $D^2\hF_p(u,w)$ the terms with both derivatives on one link add up to at
+most $1.19|u||w|$. The terms with two different links are at most $1.01^2\sum_{\kappa\ne\lambda}|u_\kappa||w_\lambda|\le3\cdot1.01^2|u||w|$. The sum is at most
+$4.2503\,|u||w|$.
+\end{proof}
+
+\paragraph{Cut-off of the plaquette energy.} Let $\gamma:[0,\infty)\to[0,\infty)$ with $\gamma(0)=\gamma'(0)=0$ and $\gamma''$ smooth, non-increasing, equal to
+$1$ on $[0,\rho]$ and to $0$ on $[2\rho,\infty)$. Put $g(F)=\gamma(|F|)$ for $F\in\R^4$. The eigenvalues of $D^2g$ are $\gamma''(|F|)$ and $\gamma'(|F|)/|F|$.
+Hence
+\begin{equation}\label{eq:g}
+0\le D^2g\le1,\qquad|\nabla g|\le2\rho,\qquad g(F)\le\half|F|^2,\qquad g(F)=\half|F|^2\ \text{ if }|F|\le\rho.
+\end{equation}
+Moreover $\gamma$ is increasing, so $g(F)>\half\rho^2$ if $|F|>\rho$. Let $G_p=g(\hF_p)$. It takes the same value for the eight readings of $p$.
+
+\paragraph{Haar density.} The function $-\half\ln(1-\frac{r^2}4)$ is increasing and convex on $[0,r_0]$. We extend it, by a smooth non-negative cut-off of its second
+derivative which vanishes for $r\ge1$, to a radial convex function $\hh\ge0$ on $\R^3$ whose derivatives of order $\ge1$ are bounded, with
+$\hh(a)=-\half\ln(1-\frac{|a|^2}4)$ for $|a|\le r_0$.
+
+\paragraph{Definition.} For numbers $0\le\beta_p\le\beta$ and $a=(a_e)\in(\R^3)^E$ let
+\begin{equation}\label{eq:hS}
+\hS(a)=\sum_e\Bigl[\frac K2|a_e|^2+\hh(a_e)\Bigr]+\sum_p\beta_pG_p(a),\qquad\hZ=(2\pi^2)^{-|E|}\int e^{-\hS(a)}da,
+\end{equation}
+and let $\hmu$ be the probability measure proportional to $e^{-\hS}da$. The second derivatives of $\hS$ are bounded.
+
+\begin{lemma}\label{lem:hmu}
+Let $\beta_p=\beta$ for all $p$. (a) In the chart, $\Gamma=\{|a_e|\le r_0\text{ for all }e,\ G_p\le\half\rho^2\text{ for all }p\}$, and with this set
+$Z\mu(\Gamma)=\hZ\hmu(\Gamma)$. (b) If the sides of $\Lambda$ are dyadic and $\ge2$, $n\ge1$ and $K\ge4\pi$, then
+$1-\hmu(\Gamma)\le CNn^{3d/2}\bigl(e^{-Kr_0^2/2^{d+1}}+e^{-\beta\rho^2/2^{d-1}}\bigr)$.
+\end{lemma}
+\begin{proof}
+(a) If $|a_e|\le r_0$ for all $e$, then $|\hF_p|=|V_p-1|$, so $G_p=\gamma(|V_p-1|)$. This is $\half|V_p-1|^2$ if $|V_p-1|\le\rho$, and it is larger than $\half\rho^2$
+otherwise. So the two descriptions of $\Gamma$ agree, and on $\Gamma$ the density $e^{-S}\prod_e\frac1{2\pi^2}(1-\frac{|a_e|^2}4)^{1/2}$ equals
+$(2\pi^2)^{-|E|}e^{-\hS}$.
+
+(b) The density $e^{-\hS}$ is a product of link and plaquette factors. A link traversed backwards has $-a_e$ in place of $a_e$; the factors of the links are
+even, and $G_p$ takes the same value for the eight ways to read $p$. So Lemma~\ref{lem:chess} applies to $\hmu$, with the Lebesgue measure as $\varrho$. On
+$\{|a_e|\le n^{-1/2}\ \forall e\}$ we have $G_p\le\half C_1^2\cdot\frac4n$, so $\hS\le CN$, and $\hZ^{-1/N}\le Cn^{3d/2}$ as in Lemma~\ref{lem:Z}. If the
+$N/2^{d-1}$ images of a link all have $|a_e|>r_0$, then $\hS\ge\frac K4r_0^2N/2^{d-1}+\frac K4\sum_e|a_e|^2$, and
+$\frac1{2\pi^2}\int e^{-\frac K4|a|^2}d^3a=\frac1{2\pi^2}(\frac{4\pi}K)^{3/2}\le1$. If the $N/2^{d-2}$ images of a plaquette all have $G_p>\half\rho^2$, then
+$\hS\ge\frac\beta2\rho^2N/2^{d-2}+\frac K2\sum_e|a_e|^2$. We conclude as in Lemma~\ref{lem:small}.
+\end{proof}
+
+\section{Convexity with exponential weights}\label{sec:convex}
+Put
+\begin{equation}\label{eq:c1c2}
+c_1=\frac1{16(d-1)C_1^2},\qquad c_2=\frac1{48(d-1)C_2}.
+\end{equation}
+For a function $\psi:E\to\R$ we also write $\psi$ for the diagonal operator $(\psi v)_e=\psi_ev_e$ on $(\R^3)^E$.
+
+\begin{lemma}\label{lem:convex}
+Let all sides of $\Lambda$ be at least $2$. Let $0\le\omega\le1$, $\omega^2\beta\le c_1K$ and $\beta\rho\le c_2K$. Let $\psi:E\to\R$ vary by at most $\omega$ on the four links of each plaquette, and
+$0\le\beta_p\le\beta$. Then for all $a,v\in(\R^3)^E$
+\begin{equation}\label{eq:convex}
+\langle e^\psi v,D^2\hS(a)\,e^{-\psi}v\rangle\ge\frac K2|v|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The links give $K|v|^2+\sum_e\langle v_e,D^2\hh(a_e)v_e\rangle\ge K|v|^2$. Consider one plaquette $p$, and omit it in $\hF_p$. Let $|v|_p^2=\sum_{e\in p}|v_e|^2$,
+$u_\pm=e^{\pm\psi}v$, $H=D^2g(\hF)$. The contribution of $g(\hF)$ to the left side of \eqref{eq:convex} is
+\[
+\langle D\hF u_+,H\,D\hF u_-\rangle+\nabla g(\hF)\cdot D^2\hF(u_+,u_-).
+\]
+Let $\psi_p$ be the midpoint of the smallest interval which contains the values of $\psi$ on $p$, so $|\psi-\psi_p|\le\omega/2$ on $p$. With $x=D\hF v$ we have
+$D\hF u_\pm=e^{\pm\psi_p}(x+\delta_\pm)$ and $|\delta_\pm|\le C_1(e^{\omega/2}-1)|v|_p\le C_1\omega|v|_p$. Since $0\le H\le1$,
+$|Hx|\le\langle x,Hx\rangle^{1/2}=:q$, and
+\[
+\langle x+\delta_+,H(x+\delta_-)\rangle\ge q^2-(|\delta_+|+|\delta_-|)q-|\delta_+||\delta_-|\ge-\tfrac14(|\delta_+|+|\delta_-|)^2-|\delta_+||\delta_-|
+\ge-2C_1^2\omega^2|v|_p^2.
+\]
+By \eqref{eq:g} and \eqref{eq:C1C2} the second term is at least $-2\rho C_2e^\omega|v|_p^2\ge-6\rho C_2|v|_p^2$. We multiply by $\beta_p\le\beta$ and sum over $p$.
+Each link lies in $2(d-1)$ plaquettes, so $\sum_p|v|_p^2=2(d-1)|v|^2$. The loss is at most
+$4(d-1)C_1^2\omega^2\beta|v|^2+12(d-1)C_2\beta\rho|v|^2\le\frac K4|v|^2+\frac K4|v|^2$.
+\end{proof}
+
+\begin{remark}
+The condition $\beta\rho\le c_2K$ comes from $D^2\hF\ne0$. With $\rho^2$ of the order $\ln(n)/\beta$, as in Section~\ref{sec:compare}, it is the condition
+$K\ge C(\beta\ln n)^{1/2}$. For $\mathrm U(1)$ in lifted angular coordinates, one may take the plaquette angle itself as the linear variable and put the nonlinearity
+in a convex energy on the modified domain (Remark~\ref{rem:U1}). This removes the curvature restriction in that proof. We do not know whether the square-root cost is
+necessary for $\SU$.
+\end{remark}
+
+\section{Decay of covariances}\label{sec:decay}
+\begin{lemma}\label{lem:cov}
+Let $\hS$ be a function \eqref{eq:hS} which satisfies \eqref{eq:convex} for a given $\psi$ and for $\psi=0$. For $f,h$ of class $C^1$ on $(\R^3)^E$ with bounded
+gradient,
+\begin{equation}\label{eq:cov}
+|\Cov_{\hmu}(f,h)|\le\frac2K\,\hmu\bigl(|e^\psi\nabla f|^2\bigr)^{1/2}\,\hmu\bigl(|e^{-\psi}\nabla h|^2\bigr)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $dX_t=-\nabla\hS(X_t)dt+\sqrt2\,dB_t$, with $X_0$ distributed according to $\hmu$. Since $D^2\hS$ is bounded, the solution is global and differentiable in
+$X_0$, and $\hmu$ is reversible. Let $P_th(x)=\E[h(X_t)\mid X_0=x]$. The derivative $J_t$ of $X_t$ with respect to $X_0$ satisfies
+$\dot J_t=-D^2\hS(X_t)J_t$, $J_0=1$, and $\nabla P_th(x)=\E[J_t^{\mathsf T}\nabla h(X_t)\mid X_0=x]$.
+
+Let $w_t=e^\psi J_te^{-\psi}w_0$. Then $\frac d{dt}|w_t|^2=-2\langle e^\psi w_t,D^2\hS(X_t)e^{-\psi}w_t\rangle\le-K|w_t|^2$ by \eqref{eq:convex}; the form in
+\eqref{eq:convex} does not change if $\psi$ is replaced by $-\psi$, because $D^2\hS$ is symmetric. So $|w_t|\le e^{-Kt/2}|w_0|$. For $\psi=0$ this shows that two
+solutions with the same noise approach each other at the rate $e^{-Kt/2}$. So $P_th$ tends to $\hmu(h)$. Since
+$\frac d{dt}\hmu(f\,P_th)=-\hmu(\nabla f\cdot\nabla P_th)$,
+\[
+\Cov_{\hmu}(f,h)=\int_0^\infty\hmu(\nabla f\cdot\nabla P_th)\,dt=\int_0^\infty\E\bigl[\langle e^\psi J_te^{-\psi}\,e^\psi\nabla f(X_0),\,e^{-\psi}\nabla h(X_t)\rangle\bigr]dt.
+\]
+By the bound of $w_t$ and the Cauchy--Schwarz inequality the integrand is at most $e^{-Kt/2}$ times the product of the two square roots in \eqref{eq:cov}. The
+integral of $e^{-Kt/2}$ is $2/K$.
+\end{proof}
+
+\section{Comparison of two tori}\label{sec:compare}
+Recall $A=4(2d+3)$ and $M=\frac A2+3d+1$. Let \eqref{eq:regime} hold. Put
+\begin{equation}\label{eq:choice}
+\rho=\Bigl(\frac{2^{d-1}M\ln n}\beta\Bigr)^{1/2},\qquad l\text{ dyadic},\quad\frac{A\ln n}\omega\le l<\frac{2A\ln n}\omega,
+\end{equation}
+and consider the tori $\Lambda_1=(2l,2l,\dots,2l)$ and $\Lambda_2=(l,2l,\dots,2l)$, so $|\Lambda_1|=2|\Lambda_2|=(2l)^d$.
+
+\begin{lemma}\label{lem:regime}
+If $C_0$ is large enough (depending only on $d$), then \eqref{eq:regime} implies: $n$ is larger than any constant $C$ which depends only on $d$ and is used
+below; $K\ge4\pi$; $Kr_0^2/2^{d+1}\ge M\ln n$; $\beta\rho\le c_2K$; $8\le l\le n$.
+\end{lemma}
+\begin{proof}
+$n\ge K\ge C_0(\ln2)^{1/2}$ is large. If $K\le(2+\beta)^2$, then $n\le(2+\beta)^3$ and $\ln n\le3\ln(2+\beta)$. Since $\ln(2+\beta)\le1+\beta$, this gives
+$\ln n\le3[(1+\beta)\ln(2+\beta)]^{1/2}\le3K/C_0$ and $(\beta\ln n)^{1/2}\le\sqrt3K/C_0$. If $K>(2+\beta)^2$, then $\beta<K^{1/2}$ and $n\le2K$, so
+$\ln n\le\ln(2K)$ and $(\beta\ln n)^{1/2}\le K^{1/4}\ln(2K)^{1/2}$, which are smaller than any given multiple of $K$ for large $K$. In both cases the third and
+the fourth claim follow, since $\beta\rho=(2^{d-1}M\beta\ln n)^{1/2}$. Finally $l\ge A\ln n\ge8$, and $1/\omega\le1+(\beta/(c_1K))^{1/2}\le Cn^{1/2}$ gives
+$l\le Cn^{1/2}\ln n\le n$.
+\end{proof}
+
+\begin{proposition}\label{prop:defect}
+If $C_0$ is large enough, then \eqref{eq:regime} implies $|2\ln Z(\Lambda_2)-\ln Z(\Lambda_1)|\le e^{-\omega l/4}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The modified partition functions.} We show
+\begin{equation}\label{eq:step1}
+|\ln\hZ(\Lambda_1)-2\ln\hZ(\Lambda_2)|\le Cn^{2d+2}e^{-\omega l/2}.
+\end{equation}
+Take $\beta_p=t\beta$ with $t\in[0,1]$ and write $\hZ_t(\Lambda)$, $\hmu_t^\Lambda$. For $t=0$ the integral is a product over the links and
+$\ln\hZ_0(\Lambda_1)=2\ln\hZ_0(\Lambda_2)$. By invariance under translations,
+$\frac d{dt}\ln\hZ_t(\Lambda)=-\beta|\Lambda|\sum_{i<j}\hmu_t^\Lambda(G_{ij})$, where $G_{ij}=G_p$ for $p=(0;i,j)$. So
+\begin{equation}\label{eq:difference}
+|\ln\hZ(\Lambda_1)-2\ln\hZ(\Lambda_2)|\le\beta(2l)^d\sum_{i<j}\sup_{0\le t\le1}|\hmu_t^{\Lambda_1}(G_{ij})-\hmu_t^{\Lambda_2}(G_{ij})|.
+\end{equation}
+Let $|x|_\infty$ be the distance from $x$ to $0$ in the torus, in the maximum norm. The box $\cB=\{|x|_\infty\le\frac l2-1\}$ is the same in the two tori. Let
+$E_\cB$ be the set of the links with both ends in $\cB$, and $\cD$ the set of the plaquettes which contain a link of $E_\cB$ and have a corner outside $\cB$.
+This corner has $|y|_\infty\ge\frac l2$, so all corners $x$ of a plaquette of $\cD$ have $|x|_\infty\ge\frac l2-1$; and $|\cD|\le Cl^{d-1}$.
+
+Fix $t$. For $s\in[0,1]$ set $\beta_p=st\beta$ on $\cD$ and $\beta_p=t\beta$ elsewhere. At $s=0$ each plaquette with a nonzero coefficient has all its links in
+$E_\cB$ or none.
+So for $s=0$ the law of $(a_e)_{e\in E_\cB}$ is the same in the two tori, and so is the mean of $G_{ij}$. For the measure with parameters $t,s$ we have
+$\frac d{ds}\langle G_{ij}\rangle=-t\beta\sum_{p\in\cD}\Cov(G_{ij},G_p)$. Hence
+\begin{equation}\label{eq:sup}
+|\hmu_t^{\Lambda_1}(G_{ij})-\hmu_t^{\Lambda_2}(G_{ij})|\le2\beta\sup\bigl|\Cov\bigl(G_{ij},{\textstyle\sum_{p\in\cD}}G_p\bigr)\bigr|,
+\end{equation}
+where the supremum is over $t,s$ and the two tori. Put $\psi_e=\omega|x_e|_\infty$, $x_e$ the origin of $e$. The origins of the links of a plaquette are corners
+of it, and two corners have distance at most $1$. So $\psi$ varies by at most $\omega$ on a plaquette. By definition $\omega^2\beta\le c_1K$, and
+$\beta\rho\le c_2K$ by Lemma~\ref{lem:regime}. So Lemmas~\ref{lem:convex} and~\ref{lem:cov} apply. By \eqref{eq:g} and \eqref{eq:C1C2},
+$|\nabla G_p|\le2\rho C_1$. On the links of $(0;i,j)$, $\psi\le\omega\le1$. On the links of $\cD$, $\psi\ge\omega(\frac l2-1)$. Each link lies in at most
+$2(d-1)$ plaquettes, so $|\sum_\cD\nabla G_p|^2\le2(d-1)\sum_\cD|\nabla G_p|^2$. Therefore
+\begin{equation}\label{eq:covbound}
+\bigl|\Cov\bigl(G_{ij},{\textstyle\sum_\cD}G_p\bigr)\bigr|\le\frac2K\cdot e\,2\rho C_1\cdot e^{-\omega(\frac l2-1)}\bigl(2(d-1)|\cD|\bigr)^{1/2}2\rho C_1
+\le\frac{C\rho^2}K\,l^{(d-1)/2}e^{-\omega l/2}.
+\end{equation}
+We insert this in \eqref{eq:sup} and \eqref{eq:difference} and use $\beta\rho^2=2^{d-1}M\ln n$, $l\le n$, $\beta\le n$, $\ln n\le n$, $K\ge1$. The left side of
+\eqref{eq:step1} is at most
+\[
+C\,\beta\,l^d\cdot\beta\cdot\frac{\rho^2}K\,l^{(d-1)/2}e^{-\omega l/2}\le Cn^{2+\frac{3d-1}2}e^{-\omega l/2}\le Cn^{2d+2}e^{-\omega l/2},
+\]
+since $\frac{3d+3}2\le2d+2$.
+
+\emph{Step 2. The true partition functions.} By \eqref{eq:choice}, $n^{-A/2}<e^{-\omega l/4}\le n^{-A/4}=n^{-(2d+3)}$. So the right side of \eqref{eq:step1} is at
+most $\frac Cne^{-\omega l/4}\le\half e^{-\omega l/4}$. The tori have dyadic sides $\ge8$ and $N\le(2l)^d\le(2n)^d$. By Lemma~\ref{lem:regime},
+$e^{-Kr_0^2/2^{d+1}}\le n^{-M}$, and $e^{-\beta\rho^2/2^{d-1}}=n^{-M}$. So by Lemmas~\ref{lem:small} and~\ref{lem:hmu}(b), for the two tori,
+\[
+1-\mu(\Gamma),\ 1-\hmu(\Gamma)\ \le\ Cn^{\frac{5d}2-M}=Cn^{-\frac A2-\frac d2-1}\le\tfrac1{16}n^{-A/2}\le\tfrac1{16}e^{-\omega l/4}.
+\]
+By Lemma~\ref{lem:hmu}(a), $|\ln Z-\ln\hZ|=|\ln\hmu(\Gamma)-\ln\mu(\Gamma)|\le\frac18e^{-\omega l/4}$, because $0\le-\ln(1-x)\le2x$ for $0\le x\le\half$.
+Altogether $|2\ln Z(\Lambda_2)-\ln Z(\Lambda_1)|\le(\half+\frac28+\frac18)e^{-\omega l/4}$.
+\end{proof}
+
+\section{From one box to larger dyadic cubes}\label{sec:volumes}
+\subsection{The transfer operator}
+\begin{lemma}\label{lem:transfer}
+$T_\Sigma$ is a positive Hilbert--Schmidt operator, its largest eigenvalue $y_0$ is simple, and $Z(a,b_1,\dots,b_{d-1})=\Tr T_\Sigma^a$ for all integers $a\ge2$.
+\end{lemma}
+\begin{proof}
+\emph{Positivity.} $(\tr U)^m$ is the character of the $m$-th tensor power of the representation, so $(\tr(UU'^{-1}))^m=\tr(U^{\otimes m}(U'^{\otimes m})^*)$ is a
+kernel of positive type, and so is $e^{\frac\beta2\tr(UU'^{-1})}$. The same holds for $e^{\frac K2\tr(\varphi^{-1}\varphi')}=e^{K\langle\varphi,\varphi'\rangle}$,
+since $\langle\varphi,\varphi'\rangle^m=\langle\varphi^{\otimes m},\varphi'^{\otimes m}\rangle$. A product of such kernels in separate variables is of positive
+type. So the operator $B$ with the kernel $k$ is positive. We have $k(R_W\xi,R_W\xi')=k(\xi,\xi')$. So $B$ commutes with the unitary operators
+$\Gamma_Wf=f\circ R_W^{-1}$ and with the orthogonal projection $P=\int\Gamma_W\prod dW_x$. The operator with the kernel $\int k(\xi,R_W\xi')\prod dW_x$ is
+$BP=PBP\ge0$, and $T_\Sigma=e^{-S_\Sigma/2}BP\,e^{-S_\Sigma/2}\ge0$.
+
+\emph{Largest eigenvalue.} The kernel of $T_\Sigma$ is continuous and positive on a compact space. So $T_\Sigma$ is Hilbert--Schmidt, and its largest eigenvalue
+is simple by the theorem of Jentzsch.
+
+\emph{Trace.} Let $\xi_t$ be the field in the slice $x_0=t$ and $W_x^{(t)}$ the link variable from $(t,x)$ to $(t+1,x)$. The Higgs term of this link is
+$\half\tr(\varphi_x^{-1}W_x\varphi'_x)$ with $\varphi=\varphi(t)$, $\varphi'=\varphi(t+1)$. The plaquette over the link $e=(x,y)$ of $\Sigma$ has, up to
+conjugation and inversion, the holonomy $U_e(W_xU'_eW_y^{-1})^{-1}$. So the weight is $\prod_te^{-S_\Sigma(\xi_t)}k(\xi_t,R_{W^{(t)}}\xi_{t+1})$, and integration
+over the $W^{(t)}$ gives $Z=\int\prod_tT_\Sigma(\xi_t,\xi_{t+1})\prod_td\xi_t=\Tr T_\Sigma^a$ for $a\ge2$.
+\end{proof}
+
+List the positive eigenvalues of $T_\Sigma$ in non-increasing order with their multiplicities, $y_0>y_1\ge y_2\ge\dots$, and pad the list with zeros if it is finite. Put
+\begin{equation}\label{eq:s}
+s_t(\Sigma)=\sum_{a\ge1}(y_a/y_0)^t\quad(t\ge2),\qquad D(t;\Sigma)=2\ln Z(t,\Sigma)-\ln Z(2t,\Sigma)=2\ln(1+s_t)-\ln(1+s_{2t}).
+\end{equation}
+Since $0\le y_a/y_0\le1$, $s_t$ is non-increasing in $t$, and $s_{2t}\le s_t^2$. So $D\ge0$. $Z$ does not change under permutations of the sides, because the weight
+in \eqref{eq:action} is invariant under permutations of the axes.
+
+\begin{lemma}\label{lem:square}
+If $D(t;\Sigma)\le\frac15$, then $s_t(\Sigma)\le D(t;\Sigma)$ and $D(2t;\Sigma)\le D(t;\Sigma)^2$.
+\end{lemma}
+\begin{proof}
+Write $D=D(t;\Sigma)$, $s=s_t$. From $s_{2t}\le s$ we get $D\ge\ln(1+s)$, so $s\le e^{1/5}-1<0.2215$. From $s_{2t}\le s^2$ we get
+$D\ge\ln\frac{(1+s)^2}{1+s^2}=\ln\bigl(1+\frac{2s}{1+s^2}\bigr)\ge\ln(1+1.9s)\ge1.5s$, because $\frac2{1+0.2215^2}>1.9$, and $\ln(1+u)\ge0.83u$ for
+$0\le u\le0.421$ by concavity. So $s\le D/1.5$ and $D(2t;\Sigma)\le2\ln(1+s_{2t})\le2s^2\le\frac2{2.25}D^2$.
+\end{proof}
+
+\begin{lemma}[Doubling]\label{lem:doubling}
+Let $l\ge2$, $D(l):=D(l;(2l)^{d-1})$ and $D(l)\le\frac15\,9^{-(d-1)}$. For $0\le j\le d-1$ let $u_j=D(l;(4l)^j,(2l)^{d-1-j})$. Then $u_j\le3^jD(l)\le\frac15$ for all
+$j$, and for all $k\ge0$
+\begin{equation}\label{eq:doubling}
+9^{d-1}D(2^kl)\le\bigl(9^{d-1}D(l)\bigr)^{2^k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Sigma_j=((4l)^j,(2l)^{d-1-j})$ and $v_j=D(2l;\Sigma_j)$. Let $j\ge1$. Take one of the sides $4l$ of $\Sigma_j$ as the time. Since
+$\Tr T^{2t}\le(\Tr T^t)^2$, $Z(l,\Sigma_j)\le Z(l,\Sigma_{j-1})^2$. The sides of $(2l,\Sigma_j)$ are those of $(4l,\Sigma_{j-1})$ in another order, so
+$Z(2l,\Sigma_j)=Z(4l,\Sigma_{j-1})=Z(2l,\Sigma_{j-1})^2e^{-v_{j-1}}$. Hence
+\[
+u_j=2\ln Z(l,\Sigma_j)-\ln Z(2l,\Sigma_j)\le4\ln Z(l,\Sigma_{j-1})-2\ln Z(2l,\Sigma_{j-1})+v_{j-1}=2u_{j-1}+v_{j-1}.
+\]
+If $u_{j-1}\le\frac15$, Lemma~\ref{lem:square} gives $v_{j-1}\le u_{j-1}^2$ and $u_j\le3u_{j-1}$. By induction $u_j\le3^jD(l)\le\frac15$. So
+$D(2l)=v_{d-1}\le u_{d-1}^2\le9^{d-1}D(l)^2$, that is, $9^{d-1}D(2l)\le(9^{d-1}D(l))^2\le\frac1{25}$. Then $D(2l)\le\frac15\,9^{-(d-1)}$ too, and we iterate.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+Let \eqref{eq:regime} hold with $C_0$ as large as needed, and let $l$ be as in \eqref{eq:choice}. By Proposition~\ref{prop:defect},
+$0\le D(l)\le e^{-\omega l/4}\le n^{-(2d+3)}\le\frac15\,9^{-(d-1)}$. So Lemma~\ref{lem:doubling} applies. We also need $C_0\ge4A$.
+
+\paragraph{(i)} Let $l'$ be dyadic and $l'\ge4A\ln(n)/\omega$. Since $2l<4A\ln(n)/\omega$, $l'=2^{k+1}l$ with $k\ge0$. Let $\Sigma=(\Z/l')^{d-1}$ and $t=2^kl$. By
+Lemma~\ref{lem:square} and \eqref{eq:doubling},
+\[
+(y_1/y_0)^{2^kl}\le s_t(\Sigma)\le D(2^kl)\le\bigl(9^{d-1}e^{-\omega l/4}\bigr)^{2^k}.
+\]
+So $y_1\le e^{-\omega/8}y_0$, because $\frac\omega4-\frac{(d-1)\ln9}l\ge\frac\omega8$ if $\omega l\ge A\ln n\ge8(d-1)\ln9$. The other eigenvalues, zero
+included, are not larger than $y_1$.
+
+\paragraph{Insertions.} Let $f$ be bounded and measurable and read the slices $0,\dots,R$ and the time links between them. Let $\mathsf F_f$ be the operator whose kernel
+is that of $T_\Sigma^R$, written as an integral over $\xi_1,\dots,\xi_{R-1}$ and the $W^{(t)}$, with $f$ inserted. All other factors are positive, so
+$|\mathsf F_f(\xi,\xi')|\le\norm f_\infty T_\Sigma^R(\xi,\xi')$ and $\norm{\mathsf F_f}\le\norm f_\infty y_0^R$. As in the proof of Lemma~\ref{lem:transfer},
+\begin{equation}\label{eq:insert}
+Z(t,\Sigma)\,\E_{(t,\Sigma)}(f)=\Tr(\mathsf F_fT_\Sigma^{t-R})\qquad(t\ge R+2).
+\end{equation}
+Let $\Omega$ be the normalised eigenvector of $y_0$, $T_\Sigma=y_0(|\Omega\rangle\langle\Omega|+Q)$ with $Q\Omega=0$, $Q\ge0$, $\Tr Q^t=s_t$, and
+$e_\infty=y_0^{-R}\langle\Omega,\mathsf F_f\Omega\rangle$. Then $\E_{(t,\Sigma)}(f)=(e_\infty+y_0^{-R}\Tr(\mathsf F_fQ^{t-R}))/(1+s_t)$, so
+\begin{equation}\label{eq:einfty}
+|\E_{(t,\Sigma)}(f)-e_\infty|\le\norm f_\infty(s_{t-R}+s_t)\le2\norm f_\infty\,s_{t-R}(\Sigma).
+\end{equation}
+
+\paragraph{(ii)} Let $f$ read a box of side $R$, $L=2^kl\ge R$. We go from the cube $(2L)^d$ to the cube $(4L)^d$ and change one side at a time. In the
+$(j+1)$-th step, $0\le j\le d-1$, one side changes from $2L$ to $4L$, and the other sides are $(4L)^j,(2L)^{d-1-j}$. Take the changed side as the time. By
+\eqref{eq:einfty} for $t=2L$ and $t=4L$, where $t-R\ge L$, and by Lemmas~\ref{lem:square} and~\ref{lem:doubling} (with $2^kl$ in place of $l$), the step changes the
+mean of $f$ by at most $4\norm f_\infty s_L\le4\norm f_\infty3^{d-1}D(2^kl)$. So
+\[
+|\E_{(4L)^d}(f)-\E_{(2L)^d}(f)|\le4d\,3^{d-1}\norm f_\infty D(2^kl),
+\]
+and the sum over $k$ is finite by \eqref{eq:doubling}. The laws of the fields in each finite box converge in total variation. The limits are consistent, and by
+Kolmogorov's extension theorem they are the marginals of a probability measure $\nu$. The invariance follows from that of the cubic tori.
+
+\paragraph{(iii)} Let $f,g$ read boxes in $\{0\le x_0\le R\}$, and let $\Sigma=(\Z/a')^{d-1}$ with $a'=2^{k+1}l$ large. For $t\ge R$ and $a'\ge t+R+2$,
+$Z(a',\Sigma)\,\E_{(a',\Sigma)}(f\cdot g\circ\tau_t)=\Tr(\mathsf F_fT_\Sigma^{t-R}\mathsf F_gT_\Sigma^m)$ with $m=a'-t-R$. We divide by $Z(a',\Sigma)=y_0^{a'}(1+s_{a'})$ and
+insert $T_\Sigma^m=y_0^m(|\Omega\rangle\langle\Omega|+Q^m)$. The term with $Q^m$ is at most $\norm f_\infty\norm g_\infty s_m$. As $k\to\infty$ we have
+$m\ge2^kl$, so $s_m$ and $s_{a'}$ tend to $0$ by Lemma~\ref{lem:square} and \eqref{eq:doubling}. The other term is
+\[
+\frac{y_0^{-2R}}{1+s_{a'}}\bigl\langle\Omega,\mathsf F_f(|\Omega\rangle\langle\Omega|+Q^{t-R})\mathsf F_g\Omega\bigr\rangle
+=\frac{e_\infty(f)\,e_\infty(g)+y_0^{-2R}\langle\mathsf F_f^*\Omega,Q^{t-R}\mathsf F_g\Omega\rangle}{1+s_{a'}},
+\]
+where $Q^0:=1-|\Omega\rangle\langle\Omega|$. By (i), $\norm{Q^{t-R}}\le e^{-(\omega/8)(t-R)}$. So the last term in the numerator is at most
+$\norm f_\infty\norm g_\infty e^{-(\omega/8)(t-R)}$. By \eqref{eq:einfty}, $e_\infty(f)\to\nu(f)$ and $e_\infty(g)\to\nu(g)$. For the other axes use the invariance
+of $\nu$ under permutations.\qed
+
+\section{Dimension three, with numbers}\label{sec:explicit}
+We prove Theorem~\ref{thm:explicit}. Let $d=3$ and $C_0=500\,000$. Then $A=36$, $M=28$, $\rho^2=112\ln(n)/\beta$, and by Lemma~\ref{lem:derivatives}
+$c_1=1/(32\cdot2.02^2)=1/130.5728$ and $c_2=1/408.96$. We go through the places where a constant was called large enough.
+
+\paragraph{The regime.} By \eqref{eq:regime}, $n\ge K\ge500\,000\,(\ln2)^{1/2}>410\,000$. The following two inequalities suffice for the link and
+curvature bounds of Lemma~\ref{lem:regime}:
+\begin{equation}\label{eq:conditions}
+K\ge28\,672\ln n\quad\Bigl(\text{from }\tfrac{Kr_0^2}{16}\ge28\ln n\Bigr),\qquad K\ge4328.03\,(\beta\ln n)^{1/2}\quad(\text{from }\beta\rho\le c_2K).
+\end{equation}
+If $K\le(2+\beta)^2$, the proof of Lemma~\ref{lem:regime} gives $\ln n\le3K/C_0$ and $(\beta\ln n)^{1/2}\le\sqrt3K/C_0$, and
+$C_0>3\cdot28\,672$, $C_0>\sqrt3\cdot4328.03$. If $K>(2+\beta)^2$, then $\ln n\le\ln(2K)$ and $(\beta\ln n)^{1/2}\le K^{1/4}\ln(2K)^{1/2}$. The functions
+$K/(28\,672\ln(2K))$ and $K^{3/4}/(4328.03\ln(2K)^{1/2})$ increase for $K\ge410\,000$, and at $K=410\,000$ they are larger than $1.05$ and $1.014$. Next,
+$l\ge36\ln n\ge8$. If $\omega=1$, then $l<72\ln n\le n$. If $\omega<1$, then $1/\omega\le(130.5728\,n/K)^{1/2}$, and
+$\frac ln<72\,(130.5728)^{1/2}\frac{\ln n}{(nK)^{1/2}}<0.026$, since $K\ge410\,000$ and $\ln(n)/n^{1/2}$ decreases.
+
+\paragraph{Step 1 of Proposition \ref{prop:defect}.} A plaquette of $\cD$ has exactly one link in $E_\cB$, and this link lies in a face of the box $\cB$, which has
+$l-1$ sites in each direction. The plaquette leaves $\cB$ through this face. Each of the six faces contains $2(l-1)(l-2)$ links. So
+$|\cD|=12(l-1)(l-2)\le12l^2$. By \eqref{eq:covbound}, with $e\cdot e^{\omega}\le e^2$,
+\[
+\bigl|\Cov\bigl(G_{ij},{\textstyle\sum_\cD}G_p\bigr)\bigr|\le\frac{16e^2C_1^2\rho^2}K\,|\cD|^{1/2}e^{-\omega l/2}.
+\]
+We multiply by $3(2l)^3\cdot2\beta^2$ and use $\beta\rho^2=112\ln n$. The left side of \eqref{eq:step1} is at most
+$768\,e^2C_1^2\sqrt{12}\cdot112\cdot\beta\ln(n)\,l^4K^{-1}e^{-\omega l/2}\le9\cdot10^6\,n^6e^{-\omega l/2}$. Put $u=e^{-\omega l/4}$. By \eqref{eq:choice},
+$n^{-18}<u\le n^{-9}$. So this is at most $9\cdot10^6\,n^{-3}u\le\half u$.
+
+\paragraph{Step 2.} Restrict the integrals $Z$ and $\hZ$ to $|a_e|\le\tau:=\half n^{-1/2}$ for all $e$. There the factors
+$e^{-\hh(a_e)}$ are those of the Haar measure \eqref{eq:haar}, and $G_p\le\half|V_p-1|^2$. Apart from these factors both actions are at most
+$(\frac{3K}2+24\beta)\tau^2N\le6N$. The Haar measure of the ball is at least $\tau^3/6=n^{-3/2}/48$. So
+$Z^{-1/N}$ and $\hZ^{-1/N}$ are at most $48^3e^6n^{9/2}$. There are $6N$ links and plaquettes, and each of the exponentials in Lemmas~\ref{lem:small}
+and~\ref{lem:hmu}(b) is at most $n^{-28}$. With $N\le(2l)^3\le8n^3$,
+\[
+1-\mu(\Gamma),\ 1-\hmu(\Gamma)\ \le\ 48^4e^6\,n^{-41/2}\le\tfrac1{16}n^{-18}\le\tfrac1{16}u,
+\]
+since $16\cdot48^4e^6<3.5\cdot10^{10}<n^{5/2}$. So $D(l)\le(\half+\frac38)u\le u$, as in Proposition~\ref{prop:defect}.
+
+\paragraph{Section \ref{sec:volumes}.} $D(l)\le n^{-9}\le\frac15\,9^{-2}$ and $\omega l\ge36\ln n\ge16\ln9$. These are the conditions used in Section~\ref{sec:proof},
+and $4A=144$. This proves Theorem~\ref{thm:explicit}.\qed
+
+\section{Remarks}\label{sec:remarks}
+\begin{remark}[Size of the numbers]\label{rem:size}
+With $C_0=500\,000$, condition \eqref{eq:regime} allows $K<\beta$ for every $\beta\ge7.5\cdot10^{12}$. The proof in Section~\ref{sec:explicit} only needs
+$K\ge410\,000$ and \eqref{eq:conditions} for its coupling bounds. For $\beta\ge3.9\cdot10^8$ one has $4328.03^2\ln(2\beta)<\beta$ and $28\,672\ln(2\beta)<\beta$, since
+$\ln(2\beta)/\beta$ decreases in this range. So one may already choose $K<\beta$, close enough to $\beta$, under these refined conditions. In both forms the theorem says
+nothing at the couplings used in simulations.
+\end{remark}
+
+\begin{remark}[The group U(1), charge one]\label{rem:U1}
+Let $U_e,\varphi_x\in\mathrm U(1)$ and $V_e=\bar\varphi_xU_e\varphi_y=e^{i\theta_e}$, with the action $K\sum_e(1-\cos\theta_e)+\beta\sum_p(1-\cos(d\theta)_p)$. The same
+proof gives (i)--(iii) for $K\ge C(d)\ln(2+\beta)$ with a sufficiently large constant $C(d)$, and with $c_1=1/(64(d-1))$. The changes are the following. Take $\Gamma=\{|\theta_e|\le\frac18\ \forall e\}$; then
+$|(d\theta)_p|\le\half$ on $\Gamma$. Replace $1-\cos\theta$ by an even smooth function with second derivative in $[\half,1]$ which agrees with it for
+$|\theta|\le\frac18$, and $1-\cos F$ by an even smooth convex function $g$ with $g''\le1$, $|g'|\le2$ which agrees with it for $|F|\le\half$. The plaquette variable
+$F=(d\theta)_p$ is linear in $\theta$, so $D^2F=0$ and there is no condition on $\beta\rho$. The weighted Hessian is at least
+$\frac K2-16(d-1)\omega^2\beta\ge\frac K4$. The probability of the complement of $\Gamma$ is at most $CNn^{d/2}e^{-cK}$, with $c>0$ depending on $d$ only; this needs
+$K\ge C\ln n$. The rest is unchanged. We have not compared this remark with the literature on the abelian Higgs model.
+\end{remark}
+
+\begin{remark}[Where the proof must fail]
+For a U(1) Higgs field of charge two, $K\sum(1-\cos2\theta_e)$, the values $\theta_e=0$ and $\theta_e=\pi$ have the same energy, and a $\Z_2$ gauge theory remains,
+which has a deconfined phase for $d\ge3$. The proof fails at the first estimate of Lemma~\ref{lem:small}: a link with $\theta_e=\pi$ is bad and costs nothing. For
+SU(2) with one Higgs field in the adjoint representation the energy in unitary gauge does not depend on the diagonal part of $V_e$; a photon remains, and the same
+line fails.
+\end{remark}
+
+\begin{remark}[Below $(\beta\ln\beta)^{1/2}$]
+The term $\beta\,\nabla g(\hF_p)\cdot D^2\hF_p[v,v]$ need not have a fixed sign. We bound its absolute value by $2\beta\rho C_2|v|_p^2$ before introducing the exponential
+weights. This estimate does not exploit any cancellations.
+\end{remark}
+
+\begin{thebibliography}{99}\small
+\bibitem{Alcock} G. T. Alcock, \emph{Exponential decay of correlations in weakly coupled SU(2) lattice gauge theory with a frozen Higgs field}, preprint, version 1.0,
+29 November 2026, doi:10.5281/zenodo.24671259.
+\bibitem{BIJB} T. Balaban, J. Imbrie, A. Jaffe and D. Brydges, \emph{The mass gap for Higgs models on a unit lattice}, Ann. Phys. \textbf{158} (1984), 281--319,
+doi:10.1016/0003-4916(84)90121-0.
+\bibitem{Biskup} M. Biskup, \emph{Reflection positivity and phase transitions in lattice spin models}, in: Methods of Contemporary Mathematical Statistical Physics,
+Lecture Notes in Mathematics \textbf{1970}, Springer, Berlin, 2009, 1--86.
+\bibitem{Chatterjee} S. Chatterjee, \emph{A scaling limit of $SU(2)$ lattice Yang--Mills--Higgs theory}, Probab. Math. Phys. \textbf{7} (2026), 339--381,
+doi:10.2140/pmp.2026.7.339 (the pages are those of arXiv:2401.10507v4).
+\bibitem{CY} S. Chatterjee and O. Yakir, \emph{Correlation decay for $U(1)$ lattice Higgs theory: the case of small mass}, arXiv:2509.19176v1.
+\bibitem{CT} J. M. Combes and L. Thomas, \emph{Asymptotic behaviour of eigenfunctions for multiparticle Schrödinger operators}, Commun. Math. Phys. \textbf{34} (1973),
+251--270, doi:10.1007/BF01646473.
+\bibitem{DWR} B. W. Daugherty, G. Ward and S. Ryan, \emph{A partition-function finite-size criterion for Wilson lattice gauge theory}, preprint, December 2026,
+doi:10.5281/zenodo.25452048.
+\bibitem{Eriksson} L. Eriksson, \emph{Exact all-coupling Fradkin--Shenker Yang--Mills--Higgs free-energy enclosures, constructive Higgs-phase mass gap, and
+$\beta$-independent fundamental string breaking in $d$-dimensional SU($N$) lattice gauge theory}, preprint, version 1, 29 November 2026, doi:10.5281/zenodo.24656953.
+\bibitem{FS} E. Fradkin and S. H. Shenker, \emph{Phase diagrams of lattice gauge theories with Higgs fields}, Phys. Rev. D \textbf{19} (1979), 3682.
+\bibitem{FILS} J. Fröhlich, R. Israel, E. H. Lieb and B. Simon, \emph{Phase transitions and reflection positivity. I. General theory and long range lattice models},
+Commun. Math. Phys. \textbf{62} (1978), 1--34, doi:10.1007/BF01940327.
+\bibitem{Grover} T. Grover, \emph{Extensions of the Haldane gap proof: higher dimensions, near degeneracy, fermions and tensor-network states}, arXiv:2611.07400v1.
+\bibitem{HS} B. Helffer and J. Sjöstrand, \emph{On the correlation for Kac-like models in the convex case}, J. Stat. Phys. \textbf{74} (1994), 349--409,
+doi:10.1007/BF02186817.
+\bibitem{OpenAI} OpenAI, \emph{Sharp mass bounds for the two-dimensional $O(4)$ model}, manuscript, 23 September 2026.
+\bibitem{OS} K. Osterwalder and E. Seiler, \emph{Gauge field theories on a lattice}, Ann. Phys. \textbf{110} (1978), 440--471, doi:10.1016/0003-4916(78)90039-8.
+\bibitem{RYZ} F. Rajasekaran, O. Yakir and Y. Zhou, \emph{Gaussian limits of lattice Higgs models with complete symmetry breaking}, arXiv:2603.24555v1.
+\bibitem{Seiler} E. Seiler, \emph{Gauge theories as a problem of constructive quantum field theory and statistical mechanics}, Lecture Notes in Physics \textbf{159},
+Springer, Berlin, 1982, doi:10.1007/3-540-11559-5.
+\bibitem{SZZ} H. Shen, R. Zhu and X. Zhu, \emph{Langevin dynamics of lattice Yang--Mills--Higgs and applications}, Commun. Math. Phys. \textbf{407} (2026), no.~2, 27,
+doi:10.1007/s00220-025-05528-7 (the pages are those of arXiv:2401.13299v3).
+\end{thebibliography}
+\end{document}

@@ -16,4 +16,5 @@ The statements and proofs were written and checked by large language models, und
 - `electric-screening-one-time-step.pdf`: the text
 - `latex-source/`: its LaTeX source
 - `programs/`: numerical checks, with reference outputs
+- `lean/`: Lean 4 proof of Proposition 2.1 and of the last assertion of Theorem 1.1 (finite volume), Apache-2.0, Zenodo [10.5281/zenodo.25699501](https://doi.org/10.5281/zenodo.25699501)
 - `SHA256SUMS`: `sha256sum -c SHA256SUMS`

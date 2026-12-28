@@ -1,9 +1,11 @@
 # How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25704013](https://doi.org/10.5281/zenodo.25704013)
+- Zenodo: [10.5281/zenodo.25704732](https://doi.org/10.5281/zenodo.25704732) (previous version: [10.5281/zenodo.25704013](https://doi.org/10.5281/zenodo.25704013))
 - Licence: CC BY 4.0
+
+Changes in version 1.1. Earlier work on the partition function of a fixed box is now credited in Section 7 (D. Titov, contribution 6454, and H. Sun, contribution 7281, to the OpenRSI Physics Commons). The theorems, the proofs and the numbers are unchanged.
 
 We study the Shannon mutual information of the complete spatial link records half a period apart on a Euclidean lattice. In four-dimensional Wilson theory a bound of 0.034 nat on one periodic box of sides n, 2n, 2n, 2n, with n divisible by four, implies a transfer gap of at least 1/(5n) on all even rectangular sections with sides at least 2n. We use a previous enlargement theorem and strengthen the sufficient information condition. The paper includes a three-dimensional variant, an orientation lost by incomplete measurements, examples involving free radiation, flat connections and coexisting phases, and a restriction on any rule that links a box to the box twice as large.
 

@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Switching on the spatial plaquettes: a uniform electric starting point and one conditional inequality for the gap of SU(2) lattice gauge theory in three dimensions](papers/Paper_SwitchingOnPlaquettes_SU2/) | [10.5281/zenodo.25721459](https://doi.org/10.5281/zenodo.25721459) |
 > | [A uniform spectral gap for three-dimensional SU(2) lattice gauge theory at every coupling 0 ≤ β ≤ 2.75: a computer-assisted proof](papers/Paper_CertifiedGap_3D/) | [10.5281/zenodo.25717783](https://doi.org/10.5281/zenodo.25717783) |
 > | [Eight twisted Wilson partition functions at fixed physical size in three dimensions](papers/Paper_ColdBoxes_3D/) | [10.5281/zenodo.25713843](https://doi.org/10.5281/zenodo.25713843) |
 > | [One small box decides the rest: SU(2) lattice gauge theory in three and four dimensions, a Lean 4 package](papers/Lean_OneSmallBox_SU2/) | [10.5281/zenodo.25706991](https://doi.org/10.5281/zenodo.25706991) |

@@ -11,7 +11,7 @@
 - For finite subgroups of SU(2) containing −1, the full periodic transfer gap tends to zero as the spatial period grows, at large fixed β.
 - **Nothing is proved about the isotropic theory at weak coupling.** No mass gap, no continuum limit. The reduction to slabs is due to Durhuus and Fröhlich, and Ursachi has a related theorem; no priority is claimed.
 
-The statements and proofs were written and checked by large language models, under the direction of the author. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and proofs were written and checked by large language models. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
 
 ## Contents
 - `wilson-slab-stiffness.pdf`: the text

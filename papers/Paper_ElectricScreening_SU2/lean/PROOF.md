@@ -1,6 +1,8 @@
 # The proof that the Lean files follow
 
-This note gives, on paper, the proofs that the folder `Ecran` formalises: the finite-volume bound, then the gap of the transfer operator in the odd sector. It is **not** the proof of the published text (doi 10.5281/zenodo.25694870): same statement, another argument (open walks and integration by parts instead of closed diagrams). The numbers of the lemmas and of the equations are those quoted in the comments of the Lean files. Where this note and the Lean files differ, the Lean files are the reference. Written by large language models; no mathematician has reviewed it.
+This note gives, on paper, the proofs that the folder `Ecran` formalises: the finite-volume bound (sections 1 to 11), the gap of the transfer operator in the odd sector (section 12), and the screening in the infinite states (section 13, new in version 1.1.0). Sections 1 to 11 are **not** the proof of the published text (doi 10.5281/zenodo.25694870): same statement, another argument (open walks and integration by parts instead of closed diagrams). Section 12 follows section 4 of the text, without its limit of an infinite period. Section 13 follows it too, with three simplifications listed at the end. The numbers of the lemmas and of the equations are those quoted in the comments of the Lean files. Where this note and the Lean files differ, the Lean files are the reference.
+
+The author, Kévin Rémondière, proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The code, the statements and the proofs were found, written and checked by large language models of two companies. No mathematician has reviewed the files.
 
 ## 0. Model and statements
 
@@ -15,6 +17,10 @@ Write $V_x=v_{0,x}+\mathbf v_x$ (real part and imaginary part) and $D(x,y)$ for 
 **(B) Monomials** (`monomes`, `proposition_2_1`). Let $M$ be a product of $q$ coordinates of $V$ at sites of $A\cup B$, with $D(x,y)\ge D\ge1$ for $x\in A$, $y\in B$, and an odd number of vector coordinates in $A$ and in $B$. Then $\int|\langle M\rangle_{V|U}|d\mu_U\le\frac{q^2}2e^{-\kappa_dD/\beta}$. Since $\kappa_d\ge c_d$ and $\frac{q^2}2\le2(1+q)e^{q/2}$, this gives Proposition 2.1 of the text; the case $D=0$ is trivial.
 
 **(C) Transfer** (`trou_impair`). On every periodic transverse section with sides at least 4, the transfer operator $T$ of kernel (4.1) of the text satisfies $\|T|_{J=-1}\|\le e^{-\kappa_d/\beta}\|T\|$, where $J$ is time reflection $V\mapsto V^{-1}$. This is the last assertion of Theorem 1.1 of the text, with a larger constant.
+
+**(D) Infinite states** (`ecrantage_etats`, `theoreme_1_1`). Let $\beta\ge1$ and let $\mu$ be a periodic limit, that is, a weak limit of the laws of tori all of whose sides tend to infinity (section 13). Let $\nu\ll\mu$ be a probability invariant under the translations of the axis $j$; $\nu=\mu$ is allowed. Let $t\ge0$ be an integer. Let $F,G\in L^2(\nu)$, with $F$ supported on $x_j\le0$ and $G$ on $x_j\ge t$ (both ends of a link count), and one of them odd under $J$. Then
+$$|\nu(\bar FG)-\overline{\nu(F)}\,\nu(G)|\le e^{-\kappa_dt/\beta}\,\|F\|_{L^2(\nu)}\,\|G\|_{L^2(\nu)}.$$
+Since $\kappa_d\ge c_d$, this gives the first two assertions of Theorem 1.1 of the text.
 
 ## 1. Notation
 
@@ -165,3 +171,51 @@ Also $Z_{2M}=\iint T_M(\mathsf x,\mathsf y)^2\,d\mathsf x\,d\mathsf y\le\lambda^
 **Step 5 (root).** $T$ is symmetric, so $\|T^ng\|^2\le\|g\|\,\|T^{2n}g\|$ and $\|Tg\|^{2^i}\le\|g\|^{2^i-1}\|T^{2^i}g\|$. Take the power $2^{-i}$ and let $i\to\infty$: $\|Tg\|\le\lambda e^{-\kappa_d/\beta}\|g\|$.
 
 **Step 6 (density; `densite_impaire`).** Let $f\in L^2$ be odd. Then $f/\psi$ is in $L^2$ and odd. By the Stone–Weierstrass theorem the polynomials are dense in the continuous functions, hence in $L^2$, and the odd part of an approximation is still an approximation. Multiplication by the bounded function $\psi$ gives $f=\lim F_n\psi$, and step 5 passes to the limit. ∎
+
+## 13. Infinite states: proof of (D)
+
+This section follows section 4 of the text, with three simplifications listed at its end.
+
+**Setting.** A field on $\mathbb Z^d$ is a point of $\Omega=\mathrm{SU(2)}^{\mathrm{links}}\times\mathrm{SU(2)}^{\mathrm{sites}}$, a compact metrizable space. A field of a torus is read periodically on $\mathbb Z^d$; let $\mu_N$ be the law of the torus with sides $N_1,\dots,N_d$, read in this way. A **periodic limit** is a probability $\mu$ on $\Omega$ such that $\mu_{N^{(k)}}(F)\to\mu(F)$ for every continuous $F$, along some sequence of tori all of whose sides tend to infinity. Periodic limits exist, because the probabilities on a compact metrizable space form a compact metrizable space (`existe_limite_periodique`). If $F$ is continuous and $\mu_N(F)\le c$ on every torus with sides at least some $L$, then $\mu(F)\le c$ (`LimitePeriodique.le`); an equality passes to the limit in the same way (`LimitePeriodique.invariante`). The tori are used in no other way.
+
+A function **reads** a region $P\subset\mathbb Z^d$ if it depends only on the sites of $P$ and on the links with both ends in $P$. A polynomial means a polynomial function of finitely many coordinates of sites and links. Fix an axis $j$. The height of a site is $x_j$, and $F_s$ is $F$ translated by $s$ upwards. $\Theta$ is the reflection $x_j\mapsto-x_j$; it inverts the links of direction $j$. Write $\|\cdot\|$ for the norm of $L^2(\mu)$.
+
+**Step 1 (invariance; `mp_JZ`, `mp_decale`, `mp_theta`).** $\mu$ is invariant under $J$, under the translations and under $\Theta$. On each torus this is a change of variables that preserves the Haar measure and the weight.
+
+**Step 2 (decay with some constant; `ep_limite_monomes`, `ep_dec_poly`).** Let $F,G$ be polynomials, odd under $J$, where $F$ reads heights $\le0$ and $G$ reads heights $\ge0$. There is $C$ with
+$$|\mu(F\,G_s)|\le C\,e^{-\kappa_ds/\beta}\qquad(s\ge1).\tag{17}$$
+*Proof.* An odd polynomial is a linear combination of terms $g\,m$, where $m$ is a product of coordinates of sites with an odd number of vector coordinates, and $g$ is a product of coordinates of links, so $|g|\le1$. Take one such term from $F$ and one from $G$, with $q$ and $r$ coordinates of sites, and let $R$ bound the heights that they read. On a torus with sides at least $4+2s+2R$ the sites of the first are at distance at least $s$ from those of the second translated by $s$. The factors $g$ depend only on $U$, so (B) bounds the mean of the product by $\frac{(q+r)^2}2e^{-\kappa_ds/\beta}$. This does not depend on the torus, so it holds for $\mu$. ∎
+
+**Step 3 (reflection positivity; `loiZ_positive`, `LimitePeriodique.positive`).** If $F$ is continuous, real, and reads the heights $0$ to $R$, then $\mu((F\circ\Theta)F)\ge0$.
+*Proof.* Take a torus with $n:=N_j\ge2R+2$. Its field is a pile of slices $\mathsf X_t$ and of links $h_t$ from the slice $t$ to the slice $t+1$, $t\in\mathbb Z/n$. Its energy is $\sum_t\sigma(\mathsf X_t)+\sum_tI(\mathsf X_t,h_t,\mathsf X_{t+1})$, where $\sigma$ is the energy inside a slice and $I$ the energy between two slices. $\Theta$ sends $\mathsf X_t$ to $\mathsf X_{-t}$ and $h_t$ to $h_{-t-1}^{-1}$.
+*Folding.* Draw three independent families $a,c,c'$ with Haar laws. Take from $a$ the slices fixed by $\Theta$ (height 0, and height $n/2$ if $n$ is even), from $c$ the slices and links of the upper half, and let the lower half be the reflection of $c'$. If $n=2m+1$ is odd, the links of height $m$ join the slice $m$ to its reflection; write them $h_m(h'_m)^{-1}$, with $h_m$ from $c$ and $h'_m$ from $c'$. The pile obtained in this way has the Haar law (`ep_plier_mes`), and $\Theta$ exchanges $c$ and $c'$. Count each fixed slice for one half in each part. The energy becomes $E_+(a,c)+E_+(a,c')+M(c,c')$, with $M=0$ if $n$ is even. If $n$ is odd, $\mathrm{Re}(p\bar q)=\langle p,q\rangle$ gives
+$$M(c,c')=I(\mathsf X_m,h_m(h'_m)^{-1},\mathsf X'_m)=\sum_kb_k(c)\,b_k(c'),\tag{18}$$
+where the $b_k(c)$ are the real coordinates of the slice $\mathsf X_m$ after the gauge transformation $h_m$: $u_{xy}\mapsto h_x^{-1}u_{xy}h_y$ and $V_y\mapsto h_y^{-1}V_yh_y$.
+$F$ reads only the upper half, so $F=f(a,c)$, and $F\circ\Theta=f(a,c')$ with the same $f$. With $\varphi_a(c)=f(a,c)\,e^{\beta E_+(a,c)}$, the mean of $(F\circ\Theta)F$ on the torus is, up to the factor $Z^{-1}>0$,
+$$\int da\iint\varphi_a(c)\,\varphi_a(c')\,e^{\beta\sum_kb_k(c)b_k(c')}\,dc\,dc'\ \ge0.$$
+Indeed, expand the exponential: the term of order $l$ is $\frac{\beta^l}{l!}\sum_{k_1,\dots,k_l}\big(\int\varphi_a\,b_{k_1}\cdots b_{k_l}\,dc\big)^2$. ∎
+
+**Step 4 (the constant disappears; `ep_racine`, `ep_carre`).** For polynomials $p,q$ that read heights $\ge0$ let $(p,q)_\Theta=\mu((p\circ\Theta)\,q)$. This form is symmetric by step 1 and positive by step 3, so $(p,q)_\Theta^2\le(p,p)_\Theta(q,q)_\Theta$; and $(p,p)_\Theta\le\|p\|^2$. Let $q$ be odd under $J$, and $a_k=(q_k,q_k)_\Theta\ge0$. By translation $a_k=(q,q_{2k})_\Theta$. Hence $a_k^2\le a_0a_{2k}$, and (17) for $q\circ\Theta$ and $q$ gives $a_k\le C\varrho^k$ for $k\ge1$, with $\varrho=e^{-2\kappa_d/\beta}$. If $a_0=0$, every $a_k$ vanishes. If not, let $b_k=a_k/(a_0\varrho^k)$: then $b_k^{2^i}\le b_{2^ik}\le C/a_0$ for every $i$, so $b_k\le1$. In both cases
+$$(q_k,q_k)_\Theta\le e^{-2k\kappa_d/\beta}\,\|q\|^2.\tag{19}$$
+
+**Step 5 (polynomials; `ep_poly_borne`).** Let $p$ read heights $\le0$ and $q$ heights $\ge t$, one of them odd. If $q$ is odd, it is the translate by $t$ of an odd polynomial that reads heights $\ge0$. So $\mu(pq)^2=(p\circ\Theta,q)_\Theta^2\le\|p\|^2(q,q)_\Theta\le e^{-2t\kappa_d/\beta}\|p\|^2\|q\|^2$. If $p$ is odd, replace $q$ by its odd part: $\mu(pq)$ does not change and $\|q\|$ does not increase.
+
+**Step 6 (density; `ep_dense`, `ep_dense_impaire`, `ecrantage_reel`).** By the Stone–Weierstrass theorem on the compact space of the fields of a region $P$, the polynomials that read $P$ are dense in the functions of $L^2(\mu)$ that are measurable for the σ-algebra of $P$. The projection onto the odd part is continuous and keeps the region, so the odd polynomials are dense in the odd functions. The inequality of step 5 passes to the limit: this is (D) for $\nu=\mu$ and real functions.
+
+**Step 7 (other states; `StatesAbsolute.lean`).** Let $\nu\ll\mu$ be a probability invariant under the translations of the axis $j$.
+
+* (a) *Let $u\in L^2(\mu)$ be invariant under these translations. For every $t$, $u$ is almost everywhere equal to a function that reads only $x_j\le0$, and to another one that reads only $x_j\ge t$.* Choose a polynomial at distance $\varepsilon$ from $u$ in $L^2(\mu)$. It reads finitely many heights, so a translation sends it into the half-space, and the distance to $u$ does not change. The functions measurable for the σ-algebra of the half-space form a closed subspace.
+* (b) *If $u$ is also odd, then $u=0$.* By (a) and step 6 with $F=G=u$ and $t=1$, $\|u\|^2\le e^{-\kappa_d/\beta}\|u\|^2$.
+* (c) $h=(d\nu/d\mu)^{1/2}\in L^2(\mu)$ is invariant. Its odd part is invariant and odd, hence zero. So $h$ is even and $\nu$ is invariant under $J$.
+* (d) Let $F,G\in L^2(\nu)$ be real, as in (D). By (a), $Fh$ and $Gh$ can be read on the half-spaces of $F$ and $G$. They have the same parities, their norms in $L^2(\mu)$ are those of $F$ and $G$ in $L^2(\nu)$, and $\nu(FG)=\mu((Fh)(Gh))$. Step 6 gives the bound for $\nu$.
+
+**Step 8 (means and complex functions; `ep_complexe`, `ecrantage_etats`).** The odd function has mean zero under $\nu$, by (c), so the product of the means vanishes. For complex $F,G$ take $\zeta$ of modulus 1 with $\zeta\,\nu(\bar FG)=|\nu(\bar FG)|$. Then $|\nu(\bar FG)|=\nu(\mathrm{Re}F\,\mathrm{Re}(\zeta G))+\nu(\mathrm{Im}F\,\mathrm{Im}(\zeta G))$. Apply the real case to both terms, then the Cauchy–Schwarz inequality in the plane. ∎
+
+**The transfer operator on complex functions (`trou_impair_complexe`).** The kernel of $T$ is real, so $\|Tf\|^2=\|T\,\mathrm{Re}f\|^2+\|T\,\mathrm{Im}f\|^2$, and the bound, stated there with $c_d$, holds on the complex $L^2$ of a slice.
+
+**The bound is not empty (`temoin_limite`, `egalite_zero`).** Changing one spin $V_x$ changes the energy by at most $4d$, so on every torus the law of $V_x$ has a density at least $e^{-4d\beta}$ with respect to the Haar measure. Hence the first vector coordinate $v_1(x)$ has a norm bounded below by a positive number in every periodic limit. For $F=G=v_1(x)$ with $x_j=0$ and $t=0$, both sides of (D) are equal and positive.
+
+**What differs from section 4 of the text.**
+1. *Positivity.* The text conditions on two slices and, for an odd period, uses the positivity of $T$. Here one folding treats both parities; neither powers of the kernel nor the positivity of $T$ are needed.
+2. *$L^2$ comes last.* Steps 2 to 5 concern continuous functions only. The passage to $L^2$ is made once, in step 6.
+3. *Other states.* The text approximates the density by bounded local functions and truncates $F$ and $G$. Here $h$ itself can be read on each half-space, and there is nothing to truncate.

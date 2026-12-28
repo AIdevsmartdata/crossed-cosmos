@@ -9,7 +9,7 @@
 - Three-dimensional SU(2) lattice gauge theory with an adjoint Higgs field of unit length and a Villain class weight: for large β and C β⁵ ≤ K ≤ ∞, a mass gap of at least c β^{−1/2} exp(−π² g₀ β) uniformly in the volume, an infinite volume limit of the periodic states, and an area law.
 - **This is not the Yang–Mills mass gap problem.** Nothing is proved for bounded K, for K = 0 or for the Wilson weight. The constants β₀ and C are not computed, and no continuum limit is considered.
 
-The statements and proofs were written and checked by large language models, under the direction of the author. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and proofs were written and checked by large language models. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
 
 ## Contents
 - `mass-gap-su2-adjoint-higgs-beta5.pdf`: the text

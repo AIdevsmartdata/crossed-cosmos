@@ -8,7 +8,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.25687462](https://doi.org/10.5281/zenodo
 - A gap of the heat bath of order (log(βn))²/n² on tori of one size, with two weakened time steps, would imply a known one-box criterion. This hypothesis is not verified at any coupling.
 - **No mass gap is proved.** The free photon satisfies the same conclusions, so they restrict slow modes and do not exclude them.
 - Most of the mechanisms are known. The article relies on recent preprints of B. Yates, which are not refereed. The introduction says what is taken from whom.
-- Written and checked by language models. **No human referee has read it.**
+- The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. Written and checked by language models. **No human referee has read it.**
 
 ## Contents
 - `slow-modes-heat-bath-su2.pdf` ; `latex-source/` (main file `slow-modes-heat-bath-su2.tex`, `latexmk -pdf slow-modes-heat-bath-su2.tex`).

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Boxes, the three detours, and the insertion of a detour in a walk.
-Part 6 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 6 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Expansion
 open MeasureTheory Filter Topology

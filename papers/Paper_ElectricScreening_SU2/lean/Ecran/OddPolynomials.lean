@@ -1,13 +1,14 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Decay of the correlations of odd polynomials between two slices.
-Part 15 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 15 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.SliceKernel
-/-! # Trou du secteur impair : décroissance des polynômes impairs (PROOF.md, § 3, étape 4)
+/-! # Trou du secteur impair : décroissance des polynômes impairs (PROOF.md, § 12, étape 4)
 
 1. Un polynôme impair sous `J` est combinaison de monômes à nombre impair de coordonnées vectorielles, à coefficients continus en les liens.
 2. Pour deux tels monômes, placés aux hauteurs `0` et `s` d'un tore, `monomes` (Proposition.lean) borne l'intégrale en `U` de la valeur absolue de la moyenne en `V` :

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Two-point bound, monomials, and Proposition 2.1 of the text with its published constant.
-Part 9 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 9 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Counting
 open MeasureTheory Filter Topology
@@ -14,7 +15,7 @@ namespace Ecran
 variable {d : ℕ}
 /-! ## 8 bis. Les deux énoncés principaux de volume fini
 
-La constante `kappa d` est plus grande que celle du texte 5 publié (doi 10.5281/zenodo.25694870) : `kappa 2 ≈ 1,03·10⁻²²` contre `c_2 ≈ 8,3·10⁻²⁵`. La proposition 2.1 publiée, avec son préfacteur et sa constante, est donc le corollaire `proposition_2_1`. -/
+La constante `kappa d` est plus grande que celle du texte publié (doi 10.5281/zenodo.25694870) : `kappa 2 ≈ 1,03·10⁻²²` contre `c_2 ≈ 8,3·10⁻²⁵`. La proposition 2.1 publiée, avec son préfacteur et sa constante, est donc le corollaire `proposition_2_1`. -/
 
 section Principal
 variable {d : ℕ} {N : Fin d → ℕ} [∀ i, NeZero (N i)]
@@ -360,7 +361,7 @@ theorem monomes (hd : 2 ≤ d) (hN : ∀ i, 4 ≤ N i) {β : ℝ} (hβ : 1 ≤ �
     _ ≤ (q : ℝ) ^ 2 / 2 * (E * Z N β) := mul_le_mul_of_nonneg_right hpaires (mul_nonneg (Real.exp_pos _).le hZ.le)
     _ = Z N β * ((q : ℝ) ^ 2 / 2 * E) := by ring
 
-/-- La constante `c_d` du texte 5 PUBLIÉ, équation (3.1) (`L_* = 8d + 8`), écrite sans racine : `a_*² = 2⁻²⁸ · 3/(d+1)`. -/
+/-- La constante `c_d` du texte publié, équation (3.1) (`L_* = 8d + 8`), écrite sans racine : `a_*² = 2⁻²⁸ · 3/(d+1)`. -/
 def cPublie (d : ℕ) : ℝ :=
   let ρ : ℝ := ((2 * (8 * (d : ℝ) + 8 + 9 / 4))⁻¹) ^ 8
   ρ / (1 + 3 * ρ) * (3 / ((d + 1) * 2 ^ 28)) / 78
@@ -406,7 +407,7 @@ theorem g8b_coord_borne (v : SU2) (j : Fin 4) : |coord (v : HH) j| ≤ 1 := by
   refine (abs_real_inner_le_norm _ _).trans ?_
   rw [(g8b_base_proprietes j).2.1, hv, one_mul]
 
-/-- **Proposition 2.1 du texte 5 publié**, préfacteur et constante compris. `monomes` et `cPublie_le_kappa` ; `D = 0` à part (membre de gauche `≤ 1`). -/
+/-- **Proposition 2.1 du texte publié**, préfacteur et constante compris. `monomes` et `cPublie_le_kappa` ; `D = 0` à part (membre de gauche `≤ 1`). -/
 theorem proposition_2_1 (hd : 2 ≤ d) (hN : ∀ i, 4 ≤ N i) {β : ℝ} (hβ : 1 ≤ β)
     {A B : Set (Site N)} (hAB : Disjoint A B) {D : ℕ} (hD : ∀ x ∈ A, ∀ y ∈ B, D ≤ distance x y)
     {q : ℕ} (x : Fin q → Site N) (i : Fin q → Fin 4) (hx : ∀ α, x α ∈ A ∪ B)

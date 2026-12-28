@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 From boxes to distance; pairings of several sources.
-Part 8 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 8 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Averages
 open MeasureTheory Filter Topology
@@ -121,7 +122,7 @@ theorem sites_le_boites (x : Site N) (s : List (Pas (d + 2))) :
 /-! ### Outils communs à `somme_finale` et `noyauMarches_moyenne`
 
 Sommes `SL`, continuité en les deux champs, Fubini entre le champ `U` et les spins `φ`, puis échange de la somme sur les marches et de l'intégrale sur `U`.
-(Quelques lemmes de cette partie existent aussi dans les groupes G5 et G6b, sous les noms `g5_SL_...` et `g6b_..._continue`.) -/
+(Quelques lemmes de cette partie existent aussi ailleurs, sous les noms `g5_SL_...` et `g6b_..._continue`.) -/
 
 omit [∀ i, NeZero (N i)] hN in
 /-- `SL n` est croissante, et ne lit que les listes de longueur `n`. -/
@@ -856,7 +857,7 @@ theorem g8b_coef_scalaire (β : ℝ) (U : ChampU N) (x y : Site N) {b : HH} (hb 
   rw [g8b_tourne_re, hb, mul_zero, ite_self]
 
 omit [∀ i, NeZero (N i)] hN in
-/-- Passage entre les énoncés du squelette (`β ^ n` sous `SL n`) et les sommes sur les listes. -/
+/-- Passage entre les énoncés (`β ^ n` sous `SL n`) et les sommes sur les listes. -/
 theorem g8b_SL_coef (β : ℝ) (U : ChampU N) (x y : Site N) (b c : HH) (n : ℕ) (f : List (Pas (d + 2)) → ℝ) :
     (SL n fun s => if arrivee x s = y then β ^ n * inner ℝ (tourne (hol U x s) b) c * f s else 0) = SL n fun s => g8b_coef β U x y b c s * f s :=
   g8b_SL_congr n fun s hs => by

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 The torus read slice by slice: means and the partition function as traces of powers of the kernel.
-Part 12 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 12 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Slices
 /-! # Lecture du tore par tranches (étape 2 du § 12)

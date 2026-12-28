@@ -10,7 +10,7 @@
 - **The two inequalities are measured for SU(2), not proved, at any coupling.** So the text does not prove a gap for SU(2) gauge theory. Nothing is proved about the limit of zero lattice spacing.
 - Tests of the same kind have been given by several authors since November 2026 and are cited. No claim of priority is made.
 
-The questions, ideas and intuitions of the author, given as prompts, guided the work. The statements and the proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
 
 ## Contents
 - `one-box-spectral-gap.pdf`: the text

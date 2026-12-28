@@ -10,7 +10,7 @@
 - **s is fixed first, and so is the lattice spacing.** The estimates are not uniform in s. No statement at zero temperature, no continuum limit, no mass gap for Yang–Mills theory with three or four infinite directions.
 - The threshold in β is not explicit and is astronomically large. The proof uses results of the companion article for s = 1 (doi:10.5281/zenodo.25699497). No claim of priority is made.
 
-The questions, ideas and intuitions of the author, given as prompts, guided the work. The statements and the proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
 
 ## Contents
 - `ordered-phases-fixed-time-steps.pdf`: the text

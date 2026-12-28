@@ -4,9 +4,9 @@ Transparency statement for ECI v4 and subsequent versions, aligned with the emer
 
 ## Lattice gauge theory papers of December 2026 (section added on 28 December 2026)
 
-The rest of this file concerns ECI v4 (April 2026). It does not apply to the nine lattice gauge theory papers and the Lean 4 files deposited on 27 December 2026, which are listed at the top of the [README](README.md). For these:
+The rest of this file concerns ECI v4 (April 2026). It does not apply to the lattice gauge theory papers and the Lean 4 files deposited since 27 December 2026, which are listed at the top of the [README](README.md). For these:
 
-- **Role of the author.** The questions, ideas and intuitions of the author, given to the models as prompts, guided the reasoning and moved the work forward. The author directed the work and approved each publication.
+- **Role of the author.** Kévin Rémondière proposed ideas, leads and analogies (for example the folds of the lattice, the memory of the vacuum, the soap film, the cooling and the expansion of the box), and guided the research through prompts: choice of questions and priorities, budget, use and number of AI agents, adversarial reviews, and approval of the publications.
 - **Role of the language models.** The precise statements and the proofs were found, written and checked by large language models (Claude, GPT-Astra; for one paper also DeepSeek). So were the programs, the Lean files and the searches for earlier work.
 - **Review.** No mathematician has reviewed these papers, and they are not peer reviewed. None of them proves the Yang–Mills mass gap.
 

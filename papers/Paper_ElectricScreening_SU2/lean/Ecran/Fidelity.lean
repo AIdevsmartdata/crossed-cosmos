@@ -1,15 +1,16 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Proofs that the definitions mean what the text says; the proposition restated in Mathlib terms.
-Part 17 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 17 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Checks
 /-! # Ce que disent les définitions, pour un lecteur extérieur
 
-Lean garantit les preuves, pas le sens des définitions de `Model.lean`. Ce fichier relie ces définitions aux objets usuels de Mathlib et aux formules du texte 5 publié
+Lean garantit les preuves, pas le sens des définitions de `Model.lean`. Ce fichier relie ces définitions aux objets usuels de Mathlib et aux formules du texte publié
 (doi 10.5281/zenodo.25694870). Rien ici ne sert à démontrer `Ecran.proposition_2_1` ; tout sert à la lire. Le § 7 la récrit sans `moyV`, `margeU` ni `distance`. -/
 open MeasureTheory Filter Topology
 open scoped BigOperators Matrix
@@ -364,7 +365,7 @@ theorem portee {β D : ℝ} (hβ : 0 < β) : (D ≤ 10 ^ 24 * β → 1 ≤ 6 * R
 
 /-! ## 7. La proposition 2.1, relue -/
 
-/-- **Proposition 2.1 du texte 5**, sans `moyV`, `margeU` ni `distance` : la loi (1.1), l'espérance conditionnelle et la distance de graphe de Mathlib.
+/-- **Proposition 2.1 du texte**, sans `moyV`, `margeU` ni `distance` : la loi (1.1), l'espérance conditionnelle et la distance de graphe de Mathlib.
 Dans le texte `D` est la distance de `A` à `B` ; ici tout minorant convient. La preuve ne se sert pas de `hAB`. -/
 theorem proposition_2_1_relue (hd : 2 ≤ d) (hN : ∀ i, 4 ≤ N i) {β : ℝ} (hβ : 1 ≤ β)
     {A B : Set (Site N)} (hAB : Disjoint A B) {D : ℕ} (hD : ∀ x ∈ A, ∀ y ∈ B, D ≤ (tore N).dist x y)

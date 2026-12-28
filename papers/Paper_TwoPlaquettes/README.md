@@ -11,7 +11,7 @@ Choose two plaquettes sharing a link in three-dimensional Wilson lattice gauge t
 
 The note proves no mass gap and no decay of correlations with distance. The contrast appears to reflect the number of internal components rather than confinement: in numerical samples a free massless field with three components shows a similar loss.
 
-The argument was written by large language models under the direction of the author. Two further language models, working separately, redid the proofs and checked the sources. No human expert has reviewed it. It is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The argument was written by large language models. Two further language models, working separately, redid the proofs and checked the sources. No human expert has reviewed it. It is not peer reviewed. Corrections are welcome.
 
 ## Contents
 

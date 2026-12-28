@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Abstract kernels: ground state by iteration, Schur test, a trace inequality, roots and limits.
-Part 13 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 13 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.TorusTrace
 /-! # Trou du secteur impair, partie abstraite
@@ -12,7 +13,7 @@ import Ecran.TorusTrace
 Un noyau `K` symétrique sur un espace de probabilité, et ses puissances `itere`. Rien ici ne parle du tore (préfixe `ti_`).
 
 1. Fonctions mesurables bornées (`ti_BM`) : tout y est intégrable, Fubini est libre.
-2. Puissances du noyau, et inégalité (16) du texte 5 (PROOF.md, § 3, étape 3) : `ti_trace_minoree`.
+2. Puissances du noyau, et inégalité (16) de PROOF.md (§ 12, étape 3) : `ti_trace_minoree`.
 3. Vecteur de Perron d'un noyau continu strictement positif sur un compact (étape 1) : `ti_perron`, par itération normalisée.
 4. Normes `L²` : le vecteur de Perron donne la norme de l'opérateur (test de Schur, `ti_schur`) ; trace des puissances ; racine (étape 5, `ti_racine`) ;
    `ti_impair` réunit les étapes 3 et 5 ; `ti_limite` est le passage à la limite de l'étape 6.

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 The kernel is symmetric, positive and commutes with time reflection; density of polynomials.
-Part 14 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 14 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Spectral
 import Ecran.Checks
@@ -12,7 +13,7 @@ import Ecran.Checks
 
 Le renversement `J` et le noyau (4.1) : `J` conserve la mesure de Haar et l'action, le noyau est symétrique, strictement positif et commute avec `J`.
 Puis les polynômes d'une tranche : ils séparent les points, `J` les conserve, et les polynômes impairs sont denses parmi les fonctions impaires
-(PROOF.md, § 3, étape 6). Enfin l'état fondamental (étape 1) : continu, strictement positif, pair. -/
+(PROOF.md, § 12, étape 6). Enfin l'état fondamental (étape 1) : continu, strictement positif, pair. -/
 open MeasureTheory Filter Topology
 open scoped BigOperators
 noncomputable section

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Kévin Rémondière. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Written by large language models under the direction of the depositor; not reviewed by a mathematician.
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The code, the statements and the proofs were found, written and checked
+by large language models of two companies. No mathematician has reviewed the files.
 
 Average over the three detours, loss per box, and the insertion lemma.
-Part 7 of 17. Names and comments are in French; README.md explains the main names in English.
+Part 7 of 27. Names and comments are in French; README.md explains the main names in English.
 -/
 import Ecran.Geometry
 open MeasureTheory Filter Topology
@@ -31,7 +32,7 @@ open Classical in
 /-- `J(s)` : nombre de boîtes où `s` commence un mot. -/
 def nbMots (x : Site N) (s : List (Pas (d + 2))) : ℕ := ((boites N).filter fun b => commence b x s).card
 
-/-! ### Lemme 6 : version générale du § 2.5
+/-! ### Lemme 6 : version générale (PROOF.md, § 6)
 
 `g5_moyenne_generale` est l'inégalité (11) avec un ensemble `𝒱` de boîtes déjà vues, retirées du produit, et la seule condition (I) sur le poids (`g5_inv`).
 Ordre : sommes `SL` ; marches mises bout à bout ; rotations `tourne` ; premières entrées ; facteurs de perte ; les deux cas de la récurrence. -/
@@ -369,7 +370,7 @@ theorem g5_cas_mot {U : ChampU N} {c : Site N → ℝ} (hc0 : ∀ p, 0 ≤ c p)
   refine (ih m (by omega) x _ _ hre hw1).trans ((mul_le_mul_of_nonneg_right (hc x a ha) hS).trans_eq ?_)
   ring
 
-/-- **Lemme 6, version générale** (§ 2.5) : récurrence forte sur le nombre de pas, pour tout ensemble `𝒱` de boîtes déjà vues, tout départ et tout poids qui
+/-- **Lemme 6, version générale** (PROOF.md, § 6) : récurrence forte sur le nombre de pas, pour tout ensemble `𝒱` de boîtes déjà vues, tout départ et tout poids qui
 vérifie seulement (I). -/
 theorem g5_moyenne_generale {U : ChampU N} {c : Site N → ℝ} (hc0 : ∀ p, 0 ≤ c p)
     (hc : ∀ p (a : HH), a.re = 0 → ‖∑ i, tourne (hol U p (mot p i)) a‖ ≤ 3 * c p * ‖a‖)
@@ -2385,7 +2386,7 @@ theorem g7_toutes {m : ℕ → Measure Boule} (hm : Famille m) {β : ℝ} (hβ :
           ring
 
 open Classical in
-/-- **Lemme 10**, toutes les boîtes ; avec `y_B = (v_B - 84 (d+2) β) / ((88 (d+2) + 9) β)`, le facteur `max 0 (1 - 8 y_B)` est dans `[0, 1 + 8·84/88]` ; voir `PROOF.md`, § 2.8, version du 27/12 20 h 40. Rapport des poids : huit fois `poidsMoyen_encadrement`, puis `x y ≤ ((x+y)/2)²` trois fois, puis Bernoulli `(1+y)⁻⁸ ≥ 1 - 8y`. Récurrence sur `boites N`. -/
+/-- **Lemme 10**, toutes les boîtes ; avec `y_B = (v_B - 84 (d+2) β) / ((88 (d+2) + 9) β)`, le facteur `max 0 (1 - 8 y_B)` est dans `[0, 1 + 8·84/88]` ; voir `PROOF.md`, § 9. Rapport des poids : huit fois `poidsMoyen_encadrement`, puis `x y ≤ ((x+y)/2)²` trois fois, puis Bernoulli `(1+y)⁻⁸ ≥ 1 - 8y`. Récurrence sur `boites N`. -/
 theorem insertion {m : ℕ → Measure Boule} (hm : Famille m) {β : ℝ} (hβ : 1 ≤ β) (x y : Site N) :
     ∑' n, SL n (fun s => if arrivee x s = y then β ^ n * poidsMoyen m β (visites x s) * (1 - sB (d + 2) β ^ 2 / 18) ^ nbMots x s else 0)
       ≤ ∑' n, SL n fun s => if arrivee x s = y then β ^ n * poidsMoyen m β (visites x s) *

@@ -2,7 +2,8 @@
 
 > **Lattice gauge theory papers of 27 and 28 December 2026.** Preprints and Lean 4
 > files, each with its own DOI. **None of them proves the Yang–Mills mass gap.**
-> The questions, ideas and intuitions of the author, given as prompts, guided the work.
+> The author, Kévin Rémondière, proposed ideas, leads and analogies, guided the research
+> through prompts, and decided on the budget, the AI agents and the adversarial reviews.
 > The statements and the proofs were found, written and checked by large language
 > models. No mathematician has reviewed them. See [AI_USE.md](AI_USE.md).
 >
@@ -20,7 +21,7 @@
 > | [Slow modes of the heat bath in three-dimensional SU(2) lattice gauge theory](papers/Paper_SlowModes_SU2/) | [10.5281/zenodo.25687462](https://doi.org/10.5281/zenodo.25687462) |
 > | [Entropy contraction of the Gibbs sampler from a logarithmic Sobolev inequality](papers/Paper_GibbsEntropy/) | [10.5281/zenodo.25683381](https://doi.org/10.5281/zenodo.25683381) |
 > | [Two plaquettes on a common link: a loss of correlation uniform in the coupling for SU(2), and none for U(1)](papers/Paper_TwoPlaquettes/) | [10.5281/zenodo.25690991](https://doi.org/10.5281/zenodo.25690991) |
-> | [Lean 4 proof of the finite-volume results on electric screening](papers/Paper_ElectricScreening_SU2/lean/) | [10.5281/zenodo.25699501](https://doi.org/10.5281/zenodo.25699501) |
+> | [Lean 4 proof of the main theorem on electric screening, version 1.1.0](papers/Paper_ElectricScreening_SU2/lean/) | [10.5281/zenodo.25702142](https://doi.org/10.5281/zenodo.25702142) |
 
 > **This repository is a dated record. It contains no proof of the Yang–Mills
 > mass gap.** The corrected archive is v10.0.1 (25 December 2026,

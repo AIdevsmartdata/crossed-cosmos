@@ -10,7 +10,7 @@
 - **One time step and fixed lattice spacing.** No continuum limit, and no mass gap for Yang–Mills theory with three or four infinite directions.
 - The threshold in β is not explicit and is astronomically large. The numerical section is an illustration at small β; it proves nothing. No claim of priority is made.
 
-The statements and proofs were found, written and checked by large language models of two companies, under the direction of the author. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
 
 ## Contents
 - `ordered-phases-one-time-step.pdf`: the text

@@ -8,7 +8,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.25683381](https://doi.org/10.5281/zenodo
   The random scan Gibbs sampler then contracts the relative entropy by the factor 1 − ρ/(N(ρ+κ)). Log-concavity is not assumed. Overlapping blocks and hit-and-run are treated.
 - For lattice gauge theory in dimensions three and four at large β, the logarithmic Sobolev inequality itself is not known to hold uniformly in the volume.
 - We did not find the main statements in the sources consulted; this does not establish priority.
-- Written and checked by language models. **No human referee has read it.**
+- The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. Written and checked by language models. **No human referee has read it.**
 
 ## Contents
 - `entropy-contraction-gibbs-sampler.pdf` ; `latex-source/` (main file `main.tex`, `latexmk -pdf main.tex`).

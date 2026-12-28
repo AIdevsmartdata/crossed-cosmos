@@ -8,7 +8,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo
   operator has a gap on every periodic cubic section whose side is a large enough power of two, uniformly in the section; the states of the cubic tori of side 2^k converge and correlations decay.
 - In dimension three C₀ = 500 000 is sufficient. The number is not optimised.
 - **Not claimed**: nothing about the theory without Higgs field (K = 0), about fixed K as β → ∞, or about a continuum limit. This is not the Yang–Mills mass gap problem. No priority is claimed.
-- The proof was written and checked by language models of two companies. **No human expert has reviewed it.** Nothing is verified in Lean.
+- The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The proof was written and checked by language models of two companies. **No human expert has reviewed it.** Nothing is verified in Lean.
 
 ## Contents
 - `mass-gap-su2-doublet-higgs.pdf`, `.tex` : the note (`latexmk -pdf`).

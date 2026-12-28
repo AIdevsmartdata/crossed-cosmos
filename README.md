@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Two ordered states at selected temporal periods and exponential spatial decay at all sufficiently large periods in three-dimensional SU(2) lattice gauge theory](papers/Paper_HighTemperature_UniformDecay/) | [10.5281/zenodo.25702893](https://doi.org/10.5281/zenodo.25702893) |
 > | [The spatial string tension of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_SpatialStringTension_FixedTimeSteps/) | [10.5281/zenodo.25702665](https://doi.org/10.5281/zenodo.25702665) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions: a Lean 4 proof](papers/Paper_OneBoxTest_3D/lean/) | [10.5281/zenodo.25701243](https://doi.org/10.5281/zenodo.25701243) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions](papers/Paper_OneBoxTest_3D/) | [10.5281/zenodo.25701241](https://doi.org/10.5281/zenodo.25701241) |

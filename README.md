@@ -8,6 +8,8 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions: a Lean 4 proof](papers/Paper_OneBoxTest_3D/lean/) | [10.5281/zenodo.25701243](https://doi.org/10.5281/zenodo.25701243) |
+> | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions](papers/Paper_OneBoxTest_3D/) | [10.5281/zenodo.25701241](https://doi.org/10.5281/zenodo.25701241) |
 > | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_OrderedPhases_FixedTimeSteps/) | [10.5281/zenodo.25701259](https://doi.org/10.5281/zenodo.25701259) |
 > | [Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}](papers/Paper_HiggsDoublet_SU2/) | [10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275) |
 > | [A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β](papers/Paper_HiggsDoublet_LogBeta/) | [10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860) |

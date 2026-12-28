@@ -1,0 +1,21 @@
+# Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions
+
+- Version 1.0, 28 December 2026, 15 pages
+- Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
+- Zenodo: [10.5281/zenodo.25701241](https://doi.org/10.5281/zenodo.25701241)
+- Licence: CC BY 4.0 for the text and the data, Apache-2.0 for the programs
+
+## What the text says, and does not say
+- Two inequalities between partition functions on periodic boxes of one size, with Z₂ twists, imply a gap of the transfer operator on all large squares, uniformly in the square. The hypotheses are symmetry in the axes and positivity of the transfer operator. SU(2) lattice gauge theory in three dimensions with the Wilson action is an example, and the theorem extends to SU(N).
+- **The two inequalities are measured for SU(2), not proved, at any coupling.** So the text does not prove a gap for SU(2) gauge theory. Nothing is proved about the limit of zero lattice spacing.
+- Tests of the same kind have been given by several authors since November 2026 and are cited. No claim of priority is made.
+
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The statements and the proofs were found, written and checked by large language models of two companies. **No mathematician has reviewed the text** and it is not peer reviewed. Corrections are welcome.
+
+## Contents
+- `one-box-spectral-gap.pdf`: the text
+- `latex-source/`: its LaTeX source
+- `programs/`: the Monte Carlo program kvu3d with its plans and tests, and the checks of the constants
+- `lean/`: Lean 4 proof of Theorem 1, of its application to SU(2) and of the statements on infinite volume, Apache-2.0, Zenodo [10.5281/zenodo.25701243](https://doi.org/10.5281/zenodo.25701243)
+- the data of the measurements (886 MB) are in the [Zenodo record](https://doi.org/10.5281/zenodo.25701241) only
+- `SHA256SUMS`: `sha256sum -c SHA256SUMS`

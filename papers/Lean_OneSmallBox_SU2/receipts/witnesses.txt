@@ -1,0 +1,55 @@
+false witnesses: each one must be REFUSED
+2026-12-28 06:19:43 UTC
+--- TemoinFaux1
+    theorem TemoinFaux1 : (1 : Nat) = 2 := by sorry
+Lean compiles it (expected code 0): code 0
+export: code 0
+nanoda: code 1 (expected not 0) : Error: export file declares unpermitted axiom "sorryAx"
+run with `-h` or `--help` for help
+--- TemoinFaux2
+    import Lean
+    open Lean
+    set_option debug.skipKernelTC true in
+    run_meta do
+      let t := mkApp3 (mkConst ``Eq [Level.one]) (mkConst ``Nat) (mkNatLit 0) (mkNatLit 1)
+      let v := mkApp2 (mkConst ``Eq.refl [Level.one]) (mkConst ``Nat) (mkNatLit 0)
+      addDecl <| .thmDecl { name := `TemoinFaux2, levelParams := [], type := t, value := v }
+Lean compiles it (expected code 0): code 0
+lean4lean: code 1 (expected not 0) : lean4lean found a problem in TemoinFaux2:
+at TemoinFaux2: (kernel) declaration type mismatch, 'TemoinFaux2' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Eq.{1} Nat (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Eq.{1} Nat (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+export: code 0
+nanoda: code 101 (expected not 0) : thread 'thread_3' (177291) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--- TemoinFaux3
+    import CheckFinal
+    open Lean
+    /- A false statement about the package ("test (R) fails at beta = 0"), with the proof of its negation, added without the kernel. -/
+    set_option debug.skipKernelTC true in
+    run_meta do
+      let t := mkApp (mkConst ``Not) (mkConst ``OneSmallBox.RatioAtZero)
+      addDecl <| .thmDecl { name := `TemoinFaux3, levelParams := [], type := t, value := mkConst ``OneSmallBox.Bridge.ratioAtZero }
+Lean compiles it (expected code 0): code 0
+lean4lean: code 1 (expected not 0) : lean4lean found a problem in TemoinFaux3:
+at TemoinFaux3: (kernel) declaration type mismatch, 'TemoinFaux3' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  OneSmallBox.RatioAtZero
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Not OneSmallBox.RatioAtZero
+export: code 0
+nanoda: code 101 (expected not 0) : thread 'thread_0' (177494) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--- witness 4: the real dimension 4 export, one number changed (the proof term of OneSmallBox.memoryTest)
+changed: value 7510179 of OneSmallBox.memoryTest replaced by value 7510115 of Grand.Conclusions.area
+modification: code 0 ; differing lines: 1
+nanoda: code 101 (expected not 0), 33 s : thread 'thread_2' (177549) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-28 06:21:12 UTC

@@ -1,0 +1,62 @@
+/-
+# A small-box criterion for SU(2) lattice Yang–Mills theory in four dimensions
+
+Lean 4 file (Lean 4.32.0, Mathlib at the commit given in `lakefile.toml`). Depositor: Kévin Rémondière.
+Licence: Apache License, Version 2.0, see `LICENSE`. The file contains passages from "Entroptics Mass Gap"
+(Ikailo John Sessford, Copyright 2026 Ikailo Inc., Apache-2.0, release v0.4.3, DOI 10.5281/zenodo.24296197).
+These passages are marked where they occur, and `NOTICE` lists them.
+
+## Setting
+
+Lattice gauge theory with group SU(2) and the Wilson action, in dimension four, on periodic boxes a × b × c × d.
+SU(2) is `unitary (Quaternion ℝ)`, the weight of a plaquette is exp(β · Re g) = exp((β/2) · Re Tr U), and each link
+carries the normalised Haar measure. Z = `ZHaar β a b c d` is the integral over all links, F = log Z = `FHaar`, and
+Q_t(S) = 2 F(S × t) − F(S × 2t) for a spatial box S and a time t. The lattice spacing is FIXED: lengths and times are
+counted in lattice steps.
+
+## What is proved
+
+1. CONDITIONAL STATEMENT. Let β ≥ 0 and let s ≥ 1 be an integer. Suppose that one small box passes a numerical test:
+       Q_{4s}((6s)³) ≤ 0.02001   or   Q_{4s}((8s)³) ≤ 0.063                  (`NuitRectangles.CibleMultiple`).
+   The test Q_{2s}((4s)³) ≤ 0.058 is also sufficient (`QuatreVersSix.cible_haar`). Then:
+   (a) Gap on each slice. On every periodic spatial slice with sides ≥ 260 s, the one-step transfer operator, restricted
+       to the orthogonal complement of its leading eigenfunction, has norm at most exp(−0.005526/s − 8.1/L) times its
+       full norm, where L is the longest side (`RaccordHaar.vers_transfert`).
+   (b) One limit along periodic boxes. The mean value of every bounded measurable function of the links of a fixed cube
+       has one and the same limit when the four sides of the periodic box tend to infinity, in any way, with an explicit
+       error (`Limite4D.Cylindre.limite_periodique_liens`).
+   (c) Area law. The limit ν of the mean value of the R × T Wilson loop (half the trace in the defining representation)
+       satisfies 0 ≤ ν ≤ exp(−3RT/(1400 s)²) (`TYAube.loi_aire`).
+2. STATEMENT WITHOUT A HYPOTHESIS ON A BOX. For 0 ≤ β ≤ 0.436 the test is proved with s = 1, so (a), (b) and (c) hold with
+   s = 1 (`DamierSU2.cible_436`, `DamierSU2.transfert_436`, `DamierSU2.locale_436`, `DamierSU2.aire_436`).
+   No measurement and no external computation is used.
+
+## What is not proved
+
+- The file says nothing about the limit of zero lattice spacing (continuum limit). It is not a solution of the Clay problem.
+- 0 ≤ β ≤ 0.436 is a strong-coupling range. It is already covered on paper, by preprints with explicit ranges. Other Lean files
+  treat smaller ranges of β (see `RELATED.md`). At strong coupling the same kind of statement also holds for the abelian group
+  U(1), so this range does not single out SU(2).
+- For β > 0.436 the test on a small box is a hypothesis: this file proves it for no such β. At fixed s the test fails for large β.
+- The constants are very weak. For s = 1: rate 0.005526 per lattice step, slices with sides ≥ 260, string tension at
+  least 3/1400² ≈ 1.5 · 10⁻⁶.
+- Only periodic boxes are treated. The file does not prove that the infinite-volume Gibbs measure is unique for all
+  boundary conditions.
+- That a test on one box gives a gap, one limit and an area law is public elsewhere on paper; that it gives a gap is
+  public elsewhere in Lean too (see `RELATED.md`). No priority is claimed for any statement or method.
+
+## How it was written
+
+The statements and proofs were written by language models of OpenAI, Anthropic, Moonshot AI, DeepSeek and Alibaba,
+under the direction of Kévin Rémondière, who is not a mathematician. The proofs are checked by the Lean kernel and by two
+other checkers (see `README.md`). No mathematician has reviewed the statements, the definitions or the proofs.
+
+## How to read it
+
+Notes in English, marked NOTE, precede the main definitions and the final statements; `STATEMENTS.md` copies these
+statements with their line numbers. Attributions are marked ATTRIBUTION. Names of declarations are in French, and most
+of the remaining comments are short working notes in French; they are not needed to read the statements.
+Words used in names: boite (box), cote (side), duree (time length), tranche (time slice), lien (link), noyau (kernel),
+trou (gap), limite (limit), aire (area), graine (test on one small box), secteur (flux sector), tordu (twisted),
+profil (profile), cible (target of the test).
+-/

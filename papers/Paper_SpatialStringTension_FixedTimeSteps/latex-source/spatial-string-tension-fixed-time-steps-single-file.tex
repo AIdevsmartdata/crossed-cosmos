@@ -1,0 +1,1796 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=2.4cm,vmargin=2.15cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Tr}{Tr}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{8.5pt plus 3pt minus 5pt}%
+ \setlength{\belowdisplayskip}{8.5pt plus 3pt minus 5pt}%
+ \setlength{\abovedisplayshortskip}{0pt plus 3pt}%
+ \setlength{\belowdisplayshortskip}{5.5pt plus 3pt minus 3pt}}
+\newcommand{\Pj}{\PP_D}
+\newcommand{\hb}{\widehat\beta}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\eb}{\varepsilon_\beta}
+\newcommand{\rate}{\varrho_\beta}
+\newcommand{\dd}{\delta}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\MM}{\mathfrak M}
+\newcommand{\B}{\mathsf B}
+\newcommand{\T}{\mathsf T}
+\newcommand{\J}{\mathsf J}
+\newcommand{\X}{\mathsf X}
+% Numbers of the two companion articles. \cp{one:label} and \cp{fix:label}
+% print the numbers that these articles give to the statements with that label.
+\makeatletter
+\newcommand{\cpdef}[2]{\expandafter\gdef\csname cp@#1\endcsname{#2}}
+\newcommand{\cp}[1]{\ifcsname cp@#1\endcsname\csname cp@#1\endcsname\else
+ \errmessage{Unknown companion label #1}\fi}
+\makeatother
+% Numbers of the statements quoted from the two companion articles.
+% one:... is [Slab1], the article on one time step, version of 27 December 2026, doi 10.5281/zenodo.25699497.
+% fix:... is [Slab2], the article on a fixed number of time steps, version of 28 December 2026, doi 10.5281/zenodo.25701259.
+% This is the only file to change if a companion article is renumbered.
+\cpdef{one:thm:main}{1.1}
+\cpdef{one:sec:pure}{1.3}
+\cpdef{one:eq:shape}{1.4}
+\cpdef{one:prop:order}{2.1}
+\cpdef{one:eq:order-all}{2.2}
+\cpdef{one:prop:ratio}{7.2}
+\cpdef{one:sec:transfer}{8}
+\cpdef{one:lem:test}{8.1}
+\cpdef{one:sec:frozen}{A}
+\cpdef{fix:thm:main}{1.1}
+\cpdef{fix:eq:shape}{1.5}
+\cpdef{fix:sec:two-tori}{1.2}
+\cpdef{fix:prop:order}{2.1}
+\cpdef{fix:eq:order-site}{2.2}
+\cpdef{fix:eq:order-all}{2.3}
+\cpdef{fix:sec:slab}{2.1}
+\cpdef{fix:sec:ribbon}{2.2}
+\cpdef{fix:lem:temporal}{2.2}
+\cpdef{fix:eq:cyclic-product}{2.8}
+\cpdef{fix:prop:ratio}{8.5}
+\cpdef{fix:prop:doubling}{9.3}
+\cpdef{fix:eq:gap}{9.3}
+\cpdef{fix:sec:transfer}{9}
+\cpdef{fix:sec:lines}{9.1}
+\cpdef{fix:lem:transfer}{9.1}
+\cpdef{fix:lem:test}{9.2}
+\cpdef{fix:sec:range}{11}
+\newcommand{\Sone}[2]{\cite[#1~\cp{one:#2}]{Slab1}}
+\newcommand{\Soneq}[1]{\cite[(\cp{one:#1})]{Slab1}}
+\newcommand{\Stwo}[2]{\cite[#1~\cp{fix:#2}]{Slab2}}
+\newcommand{\Stwoq}[1]{\cite[(\cp{fix:#1})]{Slab2}}
+\title{The spatial string tension of the SU(2) Wilson model with a fixed number of time steps}
+\author{Kévin Rémondière}
+\date{28 December 2026}
+\hypersetup{pdftitle={The spatial string tension of the SU(2) Wilson model with a fixed number of time steps},pdfauthor={Kévin Rémondière}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the isotropic SU(2) Wilson measure with two infinite spatial
+directions and a periodic time direction of $s$ steps, where $s\ge1$ is a
+fixed integer. Let $W(a,b)$ be the expectation of the normalized trace around
+a spatial rectangle with sides $a$ and $b$ in one layer. We prove that $\beta$
+times the spatial string tension tends to $3/(2s)$ as the inverse coupling
+$\beta$ tends to infinity. To leading order this is the string tension of
+two-dimensional Yang--Mills theory at inverse coupling $s\beta$, the value
+expected from dimensional reduction. The scaled rate $-\beta\log W(a,b)/(ab)$
+has the same limit when $\beta$ and $\min(a,b)$ tend to infinity together,
+without a condition on their relative growth. For $s=1$ it converges to $3/2$
+uniformly on all rectangles. For $s\ge2$ this uniformity fails. The scaled
+rate of every fixed rectangle then has an explicit limit larger than
+$3/(2s)$. We show that the resulting function of the two side lengths
+approximates the scaled rate uniformly on all rectangles, including
+strips of fixed width and arbitrary length.
+The upper bounds on the tension are proved here in full. The lower
+bound uses a comparison of two tori proved in two companion articles. The
+number $s$ and the lattice spacing are fixed, and the threshold in $\beta$ is
+not explicit. The result is not a statement about the confinement of static
+charges, about zero temperature or about a continuum limit.
+\end{abstract}
+\section{Model and results}\label{sec:model}
+
+At high temperature a gauge theory in $d+1$ dimensions is expected to reduce
+at large distances to a gauge theory in $d$ dimensions. For $d=2$ the reduced
+pure gauge theory is exactly solvable. Its Wilson loops obey an area law whose
+string tension is a known function of the coupling. Dimensional reduction
+therefore predicts the string tension of spatial Wilson loops together with
+its leading constant. We prove this prediction for the $\SU$ Wilson model on a
+lattice with any fixed number of time steps, in the limit of weak coupling.
+
+\paragraph{Status.}
+The author proposed ideas, leads and analogies, guided the research through
+prompts, and decided on the budget, the AI agents and the adversarial reviews.
+The statements and the proofs were found and written by large language
+models of two companies, and checked by other runs of models from the same two companies.
+No mathematician has reviewed the text and it is not peer reviewed.
+
+\paragraph{Dependence on two companion articles.}
+The lower bound on the string tension uses results of \cite{Slab1}, on one
+time step, and of \cite{Slab2}, on a fixed number of time steps. Both have the
+same status as the present text. Appendix~\ref{sec:used} lists what is used.
+The upper bounds on the tension, and the results on rectangles of moderate
+size, are proved here in full and do not depend on these articles.
+
+\paragraph{What is not proved.}
+The number $s$ of time steps and the lattice spacing are fixed while $\beta$
+tends to infinity, and the estimates are not uniform in $s$. There is no
+continuum limit, no statement at zero temperature, where the time direction is
+infinite, and no statement on the mass gap of Yang--Mills theory with three or
+four infinite directions. An area law for spatial loops is not a criterion for
+the confinement of static charges. In each of the two ordered states the centre
+symmetry is broken and the temporal loops have a nonzero mean. The lower bound
+on the tension comes without a rate. The threshold in $\beta$ is not explicit,
+and the part of it inherited from \cite{Slab1,Slab2} is astronomically large.
+The uniform approximation by $L_s$ below gives no uniform rate of
+convergence in $\beta$ for arbitrarily long strips.
+
+\subsection{The measure and its periodic limit}\label{sec:measure}
+We use the conventions of \cite{Slab2}. Identify $\SU$ with the unit
+quaternions. Write $\Rea g=\tfrac12\tr g$ in the fundamental representation,
+$\Ima g\in\R^3$ for the vector part and $|g-g'|$ for the distance in $\R^4$. Put
+\begin{equation}\label{eq:defect}
+ \dd(g)=1-\Rea g=\tfrac12|1-g|^2 ,
+\end{equation}
+and let $\Ad(g)$ be the rotation $\mathbf w\mapsto g\mathbf wg^{-1}$ of $\R^3$.
+All reference measures are probability Haar measures.
+
+Let $D=(\Z/N_1)\times(\Z/N_2)$ be the spatial torus, with $|D|=N_1N_2$ sites.
+The lattice is $D\times(\Z/s)$, and the elements $j\in\Z/s$ are called layers.
+For a positive spatial edge $e=xy$ of $D$ the spatial link $U_{e,j}$ carries
+the fibre at $(y,j)$ to the fibre at $(x,j)$. The temporal link $V_{x,j}$
+carries the fibre at $(x,j+1)$ to the fibre at $(x,j)$. There is one link for
+each positive direction at every site and one plaquette for each pair of
+positive directions at every site. For $s=2$ the two temporal links that join
+the same two sites are distinct, and for $s=1$ a temporal link returns to its
+site. Write $P_x=V_{x,0}\cdots V_{x,s-1}$ for the temporal loop
+based at $(x,0)$. The action is
+\begin{equation}\label{eq:action}
+ \calA_D=\beta\sum_{j\in\Z/s}\sum_p\dd\big((U_j)_p\big)
+ +\beta\sum_{j\in\Z/s}\sum_{e=xy}
+   \dd\big(V_{x,j}U_{e,j+1}V_{y,j}^{-1}U_{e,j}^{-1}\big),
+\end{equation}
+where $p$ runs over the elementary squares of $D$ and $(U_j)_p$ is the product
+of the links of the layer $j$ around $p$. The plaquettes of the second sum are
+called mixed. All plaquettes have the same coupling. Write $Z_D$ for the
+integral of $e^{-\calA_D}$, $\Pj$ for the normalized law and $\E_D$ for its
+expectation. For integers $1\le a<N_1$ and $1\le b<N_2$ let $R$ be a rectangle
+with $a$ steps in the first and $b$ steps in the second direction, let
+$(U_j)_{\partial R}$ be the product of the links of the layer $j$ around $R$,
+and put $W_D(a,b)=\E_D\Rea(U_j)_{\partial R}$. This number depends neither on the
+layer nor on the position of $R$.
+
+By \Sone{Theorem}{thm:main} for $s=1$ and \Stwo{Theorem}{thm:main} for
+$s\ge2$, for all $\beta\ge\beta_0(s)$ the periodic measures converge locally to
+a unique limit $\mu$ as both periods tend to infinity. It is the mean of two
+Gibbs states $\mu_+$ and $\mu_-$. In these states the normalized trace of a
+temporal loop is close to $1$ and to $-1$, respectively, with probability close to
+one. The change of sign of all temporal links in one layer
+exchanges these states and does not act on spatial links. Hence
+\begin{equation}\label{eq:W}
+ W(a,b)=\lim_{N_1,N_2\to\infty}W_D(a,b)
+\end{equation}
+exists and is the expectation of $\Rea(U_j)_{\partial R}$ in $\mu$, in $\mu_+$
+and in $\mu_-$. When $W(a,b)>0$ we call
+\begin{equation}\label{eq:rate}
+ \rate(a,b)=-\frac{\beta}{ab}\log W(a,b)
+\end{equation}
+the scaled rate of the rectangle.
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}[One time step]\label{thm:one}
+Let $s=1$. For all sufficiently large $\beta$ we have $W(a,b)>0$ for all
+integers $a,b\ge1$, and
+\[
+ \lim_{\beta\to\infty}\ \sup_{a,b\ge1}\Big|\rate(a,b)-\frac32\Big|=0 .
+\]
+\end{theorem}
+
+For several time steps the limit depends on the rectangle. For an integer
+$n\ge1$ and $u,v\in[-\pi,\pi]$ put
+\[
+ F_n(u)=\frac1n\Big|\sum_{k=0}^{n-1}e^{iku}\Big|^2,\qquad
+ 4\sinh^2\kappa(u,v)=4-2\cos u-2\cos v,\quad\kappa(u,v)\ge0,
+\]
+and define
+\begin{equation}\label{eq:Ls}
+ L_s(a,b)=\frac32\int_{[-\pi,\pi]^2}F_a(u)F_b(v)\,
+  \frac{\tanh\kappa(u,v)}{\tanh(s\kappa(u,v))}\,\frac{du\,dv}{(2\pi)^2},
+ \qquad\eb=\beta^{-1/16}(\log\beta)^{3/4},
+\end{equation}
+where the quotient is $1/s$ at $\kappa=0$. Thus $L_1(a,b)=3/2$.
+
+\begin{theorem}[Rectangles at fixed thickness]\label{thm:rect}
+Let $s\ge1$ be a fixed integer. There are $\beta_0(s)$ and $C_s$ such that the
+following holds for all $\beta\ge\beta_0(s)$ and all tori $D$ with periods
+$N_1,N_2\ge\beta^{1/8}+1$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For all integers $a,b\ge1$ with $ab\,\eb\le1/4$
+\begin{equation}\label{eq:rect}
+ \Big|\frac{\beta}{ab}\big(1-W_D(a,b)\big)-L_s(a,b)\Big|\le C_s\,ab\,\eb ,
+\end{equation}
+and the same bound holds with $-\log W_D(a,b)$ in place of $1-W_D(a,b)$.
+\item For all integers $1\le a<N_1$ and $1\le b<N_2$, with $\tau=\tanh(s\beta)$,
+\begin{equation}\label{eq:area}
+ \exp\Big(-\big(L_s(1,1)+C_s\eb\big)\frac{ab}\beta\Big)
+ \le W_D(1,1)^{ab}\le W_D(a,b)
+ \le\frac{\tau^{ab}+\tau^{|D|-ab}}{1-\tau^{|D|}} .
+\end{equation}
+\end{enumerate}
+In every weak limit of the periodic measures as $N_1,N_2\to\infty$ the same
+bounds hold for all $a,b\ge1$, with the condition $ab\,\eb\le1/4$ in \textup{(a)}
+and with the upper bound $\tau^{ab}$ in \textup{(b)}.
+\end{theorem}
+
+\begin{theorem}[Tension at fixed thickness]\label{thm:tension}
+Let $s\ge1$ be a fixed integer. For all sufficiently large $\beta$ we have
+$W(a,b)>0$ for all $a,b\ge1$, the scaled rate $\rate(a,b)$ is nonincreasing in
+$a$ and in $b$, and
+\begin{equation}\label{eq:tension}
+ \sigma_{\beta,s}=\lim_{\min(a,b)\to\infty}-\frac{\log W(a,b)}{ab}
+ =\inf_{a,b\ge1}-\frac{\log W(a,b)}{ab}
+\end{equation}
+exists and is positive. Moreover
+\begin{equation}\label{eq:main}
+ \lim_{\beta\to\infty}\beta\,\sigma_{\beta,s}=\frac3{2s},\qquad
+ \lim_{\substack{\beta\to\infty\\ \min(a,b)\to\infty}}\rate(a,b)=\frac3{2s}.
+\end{equation}
+The second statement means that for every $\epsilon>0$ there are $\beta_1$ and
+$a_1$ such that $|\rate(a,b)-3/(2s)|\le\epsilon$ for all $\beta\ge\beta_1$ and
+all $a,b\ge a_1$.
+\end{theorem}
+
+In the second limit there is no condition on the size of $a$ and $b$ relative to
+each other or to $\beta$. The upper bound comes with the rate
+\begin{equation}\label{eq:upper-rate}
+ \beta\,\sigma_{\beta,s}\le\frac3{2s}+C_s\eb^{1/3},
+\end{equation}
+and for $s=1$ with $3/2+C\eb$. The next lemma is proved in
+Section~\ref{sec:constant}.
+
+\begin{lemma}\label{lem:Ls}
+Let $s\ge2$ and $\nu_j=4\sin^2(\pi j/s)$. For all $a,b\ge1$ we have
+$L_s(a,b)<3/2$ and
+\begin{equation}\label{eq:Ls-bounds}
+ \frac3{2s}+\frac3s\Big(\frac1a+\frac1b\Big)\sum_{j=1}^{s-1}\frac1{8+\nu_j}
+ \le L_s(a,b)\le
+ \frac3{2s}+\frac{s^2-1}{4s}\Big(\frac1a+\frac1b\Big).
+\end{equation}
+\end{lemma}
+
+By Theorem~\ref{thm:rect} the scaled rate of a fixed rectangle tends to
+$L_s(a,b)$ as $\beta\to\infty$. For $s\ge2$ this limit is larger than $3/(2s)$
+for every rectangle, so the convergence of $\rate$ to $3/(2s)$ is not uniform on
+all rectangles. The shape-dependent approximation, however, is uniform.
+Theorem~\ref{thm:allstrips} gives
+\[
+  \sup_{a,b\ge1}|\rate(a,b)-L_s(a,b)|\longrightarrow0
+                    \qquad(\beta\to\infty)
+\]
+for each fixed $s$. For fixed width $a$ and any diverging length $b$,
+the limit of $-\beta\log W(a,b)/b$ is $3/2$ times the effective
+resistance $R_s(a)$ of \eqref{eq:strips-limit}. The argument uses
+two further estimates from \cite{Slab2} for $s\ge2$.
+
+\subsection{Dimensional reduction with its constant}\label{sec:reduction}
+In two-dimensional Wilson theory on the plane at inverse coupling $\hb$ the
+faces are independent, and exact integration \cite{Migdal} gives
+\begin{equation}\label{eq:twodim}
+ W^{(2)}_{\hb}(a,b)=\Big(\frac{I_2(\hb)}{I_1(\hb)}\Big)^{ab},\qquad
+ -\log\frac{I_2(\hb)}{I_1(\hb)}=\frac3{2\hb}+O(\hb^{-2}),
+\end{equation}
+with modified Bessel functions of the first kind, see
+\Sone{Section}{sec:pure}. Theorem~\ref{thm:tension} thus says that the ratio of
+$\sigma_{\beta,s}$ to the string tension of the two-dimensional theory at inverse
+coupling $s\beta$ tends to one. On large scales the $s$ layers act on spatial loops like
+a single layer with $s$ times the inverse coupling. In this sense dimensional reduction
+is proved for one observable, with its leading constant, at fixed thickness and fixed
+lattice spacing. In lattice units the squared coupling is $g^2=4/\beta$ and the
+temperature is $1/s$, so that $3/(2s\beta)=\frac38g^2/s$. This is the string tension of
+continuum two-dimensional Yang--Mills theory whose squared coupling is $g^2$ times the
+temperature.
+
+As a prediction this value is not new. For the model considered here Caselle
+and D'Adda \cite[(21) and (22)]{CD} obtained
+$-\log(I_2(s\beta)/I_1(s\beta))\approx3/(2s\beta)$. They assume that the $s$
+time steps can be replaced by a single one with the spatial coupling multiplied
+by $s$, and they estimate the contribution of the temporal links to be of second
+order in $1/\beta$. They compared the result with simulations of Teper
+\cite{Teper}. We add a proof at fixed $s$, in infinite volume and with
+inequalities in both directions.
+
+Near a central temporal loop the small imaginary part transforms
+in the adjoint representation. Its description as a light adjoint
+field is a physical interpretation. By the comparison of two tori
+in \cite{Slab1,Slab2}, its presence leaves the leading tension
+unchanged. For $s\ge2$ the nonconstant temporal modes in the
+leading coefficient $abL_s(a,b)$ contribute a term bounded above
+and below by positive multiples of $a+b$ by Lemma~\ref{lem:Ls}.
+This perimeter estimate concerns the coefficient at fixed rectangle.
+The uniform error for growing rectangles may exceed the perimeter.
+
+An area law with the two-dimensional constant does not distinguish $\SU$ from an
+abelian group. For $\Uone$ and $s=1$ the mixed plaquettes do not depend on the
+spatial links, and
+$W(a,b)=(I_1(\beta)/I_0(\beta))^{ab}$ holds at every $\beta$.
+
+\subsection{Related results}\label{sec:related}
+\paragraph{Physics.}
+For three-dimensional Yang--Mills theory at finite temperature D'Hoker \cite{DHoker}
+computed a self-consistent electric mass and, according to the abstract, the lowest
+order correction to the spacelike string tension. Bialas et al.\ \cite{Bialas} compared the
+spatial string tension of $\mathrm{SU}(3)$ in $2+1$ dimensions with the exact value of
+two-dimensional gauge theory. Kiskis and Narayanan \cite{KN} measured it at large $N$ and
+found it consistent with the two-dimensional value at the inverse coupling multiplied by
+the number of time steps.
+
+\paragraph{Rigorous results.}
+Borgs \cite{Borgs} proved an area law for spatial Wilson loops at sufficiently
+high temperature by a cluster expansion. We know this article only through its
+abstract and through Eriksson \cite[Section 1]{Eriksson}, who writes that it covers
+sufficiently small values of the number of time steps times the inverse coupling of
+the spatial plaquettes. There the reduced theory is strongly coupled on the scale of
+the lattice. Here $s\beta$ tends to infinity. Borgs and Seiler
+\cite{BorgsSeilerCMP} established inequalities among the string tensions at nonzero
+temperature.
+
+In the present geometry an area law at every coupling follows from an average over
+signs. Eriksson \cite[Theorem 3.2]{Eriksson} obtained in this way the lower bound
+$-\log\tanh(s\beta)$ for the tension, with free boundary conditions and also for
+unequal couplings. Geiger \cite[Theorem 6]{Geiger} uses the same device for winding
+flux and Misumi \cite[Theorem 1]{Misumi} for two compact directions. This bound is of
+order $e^{-2s\beta}$ and does not see the scale $1/\beta$. The inequality
+$W(a,b)\ge W(1,1)^{ab}$ is a standard consequence of positivity, see Seiler
+\cite{Seiler}, and Eriksson \cite[Proposition 5.2]{Eriksson} for tori with even
+periods. Bounds on Wilson loops by the weight of a sector of electric flux go back to
+Tomboulis and Yaffe \cite{TY}, see \cite[(11)]{KT}.
+
+Tomboulis and Yaffe \cite[Appendix~I, (A1.4)--(A1.9)]{TY}
+established the monotonicity of the area-normalized root of a
+rectangular loop and compared loops, winding lines and electric flux.
+For the charged transfer representation, its moment formula and the
+comparison with the odd flux sector at half periods, see also
+Yates \cite[Lemmas~5 and~11]{YatesTension}. His quantitative bounds on
+squares and flux require all three periods to grow with the inverse
+coupling. Here one period stays fixed.
+
+Conditional integration by parts on a single layer has been used to
+bound Wilson rectangles and the energy of static charges
+\cite{Yu,YatesCharges,YatesSpin,Kim,Titov}. In three dimensions
+Titov \cite[Theorem~1]{Titov} obtains the leading resistance coefficient
+for a growing range of widths on the infinite transverse square lattice.
+See also Yates \cite{YatesLines} for parallel lines of length comparable
+to the inverse coupling. Our transverse network is an infinite cylinder
+of fixed circumference. Plaquette bounds alone leave the holonomy
+around its circle uncontrolled. For $s\ge2$ we use concentration of this holonomy
+near the centre and a spectral bound in the even sector from
+\cite{Slab2} to handle arbitrarily long strips.
+
+Chatterjee \cite{Chatterjee} computed the leading term of the free energy of
+$\mathrm U(N)$ lattice gauge theory by comparison with a Gaussian integral on boxes.
+Section~\ref{sec:rectangles} rests on a comparison of the same kind with a source. The
+number $L_s(a,b)$ is the coefficient of $ab/\beta$ in lowest order perturbation theory,
+see Heller and Karsch \cite{HK} for such expansions on finite lattices.
+Theorem~\ref{thm:rect} adds an error bound that is uniform in the volume.
+
+In the sources we checked, we found no previous proof of the predicted
+leading spatial string tension for the isotropic SU(2) Wilson model
+with a fixed periodic time extent and two infinite spatial directions.
+Our search was not exhaustive. For Appendix~I of \cite{TY} we used a
+transcription. We know \cite{DHoker,Teper,Borgs,BorgsSeilerCMP,Seiler,HK}
+only through their abstracts or through quotations by others.
+We make no claim of priority.
+
+\paragraph{Conventions.}
+Lower-case $c$ and upper-case $C$ denote positive constants that may depend on $s$, and
+on $\vartheta$ in Section~\ref{sec:flux}, but not on $\beta$, on the torus or on $a$ and
+$b$. They may vary from line to line. All logarithms are natural. Theorem~\ref{thm:rect}
+is proved in Section~\ref{sec:rectangles}, Theorems~\ref{thm:one}
+and~\ref{thm:tension} in Section~\ref{sec:proofs}, and the uniform
+approximation in Section~\ref{sec:allstrips}. Section~\ref{sec:measured} is a numerical illustration and is not
+used.
+\section{A transfer operator with two charged lines}\label{sec:charged}
+
+In this section $\beta>0$ and $s\ge1$ are arbitrary and $m,n\ge4$ are integers.
+We consider the torus of periods $(m,n)$ and propagate in the first direction.
+Write $Z(m,n)$ and $W_{m,n}(a,b)$ for $Z_D$ and $W_D(a,b)$ on this torus.
+
+\subsection{Thick lines}\label{sec:lines}
+A thick line $X=(V_{y,j},U_{y,j})_{y\in\Z/n,\,j\in\Z/s}$ consists of the
+temporal links over the sites of a line in the second direction and of the
+spatial links along this line, where $U_{y,j}$ joins $y$ and $y+1$ in the layer
+$j$. Let $\hh$ be the $L^2$ space of a thick line with product Haar measure. Two
+consecutive thick lines $X,X'$ are joined by the connecting links
+$g=(g_{y,j})$, one at each of the $ns$ sites. Put
+$\varpi(g)=e^{-\beta\dd(g)}$ and
+\begin{equation}\label{eq:K}
+ K(X,g,X')=\prod_{y,j}\varpi\big(V_{y,j}\,g_{y,j+1}V_{y,j}'^{-1}g_{y,j}^{-1}\big)
+   \prod_{y,j}\varpi\big(U_{y,j}\,g_{y+1,j}U_{y,j}'^{-1}g_{y,j}^{-1}\big),
+\end{equation}
+and let $w(X)>0$ be the product of the weights of the mixed plaquettes
+contained in the line $X$. The transfer operator is
+\begin{equation}\label{eq:T}
+ (T\psi)(X)=w(X)^{1/2}\iint K(X,g,X')\,w(X')^{1/2}\psi(X')\,dg\,dX' .
+\end{equation}
+It is the operator $\T_0(n)$ of \Stwo{Section}{sec:lines}, and of
+\Sone{Section}{sec:transfer} for $s=1$. Its kernel is bounded, so it is
+Hilbert--Schmidt, and $Z(m,n)=\Tr T^m$.
+
+Fix $1\le b<n$. Let $\MM$ be the space of complex $2\times2$ matrices with the
+inner product $\langle M,M'\rangle=\tr(M^*M')$. On $\hh\otimes\MM$, the space
+of square integrable functions of a thick line with values in $\MM$, define
+\begin{equation}\label{eq:Tb}
+ (T_bF)(X)=w(X)^{1/2}\iint K(X,g,X')\,g_{0,0}\,F(X')\,g_{b,0}^{-1}\,
+     w(X')^{1/2}\,dg\,dX' .
+\end{equation}
+The matrices $g_{0,0}$ and $g_{b,0}$ are the connecting links in the layer $0$
+at the transverse coordinates $0$ and $b$. Define
+$\J\colon\hh\to\hh\otimes\MM$ by
+\[
+ (\J\psi)(X)=2^{-1/2}\,\psi(X)\,Y(X),\qquad
+ Y(X)=U_{0,0}U_{1,0}\cdots U_{b-1,0} .
+\]
+
+\begin{lemma}\label{lem:charged}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $T$ and $T_b$ are nonnegative Hilbert--Schmidt operators.
+\item $\J$ is an isometry.
+\item For $1\le a<m$
+\begin{equation}\label{eq:charged}
+ Z(m,n)\,W_{m,n}(a,b)=\Tr\big(T^{m-a}\,\J^*T_b^a\J\big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\mathsf W$ be the convolution with $\varpi$ in each of the $2ns$
+variables of a line, acting on each matrix entry. The class function $\varpi$
+has positive character coefficients, because $e^{\beta\Rea g}$ is a power
+series with positive coefficients in the fundamental character. Hence
+$\mathsf W$ is nonnegative, and it commutes with all left and right
+translations in each variable. A gauge transformation $g=(g_{y,j})$ acts on
+lines, for $s=1$ on the temporal links by conjugation, by
+\[
+ (g\cdot X)\colon\quad V_{y,j}\mapsto g_{y,j}V_{y,j}g_{y,j+1}^{-1},\qquad
+ U_{y,j}\mapsto g_{y,j}U_{y,j}g_{y+1,j}^{-1}.
+\]
+Substitute $X''=g\cdot X'$ in \eqref{eq:Tb}. The arguments of $\varpi$ in
+\eqref{eq:K} become the products of the variables of $X$ with the inverses of
+those of $X''$. Hence $T_b=w^{1/2}\,\mathsf W\,\Pi_b\,w^{1/2}$ with
+\[
+ (\Pi_bF)(X)=\int g_{0,0}\,F(g^{-1}\cdot X)\,g_{b,0}^{-1}\,dg .
+\]
+The maps $F\mapsto g_{0,0}F(g^{-1}\cdot{})g_{b,0}^{-1}$ form a unitary
+representation of the gauge group, so $\Pi_b$ is an orthogonal projection. Each
+of these maps is composed of left and right translations and of a
+multiplication of the values by fixed matrices, so it commutes with
+$\mathsf W$. Therefore $\mathsf W\Pi_b$ is nonnegative, and so is $T_b$. The
+same argument without matrices applies to $T$. The kernels are bounded.
+
+(b) This holds since $\tfrac12\tr(Y^*Y)=1$.
+
+(c) For $y=0,b$ let $G_y$ be the ordered product of the links $g_{y,0}$ of $a$
+consecutive steps. The iteration of \eqref{eq:Tb} multiplies the value at the
+last line by $G_0$ from the left and by $G_b^{-1}$ from the right. With
+$X_0,X_a$ the first and the last line, the kernel of $\J^*T_b^a\J$ is thus the
+integral for the kernel of $T^a$ with the factor
+\[
+ \tfrac12\tr\big(Y(X_0)^{-1}\,G_0\,Y(X_a)\,G_b^{-1}\big)
+\]
+inserted in the integrand. This is the normalized trace of the product of the
+links of the layer $0$ around a rectangle with sides $a$ and $b$. The factor
+$T^{m-a}$ integrates the remaining steps.
+\end{proof}
+
+\subsection{Moments}\label{sec:moments}
+
+\begin{proposition}\label{prop:moments}
+Put $W_{m,n}(0,b)=1$. For $1\le b<n$ there is a probability measure $\pi_b$ on
+$[0,\infty)$ with
+\begin{equation}\label{eq:moments}
+ W_{m,n}(a,b)=\int r^a\,d\pi_b(r)\qquad(0\le a\le m-1).
+\end{equation}
+In particular $W_{m,n}(a,b)\ge0$,
+$W_{m,n}(a,b)^2\le W_{m,n}(a-1,b)\,W_{m,n}(a+1,b)$ for $1\le a\le m-2$, and
+\begin{equation}\label{eq:lower-area}
+ W_{m,n}(a,b)\ge W_{m,n}(1,1)^{ab}\qquad(1\le a<m,\ 1\le b<n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $(\psi_i)$ and $(\psi'_k)$ be orthonormal bases of eigenvectors of $T$ and
+$T_b$ with eigenvalues $\lambda_i\ge0$ and $\lambda'_k\ge0$. Terms with
+$\lambda_i=0$ do not contribute to \eqref{eq:charged}, since $a<m$. Hence
+\[
+ Z(m,n)\,W_{m,n}(a,b)=\sum_{i:\lambda_i>0}\lambda_i^m\sum_k
+   \Big(\frac{\lambda'_k}{\lambda_i}\Big)^a
+   |\langle\psi'_k,\J\psi_i\rangle|^2 .
+\]
+For $a=0$, with zeroth powers equal to one, the right side is
+$\sum_i\lambda_i^m\norm{\J\psi_i}^2=Z(m,n)$. This defines $\pi_b$ and proves
+\eqref{eq:moments}. The second inequality is Cauchy--Schwarz. By Jensen's
+inequality $W_{m,n}(a,b)\ge W_{m,n}(1,b)^a$. Exchanging the two axes gives
+$W_{m,n}(1,b)\ge W_{m,n}(1,1)^b$ in the same way.
+\end{proof}
+
+\begin{corollary}\label{cor:monotone}
+Let $W(a,b)$ be the limit of $W_{m,n}(a,b)$ along a sequence of tori with both
+periods tending to infinity, and suppose that $W(1,1)>0$. Then $W(a,b)>0$ for
+all $a,b\ge1$, and $-\log W(a,b)/(ab)$ is nonnegative and nonincreasing in $a$
+and in $b$. It converges to its infimum as $\min(a,b)\to\infty$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:lower-area} $W(a,b)\ge W(1,1)^{ab}>0$. The log-convexity passes to
+the limit, so $a\mapsto-\log W(a,b)$ is concave on the nonnegative integers and
+vanishes at $a=0$. Its quotient by $a$ is therefore nonincreasing. The same
+holds in $b$ by exchange of the axes. A function that is bounded below and
+nonincreasing in each variable tends to its infimum when both variables tend to
+infinity.
+\end{proof}
+
+\subsection{The sector of odd electric flux}\label{sec:odd}
+Let $E$ change the sign of the $s$ links $U_{y_0,j}$, $j\in\Z/s$, over one
+transverse edge of a thick line. A mixed plaquette in the line contains none or
+two of these links, and in \eqref{eq:K} the signs cancel when they are changed
+in $X$ and in $X'$. Thus $E$ is a unitary involution that commutes with $T$.
+Inserting $E$ in the trace reverses the sign of $\Rea(U_j)_p$ in the action for
+the $s$ spatial plaquettes, one in each layer, over one elementary square. Write
+$Z_{100}(m,n)$ for the partition function with these signs, and let
+\begin{equation}\label{eq:O}
+ O(m,n)=\tfrac12\big(Z(m,n)-Z_{100}(m,n)\big)
+       =\Tr\big((T|_{E=-1})^m\big).
+\end{equation}
+The position of the square does not matter, since it can be moved by changing
+the signs of links. Hence $O(m,n)=O(n,m)$. Since $Z_{100}>0$ we have
+$0\le O\le\frac12Z$.
+
+\begin{proposition}\label{prop:flux-bound}
+For $1\le a<m$ and $1\le b\le n/2$
+\begin{equation}\label{eq:flux-bound}
+ 0\le W_{m,n}(a,b)\le 8^{a/m}\Big(\frac{O(m,n)}{Z(m,n)}\Big)^{\frac{ab}{mn}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply H\"older's inequality for Schatten norms with the exponents $m/(m-a)$ and
+$m/a$ to \eqref{eq:charged}. Since $\J$ is an isometry and the operators are
+nonnegative,
+\begin{equation}\label{eq:holder-one}
+ Z(m,n)\,W_{m,n}(a,b)\le Z(m,n)^{1-a/m}\,\big(\Tr T_b^m\big)^{a/m} .
+\end{equation}
+
+The trace of the map $M\mapsto G_0MG_b^{-1}$ on $\MM$ is
+$\tr G_0\,\tr G_b^{-1}=\tr G_0\,\tr G_b$. Therefore $\Tr T_b^m$ is the integral
+of the weight of the torus against $\tr G_0\,\tr G_b$, where $G_0$ and $G_b$ are
+now the products of the links of the layer $0$ along two closed lines in the
+first direction, at the transverse coordinates $0$ and $b$. Propagate this
+integral in the second direction. Let $\widetilde T$ be the transfer operator
+between thick lines of width $m$, and let $\X$ be the multiplication by the
+trace of the product of the links of the layer $0$ along such a line. Then
+\[
+ \Tr T_b^m=\Tr\big(\widetilde T^{\,n-b}\,\X\,\widetilde T^{\,b}\,\X\big),
+ \qquad\norm{\X}\le2 .
+\]
+The involution $E$ on lines of width $m$ changes the sign of $s$ links, one in
+each layer. Exactly one of them occurs in the product defining $\X$. Hence
+$E\X E=-\X$, and $\X$ exchanges the sectors $E=1$ and $E=-1$. Let $Z_+=Z-O$ and
+$Z_-=O$ be the traces of $\widetilde T^{\,n}$ on these sectors. Split the trace
+into the two sectors and apply H\"older's inequality with the exponents
+$n/(n-b)$ and $n/b$. This gives
+\[
+ \Tr T_b^m\le4\sum_{\epsilon=\pm}Z_\epsilon^{1-b/n}Z_{-\epsilon}^{b/n}
+ \le8Z\Big(\frac OZ\Big)^{b/n} .
+\]
+In the second step we used $Z_\pm\le Z$, $O\le Z$ and $1-b/n\ge b/n$. Insert
+this in \eqref{eq:holder-one}.
+\end{proof}
+
+\subsection{An area law at every coupling}\label{sec:signs}
+
+\begin{proposition}\label{prop:signs}
+Let $\beta>0$, $s\ge1$ and $\tau=\tanh(s\beta)$. On every torus $D$, for
+$1\le a<N_1$ and $1\le b<N_2$,
+\[
+ |W_D(a,b)|\le\frac{\tau^{ab}+\tau^{|D|-ab}}{1-\tau^{|D|}} .
+\]
+\end{proposition}
+\begin{proof}
+Let signs $z_e=\pm1$ on the edges $e$ of $D$ act by $U_{e,j}\mapsto z_eU_{e,j}$
+in all layers $j$ at once. A mixed plaquette contains the two links $U_{e,j+1}$
+and $U_{e,j}^{-1}$ over the same edge and does not change. A spatial plaquette
+over $p$ is multiplied by $z_p=\prod_{e\in\partial p}z_e$, and the product around
+a rectangle $R$ by $\prod_{p\subset R}z_p$. Average the integrand over the
+uniform law of $(z_e)$. Under this law $(z_p)$ is uniform on the set
+$\prod_pz_p=1$, since the dual graph of the torus is connected. Put
+$J_p=\beta\sum_j\Rea(U_j)_p$, so that $|J_p|\le s\beta$. At fixed $U$ the
+expectation of $\prod_{p\subset R}z_p$ under the weight $\exp(\sum_pJ_pz_p)$ is
+obtained by inserting $\frac12(1+\prod_pz_p)$ in a sum over independent signs.
+It equals
+\[
+ \frac{\prod_{p\subset R}\tanh J_p+\prod_{p\not\subset R}\tanh J_p}
+      {1+\prod_p\tanh J_p} .
+\]
+Its absolute value is at most the right side of the assertion, and
+$|\Rea(U_j)_{\partial R}|\le1$.
+\end{proof}
+
+This proof is that of \cite[Theorem 3.2]{Eriksson}, where the boundary is free.
+\section{Rectangles at fixed thickness}\label{sec:rectangles}
+
+We prove Theorem~\ref{thm:rect}. A small multiple of the loop is added to the
+action, and the partition function with this source is computed up to an error
+that is small per site. Since its logarithm is convex in the strength of the
+source, this determines the expectation of the loop. Nothing in this section
+depends on \cite{Slab1,Slab2}. Without the source a similar comparison with
+Gaussian integrals is made in
+\cite[Sections~\cp{fix:sec:slab} and~\cp{fix:sec:ribbon}]{Slab2}.
+
+Fix $s\ge1$ and integers $a,b\ge1$, and write $\alpha=ab$ for the area. We assume
+\begin{equation}\label{eq:alpha}
+ \alpha\,\eb\le\tfrac14,\qquad L=\lceil\beta^{1/8}\rceil .
+\end{equation}
+Then $a,b\le\alpha<L/2$ for large $\beta$. We also use
+$L^{-1}\log\beta\le\eb^2=\beta^{-1/8}(\log\beta)^{3/2}$. In this section $D$ is a
+torus with periods at least $L$.
+
+\subsection{The source}\label{sec:source}
+Let $R$ run over the $|D|$ translates of the $a$ by $b$ rectangle in $D$. For
+$|h|\le1/4$ put
+\[
+ \calA_{D,h}=\calA_D+\frac{h\beta}{\alpha^2}\sum_{j\in\Z/s}\sum_R
+   \dd\big((U_j)_{\partial R}\big),\qquad
+ f_D(h)=\frac1{|D|}\log\int e^{-\calA_{D,h}} .
+\]
+The function $f_D$ is convex, and by translation invariance
+\begin{equation}\label{eq:slope}
+ f_D'(0)=-\frac{s\beta}{\alpha^2}\big(1-W_D(a,b)\big).
+\end{equation}
+
+The product $(U_j)_{\partial R}$ is a product of conjugates of the $\alpha$
+plaquette products $(U_j)_p$, $p\subset R$. This follows by adding one face at a
+time. Since $|1-gg'|\le|1-g|+|1-g'|$ and $|1-g|$ is invariant under conjugation,
+the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:filling}
+ \dd\big((U_j)_{\partial R}\big)\le\alpha\sum_{p\subset R}\dd\big((U_j)_p\big).
+\end{equation}
+Each face of $D$ lies in exactly $\alpha$ translates $R$.
+
+\subsection{Tiles}\label{sec:tiles}
+Partition each of the two cycles of $D$ into intervals of $L$ to $2L-1$
+consecutive vertices. A tile $Q$ is the product of two intervals, with
+$L_1$ and $L_2$ vertices, together with the edges that join consecutive vertices
+of the intervals and with the elementary squares bounded by such edges. It has
+\[
+ |Q|=L_1L_2,\qquad F_Q=(L_1-1)(L_2-1),\qquad E_Q=|Q|-1+F_Q
+\]
+vertices, faces and edges. The other edges of $D$ and the other plaquettes, over
+faces or edges that belong to no tile, are called crossing. A translate $R$ is
+internal if all its faces belong to one tile, and crossing otherwise. The collar
+of $Q$ is the set of the faces of $Q$ that lie in some crossing translate. It has
+at most $4L(a+b)$ elements.
+
+Let $\calA_Q$ be the part of $\calA_D$ due to the plaquettes over the faces and
+the edges of $Q$, in all layers. With the source define
+\[
+ \calA_Q^\pm=\calA_Q\pm|h|\beta\sum_j\sum_{p\ \text{in the collar}}\dd\big((U_j)_p\big)
+  +\frac{h\beta}{\alpha^2}\sum_j\sum_{R\subset Q}\dd\big((U_j)_{\partial R}\big).
+\]
+By \eqref{eq:filling} the sum of $\alpha^{-2}\dd((U_j)_{\partial R})$ over the
+crossing $R$ is at most the sum of $\dd((U_j)_p)$ over the faces $p$ that are
+crossing or in a collar. Hence
+\begin{equation}\label{eq:sandwich}
+ \sum_Q\calA_Q^-\le\calA_{D,h}\le\sum_Q\calA_Q^++2\beta\sum_{\rm crossing}\dd ,
+\end{equation}
+where the last sum is over all crossing plaquettes, spatial and mixed, and where
+$\dd$ is evaluated at the plaquette product. By \eqref{eq:filling} again
+\begin{equation}\label{eq:half}
+ \calA_Q^\pm\ge(1-2|h|)\calA_Q\ge\tfrac12\calA_Q .
+\end{equation}
+
+\subsection{Coordinates}\label{sec:coordinates}
+Consider the slab $Q\times(\Z/s)$. Choose the spanning tree that consists of the
+temporal links $V_{x,j}$ with $0\le j\le s-2$ and, in the layer $0$, of all edges
+in the first direction, called horizontal, together with the edges in the second
+direction, called vertical, in the leftmost column. Let $o$ be the lower left vertex of $Q$. Change frames in all
+tiles so that the tree links are one. Conditional on the original tree links the
+other links, including the crossing links, are still independent and Haar
+distributed. In the new frames $V_{x,s-1}=P_x$ is the product of the temporal
+links over $x$, expressed in the new frame at $(x,0)$.
+Apart from the loop $g=P_o$ there remain the $|Q|-1$ other loops,
+the $F_Q$ spatial links in the layer $0$ off the tree, and the $E_Q$ spatial links
+in each other layer. These are $sE_Q$ variables.
+
+At fixed $g$ introduce coordinates in $\R^3$, regarded as the space of imaginary
+quaternions, by
+\begin{equation}\label{eq:coordinates}
+ U_{e,j}=\exp\big(\bA_{e,j}/\sqrt\beta\big),\qquad
+ P_x=\exp\big(\xi_x/\sqrt\beta\big)\,g,
+\end{equation}
+with $\bA_{e,0}=0$ on the tree and $\xi_o=0$. Let $(d_0\xi)(xy)=\xi_y-\xi_x$, and
+let $d_1$ be the oriented circulation of an edge field around the faces of $Q$.
+For a real symmetric matrix $H$ on the functions on the faces of $Q$ let
+\begin{equation}\label{eq:quadratic}
+\begin{split}
+ 2\calQ_g(H)={}&\sum_{j=0}^{s-1}\langle d_1\bA_j,H\,d_1\bA_j\rangle
+ +\sum_{j=0}^{s-2}\norm{\bA_{j+1}-\bA_j}^2\\
+ &+\norm{d_0\xi-\Ad(g)\bA_0+\bA_{s-1}}^2 .
+\end{split}
+\end{equation}
+The matrices $d_0,d_1,H$ act on each of the three components, and the norms are
+those of counting measure. For $s=1$ the second sum is empty. The last term comes
+from the mixed plaquettes between the layers $s-1$ and $0$, because
+\[
+ P_xU_{e,0}P_y^{-1}=\exp\big(\xi_x/\sqrt\beta\big)
+   \exp\big(\Ad(g)\bA_{e,0}/\sqrt\beta\big)\exp\big(-\xi_y/\sqrt\beta\big).
+\]
+For the collar and the source we need the matrices
+\begin{equation}\label{eq:H}
+ P_Q=\frac1{\alpha^2}\sum_{R\subset Q}\chi_R\chi_R^\top,\qquad
+ H_Q=I+hP_Q,\qquad H_Q^\pm=H_Q\pm|h|\Pi_Q ,
+\end{equation}
+where $\chi_R$ is the indicator function of the faces of $R$ and $\Pi_Q$ is the
+diagonal projection on the collar. By Cauchy--Schwarz
+$\langle f,P_Qf\rangle\le\alpha^{-1}\sum_R\sum_{p\subset R}f_p^2\le\norm f^2$, so
+that
+\begin{equation}\label{eq:H-bounds}
+ 0\le P_Q\le I,\qquad \tfrac34I\le H_Q\le\tfrac54I,\qquad
+ \tfrac12I\le H_Q^\pm\le\tfrac32I .
+\end{equation}
+Then $\calQ_g(H_Q^\pm)$ is the second order part of $\calA_Q^\pm$ in the
+coordinates \eqref{eq:coordinates}. Put
+\begin{equation}\label{eq:G}
+ \calG_{Q,g}(H)=(2\pi^2\beta^{3/2})^{-sE_Q}\int e^{-\calQ_g(H)}\,d\bA\,d\xi ,
+ \qquad\calG_Q(H)=\calG_{Q,1}(H).
+\end{equation}
+
+\begin{proposition}\label{prop:pressure}
+For $\beta\ge\beta_0(s)$, all tori $D$ with periods at least $L$ and all
+$|h|\le\frac14$
+\[
+ \Big||D|\,f_D(h)-\sum_Q\log\calG_Q(H_Q)\Big|\le C\alpha\,\eb^2\,|D| .
+\]
+\end{proposition}
+
+The proof occupies the next three subsections.
+
+\subsection{Modes along the circle}\label{sec:modes}
+Let $\Lambda=d_1d_1^\top$. This is the Laplacian on the faces of $Q$ with
+Dirichlet boundary conditions, that is $4$ on the diagonal and $-1$ for faces with
+a common edge. It is positive definite and $\Lambda\le8I$. Recall
+$\nu_j=4\sin^2(\pi j/s)$ for $j\in\Z/s$.
+
+\begin{lemma}\label{lem:modes}
+Let $H$ be symmetric with $\frac12I\le H\le\frac32I$. Then
+$\calG_{Q,g}(H)\le\calG_Q(H)$ for every $g\in\SU$, and
+\begin{equation}\label{eq:det-ratio}
+ \frac{\calG_Q(H)}{\calG_Q(I)}=\prod_{j\in\Z/s}
+ \left(\frac{\det(\Lambda+\nu_jI)}
+            {\det(\Lambda^{1/2}H\Lambda^{1/2}+\nu_jI)}\right)^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Pi=d_1^\top\Lambda^{-1}d_1$ be the orthogonal projection on the range of
+$d_1^\top$. Since $d_1d_0=0$ and $E_Q=|Q|-1+F_Q$, the kernel of $\Pi$ is the range
+of $d_0$. For an edge field $\bA$ put $c=\Lambda^{-1/2}d_1\bA$, a field on the
+faces with values in $\R^3$. Then $\norm{\Pi\bA}=\norm c$ and
+$\langle d_1\bA,H\,d_1\bA\rangle=\langle c,Mc\rangle$ with
+$M=\Lambda^{1/2}H\Lambda^{1/2}$.
+
+Write $c_j$ for the field $c$ of $\bA_j$. Since $\Ad(g)$ commutes with $\Pi$, the
+last term of \eqref{eq:quadratic} equals
+\[
+ \norm{d_0\xi-(1-\Pi)(\Ad(g)\bA_0-\bA_{s-1})}^2+\norm{c_{s-1}-\Ad(g)c_0}^2 .
+\]
+Integrate over $\xi$ first. The map $d_0$ is injective on functions vanishing at
+$o$, and its range contains the second term in the first norm. A translation of
+$\xi$ removes this term, and the integral is a constant that depends neither on
+$\bA$ nor on $g$ and $H$. Next integrate over the components $(1-\Pi)\bA_j$ for
+$j=s-1,\dots,1$, in this order. They now enter only through
+$\norm{(1-\Pi)(\bA_{j+1}-\bA_j)}^2$, $0\le j\le s-2$, and give another constant.
+There remain the variables $c_1,\dots,c_{s-1}$ and $\bA_0$. The map
+$\bA_0\mapsto c_0$ is a linear bijection from the fields vanishing on the tree to
+the fields on the faces, since the restriction of $d_1$ to the edges off the tree is
+triangular along rows. Thus, up to a factor that does not depend on $g$ and $H$,
+$\calG_{Q,g}(H)$ is the integral over $c_0,\dots,c_{s-1}$ of the exponential of
+\[
+ -\frac12\Big(\sum_{j=0}^{s-1}\langle c_j,Mc_j\rangle
+  +\sum_{j=0}^{s-2}\norm{c_{j+1}-c_j}^2+\norm{c_{s-1}-\Ad(g)c_0}^2\Big).
+\]
+
+Expand in eigenvectors of $M$, with eigenvalues $\mu>0$. Split $\R^3$ into the
+axis of $\Ima g$, any axis if $g=\pm1$, and the orthogonal plane. In the plane, identified with $\C$,
+the rotation $\Ad(g)$ is the multiplication by some $e^{i\psi}$. The substitution
+$c_j=e^{ij\psi/s}c_j'$ makes the sequence periodic, and the modes
+$e^{2\pi ijk/s}$ show that the complex determinant of the form is
+\begin{equation}\label{eq:cyclic}
+ \prod_{k=0}^{s-1}\Big(\mu+2-2\cos\frac{2\pi k+\psi}s\Big)
+ =2\cosh(s\omega)-2\cos\psi,\qquad 2\cosh\omega=2+\mu .
+\end{equation}
+The identity follows from $\mu+2-2\cos\varphi=e^{-\omega}|e^\omega-e^{i\varphi}|^2$
+and $\prod_k(X-e^{i(2\pi k+\psi)/s})=X^s-e^{i\psi}$, see also \Stwoq{eq:cyclic-product}. The
+Gaussian integral over the component along the axis is proportional to the power
+$-1/2$ of the value of \eqref{eq:cyclic} at $\psi=0$, and that over the plane to
+the inverse of its value at $\psi$. The right side of \eqref{eq:cyclic} is smallest
+at $\psi=0$, where it equals $\prod_j(\mu+\nu_j)$. This proves both statements.
+\end{proof}
+
+\subsection{Size of the coordinates and expansion}\label{sec:chart}
+
+\begin{lemma}\label{lem:chart}
+Let $K\ge1$ and $r_\beta=C_KL^{3/2}\sqrt{\log\beta}$ with $C_K$ large depending on
+$s$ and $K$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item If $\calA_Q\le K|Q|\log\beta$, then the configuration is given by
+\eqref{eq:coordinates} with $|\bA_{e,j}|,|\xi_x|\le r_\beta$.
+\item If $\frac12I\le H\le\frac32I$, then
+$|\bA_{e,j}|^2+|\xi_x|^2\le CL\,\calQ_g(H)$ for all fields. In particular
+$\calQ_g(H)\le K|Q|\log\beta$ implies $|\bA_{e,j}|,|\xi_x|\le r_\beta$.
+\item Assume either the hypothesis of (a) or the sublevel condition
+$\calQ_g(H_Q^\pm)\le K|Q|\log\beta$ of (b).
+With $\calA_Q^\pm$ evaluated at the
+configuration \eqref{eq:coordinates},
+\[
+ \big|\calA_Q^\pm-\calQ_g(H_Q^\pm)\big|\le C_K\,\alpha\,\eb^2\,|Q| .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The square root of the sum of $|1-U|^2$ over all plaquettes of the slab is at
+most $(2\calA_Q/\beta)^{1/2}\le CK^{1/2}L(\log\beta/\beta)^{1/2}=:\eta$. With the
+horizontal links of the layer $0$ equal to one, the plaquette product of a face in
+this layer is the product of a vertical link and of the inverse of its left
+neighbour. Hence a vertical link of the layer $0$ differs from one by at most the sum
+of the lengths $|1-U|$ for at most $2L$ faces of one row, that is by at most
+$(2L)^{1/2}\eta$. For a mixed plaquette between the layers $j$ and $j+1$,
+$j\le s-2$, this length is $|U_{e,j+1}-U_{e,j}|$. Thus $|U_{e,j}-U_{e,0}|\le C\eta$ in
+every layer. Over an edge $e=xy$ of the tree in the layer $0$
+\[
+ |P_x-P_y|\le|P_xU_{e,0}-U_{e,s-1}P_y|+|U_{e,s-1}-U_{e,0}|
+\]
+is at most the sum of these lengths for the $s$ mixed plaquettes over $e$. Each vertex
+is connected to $o$ by at most $4L$ edges of the tree, so $|P_x-g|\le CL^{1/2}\eta$
+by the Cauchy--Schwarz inequality. All these distances tend to zero. Passing to
+logarithms costs a constant factor.
+
+(b) The same sums along the same paths, applied to the linear expressions in
+\eqref{eq:quadratic}, bound each coordinate by $(CL)^{1/2}$ times the norm of the
+vector formed by $d_1\bA_j$, $\bA_{j+1}-\bA_j$ and
+$d_0\xi-\Ad(g)\bA_0+\bA_{s-1}$. The square of this norm is at most
+$4\calQ_g(H)$.
+
+(c) Multiply by $\sqrt\beta$ the difference $U-1$ for each spatial plaquette, the
+difference $U_{e,s-1}-P_xU_{e,0}P_y^{-1}$ or $U_{e,j+1}-U_{e,j}$ for each mixed
+plaquette, and $\alpha^{-1}((U_j)_{\partial R}-1)$ for each internal $R$. We call
+the results defects. For $\sum_i|v_i|\le1$ one has
+$|\prod_i\exp(v_i)-1-\sum_iv_i|\le(\sum_i|v_i|)^2$. The coordinates are bounded by
+$r_\beta$, and $\alpha r_\beta/\sqrt\beta\to0$. A plaquette contains at most four
+factors, and $(U_j)_{\partial R}$ contains $2(a+b)\le4\alpha$ factors. Therefore each
+defect differs from its linear part by at most $C\alpha r_\beta^2/\sqrt\beta$. The
+linear parts are the vectors in \eqref{eq:quadratic} and
+$\alpha^{-1}\langle\chi_R,d_1\bA_j\rangle$.
+
+Both $\calA_Q^\pm$ and $\calQ_g(H_Q^\pm)$ are half the sum of the squares of the
+defects, or of their linear parts, with the same coefficients of absolute value at
+most $2$. There are at most $C|Q|$ defects. In case (a) the sum of their squares is
+at most $C\calA_Q\le C_K|Q|\log\beta$ by \eqref{eq:filling}. In case (b) the sum of the
+squares of the linear parts is at most $C\calQ_g(H_Q^\pm)\le C_K|Q|\log\beta$ by
+\eqref{eq:H-bounds}. Hence the difference is at most
+\[
+ C_K\Big(\big(|Q|\log\beta\big)^{1/2}|Q|^{1/2}\frac{\alpha r_\beta^2}{\sqrt\beta}
+   +|Q|\,\frac{\alpha^2r_\beta^4}\beta\Big)
+ \le C_K|Q|\Big(\alpha\,\eb^2+\alpha^2\beta^{-1/4}(\log\beta)^2\Big).
+\]
+Here we used $r_\beta^2\le C_K\beta^{3/8}\log\beta$. By \eqref{eq:alpha} the last
+term is at most $C\alpha\,\eb^2$.
+\end{proof}
+
+In the coordinates \eqref{eq:coordinates} the Haar measure of each variable has the
+density $(2\pi^2\beta^{3/2})^{-1}(\sin z/z)^2$ relative to Lebesgue measure on $\R^3$,
+where $z$ is the length of the coordinate divided by $\sqrt\beta$. On the sets of
+Lemma~\ref{lem:chart} the logarithm of the product of the $sE_Q$ factors
+$(\sin z/z)^2$ is $O(|Q|r_\beta^2/\beta)=O(\eb^2|Q|)$.
+
+\subsection{Proof of Proposition~\ref{prop:pressure}}\label{sec:pressure}
+The matrix of the quadratic form $\calQ_g(H)$ is bounded by a constant for
+$H\le\frac32I$. Hence $\calG_{Q,g}(H)\ge e^{-C|Q|\log\beta}$ for
+$\frac12I\le H\le\frac32I$.
+
+\paragraph{Upper bound.}
+By \eqref{eq:sandwich} the integral of $e^{-\calA_{D,h}}$ is at most the product
+over the tiles of the integrals of $e^{-\calA_Q^-}$. Fix $g=P_o$. By
+\eqref{eq:half} the part of the integral with $\calA_Q>K|Q|\log\beta$ is at most
+$e^{-K|Q|\log\beta/2}$. By Lemma~\ref{lem:chart} the other
+part is at most $e^{C_K\alpha\eb^2|Q|}\calG_{Q,g}(H_Q^-)$. Choose $K$ large
+compared with the constant in this lower bound. By Lemma~\ref{lem:modes}, after
+integration over $g$,
+\begin{equation}\label{eq:tile-upper}
+ \int e^{-\calA_Q^-}\le e^{C\alpha\eb^2|Q|}\,\calG_Q(H_Q^-).
+\end{equation}
+
+\paragraph{Lower bound.}
+Let $\mathcal H_Q$ be the event that $|1-U_{e,j}|\le\beta^{-1/2}$ for all layers
+$j$ and all edges $e$ in the boundary of $Q$, and $|1-P_x|\le2\beta^{-1/2}$ for all
+vertices $x$ in the boundary of $Q$. Restrict the integral of $e^{-\calA_{D,h}}$ to
+the configurations that satisfy $\mathcal H_Q$ in every tile and whose crossing
+links, in the new frames, are at distance at most $\beta^{-1/2}$ from one. A
+crossing spatial plaquette contains only crossing links and links over boundary
+edges. A mixed plaquette over a crossing edge contains two crossing links and two
+temporal links over boundary vertices, which are one or a loop $P_x$. All these
+links are within $2\beta^{-1/2}$ of one, so each crossing plaquette contributes a
+bounded amount to \eqref{eq:sandwich}. There are at most $C|Q|/L$ crossing links
+and plaquettes per tile, and the condition on a crossing link has probability at
+least $c\beta^{-3/2}$. Therefore
+\begin{equation}\label{eq:crossing}
+ \int e^{-\calA_{D,h}}\ge\prod_Q\Big(e^{-C|Q|L^{-1}\log\beta}
+   \int_{\mathcal H_Q}e^{-\calA_Q^+}\Big).
+\end{equation}
+
+In the last integral restrict $g$ to $|1-g|\le\beta^{-1/2}$, a set of measure at
+least $c\beta^{-3/2}$, and the other variables to the set where
+$\calQ_1(H_Q^+)\le K|Q|\log\beta$ and where the coordinates $\bA_{e,j}$ over
+boundary edges and $\xi_x$ at boundary vertices form a vector of norm at most one.
+Then $\mathcal H_Q$ holds. For these $g$ the vector $\Ad(g)\bA_{e,0}-\bA_{e,0}$ is
+bounded by $2\beta^{-1/2}r_\beta$. This changes the linear part of the last defect by
+less than the error allowed in the proof of Lemma~\ref{lem:chart}(c). The lemma thus
+applies with $\calQ_1$ in place of $\calQ_g$. Let $\mathsf P_Q$ be the Gaussian
+probability law with density proportional to $e^{-\calQ_1(H_Q^+)}$. We obtain
+\begin{equation}\label{eq:tile-lower}
+ \int_{\mathcal H_Q}e^{-\calA_Q^+}\ge c\beta^{-3/2}e^{-C\alpha\eb^2|Q|}\,\calG_Q(H_Q^+)
+ \Big(\mathsf P_Q(\mathcal N)-\mathsf P_Q\big\{\calQ_1(H_Q^+)>K|Q|\log\beta\big\}\Big),
+\end{equation}
+where $\mathcal N$ is the condition on the boundary coordinates.
+
+By Lemma~\ref{lem:chart}(b) and the variational formula for the inverse of a
+matrix, each real coordinate has variance at most $CL$ under $\mathsf P_Q$. There
+are at most $CL$ real boundary coordinates, so the trace of their covariance is at
+most $CL^2$. Write their vector as the square root of the covariance applied to a
+standard Gaussian vector. Its norm is at most one if every standard coordinate has
+absolute value at most $cL^{-3/2}$. Hence $\mathsf P_Q(\mathcal N)\ge
+e^{-CL\log L}$. The exponential moment of $\frac12\calQ_1(H_Q^+)$ under
+$\mathsf P_Q$ is $2^{3sE_Q/2}$, so the second probability is at most
+$2^{3sE_Q/2}e^{-K|Q|\log\beta/2}$. For large $K$ it is less than half of the first
+one. With \eqref{eq:crossing} and $L^{-1}\log\beta\le\eb^2$ we get
+\begin{equation}\label{eq:lower-total}
+ |D|\,f_D(h)\ge\sum_Q\log\calG_Q(H_Q^+)-C\alpha\,\eb^2|D| .
+\end{equation}
+
+\paragraph{Removal of the collar.}
+For $j\in\Z/s$ put $X=\Lambda^{1/2}H_Q\Lambda^{1/2}+\nu_jI$ and let $X^\pm$ be the
+same matrix with $H_Q^\pm$. By \eqref{eq:H-bounds} the eigenvalues of
+$X^{-1/2}X^\pm X^{-1/2}$ lie in $[\frac25,2]$. The difference of this matrix and
+the identity has rank at most the number of faces in the collar. Hence
+$|\log\det X^\pm-\log\det X|\le4L(a+b)$. By \eqref{eq:det-ratio}
+\[
+ \big|\log\calG_Q(H_Q^\pm)-\log\calG_Q(H_Q)\big|\le CL(a+b)
+ \le C\alpha L^{-1}|Q|\le C\alpha\,\eb^2|Q| .
+\]
+With \eqref{eq:tile-upper} and \eqref{eq:lower-total} this proves
+Proposition~\ref{prop:pressure}.\hfill$\square$\par
+
+\subsection{The slope at zero}\label{sec:slope}
+We prove Theorem~\ref{thm:rect}(a). For $j\in\Z/s$ put
+$\Theta_j=\Lambda(\Lambda+\nu_jI)^{-1}$ and
+$K_{Q,j}=\Theta_j^{1/2}P_Q\Theta_j^{1/2}$. Then $0\le K_{Q,j}\le I$ and
+\[
+ \Lambda^{1/2}(I+hP_Q)\Lambda^{1/2}+\nu_jI
+ =(\Lambda+\nu_jI)^{1/2}\big(I+hK_{Q,j}\big)(\Lambda+\nu_jI)^{1/2}.
+\]
+A tile contains $(L_1-a)(L_2-b)$ internal translates and $\norm{\chi_R}^2=\alpha$.
+Hence
+\[
+ \Tr K_{Q,j}^2\le\Tr K_{Q,j}\le\Tr P_Q=\frac{(L_1-a)(L_2-b)}\alpha
+ \le\frac{|Q|}\alpha .
+\]
+Since $|\log(1+x)-x|\le x^2$ for $|x|\le\frac12$, Lemma~\ref{lem:modes} and
+Proposition~\ref{prop:pressure} give for $|h|\le\frac14$
+\[
+ f_D(h)-f_D(0)=-\frac{3h}{2|D|}\sum_Q\sum_{j\in\Z/s}\Tr K_{Q,j}
+  +O\Big(\frac{h^2}\alpha+\alpha\,\eb^2\Big).
+\]
+By convexity $f_D'(0)$ lies between the slopes of the chords over $[-h,0]$ and
+$[0,h]$. Take $h=\alpha\,\eb\le\frac14$. With \eqref{eq:slope}, after
+multiplication by $\alpha/s$,
+\begin{equation}\label{eq:before-plane}
+ \Big|\frac\beta\alpha\big(1-W_D(a,b)\big)
+  -\frac{3}{2s}\,\frac\alpha{|D|}\sum_Q\sum_j\Tr K_{Q,j}\Big|
+ \le C\Big(h+\frac{\alpha^2\eb^2}h\Big)\le C\alpha\,\eb .
+\end{equation}
+
+It remains to compute the trace. By the definition of $P_Q$
+\begin{equation}\label{eq:trace}
+ \frac\alpha{|D|}\sum_Q\sum_j\Tr K_{Q,j}
+ =\frac1{|D|}\sum_Q\sum_{R\subset Q}\sum_j
+   \frac{\langle\chi_R,\Lambda(\Lambda+\nu_jI)^{-1}\chi_R\rangle}\alpha .
+\end{equation}
+For $j=0$ each term of the inner sum is one. For $j\ne0$ write
+$\Lambda(\Lambda+\nu_j I)^{-1}=I-\nu_j(\Lambda+\nu_j I)^{-1}$ and expand
+\[
+ (\Lambda+\nu_j I)^{-1}=\sum_{k\ge0}\frac{N_Q^k}{(4+\nu_j)^{k+1}},
+\]
+where $N_Q$ is the adjacency matrix of the faces of $Q$. The same expansion holds
+for the Laplacian $\Lambda_\infty$ on the faces of $\Z^2$ with the adjacency matrix
+of $\Z^2$. The two forms $\langle\chi_R,N^k\chi_R\rangle$ count the walks of $k$
+steps from $R$ to $R$ and agree as long as such walks cannot leave $Q$. They are at
+most $4^k\alpha$. If $R$ has distance $l$ from the complement of the faces of $Q$, the
+replacement of $\Lambda$ by $\Lambda_\infty$ in a term of \eqref{eq:trace} thus costs
+at most $(4/(4+\nu_j))^l$. There are at most $CL$ positions of $R$ in $Q$ at each
+distance $l$, so the total cost in \eqref{eq:trace} is at most $CL|Q|^{-1}\le C/L$.
+The number of internal translates per tile differs from $|Q|$ by at most $2L(a+b)$,
+which costs $C(a+b)/L$. On the plane, Fourier transformation with
+$|\widehat\chi_R|^2=\alpha F_aF_b$ gives for $j\ne0$
+\begin{equation}\label{eq:plane}
+ \frac{\langle\chi_R,\Lambda_\infty(\Lambda_\infty+\nu_j I)^{-1}\chi_R\rangle}\alpha
+ =\int F_a(u)F_b(v)\frac{\eta}{\eta+\nu_j}\frac{du\,dv}{(2\pi)^2},\qquad
+ \eta=4-2\cos u-2\cos v .
+\end{equation}
+Since $\alpha/L\le\alpha\,\eb$, we have shown that
+\begin{equation}\label{eq:sum-form}
+ \Big|\frac\beta\alpha\big(1-W_D(a,b)\big)
+  -\frac3{2s}\sum_{j\in\Z/s}\int F_aF_b\frac\eta{\eta+\nu_j}
+   \frac{du\,dv}{(2\pi)^2}\Big|\le C\alpha\,\eb ,
+\end{equation}
+where the quotient is $1$ for $j=0$.
+
+\subsection{The constant and end of the proof}\label{sec:constant}
+With $\eta=4\sinh^2\kappa$ we have $2\cosh(2\kappa)=2+\eta$, and \eqref{eq:cyclic}
+at $\psi=0$ reads $\prod_j(\eta+\nu_j)=4\sinh^2(s\kappa)$. Differentiate the
+logarithm with respect to $\eta$, using $d\eta=8\sinh\kappa\cosh\kappa\,d\kappa$.
+This gives
+\begin{equation}\label{eq:mode-sum}
+ \sum_{j\in\Z/s}\frac{\eta}{\eta+\nu_j}
+ =s\,\frac{\tanh\kappa}{\tanh(s\kappa)} ,
+\end{equation}
+where $\eta/(\eta+\nu_0)=1$. The constant in \eqref{eq:sum-form} is therefore
+$L_s(a,b)$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:Ls}]
+The functions $F_a,F_b$ have mean one. Since the first Fourier coefficient of $F_a$
+is $1-1/a$,
+\[
+ \int F_a(u)F_b(v)\,\eta(u,v)\,\frac{du\,dv}{(2\pi)^2}=\frac2a+\frac2b .
+\]
+By \eqref{eq:mode-sum} the difference $L_s(a,b)-3/(2s)$ is $3/(2s)$ times the sum
+over $1\le j\le s-1$ of the means of $\eta/(\eta+\nu_j)$ against $F_aF_b$. Insert
+$0\le\eta\le8$ in the denominator. This gives \eqref{eq:Ls-bounds} once we know that
+$\sum_{j=1}^{s-1}\nu_j^{-1}=(s^2-1)/12$. To see this take the logarithmic derivative
+of $\prod_{j\ne0}(\eta+\nu_j)=\sinh^2(s\kappa)/\sinh^2\kappa$ at $\eta=0$, where
+$\eta=4\kappa^2+O(\kappa^4)$ and
+$\log(\sinh^2(s\kappa)/\sinh^2\kappa)=2\log s+\frac13(s^2-1)\kappa^2+O(\kappa^4)$.
+Finally $\eta/(\eta+\nu_j)<1$ for $j\ne0$ gives $L_s(a,b)<3/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect}]
+The bound \eqref{eq:rect} is \eqref{eq:sum-form} with \eqref{eq:mode-sum}. Since
+$L_s\le3/2$ it gives $0\le1-W_D(a,b)\le C\alpha/\beta$, which tends to zero. Then
+$|-\log W_D-(1-W_D)|\le(1-W_D)^2$ changes the scaled quantity by at most
+$C\alpha/\beta\le C\alpha\,\eb$. This proves (a). The first inequality in (b) is (a)
+for $a=b=1$. The second one is \eqref{eq:lower-area}, and the third one is
+Proposition~\ref{prop:signs}. The constants do not depend on the torus, so the
+bounds pass to every weak limit.
+\end{proof}
+
+\begin{remark}[Fixed rectangles]\label{rem:fixed}
+Apart from the rate in \eqref{eq:upper-rate}, the proofs of Theorems~\ref{thm:one}
+and~\ref{thm:tension} use part (a) only for fixed rectangles. For fixed $a,b$ and $s$ the
+argument is shorter. Take tiles with sides of order $(\log\beta)^2$ and a fixed $h$. The
+error in Lemma~\ref{lem:chart}(c) is then $\beta^{-1/2}$ times a power of $\log\beta$, and
+the other errors are $o(1)$ per site. The trace need not be computed, since
+$\Lambda/(8+\nu_j)\le\Theta_j\le\Lambda/\nu_j$ and
+$\Theta_j\le 8I/(8+\nu_j)$ for $j\ne0$, while
+$\langle\chi_R,\Lambda\chi_R\rangle=2(a+b)$. With $\beta\to\infty$ and then $h\to0$ one
+finds that the limits of the scaled rate satisfy the bounds of Lemma~\ref{lem:Ls}.
+\end{remark}
+\section{Odd electric flux on growing tori}\label{sec:flux}
+
+Proposition~\ref{prop:flux-bound} bounds a Wilson loop on a torus by the weight
+$O/Z$ of the odd sector on the same torus. In this section we bound $O/Z$ along
+a sequence of tori that tends to the plane. The input is the comparison of two
+tori in \cite{Slab1,Slab2}. Fix $s\ge1$ and a real number $\vartheta\ge\sqrt2$, and
+put
+\begin{equation}\label{eq:ell}
+ \ell=2\Big\lceil\frac{\vartheta\sqrt{s\beta}}2\Big\rceil,\qquad
+ S(u)=\sum_{d\ge1}e^{-(d^2-1)u},\qquad
+ C_0=\log\big(20\cdot2^{1/3}\big)<3.23 .
+\end{equation}
+
+\begin{proposition}\label{prop:flux}
+For all $\beta\ge\beta_0(s,\vartheta)$ and all $t=2^i\ell$, $i=0,1,2,\dots$
+\begin{equation}\label{eq:flux}
+ \frac{O(t,2t)}{Z(t,2t)}\le2\exp\big(-(3\vartheta^2-C_0)\,4^i\big).
+\end{equation}
+\end{proposition}
+
+The factor $4^i$ is the ratio of the areas of the tori $(t,2t)$ and $(\ell,2\ell)$,
+so the exponent grows like the area.
+
+\subsection{Twisted partition functions}\label{sec:twists}
+We use the twisted partition functions $Z_{a_1a_2a_3}(m,n)$,
+$a_i\in\{0,1\}$, of \Stwo{Section}{sec:lines}. In the real parts in
+\eqref{eq:action} the sign is reversed as follows. If $a_1=1$, it is reversed for
+the $s$ spatial plaquettes over one elementary square, as in \eqref{eq:O}. If
+$a_2=1$, it is reversed for the mixed plaquettes of one fixed layer over the $n$
+edges that cross a closed line in the second direction. If $a_3=1$, the same holds
+for the $m$ edges that cross a closed line in the first direction. Here the mixed
+plaquette that contains $V_{x,j}$ is said to belong to the layer $j$. All these
+numbers are positive, and $Z=Z_{000}$.
+
+Let $\B$ change the sign of the temporal links of the fixed layer on a thick line.
+By \Stwo{Lemma}{lem:transfer}, and by \Sone{Section}{sec:transfer} for $s=1$, there
+are nonnegative Hilbert--Schmidt operators $\T_0(n),\T_1(n)$ on $\hh$, with
+$\T_0(n)=T$, such that $E$ and $\B$ commute with each other and with $\T_c(n)$, and
+\begin{equation}\label{eq:twists}
+ Z_{a_1a_2c}(m,n)=\Tr\big(E^{a_1}\B^{a_2}\T_c(n)^m\big),\qquad
+ Z_{a_1a_2a_3}(m,n)=Z_{a_1a_3a_2}(n,m).
+\end{equation}
+The operator $\T_1(n)$ has the same definition as $T$, with the signs of the third
+twist in the factor $w$. Put
+\begin{equation}\label{eq:P}
+ \calP(m,n)=\frac14\sum_{a_1,a_2,a_3}Z_{a_1a_2a_3}(m,n)
+ =\sum_{c=0,1}\Tr\big((\T_c(n)|_{E=\B=1})^m\big).
+\end{equation}
+This function is symmetric in $m$ and $n$. By \eqref{eq:twists} and nonnegativity
+$Z_{a_1a_2c}\le Z_{00c}$, and
+$Z_{001}(m,n)=Z_{010}(n,m)\le Z(n,m)=Z(m,n)$. Hence
+\begin{equation}\label{eq:PZ}
+ \tfrac14Z\le\calP\le2Z .
+\end{equation}
+
+At fixed $n$ both $\calP(m,n)$ and $O(m,n)$ are of the form
+$\Phi(m)=\sum_i\lambda_i^m$ with $\lambda_i\ge0$. For such sums
+\begin{equation}\label{eq:sums}
+ \Phi(2m)\le\Phi(m)^2,\qquad
+ \Phi(m)^2/\Phi(2m)\ \text{is nonincreasing in}\ m\ \text{if}\ \Phi\ne0 .
+\end{equation}
+The second statement holds since $\log\Phi$ is convex, so that the derivative
+$2(\log\Phi)'(m)-2(\log\Phi)'(2m)$ of $2\log\Phi(m)-\log\Phi(2m)$ is not positive.
+By symmetry \eqref{eq:sums} may be used in either variable.
+
+\subsection{The first torus}\label{sec:first}
+Let $A=(\ell,2\ell)$ and $B=(2\ell,2\ell)$, denoted by their periods. We use two
+facts from the companion articles. The first one is
+\begin{equation}\label{eq:shape}
+ z:=\frac{Z(A)^2}{Z(B)}\ \longrightarrow\
+ z_\vartheta:=2\,\frac{S(\vartheta^2)^2}{S(2\vartheta^2)}
+ \qquad(\beta\to\infty),
+\end{equation}
+which is \Soneq{eq:shape} for $s=1$ and \Stwoq{eq:shape} for $s\ge2$. It holds for
+every fixed $\vartheta\ge1$. The second one is the order of the temporal loops. By
+\Soneq{eq:order-all} and \Stwoq{eq:order-all}
+\begin{equation}\label{eq:order}
+ \PP_A\{\text{the numbers }\Rea P_x,\ x\in A,\text{ do not all have the same strict sign}\}
+ \longrightarrow0 .
+\end{equation}
+
+\begin{lemma}\label{lem:first}
+Put $\xi=O(A)/Z(A)$ and $p_\ell=\calP(A)^2/\calP(B)-1$. For
+$\beta\ge\beta_0(s,\vartheta)$
+\[
+ \xi\le5e^{-3\vartheta^2},\qquad p_\ell\le\tfrac1{16}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{The twists of the temporal links are negligible on $A$.} Propagate in the
+direction $i$, let $\mathsf M$ be the multiplication by the sign of
+$\sum_y\Rea P_y$ along a thick line, and let $S_i$ be the power of $\T_0$ by half the
+period. At a zero sum choose the sign arbitrarily. This event has
+Haar measure zero by conditioning on all but one temporal link.
+Both periods of $A$ are even. The maps
+$X\mapsto\mathsf MX\mathsf M$ and $X\mapsto\B X$ on Hilbert--Schmidt operators are
+self-adjoint involutions, and they anticommute, since $\B$ reverses the sign of
+every $\Rea P_y$. Their expectations in the unit vector $S_i/\norm{S_i}$ are the
+expectation $\mathsf r_i$ under $\PP_A$ of the product of the two line signs at half
+a period from each other, and the ratio of the partition function with the insertion
+of $\B$ to $Z(A)$. For anticommuting self-adjoint involutions the sum of the squares
+of the expectations in a unit vector is at most one. Hence
+$Z_{010}(A)\le(1-\mathsf r_1^2)^{1/2}Z(A)$, and propagation in the second direction
+gives $Z_{001}(A)\le(1-\mathsf r_2^2)^{1/2}Z(A)$. By \eqref{eq:order}
+$\mathsf r_1,\mathsf r_2\to1$, so
+\begin{equation}\label{eq:small-twists}
+ Z_{010}(A)+Z_{001}(A)=o(1)\,Z(A).
+\end{equation}
+
+\emph{Two inequalities.} Put $\bar Z_{bc}=\frac12(Z_{0bc}+Z_{1bc})$, so that
+$\calP=\frac12(\bar Z_{00}+\bar Z_{10}+\bar Z_{01}+\bar Z_{11})$ and
+$\bar Z_{00}=Z-O$. The operator $\frac12(1+E)$ is a projection. Hence
+$\bar Z_{01}\le Z_{001}$ by \eqref{eq:twists}, and by exchange of the axes
+$\bar Z_{10}\le Z_{010}$. Also $\bar Z_{11}\le\bar Z_{01}$, since $\B$ is an
+involution commuting with the nonnegative operator $\frac12(1+E)\T_1^m$. With
+\eqref{eq:small-twists}
+\[
+ \calP(A)\le\tfrac12Z(A)\big(1-\xi+o(1)\big),\qquad
+ \calP(B)\ge\tfrac12\big(Z(B)-O(B)\big)\ge\tfrac12\big(Z(B)-O(A)^2\big),
+\]
+where $O(B)\le O(A)^2$ by \eqref{eq:sums}. By the same relation
+$\calP(B)\le\calP(A)^2$.
+
+\emph{Bound on $\xi$.} Insert these bounds in $\calP(B)\le\calP(A)^2$ and divide by
+$\frac14Z(A)^2$. This gives
+\[
+ \frac2z\le(1-\xi)^2+2\xi^2+o(1)\le1-\tfrac12\xi+o(1),
+\]
+because $3\xi^2\le\frac32\xi$ for $0\le\xi\le\frac12$. Since
+$d^2-1\ge3(d-1)$ we have $1\le S(u)\le(1-e^{-3u})^{-1}$, and
+\[
+ 1-\frac2{z_\vartheta}=1-\frac{S(2\vartheta^2)}{S(\vartheta^2)^2}
+ \le1-(1-e^{-3\vartheta^2})^2\le2e^{-3\vartheta^2}.
+\]
+By \eqref{eq:shape} $\limsup_{\beta\to\infty}\xi\le4e^{-3\vartheta^2}$, which is less
+than $5e^{-3\vartheta^2}$.
+
+\emph{Bound on $p_\ell$.} As soon as $z\xi^2<1$,
+\[
+ 1+p_\ell=\frac{\calP(A)^2}{\calP(B)}
+ \le\frac{z(1-\xi+o(1))^2}{2(1-z\xi^2)}
+ \le\frac{z(1+o(1))}{2(1-z\xi^2)} .
+\]
+For $\vartheta^2\ge2$ the limit $z_\vartheta/2$ is at most $(1-e^{-6})^{-2}<1.005$,
+and $\limsup z\xi^2\le2.01\cdot16e^{-12}<0.001$. The upper limit of the right side is
+less than $1+\frac1{16}$.
+\end{proof}
+
+\subsection{Doubling}\label{sec:doubling}
+\begin{proof}[Proof of Proposition~\ref{prop:flux}]
+Put $p(t,n)=\calP(t,n)^2/\calP(2t,n)-1\ge0$ and $p_t=p(t,2t)$. By symmetry and by
+\eqref{eq:sums} at the width $2t$, $p(2t,2t)\le p(t,2t)=p_t$. Hence
+\begin{equation}\label{eq:P-lower}
+ \calP(2t,4t)=\calP(4t,2t)=\frac{\calP(2t,2t)^2}{1+p(2t,2t)}
+ \ge\frac{\calP(2t,2t)^2}{1+p_t}=\frac{\calP(t,2t)^4}{(1+p_t)^3}.
+\end{equation}
+
+\emph{The bound $p_t\le\frac1{16}$ is preserved.} By \eqref{eq:sums} at the width $t$
+we have $\calP(t,4t)=\calP(4t,t)\le\calP(2t,t)^2=\calP(t,2t)^2$. With
+\eqref{eq:P-lower}, for $p_t\le\frac1{16}$,
+\[
+ r:=p(t,4t)=\frac{\calP(t,4t)^2}{\calP(2t,4t)}-1\le(1+p_t)^3-1\le4p_t\le\tfrac14 .
+\]
+At the width $4t$ write $\calP(t,4t)=\sum_iz_i$ with $z_i=\lambda_i^t\ge0$. Then
+$r=2\sum_{i<j}z_iz_j/\sum_iz_i^2$ and
+\[
+ 1-\frac1{1+p_{2t}}=1-\frac{\calP(4t,4t)}{\calP(2t,4t)^2}
+ =\frac{2\sum_{i<j}z_i^2z_j^2}{(\sum_iz_i^2)^2}\le\frac{r^2}2,
+\]
+since $\sum_{i<j}z_i^2z_j^2\le(\sum_{i<j}z_iz_j)^2$. Therefore
+$p_{2t}\le r^2/(2-r^2)\le r^2\le16p_t^2\le p_t$. By Lemma~\ref{lem:first} and
+induction $p_t\le\frac1{16}$ for all $t=2^i\ell$.
+
+\emph{The odd sector.} By \eqref{eq:sums}, first at the width $4t$ and then at the
+width $t$,
+\[
+ O(2t,4t)\le O(t,4t)^2=O(4t,t)^2\le O(2t,t)^4=O(t,2t)^4 .
+\]
+Put $q_t=O(t,2t)/\calP(t,2t)$. With \eqref{eq:P-lower} and
+$(17/16)^3<2$ we get $q_{2t}\le2q_t^4$, that is
+$2^{1/3}q_{2t}\le(2^{1/3}q_t)^4$. By \eqref{eq:PZ} and Lemma~\ref{lem:first}
+$q_\ell\le4\xi\le20e^{-3\vartheta^2}$. By induction, for $t=2^i\ell$,
+\[
+ \frac{O(t,2t)}{Z(t,2t)}\le2q_t\le2\big(2^{1/3}q_\ell\big)^{4^i}
+ \le2\big(20\cdot2^{1/3}e^{-3\vartheta^2}\big)^{4^i}.\qedhere
+\]
+\end{proof}
+
+The first inequality in the last line is $\calP\le2Z$. The constant $C_0$ contains all
+losses, and its effect on the rate per unit area disappears as $\vartheta\to\infty$. The
+projected sum $\calP$ is needed because the untwisted partition function counts both
+phases, so that $z$ is close to $2$ and not to one.
+\section{Proofs of Theorems~\ref{thm:one} and~\ref{thm:tension}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tension}]
+By Theorem~\ref{thm:rect}(a) with $a=b=1$ we have $W(1,1)\to1$. For large $\beta$
+Corollary~\ref{cor:monotone} applies. It gives $W(a,b)>0$ for all $a,b\ge1$, the
+monotonicity of $\rate$ and \eqref{eq:tension}. By Theorem~\ref{thm:rect}(b)
+$\sigma_{\beta,s}\ge-\log\tanh(s\beta)>0$.
+
+\emph{Upper bounds.} Let $a_0\ge1$ be an integer with $a_0^2\,\eb\le\frac14$. By
+monotonicity, Theorem~\ref{thm:rect}(a) and Lemma~\ref{lem:Ls}, for all
+$a,b\ge a_0$,
+\begin{equation}\label{eq:upper}
+ \rate(a,b)\le\rate(a_0,a_0)\le L_s(a_0,a_0)+C_sa_0^2\,\eb
+ \le\frac3{2s}+\frac{s^2-1}{2s\,a_0}+C_sa_0^2\,\eb .
+\end{equation}
+Since $\beta\sigma_{\beta,s}=\inf\rate$, the largest integer
+$a_0\le\eb^{-1/3}$ gives \eqref{eq:upper-rate}. For $s=1$ one can take $a_0=1$, and
+\eqref{eq:upper} becomes
+\begin{equation}\label{eq:upper-one}
+ \rate(a,b)\le\tfrac32+C\eb\qquad(s=1,\ a,b\ge1).
+\end{equation}
+
+\emph{Lower bound.} Let $\vartheta\ge\sqrt2$ and $\beta\ge\beta_0(s,\vartheta)$, with
+$\ell$ and $C_0$ as in \eqref{eq:ell}. Fix integers $a,b\ge1$ and let $t=2^i\ell$
+with $i$ so large that $a<t$ and $b\le t$. Propositions~\ref{prop:flux-bound}
+and~\ref{prop:flux} on the torus of periods $(t,2t)$ give
+\[
+ W_{t,2t}(a,b)\le8^{a/t}\,2^{ab/(2t^2)}
+  \exp\Big(-(3\vartheta^2-C_0)\,\frac{4^i\,ab}{2t^2}\Big),
+ \qquad\frac{4^i}{t^2}=\frac1{\ell^2} .
+\]
+Let $i\to\infty$ at fixed $\beta$, $\vartheta$, $a$ and $b$. The left side tends to
+$W(a,b)$ by the uniqueness of the periodic limit, and the first two factors on the
+right tend to one. Hence
+\begin{equation}\label{eq:uniform-area}
+ W(a,b)\le\exp\Big(-\frac{3\vartheta^2-C_0}{2\ell^2}\,ab\Big)
+ \qquad\text{for all}\ a,b\ge1 ,
+\end{equation}
+with the same rate for all rectangles, so that
+$\beta\sigma_{\beta,s}\ge\beta(3\vartheta^2-C_0)/(2\ell^2)$. Now let $\beta\to\infty$
+at fixed $\vartheta$. Since $\ell^2/(s\beta)\to\vartheta^2$,
+\begin{equation}\label{eq:liminf}
+ \liminf_{\beta\to\infty}\beta\,\sigma_{\beta,s}
+ \ge\frac1{2s}\Big(3-\frac{C_0}{\vartheta^2}\Big).
+\end{equation}
+The left side does not depend on $\vartheta$. Letting $\vartheta\to\infty$ and using
+\eqref{eq:upper-rate} we obtain the first limit in \eqref{eq:main}.
+
+\emph{The joint limit.} Given $\epsilon>0$ choose $a_1$ with
+$(s^2-1)/(2s\,a_1)\le\epsilon/2$. By \eqref{eq:upper} with $a_0=a_1$ we have
+$\rate(a,b)\le3/(2s)+\epsilon$ for all $a,b\ge a_1$ and all large $\beta$. The bound
+$\rate(a,b)\ge\beta\sigma_{\beta,s}\ge3/(2s)-\epsilon$ holds for all $a,b\ge1$ and
+all large $\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Let $s=1$. By \eqref{eq:upper-one} we have
+$\beta\,\sigma_{\beta,1}\le\rate(a,b)\le\frac32+C\eb$ for all $a,b\ge1$, and the left side
+tends to $\frac32$ by Theorem~\ref{thm:tension}.
+\end{proof}
+
+\begin{remark}[Scales that determine the constant]\label{rem:scales}
+The upper bound comes from tiles of side $\beta^{1/8}$. There the integral is Gaussian
+to leading order, and the mode which is constant along the circle contributes
+$3/(2s)$. This calculation leaves the lower bound open. The bound
+$\sigma_{\beta,s}\ge-\log\tanh(s\beta)$ holds at every coupling, but $\beta$ times its
+right side tends to zero exponentially fast. The lower bound $3/(2s)$ is found on the
+torus $A$, whose sides are of order $\sqrt{s\beta}$. There the odd sector keeps a
+positive weight as $\beta\to\infty$, namely
+\[
+ \tfrac1{64}e^{-3\vartheta^2}\le\liminf_{\beta\to\infty}\frac{O(A)}{Z(A)}
+ \le\limsup_{\beta\to\infty}\frac{O(A)}{Z(A)}\le4e^{-3\vartheta^2}.
+\]
+For a related comparison when all periods grow, see
+\cite[Lemma~11 and (46)]{YatesTension}.
+The upper bound is in the proof of Lemma~\ref{lem:first}. For the lower bound apply
+\eqref{eq:flux-bound} on $A$ to the rectangle with sides $k$ and $\ell$, and use
+$W_A(k,\ell)\ge W_A(k,k)^{\ell/k}$, which follows from \eqref{eq:moments}. The power
+$2\ell/k$ of the result is $O(A)/Z(A)\ge8^{-2}\,W_A(k,k)^{2\ell^2/k^2}$. Let
+$\beta\to\infty$ with Theorem~\ref{thm:rect}(a), and then $k\to\infty$. To detect the
+constant one thus needs \eqref{eq:shape} for arbitrarily large $\vartheta$ with an error
+small compared with $e^{-3\vartheta^2}$. The decay of correlations at some rate of order
+$(s\beta)^{-1/2}$ in \cite{Slab1,Slab2} uses it at one value of $\vartheta$ and leaves a
+margin for errors.
+\end{remark}
+
+\begin{remark}[Rectangles with one bounded side]\label{rem:strips}
+Let $s\ge2$, let $a$ be fixed and let $b\to\infty$ together with $\beta$. By
+Theorem~\ref{thm:tension}, \eqref{eq:rect} and monotonicity the lower limit of $\rate(a,b)$
+is at least $3/(2s)$ and the upper limit is at most $\lim_{b'\to\infty}L_s(a,b')$. If $b\,\eb\to0$,
+\eqref{eq:rect} already gives the second number as the limit. To remove
+this growth restriction we estimate the charged operator directly
+in Section~\ref{sec:allstrips}.
+\end{remark}
+
+\begin{remark}[Speed of convergence, not proved]\label{rem:speed}
+Our lower bound has no rate, since \eqref{eq:shape} is used without one and
+$\vartheta\to\infty$ is taken after $\beta\to\infty$. A one-loop heuristic suggests
+that the convergence is slow for large loops. Let $s=1$. In a weak and slowly varying
+gauge field with plaquettes $U_p=\exp F_p$, the integral over an adjoint field of
+squared mass $m^2$ adds $|F_p|^2/(6\pi m^2)$ to the action $\frac\beta2|F_p|^2$ of a
+face. If $m^2$ is of order $\beta^{-1}\log\beta$, as is conjectured in \cite{Slab1} for
+the screening mass, the scaled rate of large loops approaches $3/2$ from below with a
+difference of order $1/\log\beta$, and simulations of large loops at moderate $\beta$ find a
+value below the limit.
+\end{remark}
+\section{Long strips and uniform approximation}\label{sec:allstrips}
+
+\begin{theorem}\label{thm:allstrips}
+For each fixed $s\ge1$,
+\[
+ \lim_{\beta\to\infty}\ \sup_{a,b\ge1}
+          |\rate(a,b)-L_s(a,b)|=0 .
+\]
+In particular, at each fixed $a\ge1$ and along every joint limit
+$\beta,b\to\infty$,
+\begin{equation}\label{eq:strips-limit}
+ -\frac{\beta}{b}\log W(a,b)\ \longrightarrow\ \frac{3}{2}R_s(a),\qquad
+ R_s(a)=\frac1s\sum_{j=0}^{s-1}\int_{-\pi}^{\pi}
+ \frac{|1-e^{iau}|^2}{2-2\cos u+\nu_j}\,\frac{du}{2\pi}.
+\end{equation}
+\end{theorem}
+
+For $s=1$ the result follows from Theorem~\ref{thm:one} since $R_1(a)=a$.
+Fix $s\ge2$ and $a\ge1$. We use the spectral estimate for the even sector
+from \Stwo{Proposition}{prop:doubling} and the one-site estimate
+\Stwoq{eq:order-site}. Both inputs are recorded in
+Appendix~\ref{sec:used}.
+We propagate along the side of length $b$ and use the operators
+$T,T_a$ of Section~\ref{sec:charged}, with the two axes interchanged.
+
+\subsection{The resistance of a thick line}
+On $\mathcal L=\Z\times(\Z/s)$ put $x=(0,0)$ and $y=(a,0)$.
+Let $\mathcal E(h)=\sum_{zz'}(h_z-h_{z'})^2$, with one term per positive
+edge, including both parallel temporal edges when $s=2$. Then
+\begin{equation}\label{eq:strips-energy}
+ \inf\{\mathcal E(h): h\text{ real of finite support},\
+              h_x=1,\ h_y=0\}=R_s(a)^{-1}.
+\end{equation}
+Indeed, for $f=\mathbf1_x-\mathbf1_y$, Fourier transformation and
+Cauchy--Schwarz give $|\langle f,h\rangle|^2\le R_s(a)\mathcal E(h)$.
+For the reverse inequality let $\Delta$ be the positive graph Laplacian,
+$P=I-\Delta/8$ and $v_m=8^{-1}\sum_{k=0}^{m-1}P^kf$. These functions have
+finite support and are antisymmetric under $z\mapsto x+y-z$. Both
+$d_m=\langle f,v_m\rangle$ and $\mathcal E(v_m)$ tend to $R_s(a)$.
+In Fourier variables their integrands are those of $R_s(a)$ times
+$1-\widehat P^{\,m}$ and $(1-\widehat P^{\,m})^2$, respectively, so this
+follows by dominated convergence. The integrand at $j=0$ has a removable
+singularity. Now $v_m/d_m$ has values $1/2,-1/2$ at $x,y$. Add a function
+equal to $1/2$ on all columns meeting the support or its neighbours,
+constant along the circle and tapering linearly to zero over $m$ columns
+on each side of the containing interval. Its energy is $O(s/m)$ and the
+two gradients have disjoint support. This proves \eqref{eq:strips-energy}.
+
+\subsection{A loss in one charged step}
+Fix an admissible $h$ in \eqref{eq:strips-energy}, and write
+$e=\mathcal E(h)>0$. Fix an interval of columns containing $x,y$, the
+support and its neighbours. We take the width $n$ so large that the
+interval embeds in the thick line. All constants in this step may depend
+on the interval, $h$ and $s$. In \eqref{eq:strips-loss} and
+\eqref{eq:strips-Rayleigh} we use a common number
+$d_\beta=3/(2e)-o(1)>0$, independent of the good $X$, of $X'$,
+of the length $b$ and of all sufficiently large even widths $n$.
+The width threshold may depend on $\beta$.
+
+For given $X,X'$ use the probability on the connecting links with density
+proportional to $K(X,g,X')$ of \eqref{eq:K}. For $M\in\MM$ let
+\[
+        Y=g_x M g_y^{-1},\qquad B(X,X')M=\E Y .
+\]
+We have $\norm B\le1$. Call $X$ good if in the interval there are frames
+in which every link of $X$ is at distance at most
+$C_s\beta^{-1/32}$ from one of the two central elements. The constant
+$C_s$ will be fixed below. These changes of frames preserve the norm of
+$B$, since they act on the two ends of the output by unitaries.
+Uniformly in good $X$ and in arbitrary $X'$ we claim that
+\begin{equation}\label{eq:strips-loss}
+          \norm B\le1-\frac{d_\beta}\beta .
+\end{equation}
+
+The covariance argument below applies the matrix Cram\'er--Rao
+estimate of \cite[Lemma~4]{YatesCharges} to the left action on matrices.
+In the chosen frames vary $g_z$ by $g_z(t)=\exp(t h_z v)g_z$ for an
+imaginary quaternion $v\in\R^3$. Let $S\in\R^3$ be defined by
+$v\cdot S=\partial_t\log K(X,g(t),X')|_{t=0}$. Invariance of Haar measure
+gives $\E S=0$ and
+\[
+ \E(v\cdot S)^2=-\E\,\partial_t^2\log K(X,g(t),X')|_{t=0}
+             \le\beta(e+o(1))|v|^2 .
+\]
+Indeed, in the real part for the edge $zz'$ we can put the varying
+factors on the left in the form
+$\exp(-t h_zv)\exp(t h_{z'}\Ad(X_{zz'})v)$. At a central link the second
+derivative has norm $(h_z-h_{z'})^2|v|^2$. The error is
+$O_h(\beta^{-1/32})|v|^2$ on the fixed set of affected edges, independently
+of all the other links.
+
+With $e_i$ the three imaginary quaternion units, integration by parts
+gives $\E[S_i(Y-\E Y)]=-e_i\E Y$ since $h_x=1$ and $h_y=0$. The linear map
+$Z\mapsto(\E S_iZ)_i$ on scalar $L^2$ has squared norm
+$\norm{\E SS^\top}$, and the same bound holds entry by entry on matrices.
+Summing gives
+\[
+ 3\norm{BM}^2\le\beta(e+o(1))
+       \left(\norm M^2-\norm{BM}^2\right).
+\]
+Here and below matrix norms are Hilbert--Schmidt norms and the norm of
+a map on matrices is the induced norm. This proves \eqref{eq:strips-loss}.
+
+\subsection{Why the exceptional lines cannot dominate}
+Let $\lambda$ be the largest eigenvalue of $T$, with positive unit
+eigenfunction $\psi$. Take even $n$ sufficiently large depending on
+$\beta$. The probability of a bad line under $\psi^2\,dX$ is $o(1)$ as
+$\beta\to\infty$, uniformly in those $n$. To see this, take the limit of
+even propagation lengths at fixed $n$, whose marginal on one line is
+$\psi^2\,dX$. On the finite even tori \Stwoq{eq:order-site} bounds
+$\PP\{|\Ima P_z|\ge 2\beta^{-1/32}\}\le C e^{-c\beta^{3/16}}$
+at each specified site when both even periods are at least
+$2\lceil\beta^{1/8}\rceil$. Every mixed
+face has mean $\dd$ at most $C_s\log\beta/\beta$. Indeed
+$\log Z_D(\beta)\ge-C_s|D|\log\beta$ by restricting all links to a ball
+of radius $\beta^{-1/2}$ at one, and convexity from $0$ bounds the mean
+of the sum of all defects by $-\log Z_D(\beta)/\beta$. Translation
+invariance and nonnegativity give the bound for a single face.
+Thus with probability $1-o(1)$ in the fixed interval all temporal loops
+are within $C\beta^{-1/32}$ of the centre and all mixed face products are
+within $\beta^{-1/32}$ of one, by Markov's inequality. The line marginal
+converges in total variation, for example by trace norm convergence of
+$T^m/\Tr T^m$ to the leading projection at fixed width.
+Set the first $s-1$ temporal links at each column and the links of layer
+zero along the interval to one by a tree. The remaining temporal links
+are conjugates of the loops. Each other spatial link differs from one
+by at most the sum of the lengths of the mixed face defects along at most
+$s-1$ steps. This proves the assertion for a suitable $C_s$.
+
+Put $\lambda_a=\norm{T_a}$. The kernel domination by $T$ gives
+$\lambda_a\le\lambda$. If $\lambda_a>0$, take a unit eigenfunction $F$
+for $\lambda_a$ of definite parities under $E$ and $\B$. Both involutions
+commute with $T_a$ because the changes in the two lines cancel in
+\eqref{eq:K} and leave the connecting links fixed. The scalar function
+$u(X)=\norm{F(X)}$ is therefore even under both involutions and has
+norm one. By \eqref{eq:strips-loss},
+\begin{equation}\label{eq:strips-Rayleigh}
+ \frac{\lambda_a}{\lambda}
+ \le\langle u,Tu/\lambda\rangle-
+       \frac{d_\beta}{\beta}
+       \langle\mathbf1_{\rm good}u,Tu/\lambda\rangle .
+\end{equation}
+For fixed $\vartheta\ge1$, \Stwo{Proposition}{prop:doubling}, in particular
+\Stwoq{eq:gap},
+gives $\norm{T|_{\psi^\perp,E=\B=1}}/\lambda\le1-c_s/\sqrt\beta$
+for every sufficiently large $n$ depending on $\beta$. Indeed
+$\zeta_\beta\sqrt\beta$ has a positive limit. At fixed $\beta$ the
+intervals $[2t,4t]$, $t=2^k\ell$, cover all sufficiently large widths.
+Take $k$ so large that $(\log C)/t\le\zeta_\beta/2$. This gives the
+bound with a constant independent of all such widths.
+If $\lambda_a/\lambda\ge1-C/\beta$ with $C>3/(2e)$ fixed, the first term
+of \eqref{eq:strips-Rayleigh} and this gap give
+$1-|\langle u,\psi\rangle|^2=O(\beta^{-1/2})$. Hence
+$\norm{u-\psi}_2=o(1)$ by positivity. The last inner product is $1-o(1)$
+since the bad lines have probability $o(1)$ under $\psi^2\,dX$.
+In the other case the desired bound already holds, including when
+$\lambda_a=0$. Thus in all cases
+\[
+              \lambda_a/\lambda\le1-(3/(2e)+o(1))/\beta .
+\]
+
+\subsection{Passage to long rectangles}
+For each integer $b$ the limit of \eqref{eq:charged} as the propagation
+length tends to infinity at fixed width is
+$\langle\J\psi,(T_a/\lambda)^b\J\psi\rangle\le(\lambda_a/\lambda)^b$.
+Now take even widths tending to infinity. The cylinder limits give the
+periodic limit by a diagonal sequence of tori. Since the bound on the
+ratio is independent of $b$, this gives
+\[
+ \liminf_{\beta\to\infty}\inf_{b\ge1}
+             -\frac{\beta}{b}\log W(a,b)\ \ge\ \frac{3}{2e}.
+\]
+Optimizing by \eqref{eq:strips-energy} proves the required lower bound.
+
+For $b\ge b_0$, monotonicity gives $\rate(a,b)\le\rate(a,b_0)$.
+Take $\beta\to\infty$ at fixed $b_0$ by Theorem~\ref{thm:rect}, then
+$b_0\to\infty$. In \eqref{eq:sum-form} the kernel $F_{b_0}$ converges
+weakly to a point mass at zero, and $aF_a(u)(2-2\cos u)=|1-e^{iau}|^2$.
+The $j=0$ term is constant. Thus
+$a\lim_{b_0\to\infty}L_s(a,b_0)=3R_s(a)/2$. This proves
+\eqref{eq:strips-limit}. If uniform approximation failed, a subsequence
+could be chosen on which each side was constant or tended to infinity.
+Theorem~\ref{thm:rect} treats two fixed sides, \eqref{eq:strips-limit}
+one fixed side, and Theorem~\ref{thm:tension} with Lemma~\ref{lem:Ls}
+two diverging sides. This proves Theorem~\ref{thm:allstrips}.
+\section{A numerical illustration}\label{sec:measured}
+
+This section is independent of the proofs. The table gives Monte Carlo estimates of
+$-\frac\beta{ab}\log W_D(a,b)$ on square spatial tori. The rows with $\beta=\infty$
+contain $L_s(a,b)$, computed from \eqref{eq:Ls}. The limit $3/(2s)$ for large
+rectangles is $0.75$, $0.5$ and $0.375$ for $s=2,3,4$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrllllll@{}}
+\toprule
+ & & & \multicolumn{6}{c}{Rectangle}\\
+$s$ & $\beta$ & Torus & $1\times1$ & $1\times2$ & $2\times2$ & $3\times3$ & $4\times4$ & $6\times6$\\
+\midrule
+2 & 16 & $24^2$ & 1.1337(2) & 1.0782(3) & 1.0064(4) & 0.9380(6) & 0.8982(8) & 0.8553(13) \\
+2 & 64 & $24^2$ & 1.1048(2) & 1.0492(2) & 0.9785(3) & 0.9126(4) & 0.8741(6) & 0.8325(12) \\
+2 & 256 & $48^2$ & 1.0992(1) & 1.0438(2) & 0.9737(3) & 0.9087(6) & 0.8713(9) & 0.8310(14) \\
+2 & $\infty$ & & 1.0976 & 1.0427 & 0.9733 & 0.9096 & 0.8732 & 0.8342 \\
+\midrule
+3 & 64 & $24^2$ & 1.0374(2) & 0.9612(2) & 0.8611(3) & 0.7623(5) & 0.7029(7) & 0.6370(12) \\
+3 & 256 & $56^2$ & 1.0304(1) & 0.9543(2) & 0.8546(2) & 0.7573(3) & 0.6993(4) & 0.6352(6) \\
+3 & $\infty$ & & 1.0281 & 0.9522 & 0.8530 & 0.7567 & 0.6996 & 0.6373 \\
+\midrule
+4 & 64 & $32^2$ & 1.0212(1) & 0.9369(1) & 0.8238(2) & 0.7077(2) & 0.6358(4) & 0.5543(7) \\
+4 & $\infty$ & & 1.0108 & 0.9263 & 0.8135 & 0.6993 & 0.6293 & 0.5511 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Parentheses give one statistical standard error in the last digits, from the spread of
+the means of $8$ or $16$ independent replicas. The program, its outputs and a description
+accompany the source files. Two more runs at $\beta=256$ on tori of side $24$ are archived
+but not listed. There $|D|$ is not large compared with $s\beta$, and the values for the
+larger squares are lower by up to $2.1$ per cent.
+
+At $\beta=256$ the listed estimates agree with $L_s(a,b)$ within $0.4$ per cent, while
+they are far from $3/(2s)$. On the largest squares they lie slightly below $L_s(a,b)$. The
+numbers illustrate the constants in Theorem~\ref{thm:rect}. They prove nothing, and the
+couplings are outside the range of the proof. For $\beta\ge e$ the condition
+$ab\,\eb\le\frac14$ by itself requires $\beta>e^{73}$ even for a single plaquette.
+\appendix
+\section{Results used from the companion articles}\label{sec:used}
+
+Everything that is taken from \cite{Slab1}, for $s=1$, and from \cite{Slab2}, for
+$s\ge2$, is listed here. The numbers are those of the versions of 27 and 28 December
+2026. The place in \cite{Slab1} comes first.
+\begin{enumerate}[nosep,leftmargin=2em]
+\item \emph{Main theorem} (Theorem~\cp{one:thm:main}; Theorem~\cp{fix:thm:main}). For
+$\beta\ge\beta_0(s)$ the periodic measures have a unique local limit
+$\mu=(\mu_++\mu_-)/2$, and the change of sign of the temporal links of one layer exchanges
+$\mu_+$ and $\mu_-$. It is used in \eqref{eq:W} and for the limit along the tori
+$(t,2t)$ in \eqref{eq:uniform-area} and Section~\ref{sec:allstrips}.
+The decay of correlations in the infinite states is not used.
+\item \emph{Comparison of two tori} ((\cp{one:eq:shape}) and
+Proposition~\cp{one:prop:ratio}; (\cp{fix:eq:shape}) and Proposition~\cp{fix:prop:ratio}).
+The limit \eqref{eq:shape} for every fixed $\vartheta\ge1$. It is used in
+Lemma~\ref{lem:first}, for arbitrarily large $\vartheta$.
+\item \emph{Order of the temporal loops} ((\cp{one:eq:order-all}); (\cp{fix:eq:order-all})).
+On tori $D$ with even periods at least $2\lceil\beta^{1/8}\rceil$ all numbers $\Rea P_x$
+have the same strict sign, except on an event of probability at most
+$C|D|\exp(-c\beta^{3/16})$. It is used in \eqref{eq:order}, only on the torus $A$.
+\item \emph{Transfer operators} (Section~\cp{one:sec:transfer};
+Lemma~\cp{fix:lem:transfer}). Nonnegativity of $\T_c(n)$, the involutions $E$ and $\B$, the
+trace formulas and the exchange of the axes in \eqref{eq:twists}. For $\T_0(n)$ and $E$ see
+also Section~\ref{sec:charged}.
+\item \emph{One-site cap and even-sector norm for $s\ge2$}
+(\Stwoq{eq:order-site}, \Stwo{Proposition}{prop:doubling} and
+\Stwoq{eq:gap}). The fixed-site tail on large even tori and the
+bound $C^{1/t}e^{-\zeta_\beta}$ on the even-sector norm ratio
+for $2t\le n\le4t$ are used only in Section~\ref{sec:allstrips}.
+\end{enumerate}
+
+\noindent Lemma~\ref{lem:first} repeats arguments from \Sone{Lemma}{lem:test} and
+\Stwo{Lemma}{lem:test}, and the doubling in Section~\ref{sec:doubling} is a shorter version
+of the one in \cite{Slab1}.
+
+If one of the first four inputs had to be corrected, the lower bound in
+Theorem~\ref{thm:tension}, and with it Theorem~\ref{thm:one}, would have to be examined
+again. For every weak limit of the periodic measures, Theorem~\ref{thm:rect}, the
+monotonicity of the scaled rate and the upper bounds \eqref{eq:upper-rate},
+\eqref{eq:upper} and \eqref{eq:upper-one} do not depend on the companion articles.
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0.8pt plus 0.3pt minus 0.3pt}
+\bibitem{Slab1} K. Rémondière,
+\emph{Exponential decay of correlations in the two ordered phases of the
+SU(2) Wilson model with one time step},
+version of 27 December 2026, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25699497}{doi:10.5281/zenodo.25699497}.
+\bibitem{Slab2} K. Rémondière,
+\emph{Exponential decay of correlations in the two ordered phases of the
+SU(2) Wilson model with a fixed number of time steps},
+version of 28 December 2026, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25701259}{doi:10.5281/zenodo.25701259}.
+\bibitem{Migdal} A. A. Migdal,
+\emph{Recursion equations in gauge field theories},
+Zh. Eksp. Teor. Fiz. \textbf{69} (1975), 810--822. English translation in
+Soviet Physics JETP \textbf{42} (1975), 413--418.
+\bibitem{CD} M. Caselle and A. D'Adda,
+\emph{The spatial string tension in high temperature lattice gauge theories},
+Nuclear Physics B \textbf{427} (1994), 273--287,
+\href{https://doi.org/10.1016/0550-3213(94)90277-1}{doi:10.1016/0550-3213(94)90277-1}.
+Equation numbers refer to
+\href{https://arxiv.org/abs/hep-lat/9403027v1}{arXiv:hep-lat/9403027v1}.
+\bibitem{Teper} M. Teper,
+\emph{The confining string and its tension for SU(2) gauge fields in
+(2+1)-dimensions},
+Physics Letters B \textbf{311} (1993), 223--229,
+\href{https://doi.org/10.1016/0370-2693(93)90559-Z}{doi:10.1016/0370-2693(93)90559-Z}.
+\bibitem{DHoker} E. D'Hoker,
+\emph{Perturbative results on QCD$_3$ at finite temperature},
+Nuclear Physics B \textbf{201} (1982), 401--428,
+\href{https://doi.org/10.1016/0550-3213(82)90441-2}{doi:10.1016/0550-3213(82)90441-2}.
+\bibitem{Bialas} P. Bialas, A. Morel, B. Petersson, K. Petrov and T. Reisz,
+\emph{High temperature 3D QCD: dimensional reduction at work},
+Nuclear Physics B \textbf{581} (2000), 477--498,
+\href{https://doi.org/10.1016/S0550-3213(00)00263-7}{doi:10.1016/S0550-3213(00)00263-7}.
+\bibitem{KN} J. Kiskis and R. Narayanan,
+\emph{The spatial string tension in the deconfined phase of three-dimensional
+QCD in the large N limit},
+Physics Letters B \textbf{679} (2009), 535--538,
+\href{https://doi.org/10.1016/j.physletb.2009.08.015}{doi:10.1016/j.physletb.2009.08.015}.
+\bibitem{Borgs} C. Borgs,
+\emph{Area law for spatial Wilson loops in high-temperature lattice gauge
+theories},
+Nuclear Physics B \textbf{261} (1985), 455--460,
+\href{https://doi.org/10.1016/0550-3213(85)90582-6}{doi:10.1016/0550-3213(85)90582-6}.
+\bibitem{Eriksson} L. Eriksson,
+\emph{Exact finite-temperature spatial string tension enclosures,
+all-$\beta_\tau$ $Z_N$ column-center reduction, and certified area-law survival
+in $d$-dimensional SU(N) lattice Yang--Mills theory},
+preprint, 29 November 2026,
+\href{https://doi.org/10.5281/zenodo.24649787}{doi:10.5281/zenodo.24649787}.
+\bibitem{BorgsSeilerCMP} C. Borgs and E. Seiler,
+\emph{Lattice Yang--Mills theory at nonzero temperature and the confinement
+problem},
+Communications in Mathematical Physics \textbf{91} (1983), 329--380,
+\href{https://doi.org/10.1007/BF01208780}{doi:10.1007/BF01208780}.
+\bibitem{Geiger} L. Geiger,
+\emph{Center twists and electric flux on isotropic Wilson lattices.
+Area bounds with one short periodic direction},
+preprint, 16 December 2026,
+\href{https://doi.org/10.5281/zenodo.25267381}{doi:10.5281/zenodo.25267381}.
+\bibitem{Misumi} T. Misumi,
+\emph{Glueball bound state and mass gap at weak coupling in SU(2)
+lattice gauge theory on $\R^2\times T^2$ with 't Hooft flux},
+preprint (2026), \href{https://arxiv.org/abs/2612.00849}{arXiv:2612.00849}.
+\bibitem{Seiler} E. Seiler,
+\emph{Upper bound on the color-confining potential},
+Physical Review D \textbf{18} (1978), 482--483,
+\href{https://doi.org/10.1103/PhysRevD.18.482}{doi:10.1103/PhysRevD.18.482}.
+\bibitem{TY} E. T. Tomboulis and L. G. Yaffe,
+\emph{Finite temperature SU(2) lattice gauge theory},
+Communications in Mathematical Physics \textbf{100} (1985), 313--341,
+\href{https://doi.org/10.1007/BF01206134}{doi:10.1007/BF01206134}.
+\bibitem{KT} T. G. Kovács and E. T. Tomboulis,
+\emph{Vortex waistlines and long range fluctuations},
+Physical Review D \textbf{65} (2002), 074501,
+\href{https://doi.org/10.1103/PhysRevD.65.074501}{doi:10.1103/PhysRevD.65.074501}.
+The equation number refers to
+\href{https://arxiv.org/abs/hep-lat/0108017v2}{arXiv:hep-lat/0108017v2}.
+\bibitem{Chatterjee} S. Chatterjee,
+\emph{The leading term of the Yang--Mills free energy},
+Journal of Functional Analysis \textbf{271} (2016), 2944--3005,
+\href{https://doi.org/10.1016/j.jfa.2016.04.032}{doi:10.1016/j.jfa.2016.04.032}.
+\bibitem{HK} U. M. Heller and F. Karsch,
+\emph{One-loop perturbative calculation of Wilson loops on finite lattices},
+Nuclear Physics B \textbf{251} (1985), 254--278,
+\href{https://doi.org/10.1016/0550-3213(85)90261-5}{doi:10.1016/0550-3213(85)90261-5}.
+\bibitem{YatesTension} B. Yates,
+\emph{An upper bound on the string tension of three-dimensional SU(2)
+lattice gauge theory at weak coupling}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25551756}{doi:10.5281/zenodo.25551756}.
+\bibitem{YatesCharges} B. Yates,
+\emph{A logarithmic lower bound on the energy of separated static
+charges in three-dimensional SU(2) lattice gauge theory}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25551751}{doi:10.5281/zenodo.25551751}.
+\bibitem{YatesSpin} B. Yates,
+\emph{Static charges in weakly coupled three-dimensional SU(2)
+lattice gauge theory evolve by a spin exchange Hamiltonian}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25551748}{doi:10.5281/zenodo.25551748}.
+\bibitem{YatesLines} B. Yates,
+\emph{Parallel Wilson lines in weakly coupled three-dimensional SU(2)
+lattice gauge theory converge to Brownian motions driven by a lattice
+free field}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25552576}{doi:10.5281/zenodo.25552576}.
+\bibitem{Yu} H.-M. Yu,
+\emph{Logarithmic perimeter gain up to $b^{1/4}$ and Haar
+total-variation bounds for 3D SU(2) Wilson rectangles},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4731}{Physics Commons 4731} (2026).
+\bibitem{Kim} H. Kim,
+\emph{Nonperturbative Coulomb asymptotics for static quark pairs in
+four-dimensional SU($N$) lattice gauge theory},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6377}{Physics Commons 6377} (2026).
+\bibitem{Titov} D. Titov,
+\emph{A planar resistance law and a joint heat flow for long Wilson
+rectangles},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10571}{Physics Commons 10571} (2026).
+\end{thebibliography}
+\end{document}

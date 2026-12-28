@@ -54,7 +54,7 @@ R = 2 ** (d - 1) * M  # beta rho^2 = R ln n
 inv_c1 = 16 * (d - 1) * C1**2
 inv_c2 = 48 * (d - 1) * C2
 link_cost = 2 ** (d + 1) * M / r0**2
-curvature = Q("4328.026")
+curvature = Q("4328.03")
 orientations = comb(d, 2)
 incidence = 2 * (d - 1)
 
@@ -85,7 +85,7 @@ strict("K <= (2+beta)^2, plaquettes", sqrt(3) * interval(curvature), C0)
 # K > (2+beta)^2: the two ratios below increase if ln(2K) > 1.
 strict("monotonicity of the ratios", 1, log(2 * K0))
 strict("K/(28672 ln(2K)) at K = 410000", Q("1.05"), K0 / (interval(link_cost) * log(2 * K0)))
-strict("K^(3/4)/(4328.026 sqrt(ln(2K))) at K = 410000", Q("1.014"),
+strict("K^(3/4)/(4328.03 sqrt(ln(2K))) at K = 410000", Q("1.014"),
        sqrt(sqrt(I(K0) ** 3)) / (interval(curvature) * sqrt(log(2 * K0))))
 # l/n <= 2A sqrt(1/(c1 K0)) (ln n)/sqrt(n), and the last factor decreases.
 strict("monotonicity of (ln n)/sqrt(n)", 2, log(K0))
@@ -124,8 +124,8 @@ exact("events per site", d + orientations, 6)
 exact("power of n for the complement of Gamma", d + Q(3 * d, 2) - M, Q(-41, 2))
 exact("power available", M - d - Q(3 * d, 2) - Q(A, 2), Q(5, 2))
 chessboard = 16 * (d + orientations) * 2**d * 48**d * exp(6)
-strict("16*48^4 e^6", chessboard, 34_300_000_000)
-strict("absorbed by n^(5/2)", 34_300_000_000, K0**2 * sqrt(K0))
+strict("16*48^4 e^6", chessboard, 35_000_000_000)
+strict("absorbed by n^(5/2)", 35_000_000_000, K0**2 * sqrt(K0))
 strict("domain of the bound of the logarithm", Q(1, 16), Q(1, 2))
 exact("total for the true partition functions", Q(1, 2) + (2 + 1) * Q(2, 16), Q(7, 8))
 

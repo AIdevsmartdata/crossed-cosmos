@@ -1,9 +1,11 @@
 # Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with one time step
 
-- Version 1.0, 27 December 2026, 46 pages
+- Version 1.1, 28 December 2026, 48 pages
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25699497](https://doi.org/10.5281/zenodo.25699497)
+- Zenodo: [10.5281/zenodo.25703127](https://doi.org/10.5281/zenodo.25703127)
 - Licence: CC BY 4.0
+
+Changes in version 1.1. References to earlier work are added (Yates, Chevyrev, Chandra and Chevyrev, Tomboulis and Yaffe, Borgs, Kim), with a paragraph which separates order at high temperature from decay inside a phase. The theorems, the proofs and the numbers of the statements are unchanged. Version 1.0 is at [10.5281/zenodo.25699497](https://doi.org/10.5281/zenodo.25699497).
 
 ## What the text says, and does not say
 - Isotropic SU(2) Wilson lattice gauge theory with two infinite spatial directions and **one** periodic time step, without a Higgs field: at large inverse coupling β there are two ordered states, exchanged by the centre, and in each of them all truncated correlations of local observables decay exponentially, at a rate at least M/√β for every fixed M once β is large enough.

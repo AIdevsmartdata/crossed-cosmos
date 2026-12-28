@@ -13,12 +13,12 @@
 > | [The spatial string tension of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_SpatialStringTension_FixedTimeSteps/) | [10.5281/zenodo.25702665](https://doi.org/10.5281/zenodo.25702665) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions: a Lean 4 proof](papers/Paper_OneBoxTest_3D/lean/) | [10.5281/zenodo.25701243](https://doi.org/10.5281/zenodo.25701243) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions](papers/Paper_OneBoxTest_3D/) | [10.5281/zenodo.25701241](https://doi.org/10.5281/zenodo.25701241) |
-> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_OrderedPhases_FixedTimeSteps/) | [10.5281/zenodo.25701259](https://doi.org/10.5281/zenodo.25701259) |
-> | [Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}](papers/Paper_HiggsDoublet_SU2/) | [10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275) |
-> | [A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β](papers/Paper_HiggsDoublet_LogBeta/) | [10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860) |
+> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_OrderedPhases_FixedTimeSteps/) | [10.5281/zenodo.25703128](https://doi.org/10.5281/zenodo.25703128) |
+> | [Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}](papers/Paper_HiggsDoublet_SU2/) | [10.5281/zenodo.25703114](https://doi.org/10.5281/zenodo.25703114) |
+> | [A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β](papers/Paper_HiggsDoublet_LogBeta/) | [10.5281/zenodo.25703125](https://doi.org/10.5281/zenodo.25703125) |
 > | [Mass gap for the three-dimensional SU(2) lattice gauge theory with a frozen adjoint Higgs field of strength K ≥ Cβ⁵](papers/Paper_HiggsAdjoint_Beta5/) | [10.5281/zenodo.25694944](https://doi.org/10.5281/zenodo.25694944) |
-> | [Electric screening in the SU(2) Wilson model with one periodic time step](papers/Paper_ElectricScreening_SU2/) | [10.5281/zenodo.25694870](https://doi.org/10.5281/zenodo.25694870) |
-> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with one time step](papers/Paper_OrderedPhases_SU2/) | [10.5281/zenodo.25699497](https://doi.org/10.5281/zenodo.25699497) |
+> | [Electric screening in the SU(2) Wilson model with one periodic time step](papers/Paper_ElectricScreening_SU2/) | [10.5281/zenodo.25703126](https://doi.org/10.5281/zenodo.25703126) |
+> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with one time step](papers/Paper_OrderedPhases_SU2/) | [10.5281/zenodo.25703127](https://doi.org/10.5281/zenodo.25703127) |
 > | [Stiffness of a three-dimensional Wilson slab with two fixed faces](papers/Paper_WilsonSlabStiffness/) | [10.5281/zenodo.25694703](https://doi.org/10.5281/zenodo.25694703) |
 > | [Slow modes of the heat bath in three-dimensional SU(2) lattice gauge theory](papers/Paper_SlowModes_SU2/) | [10.5281/zenodo.25687462](https://doi.org/10.5281/zenodo.25687462) |
 > | [Entropy contraction of the Gibbs sampler from a logarithmic Sobolev inequality](papers/Paper_GibbsEntropy/) | [10.5281/zenodo.25683381](https://doi.org/10.5281/zenodo.25683381) |

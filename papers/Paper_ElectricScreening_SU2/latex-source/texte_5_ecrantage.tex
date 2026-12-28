@@ -36,7 +36,7 @@
 \setlength{\emergencystretch}{1.2em}
 \title{Electric screening in the $\SU$ Wilson model\\with one periodic time step}
 \author{Kévin Rémondière}
-\date{Version 1.0, 27 December 2026}
+\date{Version 1.1, 28 December 2026}
 \hypersetup{pdftitle={Electric screening in the SU(2) Wilson model with one periodic time step},pdfauthor={Kévin Rémondière}}
 \begin{document}
 \maketitle
@@ -57,7 +57,11 @@ gives a conditional estimate that includes the response of the
 spatial gauge field. We also identify an obstruction to this
 expansion at longer time periods.
 \end{abstract}
-\paragraph{Status and use of AI.} The statements and the proofs were found, written and checked by large language models of two companies, under the direction of the author. No mathematician has reviewed the text and it is not peer reviewed. No result from an unrefereed
+\paragraph{Status and use of AI.} The author proposed ideas, leads and analogies, guided the research through
+prompts, and decided on the budget, the AI agents and the adversarial reviews.
+The statements and the proofs were found and written by large language
+models of two companies, and checked by other runs of models from the same two companies.
+No mathematician has reviewed the text and it is not peer reviewed. No result from an unrefereed
 source is used as an input to a proof.
 
 \section{Model and screening bound}
@@ -105,6 +109,16 @@ $\norm{T|_{J=-1}}\le\lambda_0 e^{-c_d/\beta}$.
 The constant $c_d$ is given in \eqref{eq:rate}.
 \end{theorem}
 
+\paragraph{Formal verification.}
+The Lean 4 package \cite{LeanOdd} verifies Theorem~\ref{thm:screen}
+in finite and infinite volume and Proposition~\ref{prop:monomial}
+with the constants of this paper. Its infinite-volume result
+\texttt{Ecran.ecrantage\_etats} also allows the larger constant
+$\kappa_d=2/[945(4d+7)(88d+9)^8]$ in place of $c_d$.
+The formalization does not cover the separate construction
+of ordered states below.
+
+\paragraph{Interpretation.}
 A local gauge-invariant example is
 $\mathbf v_x\cdot\Ima U_p$ for a spatial plaquette based at $x$.
 For $d=3$ this is the symmetry sector used by Arnold and Yaffe
@@ -135,6 +149,19 @@ in operator norm. Thus bounded functions of the spatial field may
 be inserted, including parallel transport along a path with repeated
 links. The marginal includes the temporal partition function. It is
 essential to account for this factor when estimating spatial disorder.
+
+\paragraph{Thermal order and screening.}
+High-temperature order of the temporal loop is classical.
+Borgs and Seiler \cite{BorgsSeiler,BorgsSeilerCMP} studied the
+transition in at least three spatial dimensions. Tomboulis and
+Yaffe \cite{TYshort,TY} treated $\SU$ in two or more spatial
+dimensions. The question of screening within a deconfined phase
+is distinct from the existence of ordered states, as discussed
+in \cite{BorgsSeilerCMP}. For the theory in continuous time see
+Borgs \cite{Borgs88}, whose mass-gap result concerns the confined
+phase. Kim \cite{KimStates} formalizes the deduction of two states
+from infrared and moment bounds in three spatial dimensions at
+eight time steps. Those bounds are hypotheses in that formalization.
 
 \paragraph{Why two squares.}
 Any single adjoint rotation fixes an axis. The axes of two rotations
@@ -860,8 +887,10 @@ $2(d-1)$ incident plaquettes. In the resulting mixture, one Haar
 draw on each side makes $X,Y$ independent Haar. The probability of
 failure is at most $2(1-e^{-4(d-1)\beta})^\ell$. As $\ell$ grows, boundedness
 of the characters gives the claimed strict sign on finite tori.
-This obstructs diagramwise positivity. The screening question for
-$N_t\ge2$ remains open here.
+This obstructs diagramwise positivity. This expansion gives no screening estimate for $N_t\ge2$.
+In two spatial dimensions the companion articles \cite{Slab1,SlabK}
+treat all local observables within each ordered phase for a fixed
+number of time steps and sufficiently large $\beta$.
 
 \begin{thebibliography}{99}\small
 \bibitem{AY} P. Arnold and L. G. Yaffe,
@@ -927,5 +956,43 @@ in R. Kotecký (ed.), \emph{Methods of Contemporary Mathematical
 Statistical Physics}, Lecture Notes in Mathematics \textbf{1970},
 Springer, 2009, 1--86.
 Preprint \href{https://arxiv.org/abs/math-ph/0610025v2}{arXiv:math-ph/0610025v2}.
+\bibitem{BorgsSeiler} C. Borgs and E. Seiler,
+\emph{Quark deconfinement at high temperature. A rigorous proof},
+Nuclear Physics B \textbf{215} (1983), 125--135,
+\href{https://doi.org/10.1016/0550-3213(83)90270-5}{doi:10.1016/0550-3213(83)90270-5}.
+\bibitem{BorgsSeilerCMP} C. Borgs and E. Seiler,
+\emph{Lattice Yang--Mills theory at nonzero temperature and the confinement problem},
+Communications in Mathematical Physics \textbf{91} (1983), 329--380,
+\href{https://doi.org/10.1007/BF01208780}{doi:10.1007/BF01208780}.
+\bibitem{TY} E. T. Tomboulis and L. G. Yaffe,
+\emph{Finite temperature SU(2) lattice gauge theory},
+Communications in Mathematical Physics \textbf{100} (1985), 313--341,
+\href{https://doi.org/10.1007/BF01206134}{doi:10.1007/BF01206134}.
+\bibitem{TYshort} E.~T. Tomboulis and L.~G. Yaffe,
+\emph{Nonconfinement at high temperatures},
+Phys. Rev. D \textbf{29} (1984), 780,
+\href{https://doi.org/10.1103/PhysRevD.29.780}{doi:10.1103/PhysRevD.29.780}.
+\bibitem{Borgs88} C. Borgs,
+\emph{Confinement, deconfinement and freezing in lattice Yang--Mills
+theories with continuous time},
+Communications in Mathematical Physics \textbf{116} (1988), 309--342,
+\href{https://doi.org/10.1007/BF01225259}{doi:10.1007/BF01225259}.
+\bibitem{KimStates} H. Kim,
+\emph{Two center-related Gibbs states from Wilson infrared estimates},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8000}{Physics Commons 8000} (2026).
+\bibitem{Slab1}
+K.~R\'emondi\`ere,
+\emph{Exponential decay of correlations in the two ordered phases
+of the SU(2) Wilson model with one time step},
+\href{https://doi.org/10.5281/zenodo.25699497}{doi:10.5281/zenodo.25699497}.
+\bibitem{SlabK}
+K.~Rémondière,
+\emph{Exponential decay of correlations in the two ordered phases
+of the SU(2) Wilson model with a fixed number of time steps},
+\href{https://doi.org/10.5281/zenodo.25701259}{doi:10.5281/zenodo.25701259}.
+\bibitem{LeanOdd} K. Rémondière,
+\emph{Electric screening in the SU(2) Wilson model with one periodic
+time step. A Lean 4 proof of the main theorem}, version 1.1.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25702142}{doi:10.5281/zenodo.25702142}.
 \end{thebibliography}
 \end{document}

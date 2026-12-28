@@ -1,7 +1,9 @@
 # Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}
 
-Version 1.0 (27 December 2026). Author: Kévin Rémondière (ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)). 13 pages.
-Archived on Zenodo: [doi:10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275). Licence: CC BY 4.0.
+Version 1.1 (28 December 2026). Author: Kévin Rémondière (ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)). 13 pages.
+Archived on Zenodo: [doi:10.5281/zenodo.25703114](https://doi.org/10.5281/zenodo.25703114). Licence: CC BY 4.0.
+
+Changes in version 1.1. Remark 10.3 is corrected and now uses the residual gauge transformations at the sites. The program check_constants.py uses the rounded constants printed in the text. The companion preprint with K ≥ C log β (doi:10.5281/zenodo.25688860) is cited. The theorems, the proofs and the numbers of the statements are unchanged. Version 1.0 is at [10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275).
 
 ## What the note says, and does not say
 - SU(2) lattice gauge theory, Wilson action, dimension d ≥ 2, coupled to a Higgs doublet of fixed length with coupling K. For all β > 0 and all K ≥ C₀[(1+β) ln(2+β)]^{1/2} the transfer

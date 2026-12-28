@@ -1,7 +1,9 @@
 # A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β
 
-Version 1.0 (27 December 2026). Author: Kévin Rémondière (ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)). 120 pages.
-Archived on Zenodo: [doi:10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860). Licence: CC BY 4.0.
+Version 1.1 (28 December 2026). Author: Kévin Rémondière (ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)). 120 pages.
+Archived on Zenodo: [doi:10.5281/zenodo.25703125](https://doi.org/10.5281/zenodo.25703125). Licence: CC BY 4.0.
+
+Changes in version 1.1. The discussion of the article of Osterwalder and Seiler (1978) in Section 1 is corrected, and references are completed. The theorems, the proofs and the numbers of the statements are unchanged. Version 1.0 is at [10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860).
 
 ## What the article says, and does not say
 - SU(2) lattice gauge theory in dimension three and four, with a Higgs doublet of fixed length: for large β and C log(β+K) ≤ K ≤ β, the transfer operator has a gap of at least c(K/β)^{1/2} on all sufficiently large periodic cubic sections, and correlations decay at this rate.

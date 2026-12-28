@@ -1,11 +1,15 @@
 # Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions
 
-- Version 1.1, 28 December 2026
+- Version 1.2, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979) (previous version: [10.5281/zenodo.25703388](https://doi.org/10.5281/zenodo.25703388))
+- Zenodo: [10.5281/zenodo.25717172](https://doi.org/10.5281/zenodo.25717172) (previous version: [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979))
 - Licence: CC BY 4.0
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Changes in version 1.2
+
+Section 7 adds references for the one-box criteria, transport in the coupling, the calculation up to 0.91, and fixed-torus asymptotics. The theorems, proofs and programs are unchanged.
 
 ## Changes in version 1.1
 

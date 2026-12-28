@@ -1,9 +1,11 @@
 # What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25703727](https://doi.org/10.5281/zenodo.25703727)
+- Zenodo: [10.5281/zenodo.25716663](https://doi.org/10.5281/zenodo.25716663) (previous version: [10.5281/zenodo.25703727](https://doi.org/10.5281/zenodo.25703727))
 - Licence: CC BY 4.0
+
+Changes in version 1.1. The section on prior work now credits A. Canli for related obstructions in four dimensions and cites the first-order transition for nonlinear plaquette actions proved by A. C. D. van Enter and S. B. Shlosman. The theorems, proofs, numerical data and programs are unchanged.
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
 

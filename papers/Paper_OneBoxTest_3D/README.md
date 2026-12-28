@@ -1,9 +1,11 @@
 # Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions
 
-- Version 1.1, 28 December 2026, 19 pages
+- Version 1.2, 28 December 2026, 19 pages
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25707015](https://doi.org/10.5281/zenodo.25707015) (previous version: [10.5281/zenodo.25701241](https://doi.org/10.5281/zenodo.25701241))
+- Zenodo: [10.5281/zenodo.25717434](https://doi.org/10.5281/zenodo.25717434) (previous version: [10.5281/zenodo.25707015](https://doi.org/10.5281/zenodo.25707015))
 - Licence: CC BY 4.0 for the text and the data, Apache-2.0 for the programs
+
+Changes in version 1.2. Section 9 expands the comparison of the three-dimensional criteria and cites Canli on four-dimensional transport. The theorems, proofs, numerical data and programs are unchanged.
 
 Changes in version 1.1. Section 5 adds a certified example for the two-element group and reports path diagnostics for all nine Monte Carlo runs. Sections 1, 4 and 6 clarify the entropy, the numerical bounds and the factor for order three. Section 8 illustrates the effect of subdivision. Section 9 expands the discussion of earlier work. The theorem statements and the measurement data are unchanged.
 
@@ -19,5 +21,5 @@ The author proposed ideas, leads and analogies, guided the research through prom
 - `latex-source/`: its LaTeX source
 - `programs/`: the Monte Carlo program kvu3d with its plans and tests, and the checks of the constants
 - `lean/`: Lean 4 proof of Theorem 1, of its application to SU(2) and of the statements on infinite volume, Apache-2.0, Zenodo [10.5281/zenodo.25701243](https://doi.org/10.5281/zenodo.25701243)
-- the data of the measurements (886 MB) are in the [Zenodo record](https://doi.org/10.5281/zenodo.25707015) only
+- the data of the measurements (886 MB) are in the [Zenodo record](https://doi.org/10.5281/zenodo.25717434) only
 - `SHA256SUMS`: `sha256sum -c SHA256SUMS`

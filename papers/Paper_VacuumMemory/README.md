@@ -1,9 +1,11 @@
 # How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap
 
-- Version 1.2, 28 December 2026
+- Version 1.3, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25713213](https://doi.org/10.5281/zenodo.25713213) (previous version: [10.5281/zenodo.25704732](https://doi.org/10.5281/zenodo.25704732))
+- Zenodo: [10.5281/zenodo.25716011](https://doi.org/10.5281/zenodo.25716011) (previous version: [10.5281/zenodo.25713213](https://doi.org/10.5281/zenodo.25713213))
 - Licence: CC BY 4.0
+
+Changes in version 1.3. Section 1 now credits A. Canli for the order-1/2 Rényi formulation of the lower information bound and a sufficient condition for a gap in terms of total variation. The theorems, proofs and numbering are unchanged.
 
 Changes in version 1.2. Earlier work on the same quantity is now credited: the test of SYLforge (public since 12 December 2026) in the abstract and in Sections 1 and 8, and the bounds of N. Abdul-Hadi (15 December 2026) and A. Ursachi (27 December 2026) in Section 1; versions 1.0 and 1.1 had missed them. A Lean 4 check of the implication for SU(2) is cited. The theorems, the proofs and the numbers are unchanged.
 

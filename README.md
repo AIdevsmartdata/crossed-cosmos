@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [A volume-uniform bound on the response of every level of the SU(2) lattice transfer to weak spatial plaquettes](papers/Paper_LevelResponse_SU2/) | [10.5281/zenodo.25725586](https://doi.org/10.5281/zenodo.25725586) |
 > | [Three-dimensional SU(2) lattice gauge theory with widely spaced or stiff spatial layers](papers/Paper_SpacedOrStiffLayers_SU2/) | [10.5281/zenodo.25724260](https://doi.org/10.5281/zenodo.25724260) |
 > | [From a certified gap in three dimensions to a gap in four dimensions with one weakly coupled axis](papers/Paper_WeakAxisGap_SU2_4D/) | [10.5281/zenodo.25721494](https://doi.org/10.5281/zenodo.25721494) |
 > | [Switching on the spatial plaquettes: a uniform electric starting point and one conditional inequality for the gap of SU(2) lattice gauge theory in three dimensions](papers/Paper_SwitchingOnPlaquettes_SU2/) | [10.5281/zenodo.25724222](https://doi.org/10.5281/zenodo.25724222) |

@@ -1,0 +1,24 @@
+# How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap
+
+- Version 1.0, 28 December 2026
+- Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
+- Zenodo: [10.5281/zenodo.25704013](https://doi.org/10.5281/zenodo.25704013)
+- Licence: CC BY 4.0
+
+We study the Shannon mutual information of the complete spatial link records half a period apart on a Euclidean lattice. In four-dimensional Wilson theory a bound of 0.034 nat on one periodic box of sides n, 2n, 2n, 2n, with n divisible by four, implies a transfer gap of at least 1/(5n) on all even rectangular sections with sides at least 2n. We use a previous enlargement theorem and strengthen the sufficient information condition. The paper includes a three-dimensional variant, an orientation lost by incomplete measurements, examples involving free radiation, flat connections and coexisting phases, and a restriction on any rule that links a box to the box twice as large.
+
+It remains open whether cold four-dimensional SU(2) satisfies the sufficient bound at weak coupling on the required growing boxes. There is no continuum construction or solution of the Yang–Mills mass gap problem here.
+
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Files
+
+- `gauge-vacuum-memory.pdf` is the article. Its second page compares the geometries and the different limits. Section 5.1 explains how a single binary prediction can exclude the sufficient bound on a specified box.
+- `latex-source.zip` contains the sources. `gauge-vacuum-memory.tex` reads `bits_proof.tex`, `three.tex`, `signs.tex`, `light.tex`, `other_examples.tex`, `fixed_box.tex` and `refs.tex`.
+- `gauge-vacuum-memory-single-file.tex` contains the same text in a single source file. To build either version, run pdfLaTeX three times on the selected file. For example, each pass on the master file uses
+
+      pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode gauge-vacuum-memory.tex
+
+- `programs.zip` contains `light.py`, which reproduces the free-field sums in Section 7 using interval arithmetic with Python 3 and mpmath. Run `python3 light.py`. The output is recorded in `light.out.txt`. The analytic bound on omitted terms is given in the paper. These calculations concern free Gaussian modes with the constant spatial modes excluded.
+
+All spectral thresholds in the paper are in natural logarithm units unless explicitly given in bits. The free light example reports shared information between two field configurations. No value per photon is assigned.

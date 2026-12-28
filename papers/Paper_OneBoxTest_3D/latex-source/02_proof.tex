@@ -9,17 +9,17 @@ If $W(s)\le A$, $H(s)\le C$, $W(b)\ge B$ and $H(b)\le G<B$ on a section, both tr
  \max\left\{\frac{\log(A+C)}s-\frac{\log B}b,\,
             \frac{\log A}s-\frac{\log(B-G)}b\right\}.
 \]
-For a bound $D$ write $[D]_{s,b}$ for a number $x$ in Table~\ref{tab:bounds} with $D<d_{s,b}(x)$.
+For a bound $D$ write $[D]_{s,b}$ for any $x\in(0,1)$ with $D<d_{s,b}(x)$. Table~\ref{tab:bounds} gives our choices in this section.
 Then Lemma~2 applies to both traces. Put $m(x,w)=d_{1,w}(x)/d_{a,1}(x)$.
 
 \paragraph{Step 0. The section $(1,1)$.}
 For a pair of upper bounds $(\bar\alpha,\bar\varphi)$ from Section~1 set
 \[
- A=e^{\bar\alpha/4},\quad q=\bar\varphi A,\quad Q=K_{4/3}(q),\quad
- h_a=A-(1-Q)^a,\quad
+ A_{\alpha}=e^{\bar\alpha/4},\quad q=\bar\varphi A_{\alpha},\quad Q=K_{4/3}(q),\quad
+ h_a=A_{\alpha}-(1-Q)^a,\quad
  x_0=[2\bar\alpha/3-\log(1-Q^2)]_{a,1}.
 \]
-Indeed $W(a)\le A$, $w_{010}(a)\le q$ and $H(1)=w_{010}(1)\le Q<1$ by (S) and (8).
+Indeed $W(a)\le A_{\alpha}$, $w_{010}(a)\le q$ and $H(1)=w_{010}(1)\le Q<1$ by (S) and (8).
 Since $X_-(a)\ge X_-(1)^a$, $H(a)\le h_a$. The two nonnegative defects $D_{a,1}(X_\pm)$
 sum to $a^{-1}\log(W(a)^2-H(a)^2)-\log(1-H(1)^2)$, bounded by the expression in brackets.
 Now $D_{a,1}(W)\le\bar\alpha/3$. By Lemmas~2 and 3 and (9), for $w=5/4,2,3,4$,
@@ -32,7 +32,7 @@ Double the two sides in turn. At time $a$ the flux along the side to be doubled 
 then $K_2(q)$ by (8). Thus (7) gives the following upper bounds $A_1,A_2$ for $W(a)$.
 \[
 \begin{aligned}
- A_1&=A^2+q^2,      & x_1&=[\mathcal D_{a,1}(A_1,K_2(h_a),B_2,K_2(Q))]_{a,1},\\
+ A_1&=A_{\alpha}^2+q^2,      & x_1&=[\mathcal D_{a,1}(A_1,K_2(h_a),B_2,K_2(Q))]_{a,1},\\
  A_2&=A_1^2+K_2(q)^2, & x_2&=[\mathcal D_{a,1}(A_2,K_4(h_a),B,K_4(Q))]_{a,1}.
 \end{aligned}
 \]
@@ -45,9 +45,9 @@ Here (8) bounds $H$, while $W(1;2,1)=W(2;1,1)\ge B_2$. With $x_1$ on $(2,1)$, Le
 \centering
 \caption{Numerical bounds. Each of the first four rows is a separate test. The next two rows use (10) of Section~6. Here $\log 1.02<0.01980263$. The seven middle entries
 are the choices of $x_i,r_i$ multiplied by $10^6$. The last column bounds the expression from step~5 of the corresponding proof.
-In the lower panel $N$ is the length of step~6, $F(t)=(h/s)\log(1+t^s)$, except on the last row where $F(t)=ht^s/s$.
+In the lower panel $\mathcal N$ is the length of step~6, $F(t)=(h/s)\log(1+t^s)$, except on the last row where $F(t)=ht^s/s$.
 Each difference $d_{s,2}(x)-F(r)$ and $d_{s,2}(y)-F(x)$ is positive.
-All comparisons were checked by interval arithmetic, using the displayed $x_i,r_i,r,x,y$ as exact inputs.}
+All comparisons were checked by interval arithmetic, using the displayed $x_i,r_i,r,x,y$ as exact inputs in \texttt{independent\_table1.py}.}
 \label{tab:bounds}
 \smallskip
 \small
@@ -69,7 +69,7 @@ $\bar\alpha$ & $\bar\varphi$ & $x_0$ & $x_1$ & $x_2$ & $r_3$ & $r_4$ & $r_5$ & $
 \smallskip
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
-$N/n$ & $s$ & $h$ & $r$ & $x$ & $y$ & $y^h<$\\
+$\mathcal N/n$ & $s$ & $h$ & $r$ & $x$ & $y$ & $y^h<$\\
 \midrule
  4 & $5/4$ & $3/2$ & 0.056 & 0.08490 & 0.13472 & 0.04945\\
  6 & $5/4$ & $3/2$ & 0.04945 & 0.07423 & 0.11577 & 0.03940\\
@@ -132,23 +132,41 @@ $G+C<\ell$. The leading term of $X_+$ therefore leads in $Z$, and
  R_Z(2;4,4)\le r_*+3(G+C)/\ell<0.056.
 \]
 
+For example, for the first row of Table~\ref{tab:bounds}, the intermediate values
+rounded for display are
+\[
+\begin{aligned}
+(A_{\alpha},q,Q,h_a)&\simeq(1.006471,0.100647,0.058985,0.051044),\\
+(B_{5/4},B_2,B_3,B_4)&\simeq(0.997844,0.995615,0.993412,0.991226),\\
+(h_{5/4},h_2,h_3,h_4)&\simeq(0.076423,0.125835,0.194187,0.266425),\\
+(A_1,A_2,B)&\simeq(1.023113,1.047171,0.966437),\\
+(L_3,L_4,L_5,L_6)&\simeq(0.754378,0.646518,0.399420,0.291618),\\
+(\ell,G,C)&\simeq(0.416884,2.54\cdot10^{-5},1.30\cdot10^{-10}).
+\end{aligned}
+\]
+The bound before rounding the last column lies between $0.0550424889$ and $0.0550424890$.
+
 \paragraph{Step 6. All larger squares.}
-Use only $Z$. Suppose $R_Z(N)\le r$ on the square of side $2N$, initially $N=4n$.
-For even $M\in[2N,2hN]$ take $N$ as unit and set $u=M/N$. Write $f,f',f''$ for the traces on
+Use only $Z$. Suppose $R_Z({\mathcal N})\le r$ on the square of side $2{\mathcal N}$, initially ${\mathcal N}=4n$.
+For even $M\in[2{\mathcal N},2h{\mathcal N}]$ take ${\mathcal N}$ as unit and set $u=M/{\mathcal N}$. Write $f,f',f''$ for the traces on
 $(2,2),(u,2),(u,u)$. If $1<s\le h$ and $s<2$, then by (5) and (S),
 \[
  f'(s)\le f(s)^{u/2},\qquad f'(2)=f(u)\ge y_0^u,\qquad
  D_{s,2}(f')\le\frac hs\log(1+r^s).
 \]
 Here $y_0$ is the largest base of $f$. Table~\ref{tab:bounds} and Lemma~2(a) give $R_{f'}(s)\le x^s$.
-Repeating with $f',f''$ gives $R_{f''}(s)\le y^s$. Thus $(\lambda_1/\lambda_0)^N\le y$,
-and at $M=2hN$ the new bound at time $hN$ is $y^h$.
+Repeating with $f',f''$ gives $R_{f''}(s)\le y^s$. Thus $(\lambda_1/\lambda_0)^{\mathcal N}\le y$,
+and at $M=2h{\mathcal N}$ the new bound at time $h{\mathcal N}$ is $y^h$.
 
-On the first four rows $-\log y>N/(12n)$ and $y^h$ is below the next $r$.
+On the first four rows $-\log y>{\mathcal N}/(12n)$ and $y^h$ is below the next $r$.
 On the last row one may multiply $r,x,y$ by any $\eta\in(0,1]$.
 Indeed $d_{s,2}(z)/z^s$ decreases for $s=3/2$, $0<z\le0.2$. It equals $\int_0^1 v^{s-1}k(zv)\,dv$ with $k(z)=1/(1+z^s)-\sqrt z/(1+z^2)$ decreasing there.
-Since $y^2/r<0.042$, iterate with $N_j=36n\,2^j$, $\eta_0=1$, $\eta_{j+1}=0.042\,\eta_j^2$.
-On the $j$th interval $(\lambda_1/\lambda_0)^{N_j}\le0.01464\,\eta_j\le0.042^{2^j}$,
+Since $y^2/r<0.042$, iterate with ${\mathcal N}_j=36n\,2^j$, $\eta_0=1$, $\eta_{j+1}=0.042\,\eta_j^2$.
+On the $j$th interval $(\lambda_1/\lambda_0)^{{\mathcal N}_j}\le0.01464\,\eta_j\le0.042^{2^j}$,
 and $-\log(0.042)>3$. Thus $\log(\lambda_0/\lambda_1)\ge1/(12n)$ on these intervals as well. Together the intervals cover every even $M\ge8n$. All times used are even for
 $4\mid n$ and integral for even $n$ (in particular $5n/2$ and $27n/2$). \hfill$\square$
 
+The same estimate holds for rectangles whose two even sides belong to the same interval
+$[2\mathcal N,2h\mathcal N]$ in this argument. In the second enlargement replace $(u,u)$ by
+$(u,v)$ with $2\le v\le 2h$. Then $f''(s)\le f'(s)^{v/2}$ and $f''(2)=f'(v)$,
+so the same $h$ and the same $y$ apply. The induction still starts each interval from a square.

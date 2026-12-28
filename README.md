@@ -12,7 +12,7 @@
 > | [How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap](papers/Paper_VacuumMemory/) | [10.5281/zenodo.25704732](https://doi.org/10.5281/zenodo.25704732) |
 > | [What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes](papers/Paper_GapProof_Obstructions_SU2/) | [10.5281/zenodo.25703727](https://doi.org/10.5281/zenodo.25703727) |
 > | [Lean 4 proof of the one-box test in four dimensions](papers/Paper_OneBoxTest_4D/lean/) | [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390) |
-> | [Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions](papers/Paper_OneBoxTest_4D/) | [10.5281/zenodo.25703388](https://doi.org/10.5281/zenodo.25703388) |
+> | [Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions](papers/Paper_OneBoxTest_4D/) | [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979) |
 > | [Lean 4 proof of the criterion common to the articles on ordered phases (one inequality on two small boxes implies a gap)](papers/Lean_TwoPhaseCriterion_SU2/) | [10.5281/zenodo.25703205](https://doi.org/10.5281/zenodo.25703205) |
 > | [Two ordered states at selected temporal periods and exponential spatial decay at all sufficiently large periods in three-dimensional SU(2) lattice gauge theory](papers/Paper_HighTemperature_UniformDecay/) | [10.5281/zenodo.25702893](https://doi.org/10.5281/zenodo.25702893) |
 > | [The spatial string tension of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_SpatialStringTension_FixedTimeSteps/) | [10.5281/zenodo.25702665](https://doi.org/10.5281/zenodo.25702665) |

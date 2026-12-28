@@ -89,7 +89,10 @@ def run(al, ph, J, verbose=False):
     worst = Fr(0); out = []
     for j in range(J):
         R, xs = piece(AL, PH, Q * j / J, Q * (j + 1) / J); worst = max(worst, Fr(R.hi, ONE))
-        if verbose or j == J - 1: out.append(f'  piece {j+1}/{J}: R_Z < {float(Fr(R.hi, ONE)):.9f}  x: ' + ' '.join(f'{z.f():.9f}' for z in xs))
+        if verbose or j == J - 1:
+            q = R.hi * 10**9 // ONE + 1
+            bound = f"{q // 10**9}.{q % 10**9:09d}"
+            out.append(f'  piece {j+1}/{J}: R_Z < {bound}  x: ' + ' '.join(f'{z.f():.9f}' for z in xs))
     w = Fr(math.floor(float(worst) * 10**9) + 2, 10**9); assert w > worst
     S = squares(w)
     out.append(f'alpha {al} phi {ph} J {J}: PROVED, R_Z < {float(w):.9f}; step 4 rows (N/n, next, 2sN/n, x, y, next r):')

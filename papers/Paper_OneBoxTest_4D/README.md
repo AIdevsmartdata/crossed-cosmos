@@ -1,11 +1,15 @@
 # Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25703388](https://doi.org/10.5281/zenodo.25703388)
+- Zenodo: [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979) (previous version: [10.5281/zenodo.25703388](https://doi.org/10.5281/zenodo.25703388))
 - Licence: CC BY 4.0
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Changes in version 1.1
+
+The section on earlier criteria now compares more results on purity, mutual information, large rectangular sections, limits and area laws. It distinguishes the two time ratios and identifies statements taken from a previous literature survey. The theorems, proofs and programs are unchanged.
 
 ## Result
 
@@ -21,8 +25,7 @@ The article considers partition functions on four-dimensional periodic boxes wit
 
 ## Files
 
-- `lean/`: Lean 4 files, Apache-2.0, Zenodo [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390).
-- `one-box-test-four-dimensions.pdf` is the article (18 pages).
+- `one-box-test-four-dimensions.pdf` is the article.
 - `one-box-test-four-dimensions.tex` is its source. It compiles with pdfLaTeX in three passes. On Zenodo it is in `latex-source.zip`, and the programs are in `programs.zip`.
 - `programs/` contains the programs and their outputs. Their comments and outputs are in French.
 - The Lean 4 proof of Theorem 1 for N = 2 and of Theorem 2 is a separate deposit, [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390).

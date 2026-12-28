@@ -31,6 +31,8 @@ def moves(B, x2, rr, flux, Dcal, k):
         J = 2 * c * h * v
         D = Dcal(s, 2, Anew, flux(J, c * s), L[i], flux(J, 2 * c))
         out.append(lt(D, d(s, 2, new[i]), f'r_{i}'))
+    if x2.lo == Iv.of(Fr(61640, 1000000)).lo:
+        print("     Steps 3-4, L3 to L6:", *L.values())
     return L[6], out
 def row(al, ph, xs, RZ):
     x0, x1, x2, r3, r4, r5, r6 = [Iv.of(Fr(t, 10**6)) for t in xs]
@@ -53,6 +55,12 @@ def row(al, ph, xs, RZ):
     lt(G + C, ell, 'G+C<l')
     R = rs + 3 * (G + C) / ell
     lt(R, RZ, 'R_Z column'); lt(R, '0.056', '0.056')
+    if xs == T1[0][2]:
+        print("     Step 0, A, q, Q, h_a:", A, q, Q, ha)
+        print("     Step 0, B_w:", *Bw.values())
+        print("     Step 0, h_w:", *hw.values())
+        print("     Steps 1-2, A1, A2, B:", A1, A2, B)
+        print("     Step 5, ell, G, C:", ell, G, C)
     # Hoelder condition of Lemma 3 is a theorem (bound on mu), verified here as a control
     for w in Bw: lt(m_(x0, w), (1 - 1 / Fr(w)) / (1 / a - 1), 'mu bound')
     return R, mar, dict(Q=Q.f(), ha=ha.f(), B2=Bw[2].f(), h2=hw[2].f(), h54=hw[Fr(5, 4)].f(), h3=hw[3].f(), h4=hw[4].f(), B=B.f(), L6=L6.f(), ell=ell.f(), G=G.f(), C=C.f(), rs=rs.f())
@@ -86,9 +94,7 @@ def row6(N0, k, xs, RZ, k_in_moves):
 print('--- upper panel, rows of Section 6')
 for (N0, k, xs, RZ) in T5:
     for kk in ((True, False) if k != 1 else (True,)):
-        try:
-            R, mar = row6(N0, k, xs, RZ, kk); print(f'N0={N0} k={k} with E^2/k in the four moves: {kk}: R_Z in', R, 'column', RZ, 'OK; margins', ' '.join(f'{z:.2e}' for z in mar))
-        except ArithmeticError as er: print(f'N0={N0} k={k} with E^2/k in the four moves: {kk}:', er)
+        R, mar = row6(N0, k, xs, RZ, kk); print(f'N0={N0} k={k} with E^2/k in the four moves: {kk}: R_Z in', R, 'column', RZ, 'OK; margins', ' '.join(f'{z:.2e}' for z in mar))
 # Taylor constants of step 0 of Section 6 on |delta| <= 1/20
 t = Fr(1, 20)
 print('Taylor constants: log', float(Fr(1, 2) + t / 3 + t * t / 4 / (1 - t)), '<= 0.53 ; power', (Fr(3, 32) * pw(1 - t, Fr(-5, 4))).f(), '<= 0.1', lt(Fr(3, 32) * pw(1 - t, Fr(-5, 4)), '0.1', 'power'))

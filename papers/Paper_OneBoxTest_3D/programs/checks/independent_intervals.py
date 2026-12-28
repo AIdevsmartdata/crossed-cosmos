@@ -34,7 +34,12 @@ class Iv:
     def __truediv__(s, o): return s * Iv.of(o).inv()
     def __rtruediv__(s, o): return Iv.of(o) * s.inv()
     def f(s): return float(Fr(s.lo + s.hi, 2 * ONE))
-    def __repr__(s): return f'[{float(Fr(s.lo, ONE)):.12g},{float(Fr(s.hi, ONE)):.12g}]'
+    def __repr__(s):
+        scale = 10**13
+        def display(a):
+            k, m = divmod(abs(a), scale)
+            return ('-' if a < 0 else '') + f'{k}.{m:013d}'
+        return '[' + display(s.lo * scale // ONE) + ',' + display(-((-s.hi * scale) // ONE)) + ']'
 def _atanh2(z):                                # 2 atanh(z) for a thin interval |z| <= 0.34
     m = max(abs(z.lo), abs(z.hi)); assert m * 100 <= 34 * ONE
     z2 = z * z; t = z; S = Iv(0, 0); k = 0

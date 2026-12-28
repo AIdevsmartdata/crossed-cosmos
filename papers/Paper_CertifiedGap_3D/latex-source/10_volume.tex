@@ -1,0 +1,173 @@
+\section{Rectangles and infinite volume}\label{volume}
+The directional criterion, the gap on rectangles, the common limit
+along periodic tori and the area law are due to Sussman and Alp\"oge
+\cite[Section~18, Theorem~BH]{sa}. Their manuscript is work in progress
+and has not been vetted. We use Francescato's quantitative form
+\cite{fra}, together with the one-size argument \cite{box} and its
+formalization \cite{lean}. These inputs have not been peer reviewed.
+
+\begin{corollary}\label{cor}
+For every $0\le\beta\le2.75$, under the assumptions of
+Theorem~\ref{main} through $2.60$ and of Theorem~\ref{th:extension}
+above $2.60$, the logarithmic gap is at least $1/24$ on all periodic
+rectangular sections with both integer sides at least $144$.
+With the additional rational comparisons below, for both sides at
+least $32$ the gap is at least $1/24$ through $2.60$ and at least
+$0.036$ throughout $0\le\beta\le2.75$.
+Expectations of bounded
+local gauge-invariant observables converge to a common limit $\nu$ along
+all periodic tori as the shortest side tends to infinity. For every
+coordinate rectangle of sides $R,T\ge1$ the normalized fundamental
+Wilson loop $\mathcal W_{R,T}$ satisfies
+\[
+ 0\le\nu(\mathcal W_{R,T})\le 0.026^{RT/78^2}.
+\]
+Thus the lower string tension, defined by the lower limit of
+$-(RT)^{-1}\log\nu(\mathcal W_{R,T})$ as both sides diverge, is at least
+$\log(1/0.026)/78^2>0$. We use $-\log0=+\infty$.
+\end{corollary}
+
+\begin{proof}
+Use the full untwisted partition function $Z=Z_{000}$ in lattice units.
+Let $R_s$ be the sum of $(\lambda_i/\lambda_0)^s$ over $i\ge1$ on
+the square of side $2s$. The step at $N=36n$ of the one-size argument
+gives $R_{72}<0.00519$. We record the actual upper bounds from the
+three checks to make explicit which part of the proof each range needs.
+The columns refer to the transition to $N=8n$ and the final finite
+transition to $N=36n$, respectively.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Coupling interval & One-size calculation & $R_{16}$ below & $R_{72}$ below\\
+\midrule
+$[0,2.60]$ & Proposition~\ref{prop:n2}, $J=4$ & $0.04778590$ & $0.00348112$\\
+$[2.60,2.73]$ & Appendix~\ref{firstext}, $J=16$ & $0.05035265$ & $0.00503566$\\
+$[2.73,2.75]$ & Appendix~\ref{add}, modified & $0.0521383321$ & $0.0051892176$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At shared endpoints either row works. In particular,
+\[
+ e(s):=2\log Z(s,2s,2s)-\log Z(2s,2s,2s)
+ =2\log(1+R_s)-\log\Big(1+\sum_{i\ge1}(\lambda_i/\lambda_0)^{2s}\Big)
+\]
+satisfies $e(72)<0.0104$. A gap bound by itself would not control this sum.
+
+\smallskip\noindent\textit{Starting at 72.}
+Apply \cite[Definition~3.6 and Proposition~3.10]{fra} with
+$s=N=72$ and $\rho_{72}=a=1/180$. No initial iteration is needed.
+Indeed $d(a)=2\log(1+a)-\log(1+a^2)\ge 2a-2a^2>0.0104$.
+For the increasing function $b$ of \cite[Lemma~3.9]{fra},
+\[
+ b(0.006)\le\frac{1.006}{0.994}(1+0.006^2+6\cdot0.006)<1.05 .
+\]
+Thus $U=a\exp(b(a)/72)<0.006$, $c=b(a)+b(U)<2.10$ and
+$a\exp(c/72)<0.006$ by $e^x\le(1-x)^{-1}$ for $0\le x<1$.
+Since $\log 180=7\log2+\log(45/32)>7(0.69)+26/77>5.15$,
+\[
+ G=-\log a-72c/71>3 .
+\]
+The proposition therefore gives an admissible sequence
+$\rho_j\le e^{-j/24}$ for every integer $j\ge72$.
+
+\smallskip\noindent\textit{Starting at 16.}
+We give a second admissible sequence, independent of the preceding
+one. Its finite part uses integer comparisons in
+\texttt{VERROU4\_R16.py}. For an upper bound $R$ on $R_{16}$, use
+$e(16)\le 2\log(1+R)$. The table gives the two runs, with radii
+rounded upwards. The second input covers all three rows above.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$R$ & $\mu$ & $\rho_{39}$ at most & $\rho_{78}$ at most &
+$\rho_{156}$ at most\\
+\midrule
+$0.04778590$ & $1/24$ & $0.020634$ & $0.003683$ & $0.000104$\\
+$0.0521383321$ & $0.036$ & $0.027693$ & $0.007020$ & $0.000384$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a grid of step $1/D$ with $D=10^{12}$. For $A>1$ let $J(A)$
+be the first grid point $w\in(0,1/4]$ with
+$(1+w)^2\ge A(1+w^2)$. This certifies $d(w)\ge\log A$.
+Start at $\rho_{16}=J((1+R)^2)$. At step $16\le n<156$ put
+$q=1+1/n$. Given a grid point $x/D>0$, find adjacent integers
+$\ell,h$ with $D\ell^n\le x^{n+1}\le Dh^n$. Thus $\ell/D,h/D$
+bound $(x/D)^q$ from below and above. Denote these bounds by
+$P_-(x/D),P_+(x/D)$. Set
+\[
+ F(r)=J\left(\frac{P_+(1+r)^2}{1+P_-(r)^2}\right),
+ \qquad \rho_{n+1}=P_+\big(F(F(\rho_n))\big).
+\]
+Here $F(r)$ bounds $d^{-1}T_q(r)$ from above, since
+$\exp T_q(r)=(1+r)^{2q}/(1+r^{2q})$. Both $d$ and $T_q$ are
+increasing on the domain. The checks that $J$ exists at each call
+and $0<\rho_{n+1}\le1/4$ thus certify the inequality in
+\cite[Definition~3.6]{fra}. Each run also checks
+$\rho_n\le(1-\mu)^n\le\exp(-\mu n)$ for $16\le n<156$.
+
+At $N=156$ take $a=\rho_N$, $B=1.01$ and $K=N\mu+2BN/(N-1)$.
+Since $1000<(1+7/512)^{512}$, Lemma~3.9 of \cite{fra} gives
+\[
+ b(10^{-3})\le(1001/999)(1+10^{-6}+0.007)<B.
+\]
+The two final rational comparisons are
+\[
+ \frac a{1-2B/N}<10^{-3},\qquad
+ a<(1-K/4096)^{4096}\le e^{-K},\qquad 0<K<4096 .
+\]
+The first gives successively $a<10^{-3}$, $U<10^{-3}$, $c<2B$
+and $a\exp(c/N)<10^{-3}$ with $U,c$ as in the first argument.
+The second gives $G=-\log a-cN/(N-1)>N\mu$. The exact continuation
+of \cite[Proposition~3.10]{fra} gives $\rho_j\le e^{-\mu j}$
+for every $j\ge156$.
+
+\smallskip\noindent\textit{Application to Wilson theory.}
+For clarity, (M1)--(M3) of \cite[Section~2]{fra} apply to the Wilson
+measure here. The gauge projection of the symmetric one-step Wilson
+kernel with the two factors $\sqrt V$ is continuous, strictly positive
+and positive semidefinite. The summable electric eigenvalues and bounded
+spatial factors give trace class. Positivity improvement gives a simple
+positive leading eigenvalue. Cyclic contraction gives the trace for
+each integer time, including the closure of a single layer. Permuting
+axes preserves the integral. For an insertion $A$ of thickness $\tau$,
+the absolute kernel is dominated by $\norm A_\infty$ times the
+$\tau$-step kernel, by taking the absolute value inside the integral.
+This gives the required norm bound $\norm A_\infty\lambda_0^\tau$,
+with multiplication for $\tau=0$, and contraction with the remaining
+layers gives the insertion trace.
+
+The rectangle assertion now follows from \cite[Theorem~3.7(iii)]{fra}
+and convergence from \cite[Theorem~4.3]{fra}. For $\tau$ bounding
+the span in each direction and shortest side $m\ge\max(144,6\tau)$,
+the latter gives error at most
+$24\norm A_\infty e^{-(m-\tau)/24}/(1-e^{-m/144})$.
+For the area bound we also use the Wilson twist estimates (S2)--(S4)
+and (V1) of \cite[Section~2]{fra}, including the twist-to-loop
+inequality, proved in \cite[Appendix~D]{prevtwo} and extended to
+periods at least two in \cite[Lemma~5.4]{fra}.
+Use the sequence starting at 16 in \cite[Proposition~5.5]{fra}.
+Choose $L=78$, even and at least $32$. Then $\mu L\ge2.808>2.562$,
+and the table gives $\rho_{39}<0.0284$, $\rho_{78}<0.01$ and
+$\rho_{156}<0.005$ in each run, as required.
+Independently, the sequence starting at 72 gives the weaker area
+bound $0.026^{RT/144^2}$ with $L=144$, $\mu L=6$,
+$\rho_{72}<0.0284$, $\rho_{144}\le e^{-6}<0.01$ and
+$\rho_{288}\le e^{-12}<0.005$. At $\beta=0$ the conclusions also follow directly from
+product Haar measure and rank one.
+\end{proof}
+
+\paragraph{An independent implication in Lean.}
+Every row of the table above gives $e(16)\le 2R_{16}<1/8$. This is precisely the hypothesis with
+$\ell=1$ of \texttt{Relecture.limite\_relu} in
+\texttt{Haar3.lean} \cite{lean}. For tori with even sides it gives
+convergence for every continuous observable, with no shape condition.
+For continuous $f,g$ supported in a slab of width $r$, the covariance
+of $f$ with $g$ shifted normally by $t\ge r$ is bounded in absolute
+value by $\norm f_\infty\norm g_\infty 0.9108^{\lfloor(t-r)/512\rfloor}$.
+The same result gives an absolute loop bound $\exp(-RT/(25\cdot512^2))$.
+The two limits agree on continuous local gauge-invariant observables
+by restriction to the even subsequence. The Lean implication starts
+from the defect bound. The numerical certificate and the deduction
+of this bound are outside Lean. We make no assertion of uniqueness
+among all Gibbs measures.

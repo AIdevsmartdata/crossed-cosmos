@@ -1,0 +1,102 @@
+\section{Extending the bound to \texorpdfstring{$\beta=2.75$}{beta = 2.75}}\label{extension}
+
+\begin{theorem}\label{th:extension}
+Under the computational assumptions of Section~\ref{checks} and the
+additional interval checks in this appendix, the gap bound of
+Theorem~\ref{main} holds throughout $0\le\beta\le2.75$.
+\end{theorem}
+
+Only the 46 cells above $2.60$ remain to be checked. All of them
+use the endpoint bound \eqref{cap} and the two-moment estimate
+\eqref{opt} below. For the first 26 cells we use the original one-size
+algorithm with an extra threshold pair. The last 20 cells require a
+change in that algorithm. We separate these steps so the calculation
+through $2.70$ can be checked without the additional trial direction
+or the modified propagation.
+
+\subsection{Two moments and the interval from 2.60 to 2.70}\label{firstext}
+\paragraph{A further moment estimate.}
+We replace \eqref{cauchy} in the last step of the reduction.
+Assume $L>U^{3/2}/\sqrt2$. Set $x_i=Uy_i^2/f(2)$, so
+$\sum x_i=U$ and $v=\sum x_i^{3/2}\ge L$. Write
+$c=U-\sum_{i\ge2}\mu_i^2$ as before, and
+\[
+ h(z)=z^{3/2}+(c-z)^{3/2}+\sum_{i\ge2}\mu_i^3,\qquad
+ g(z)=z^2+(c-z)^2+\sum_{i\ge2}\mu_i^4 .
+\]
+For any $z\in[c/2,c]$ with $z\ge\mu_1^2$ and $h(z)\le L$,
+\begin{equation}\label{opt}
+ \frac{f(3)^4}{f(4)^3}\le\frac{h(z)^4}{g(z)^3}.
+\end{equation}
+Use $\mu_1=0$ if the list is empty.
+To see this, keep both $\sum x_i$ and $v$ fixed while successively reducing
+each $x_j$ for $j\ge2$ to its floor $\mu_j^2$.
+For $(a,b,d)=(x_0,x_1,x_j)$ use the velocity
+\[
+ (-(\sqrt b-\sqrt d),\ \sqrt a-\sqrt d,\ -(\sqrt a-\sqrt b)).
+\]
+Both constraints are preserved. The derivative of the sum of squares is
+$-2(\sqrt a-\sqrt b)(\sqrt a-\sqrt d)(\sqrt b-\sqrt d)\le0$.
+Here $b$ increases, so no remaining coordinate exceeds it.
+The largest coordinate stays at least $(v/U)^2>U/2$ by $v\le U\sqrt a$
+and continuity, precluding a tie with $b$. The speed of decrease of $d$
+is bounded below by a positive constant until its floor is reached.
+Do not reorder the remaining coordinates during this procedure.
+The limit exists by monotonicity of $a,b$ and domination of the tail by
+the original summable sequence. If $a'$ is the limiting largest entry,
+then $h(a')=v$ and $\sum x_i^2\ge g(a')$ for the original sequence.
+We have $a'\ge z$ by monotonicity of $h$. On $[z,a']$,
+$g(s)\le\sqrt s\,h(s)$, so the derivative of
+$\log(h^4/g^3)$ is
+$6(\sqrt s-\sqrt{c-s})(1/h-(\sqrt s+\sqrt{c-s})/g)\le0$.
+This proves \eqref{opt}. Average the two bounds as in \eqref{cauchy}.
+
+\paragraph{Four upper-bound nodes.}
+At $\beta=2.55,2.60$ retain the preceding C1 calculation.
+At $2.65,2.70$ use the same cutoffs with $P=19$, $L=22$.
+For C2 at the four nodes add the trial spaces $(e,f)=(8,16)$ and
+$(10,16)$, with $P=19$ and $\epsilon=10^{-14}$.
+The two new trial spaces have 341 and 1509 directions, respectively. Take the largest certified
+lower bound at each ordered rank among the available C2 calculations,
+padding shorter lists by zeros. This preserves the sum-of-squares argument,
+since every list bounds the same ordered spectrum from below.
+In the largest run we store only orbit representatives and reconstruct
+the entries in panels to compute the Gram matrix. Signs and the
+permutation of labels are checked on the whole state list. Only complete
+energy bands are used for extending a Gram matrix by symmetry.
+C3 uses the same energy 24 data. C4 uses the same sixteen directions
+at energy 18 with its own cell coefficients. No other upper-bound
+nodes enter the calculation.
+
+\paragraph{Additional pair for the one-size criterion.}
+We apply exactly the interval algorithm in \cite[Section~8]{box}
+at $(\bar\alpha,\bar\varphi)=(0.04446,0.050)$ with $J=16$ equal
+subintervals in its first step. This pair is additional to its published
+table. The unchanged checker \texttt{larger\_constants.py}, called
+with \texttt{check('0.04446','0.050',16,True)}, gives
+$R_Z<0.0626757897$ at time $4n$ on the square of side $8n$ and
+checks the subsequent steps through the last radius bound $0.00519$.
+The integer lengths of Proposition~\ref{prop:n2} still suffice,
+except that the last finite row now selects $sN=67$ in place of 68.
+Both choices are legitimate at $n=2$.
+We assume the outward enclosure of the 40-digit \texttt{mpmath.iv}
+operations used in this checker. Its floating point searches produce
+trial radii only. The companion run records their interval verification.
+
+\paragraph{Conclusion.}
+On all twenty closed cells of width $0.005$ we use \eqref{opt}
+in place of \eqref{cauchy}, together with \eqref{cap}, logarithmic
+chords and fourteen subdivisions of each flux range. This gives
+\[
+\begin{array}{c|cc}
+ \beta & \alpha\ \text{at most} & \varphi\ \text{at most}\\ \hline
+ {[2.60,2.65]}&0.035096&0.034588\\
+ {[2.65,2.70]}&0.044097&0.049431
+\end{array}
+\]
+The two rows satisfy the new pair. Both refinements matter on
+$[2.65,2.70]$. A separate implementation found a maximum upper bound
+on $\alpha$ of about $0.045777$ with \eqref{cauchy} and \eqref{cap},
+and about $0.044487$ with \eqref{opt} alone, omitting the endpoint
+cap. Both exceed $0.04446$. These comparisons diagnose the estimates
+and have no role in the certificate.

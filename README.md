@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [A uniform spectral gap for three-dimensional SU(2) lattice gauge theory at every coupling 0 ≤ β ≤ 2.75: a computer-assisted proof](papers/Paper_CertifiedGap_3D/) | [10.5281/zenodo.25714499](https://doi.org/10.5281/zenodo.25714499) |
 > | [Eight twisted Wilson partition functions at fixed physical size in three dimensions](papers/Paper_ColdBoxes_3D/) | [10.5281/zenodo.25713843](https://doi.org/10.5281/zenodo.25713843) |
 > | [One small box decides the rest: SU(2) lattice gauge theory in three and four dimensions, a Lean 4 package](papers/Lean_OneSmallBox_SU2/) | [10.5281/zenodo.25706991](https://doi.org/10.5281/zenodo.25706991) |
 > | [How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap](papers/Paper_VacuumMemory/) | [10.5281/zenodo.25713213](https://doi.org/10.5281/zenodo.25713213) |

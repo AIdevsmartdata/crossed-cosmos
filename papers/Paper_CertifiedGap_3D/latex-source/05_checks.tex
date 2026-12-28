@@ -1,0 +1,322 @@
+\section{Matrix elements and computational assumptions}\label{checks}
+\paragraph{Spin networks.}
+At each site split off the outgoing east and north edges from the
+incoming west and south edges by an internal edge with label $h$.
+Orient all edges from source to sink vertices. Put unit $3j$ tensors in the
+orders $(x,y,h)$ at a source and $(y,x,h)$ at a sink. Use
+$\sqrt{j+1}$ times the representation matrix on each edge,
+with identity argument on internal edges. Contracting along an internal
+edge gives the normalized four-valent intertwiner. Peter--Weyl orthogonality
+and Clebsch--Gordan decomposition give the orthonormal basis by varying
+over all admissible labels. The edge parities are cycles modulo two.
+The two cut parities specify their homology class, so all cycles in that
+class are obtained exactly once by adding boundaries of subsets of all
+faces except one to a chosen representative. Add even labels up to the
+energy budget, then all common internal labels satisfying the triangles.
+For C1 a second enumeration using parallel pairs checks completeness.
+For C2--C4 even a subset suffices, provided there are no duplicates and
+the symmetry restrictions used to compress the calculation hold.
+
+Write $J(a,b,c;d,e,f)$ for the Wigner $6j$ with these labels divided by two
+in the Condon--Shortley convention. For C1 and C2 insert one face at a time.
+The six edges about a face based at $v$ are
+$x_v,h_{v+\hat x},y_{v+\hat x},x_{v+\hat y},h_{v+\hat y},y_v$.
+At a vertex let $a,b$ be the old forward and backward labels, $A,B$
+the new labels and $c$ the spectator. Insertion of $\chi_k$ contributes
+\[
+ (-1)^{(b+c+A+k)/2}\sqrt{(A+1)(B+1)}\,J(a,b,c;B,A,k).
+\]
+Indeed the two old and new $3j$ tensors contract with the two
+Clebsch--Gordan maps for $a,k\to A$ and $b,k\to B$, pairing $r,-r$
+on the inserted line by $(-1)^{(k-r)/2}$ in doubled magnetic indices.
+This is the tetrahedral recoupling identity. Each changed edge also
+contributes the normalization ratio $\sqrt{(j+1)/(j'+1)}$.
+The total dimension factor is therefore $\prod\sqrt{(j+1)(j'+1)}$.
+One must sum over all allowed intermediate labels, including those
+above the final cutoff. A path can be pruned exactly when labels no
+remaining face can change already preclude every target row.
+
+For C3 and C4 sum instead over face labels $k_p$ of the fixed polynomial.
+At a site with links $E,N,W,S$ and adjoining faces $ne,nw,se,sw$ the factors are
+\[
+ J(E,N,h;k_{nw},k_{se},k_{ne})\,
+ J(W,S,h;k_{se},k_{nw},k_{sw}).
+\]
+Multiply the product over sites by $(-1)^{\nu k_0}\prod_p F_{k_p}$,
+include the mode factor when required, sum over all assignments satisfying
+the triangles, and multiply by the square root of the product of all edge
+dimensions, including internal ones. A common sign per state is immaterial.
+To see the relative signs, integrate each oriented edge of label $a$
+between faces $f,e$. The factors at its ends are real Clebsch--Gordan
+coefficients coupling $a,f$ to $e$, divided by $\sqrt{e+1}$.
+At a vertex with ordered edge labels $a,b,c$ and pairs of faces
+$(f,e),(d,f),(e,d)$, recoupling the three coefficients with the $3j$
+gives $(-1)^{a+d}J(a,b,c;d,e,f)$. By the triangle this sign equals
+$(-1)^{d+e+f}$. It cancels over the lattice since each face meets six
+vertices. Reordering the network tensor itself costs only a state sign.
+
+Translations permute states. A translated twist is brought back by multiplying
+links crossed by a dual path by $-1$. The accumulated sign is the parity
+of the labels on the path for the two states in a matrix element.
+The half-turn about the marked face reverses edges. Magnetic inversion
+and interchanging the first two arguments of each $3j$ give identical
+signs, hence cancel. Exchanging the axes on a square with equal flux
+parities costs $(-1)^{\sum j}$ over all edges including internal ones,
+which is one by the triangles at the sources. These symmetries allow
+one representative per orbit. For C4 a half-turn also conjugates the
+Fourier phase, leaving the squared modulus unchanged.
+
+\paragraph{All omissions in a column.}
+Just before a face let $v$ be the retained vector, and let $v_k$ be its
+restriction to components whose contribution at $k$ is skipped.
+For character cutoff $P$ put $q_k=(k+1)^2u_k$.
+Since $\norm{\chi_k}_\infty=k+1$, the lost norm at this step is at most
+\[
+ \sum_{k\le P} q_k\norm{v_k}_2+\norm{v}_2
+ \frac{q_{P+1}}{1-\beta(P+3)/(2(P+2)^2)} .
+\]
+This pays for any choices by the numerical pruning threshold.
+With $m$ faces left, multiply by
+$\sqrt{\prod_{\ell}(j_\ell(s)+1)}\,(c_0(2\beta)/c_0^2)^{m/2}$
+for row $s$, and sum over steps. Indeed the remaining faces form a
+proper subset of the torus. By \eqref{torus} with at least one unused face
+their product has exactly this $L^2$ norm without the dimension factor.
+Use Cauchy--Schwarz and telescope with all subsequent faces exact.
+Exact pruning of impossible final labels has zero contribution to this sum.
+
+\paragraph{Assumptions on the computation.}
+We assume faithful execution of the supplied sources, including enumeration,
+sign conventions, integer bounds, array indexing, file conversion, all
+assertions and the checks reported in the logs. We assume correct hardware
+and compilation, IEEE arithmetic in round-to-nearest with gradual underflow,
+binary64 with unit roundoff $u=2^{-53}$, extended precision with at least
+64 significand bits and exponent range up to $2^{16383}$, correctly rounded
+basic operations and square roots, and no unsafe reassociation. Matrix
+products must use ordinary binary64 dot products, including possible fused
+multiply-add, with no reduced precision. We assume faithful \texttt{fsum},
+correct integer arithmetic, and the specified rounding of Python decimal
+arithmetic and conversions, including correctly rounded logarithm,
+exponential and square root. These assumptions apply to the runs in the
+companion files. We do not assume the optimization of trial vectors or
+the numerical diagonalizations to be accurate. For the replay of
+Proposition~\ref{prop:n2} and the additional threshold check in
+Appendix~\ref{firstext}, we assume that the 40-digit interval operations
+of \texttt{mpmath.iv} give enclosures.
+No part of this numerical certificate is claimed to have been checked
+by a proof assistant.
+
+\paragraph{Which sources produced the bounds.}
+The companion directory \texttt{archives} contains a snapshot per batch.
+The table identifies the inputs selected by \texttt{check26.sh} on the
+mesh of Section~\ref{results}. The zero node is exact. The last column
+gives the first eight hexadecimal digits of the SHA-256 of
+\texttt{trace.py}. Some batch scripts copy the indicated C++ source to
+\texttt{porte1.cpp} before compilation, so the name in the log alone
+does not identify the version.
+\begin{center}
+\begin{tabular}{@{}llrll@{}}
+\toprule
+Batch & Selected $\beta$ & Nodes & C++ source & \texttt{trace.py}\\
+\midrule
+\texttt{ind0}  & $0.10$ to $2.00$ except $0.15$ & 24 & \texttt{porte1.cpp} & \texttt{bee358d9}\\
+\texttt{ind01} & $0.05,0.15$ & 2 & \texttt{porte3.cpp} & \texttt{a5f53850}\\
+\texttt{ind2}  & $2.05$ to $2.25$ & 5 & \texttt{porte1.cpp} & \texttt{bee358d9}\\
+\texttt{ind26} & $2.30$ to $2.60$ & 7 & \texttt{porte3.cpp} & \texttt{ebf52695}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the extension draws on \texttt{ind30} and \texttt{large}
+(\texttt{porte3.cpp}, \texttt{a5f53850}) and on \texttt{huge} and
+\texttt{full} (\texttt{porte4.cpp}, \texttt{faf13c00}).
+The latter two supply the larger C2 and C1 calculations, respectively.
+
+\paragraph{Error budgets.}
+Write $\gamma_n=nu/(1-nu)$. The following describes the safety margins.
+The companion files give the full loops and range checks.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item For C1 and C2 the character coefficients are computed from 64 positive
+terms in extended precision. At arguments up to eight, the relative tail
+is at most $16^{64}/(64!\,65!)$ divided by $1-16/(65\cdot66)$.
+Fewer than 1000 elementary roundings affect any term including the
+repeated use of the input. The relative margins are $3\cdot10^{-15}$
+on weights and $10^{-14}$ on norms and tails. A signed Racah sum
+uses $5\cdot10^{-15}$ times its absolute term sum, including the scale.
+Indeed for the label limits in the code at most 8192 extended precision
+roundings affect a term including all repeated factorials.
+Centres and radii propagate in binary64, charging $2^{-52}$ times the
+absolute rounded result per elementary operation, cross products of
+radii in multiplication, an inflation by $1+2^{-49}$ on the positive
+error expressions and an absolute $10^{-280}$ for underflows.
+All three C++ versions use these same local bounds. In \texttt{porte1.cpp}
+the squared magnitudes of skipped inputs are accumulated separately
+for each $k$, including a separate entry for the entire tail. The later
+versions skip suffixes and recover these sums by prefix accumulation.
+Each addition of a square or a prefix, each addition of a weighted root
+and each update of the remaining error gets the inflation and absolute
+guard above. There are at most eight roundings on a positive path
+between guards, covered by the inflation $1+16u$ even allowing for
+rounding the guard itself. The first version uses translations alone
+and evaluates $k=0$ by the general recoupling rule. The later versions
+apply the identity for $k=0$ directly.
+\item For a matrix product with centres $A,B$, radii $R,S$ and inner
+dimension $m\le2\cdot10^6$, the radius used is
+\[
+ ((|A|+R)S+R|B|+q|A||B|)(1+q)+10^{-155},\qquad q=10^{-15}(m+4).
+\]
+Here absolute values are entrywise. This covers $\gamma_{2m}$ on the
+centre product and on each positive reduction, including scalar additions.
+The absolute guard covers subnormal terms for checked input magnitudes
+below $10^{32}$. Scalar products for traces use the same argument with
+the total length $m<10^8$, factor $10^{-15}(m+1)$ and absolute guard
+$10^{-140}$. In the extension the compact reader also adds successive
+panel products. For centres $a,b$ and radii $r,s$ its addition radius is
+$(r+s+3\cdot10^{-16}(|a|+|b|))(1+2\cdot10^{-15})+10^{-155}$.
+The term in absolute values covers the centre rounding even with
+cancellation. Each positive path in this update has fewer than eight
+roundings. Permutations and sign changes are exact.
+
+The decimal C1 tails use 72 significant digits,
+60 Bessel corrections and labels through 48. In $G$ the remaining sum
+is at most $\sum_{j\ge49}10^j/(j!)^2<10^{-53}$, and for $K$ use
+$\sum_{j\ge49}(3^j/(j+1)!)^4$.
+Even multiplied by $e^{24}$ the latter tail is below $10^{-65}$.
+The code pads the series and rounds the positive bounds upwards
+with relative slack $10^{-40}$ before binary64 conversion.
+Version \texttt{bee358d9} uses the first bound on $J$ and the
+unconditional operator norm. From \texttt{ebf52695} the parallel
+coupling factors in $J$ use integer numerators with common denominator
+$\operatorname{lcm}(1,\ldots,L+1)^4$. Both calculations sum positive
+terms over at most $\binom{L+8}{8}<10^7$ physical profiles for $L\le22$.
+The last Bessel term is checked against $10^{-60}$ times the sum.
+These bounds leave room within the stated relative slack for the
+decimal operations and series tails.
+The conditional norm uses directed decimal bounds, including an
+upward step on the exponential and on conversion.
+\item For C2 replace each symmetric entry by one of its two enclosures,
+mirror it, and add the absolute error row sums to the Gram diagonal,
+subtracting them on the numerator. In the numerical trial directions
+recompute both forms with radii. Subtract the off-diagonal absolute row
+sum from each numerator diagonal and add it to each denominator diagonal.
+The transformed Gram upper matrix is also checked positive definite by
+the opposite row estimate. Thus the directions are independent, and
+the positive diagonal ratios after downward rounding give ordered
+lower bounds by min--max. This argument uses $2|xy|\le x^2+y^2$ twice.
+Negative ratios can be replaced by zero. The row sums have fewer
+than $10^4$ entries. The relative inflations $10^{-10}$ before the
+change of basis and $10^{-11}$ afterwards both exceed $\gamma_{10002}$.
+
+The two earlier versions of \texttt{trace.py} retain the same product, trace and
+row error formulas. Version \texttt{a5f53850} adds explicit parity
+and range checks. For the earlier runs, the commands give even
+$L=18,20,20$ for \texttt{ind0}, \texttt{ind2}, \texttt{ind26},
+respectively. Their \texttt{haut.txt} logs give C1 intervals strictly
+inside $(0,10)$ and C2 lists of length 67 or 341 with leading entry
+below 3. All versions clip the C2 entries at zero and sort them in
+decreasing order. For the final 72-digit sums one can bound
+the weighted terms directly. All terms of the C1 upper sum are
+nonnegative, so each weighted term is below 11 allowing for rounding.
+Each positive term in the lower sum is bounded by its upper counterpart.
+Since the logged lower sum is positive, the negative terms together
+cannot exceed the positive ones in magnitude up to rounding.
+Thus the absolute guard $10^{-25}$ covers the final C1 arithmetic.
+For C2 the two signed combinations of C1 averages have magnitude below
+21. Even $341$ fourth powers of 3 sum to less than $3\cdot10^4$.
+The nonnegative square deficit is at most the upper combination,
+so adding the leading square gives less than 31 before taking powers
+up to two. For the additional batches in Appendix~\ref{extension}, the stored
+C1 upper endpoints are below 21, the C2 lists have at most 1509
+entries and their leading entries are below 4, including at the
+auxiliary nodes. Thus even the sum of fourth powers is below
+$1509\cdot4^4<4\cdot10^5$. The signed combinations of C1 averages
+have magnitude below 43 and the adjusted leading square is below
+$43+16=59$. In both ranges the 72-digit sums and the powers up to
+two of the adjusted leading square leave ample room for the absolute
+guard $10^{-20}$, including the subtraction forming the deficit.
+\item In C3 and C4 the alternating integer sum in each $6j$ is
+evaluated exactly with 128-bit integers before the square root of the
+factorial ratio. Its binomial products are at most $2^{57}$.
+Factorials through 25 and the products and root use less than
+$10^{-12}$ relative error for nonzero symbols. For C3 fewer than
+$2^{20}$ contributions per face profile and $200\,000$ profiles
+per state, and for C4 fewer than $2^{22}$ terms, give errors below
+$10^{-9}$ times the absolute term sum, including up to 32 symbols.
+The subtraction uses $10^{-8}$ times the computed absolute sum,
+plus $10^{-200}$ in C3 or $10^{-190}$ in C4. In nonzero modes
+multiply the latter error bound by $1024$ before division by four
+since $16\max T_j\le1024$. Clip at zero before squaring.
+Reduce positive profile sums by a further $2\cdot10^{-8}$ for
+fewer than $2^{26}$ orbit contributions and discard sums below
+$10^{-250}$. The finite dyadic trial coefficients are input data.
+The chord calculations can be checked with integers using
+$2\operatorname{atanh}((x-1)/(x+1))$ through 65 terms for log ratios
+with argument of $\operatorname{atanh}$ at most $1/5$ in absolute
+value, and the odd Taylor polynomial of degree 145 below the exponential.
+\item The final reduction uses 48-digit outward decimal intervals,
+widening transcendental results by one adjacent number on each side.
+Bisection needs only a witness satisfying the inequality of
+Lemma~\ref{mom}. For \eqref{opt}, the analogous check is $h(z)\le L$ with the
+stated lower bounds on $z$. A failed comparison never certifies a larger witness.
+The displayed final bounds are rounded up.
+\end{enumerate}
+
+\paragraph{Checks and their scope.}
+The first three internal reviews examined the mathematics, the C1
+and C2 programs, the lower bounds and the assembly through $\beta=2.70$.
+Two further reviews covered the extension from $2.70$ to $2.75$ and
+the volume argument from $R_{72}$. The additional computation from
+$R_{16}$ in Section~\ref{volume} received a separate internal check.
+The following comparisons test the implementation and play no role
+in the error bounds.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item Direct enumeration and character integration recovered 505 and
+544 states through $E=10$ in sectors $00$ and $10$ on $2\times2$.
+Enumeration agreed with the production counts through $E=18$ on
+$2\times2$ and $E=10$ on $2\times4$. Independent Clebsch--Gordan
+contractions without $6j$ symbols gave 1620 matrix element comparisons,
+1440 on the square and 180 on the rectangle, with absolute discrepancies
+below $4\cdot10^{-15}$. In about $5.5$ million comparisons of
+aggressively truncated columns with finer columns, no difference
+of centres exceeded the sum of the two radii. For C3 and C4, tests
+on separate trial polynomials compared partial sums of squared
+amplitudes with exact norms from \eqref{torus}, including all 16
+Fourier modes in C4.
+\item The four batches in the table and \texttt{ind30} were regenerated
+from their archived sources on the original machine. All 184 JSON
+files agreed byte for byte.
+\item All eight upper-bound batches and all five lower-bound calculations
+were regenerated on a second machine with an AMD Ryzen 9 5900X.
+The first runs used an Intel Xeon E5-2680 v3. All 213 upper-bound JSON
+files and the three C4 cell files matched the archived files byte for
+byte. Integer checks confirmed all 3040 C3 endpoints. Repeating the
+four interval checks on the regenerated inputs gave the same maxima
+at the reported precision. Both machines used the same operating system,
+OpenBLAS, \texttt{g++} 15.2.0, Python 3.14.4, NumPy 2.5.5 and SciPy 1.18.1.
+This comparison tests sensitivity to the hardware. It leaves common
+software errors possible.
+\item A separate implementation written from the mathematical
+description took the C1 intervals, C2 lists and C3 and C4 cell bounds
+as inputs. It reproduced the assembly on all 520 closed cells through
+$2.6$ and the next 20 through $2.7$. The block maxima of $\alpha$
+and $\varphi$ agreed with the logs to within $10^{-8}$ at the
+reported precision. A further independent assembly reproduced the
+last 26 cells through $2.75$ from the supplied bounds. The additional
+threshold pair was also verified with a different subdivision.
+\item Random spectra gave $141\,663$ tests of Lemma~\ref{mom},
+$140\,565$ of \eqref{cauchy} and $409\,377$ of \eqref{opt} in
+Appendix~\ref{extension}. No discrepancy exceeded the test tolerance
+of $10^{-9}$. The one-size argument at $n=2$ was retraced through
+the odd lengths $3,5,7$. The original threshold checker was rerun
+for $(0.040,0.080)$ with 4 and 16 subdivisions and for
+$(0.04446,0.050)$ with 16. The separate replay for $(0.046,0.050)$
+uses the modified checker and 116 rectangles in Appendix~\ref{extension}.
+\end{itemize}
+
+\paragraph{Reproduction.}
+In the numerical companion, \texttt{bash check26.sh} uses logarithmic
+chords by default. From the same directory,
+\texttt{bash reproduce.sh quick} checks the numerical manifest, runs
+the first one-size checker and replays all 566 cells from saved bounds.
+The separate command \texttt{bash replay\_large.sh} regenerates the
+three largest batches, compares their outputs with the archived files,
+and reruns the 46 cells of Appendix~\ref{extension}. Instructions and
+exit codes are in \texttt{REPLAY.md}.

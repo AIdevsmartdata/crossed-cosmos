@@ -1,0 +1,1140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=2.35cm,vmargin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+% graphics would load epstopdf-base, which warns when shell escape is off; no EPS file is used here
+\makeatletter\@namedef{ver@epstopdf-base.sty}{2020/01/24}\makeatother
+\usepackage{tikz}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sh}{\operatorname{sinh}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\bi}{\mathbf i}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\setlist{nosep}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.92}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.9}
+
+\title{What a proof of the mass gap of SU(2) lattice gauge theory\\ in three dimensions has to use:\\
+adding, removing and modulating plaquettes}
+\author{Kévin Rémondière}
+\date{28 December 2026}
+\hypersetup{pdftitle={What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes},pdfauthor={Kévin Rémondière}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove no mass gap. We study four natural kinds of argument for a gap of $\SU$ lattice gauge
+theory in dimension three, and give examples which show their limits. (i)~Gauge theory with any closed subgroup of $\SU$ that contains $-1$, in particular $\Uone$, is
+a limit of $\SU$ theories in which further $\SU$ variables are added and coupled by cells with positive couplings. Closed inequalities for fixed continuous gauge-invariant observables which hold uniformly under these additions pass to $\Uone$. For the Villain weight on $\Uone$ a finite-volume test for a gap fails at the admissible sizes up to $e^{\beta/3}$ when $\beta\ge10$. (ii)~If plaquettes are removed from $\Z^3$,
+the correlation length of the $\SU$ theory at the coupling $B$ can be at least
+$\exp((2\pi/\sqrt{15}-o(1))\sqrt{B\log B})$, while for $\Uone$ on the same set it is $O(B)$. (iii)~With periodic
+non-negative couplings, all symmetries of a cubic lattice and reflection positivity, $\SU$ theories approach
+the critical $\Z_2$ gauge theory on every fixed free box. A uniform exponential decay estimate for local neutral functions fails even along approximations with a positive lower bound on the variance of the coarse plaquette traces.
+(iv)~The layer between two parallel planes of links can stay ordered at all distances when the two planes are fixed, even if each of their plaquettes
+costs only $O(\beta^{-2})$. In (ii) to (iv) an $\SU$ variable that has to commute with others is driven to the
+centre $\pm1$. None of the statements concerns the theory with one coupling on all plaquettes of $\Z^3$ itself.
+The proofs were found, written and checked by large language models, and no mathematician has reviewed them.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The question.}
+Consider $\SU$ lattice gauge theory on $\Z^3$ with the Wilson weight, that is, with $\exp(\beta\half\tr U_p)$ for each plaquette $p$. One expects that
+for every $\beta>0$ the transfer operator has a gap which does not depend on the size of the section, and that this gap is of the
+order $1/\beta$ for large $\beta$. As far as we know this is an open problem for large $\beta$. We prove no mass gap here.
+We ask how far one can vary the theory and still expect the estimates used in an argument for a gap to hold.
+We give four examples in which a proposed uniform estimate fails. The constructions use the group $\SU$ and non-negative
+couplings. We use Wilson weights except where we specify a different weight.
+
+\paragraph{The results.}
+\begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Adding cells} (Section~\ref{sec:adding}). Let $H$ be a closed subgroup of $\SU$ that contains $-1$, for example $\Uone$.
+On a finite complex $\cK$ the means of continuous gauge-invariant functions for $H$ are limits of their means for $\SU$ on larger complexes.
+The couplings on $\cK$ stay fixed, and new cells couple further $\SU$ variables to the old ones
+(Theorems~\ref{thm:u1} and~\ref{thm:sub}). A closed condition on these means that holds with the same constants on all positive
+extensions therefore holds for $H$ too. For $\Uone$ with the Villain weight and $\beta\ge10$ the one-box test of
+Section~\ref{sec:setting} fails for every even $n$ with $2\le n\le e^{\beta/3}$ (Proposition~\ref{prop:box}).
+\item \emph{Removing plaquettes} (Section~\ref{sec:removing}). There is a set $X$ of plaquettes of $\Z^3$ such that the $\SU$ theory with the coupling
+$B$ on $X$ and $0$ elsewhere has a correlation length of at least $\exp((2\pi/\sqrt{15}-o(1))\sqrt{B\log B})$ as $B\to\infty$.
+For $\Uone$ on the same set the correlation length of the same loop observable is at most $\sqrt{B^2+1/4}$ (Theorem~\ref{thm:removing}).
+\item \emph{Modulating the couplings} (Section~\ref{sec:modulating}). $\SU$ theories on $\Z^3$ with non-negative periodic couplings, all symmetries of a cubic lattice
+and reflection positivity approach $\Z_2$ gauge theory at every coupling, including the critical one, in the joint laws of coarse
+loops on each fixed box with free boundary (Theorem~\ref{thm:z2}). A bound keeping the means of the coarse plaquette traces away
+from $\pm1$ is compatible with the failure of uniform exponential decay for neutral observables (Corollary~\ref{cor:neutral}).
+\item \emph{One layer at a time} (Section~\ref{sec:layer}). Fix the links in two neighbouring parallel planes. There are planes whose links are at a distance
+$O(\beta^{-1/2})$ from $1$, whose plaquettes satisfy $1-\half\tr U_p=O(\beta^{-2})$, and between which the layer stays ordered.
+For each sufficiently large fixed $\beta$ the mean of the rectangular loops of height one, averaged over their position,
+is at least $0.98$ for arbitrarily large lengths on suitable finite tori (Theorem~\ref{thm:layer}).
+\end{enumerate}
+
+\paragraph{Limits on uniform estimates.}
+Each example concerns a particular choice of uniformity.
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item For the extension of the Villain weight to $\SU$ in Corollary~\ref{cor:box}, no fixed $C$ guarantees that the test
+passes at some $n\le C\beta$ for all large $\beta$ and all the additions in that corollary. The quantitative obstruction for the Wilson weight alone remains open.
+\item An $O(B)$ upper bound on the correlation length in (B) cannot hold uniformly over all choices of the plaquettes retained.
+\item Positivity, the stated symmetries and the bound on the means at one scale in (C) do not imply a common rate of exponential decay
+in the class of Section~\ref{sec:modulating}. Remark~\ref{rem:mixed} treats a family of homogeneous weights.
+\item A bound on the plaquettes as in (D) does not give decay uniform over all prescribed pairs of planes.
+\end{enumerate}
+Section~\ref{sec:consequences} discusses how these restrictions affect possible proofs.
+
+\paragraph{The mechanism.}
+The constructions favour configurations in which an $\SU$ variable $V$ commutes with others. Commuting with one fixed non-central element leaves a circle of values, and this is how $\Uone$ appears in~(A). If $V$ has to commute with two non-central rotations about different axes, only $\pm1$ remain. This is the mechanism for order in~(D).
+If the variables with which $V$ commutes are themselves random, then more values of them are allowed when $V$ is close to $\pm1$, and $V$ is attracted by the centre although no term of the weight favours it. This is the effect used in~(B) and~(C), an example of order by disorder~\cite{Villain}. Section~\ref{sec:handles} shows it on one
+loop, where one constraint gives the group $\Uone$ and two constraints give $\Z_2$.
+
+\paragraph{What is not proved.}
+The examples leave open the size and even the existence of the gap at large $\beta$ for the Wilson weight with one coupling on all
+plaquettes of $\Z^3$. A proof could use a weaker uniform estimate as a first step.
+The variables added in~(A) are not links of $\Z^3$, and we do not know whether $\Uone$ gauge theory in dimension three is a limit of $\SU$ theories on
+$\Z^3$ with non-negative couplings. Failure of the one-box test alone gives no upper bound on the gap. In~(B) we prove a lower bound for the $\SU$ correlation length and no upper bound.
+In~(A) and~(C) some couplings tend to infinity, and we give explicit rates only in part. In~(D) we give no estimate of the
+probability of such planes in the isotropic theory. The numbers in Section~\ref{sec:numbers} come from programs in ordinary or
+multiple precision. They are not certified, and the proofs do not use them, except for a few values of elementary
+functions in the proof of Proposition~\ref{prop:box}, which can be checked by hand.
+
+\paragraph{How this text was made.}
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews.
+The statements and the proofs were found and written by
+large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+\section{Setting}\label{sec:setting}
+
+\paragraph{Theories on complexes.}
+A \emph{complex} $\cK=(S,E,P)$ is a finite graph with sites $S$ and oriented links $E$, together with a finite set $P$ of cells. Links from a site to itself (loops) and
+several links between two sites are allowed. The boundary of a cell $p$ is a closed path, that is, a word in the links and their
+inverses. Each cell has a coupling $\beta_p\ge0$ and a sign $\varepsilon_p=\pm1$, taken to be $+1$ unless specified. Let $H$ be a closed subgroup of $\SU$. Every link $e$ carries a variable
+$U_e\in H$, and $U_p$ is the product along the boundary of $p$. We write
+\begin{equation}\label{eq:theory}
+ \mean F_{H,\cK}=\frac1{Z_{H,\cK}}\int_{H^E}F(U)\,\exp\Bigl(\sum_{p\in P}\beta_p\varepsilon_p\half\tr U_p\Bigr)\dd U ,
+\end{equation}
+where $\dd U$ is the product of the normalised Haar measures and $Z_{H,\cK}$ is the partition function. The number $\half\tr U_p$ depends neither on the first site of the
+boundary nor on its orientation. We regard $\Uone$ as the group of the matrices $\operatorname{diag}(e^{i\theta},e^{-i\theta})$, so that
+$\half\tr=\cos\theta$, and $\Z_2$ as $\{1,-1\}$. A function $F$ on $\SU^E$ is \emph{gauge invariant} if it does not change when
+$U_e$ is replaced by $g_xU_eg_y^{-1}$ for all links $e$ from $x$ to $y$, for any $g\in\SU^S$.
+
+A \emph{positive extension} of $\cK$ is a complex $\cK'\supset\cK$ with the same couplings and signs on the cells of $\cK$, such that every other cell of $\cK'$ contains at least one link that is not in $\cK$, and has a
+coupling $\ge0$ and the sign $+1$. So we couple new variables to the old ones, but we do not change the weights of the old cells. A function of the links of $\cK$ is also a function of the links of $\cK'$.
+When passing an inequality to a subgroup by taking a limit, we fix finitely many continuous, real, gauge-invariant functions
+of these old links. We require their vector of means to belong to the same closed subset of $\R^m$ on every extension,
+where $m$ is the number of functions. The set may depend on the original complex and its couplings.
+Strict positivity, for example, can disappear in a limit without a common positive lower bound.
+
+\paragraph{Cubic tori and twists.}
+For the realisation of the twists below take $H=\SU$ or, more generally, a closed subgroup of $\SU$ containing the central element $-1$.
+On the torus $\prod_i\Z/L_i$ take the usual links and plaquettes, all with the coupling $\beta$. For $\kappa\in\{0,1\}^3$ put $\varepsilon_\kappa(p)=-1$ if
+$p$ is orthogonal to an axis $i$ with $\kappa_i=1$ and its first corner has the coordinates $0$ along the two axes of $p$, and $\varepsilon_\kappa(p)=1$ otherwise.
+Let $Z_\kappa(L_0,L_1,L_2)$ be the partition function with these signs ('t~Hooft's twists~\cite{tHooft}). It has two properties.
+\begin{enumerate}[leftmargin=2.8em]
+\item[(S)] $Z_\kappa(L_0,L_1,L_2)$ does not change if the three axes are permuted, the lengths and the components of $\kappa$ together.
+\item[(T)] Let $\{i,j,l\}=\{0,1,2\}$. For all $L_j,L_l$ and $\nu\in\{0,1\}$ there are, on a Hilbert space, an operator $T_\nu\ge0$ such that $T_\nu^2$
+is trace class, and two self-adjoint involutions $C_j,C_l$, such that $T_\nu,C_j,C_l$ commute and
+$Z_\kappa(L_0,L_1,L_2)=\Tr(C_l^{\kappa_j}C_j^{\kappa_l}T_\nu^{L_i})$ with $\nu=\kappa_i$, for every $L_i$.
+\end{enumerate}
+Here $i$ is the direction of time and $L_j\times L_l$ is the section. Both properties hold more generally for a plaquette weight
+$w(u)$, replaced by $w(-u)$ at a negative sign, where $w>0$ is a continuous class function with non-negative character
+coefficients on the group $H$ used in the integral. We call such a weight of positive type. The Wilson weight has this
+property by expansion in powers of the character of the defining representation restricted to $H$.
+
+Indeed, $w(u^{-1})=w(u)$, which gives \textup{(S)}. For \textup{(T)} use the usual transfer construction~\cite{OS,tHooft}.
+On the links of the section let $K$ have kernel $\prod_e w(U_e{U'_e}^{-1})$, let $\Pi$ project onto the gauge-invariant
+functions, and let $M_\nu$ multiply by the square root of the weight of the plaquettes within the section, with the
+signs specified by $\nu$. Then $T_\nu=M_\nu\Pi K\Pi M_\nu$ is positive by positive type and has a continuous kernel
+on the compact space of links, hence is trace class by Mercer's theorem.
+The involution $C_j$ multiplies by $-1$ the links in direction $j$ starting at coordinate $0$ in that direction,
+and similarly for $C_l$. Each change leaves the spatial plaquettes fixed, commutes with gauge transformations
+and preserves $K$ when made in both arguments. Integrating the temporal links gives the gauge projections, and
+the signs on temporal plaquettes at the closing step give the two involutions in the trace.
+
+\paragraph{The one-box test.}
+Let $W=\frac18\sum_\kappa Z_\kappa$ and $w_{010}=\frac18\sum_\kappa(-1)^{\kappa_1}Z_\kappa$, and for even $n$ let
+\begin{equation}\label{eq:alpha}
+ \alpha(n)=4\log W(\tfrac32n,2n,2n)-3\log W(2n,2n,2n),\qquad
+ \varphi(n)=\frac{w_{010}(\frac32n,2n,2n)}{W(\frac32n,2n,2n)} .
+\end{equation}
+The volumes on both sides of $\alpha$ compensate each other, so a factor $c^{L_0L_1L_2}$ in all the $Z_\kappa$ does not change $\alpha$. We use the following
+criterion as an example.
+
+\begin{theorem}[{\cite[Theorem~1]{OneBox}}]\label{thm:onebox}
+Assume \textup{(S)} and \textup{(T)}. Suppose that $\alpha(n)\le\log1.026$ and $\varphi(n)\le\frac1{10}$ for one multiple $n$ of $4$. Then for all even $M\ge8n$ the two
+largest eigenvalues $\lambda_0\ge\lambda_1$ of $T_0$ on the section $M\times M$ satisfy $\log(\lambda_0/\lambda_1)\ge1/(12n)$.
+\end{theorem}
+
+If the test could be passed for all large $\beta$ with $n\le C\beta$, it would give a lower bound $1/(12C\beta)$ on the gap
+on the indicated sections. For $\SU$ this is
+supported by Monte Carlo measurements in~\cite{OneBox}, but it is not proved. No proof below depends on Theorem~\ref{thm:onebox}.
+\section{One loop with handles}\label{sec:handles}
+
+We write $\half\tr V=\cos a$ with $a\in[0,\pi]$ for $V\in\SU$, and call $a$ the angle of $V$. Under Haar measure $a$ has the density $\frac2\pi\sin^2a$ and the axis of $V$ is independent
+of $a$ and uniform on the unit sphere $S^2$. $I_\nu$ denotes the modified Bessel functions.
+
+\begin{proposition}\label{prop:handles}
+Let $h>0$ and let $m\ge0$ be an integer. Take one site and the loops $V,U_1,\dots,U_m$, with the cell $V$ of coupling $h$ and the
+cells $VU_iV^{-1}U_i^{-1}$ of coupling $b$. When $b\to\infty$ the $\SU$ mean of $\half\tr V$ tends to
+\[
+ \frac{I_2(h)}{I_1(h)}\ \text{ if }m=0,\qquad \frac{I_1(h)}{I_0(h)}\ \text{ if }m=1,\qquad \tanh h\ \text{ if }m\ge2 .
+\]
+These are the means of $\half\tr V$ for the cell $V$ alone and the groups $\SU$, $\Uone$ and $\Z_2$. They satisfy
+$\frac{I_2(h)}{I_1(h)}<\frac{I_1(h)}{I_0(h)}<\tanh h$.
+\end{proposition}
+
+\begin{proof}
+Fix $V$ with the angle $a$ and the axis $\mathbf n$, and let $U$ be Haar distributed. The axis $\mathbf n'$ of $UVU^{-1}$ is uniform on $S^2$, so $\mathbf n\cdot\mathbf n'=1-2v$ with $v$
+uniform on $[0,1]$, and
+\begin{equation}\label{eq:commutator}
+ \half\tr VUV^{-1}U^{-1}=\cos^2a+\sin^2a\;\mathbf n\cdot\mathbf n'=1-2v\sin^2a .
+\end{equation}
+Hence the integral over $U_i$ gives $e^bg(b\sin^2a)$ with $g(y)=(1-e^{-2y})/(2y)$, $g(0)=1$, and $a$ has a density proportional to
+$e^{h\cos a}\sin^2a\;g(b\sin^2a)^m$. For $m=0$ this is the group $\SU$. For $m=1$ it is proportional to $e^{h\cos a}(1-e^{-2b\sin^2a})$ and tends to
+$e^{h\cos a}$, which is the group $\Uone$. Let $m\ge2$. The set $\{\sin a\ge\delta\}$ has at most the mass $C_\delta b^{-m}$, while a neighbourhood of
+$0$ or of $\pi$ has at least the mass $cb^{-3/2}$. So the law of $\cos a$ concentrates at $\pm1$. The factor without $e^{h\cos a}$ is symmetric under $a\mapsto\pi-a$, so the two
+points have the weights $e^h:e^{-h}$. This is the group $\Z_2$.
+
+For the last claim put $x=\cos a$. The three laws of $x$ are proportional to $e^{hx}(1-x^2)^{1/2}\dd x$, to $e^{hx}(1-x^2)^{-1/2}\dd x$ and to $e^{hx}(\delta_1+\delta_{-1})$.
+Given $\abs x$, the mean of $x$ is $\abs x\tanh(h\abs x)$, which increases with $\abs x$. The quotient of the densities of $\abs x$ for the second and the first law is proportional to $(1-x^2)^{-1}$ and
+increases, so $\abs x$ is stochastically larger under the second law. Under the third law $\abs x=1$.
+\end{proof}
+
+We call a cell $VUV^{-1}U^{-1}$ a \emph{handle} on the loop $V$. In particular it is not true for all positive couplings that loops have smaller means for $\SU$
+than for $\Uone$. Section~\ref{sec:adding} uses a constraint which leaves a circle of values, as for $m=1$. Sections~\ref{sec:removing} and~\ref{sec:modulating} use the effect of several
+handles, in dimension three and with plaquettes of $\Z^3$ only.
+\section{Adding cells}\label{sec:adding}
+
+\subsection{The group U(1)}
+
+Let $\cK=(S,E,P)$ be a complex with couplings $\beta_p$ and signs $\varepsilon_p$, and let $w(U)=\exp(\sum_p\beta_p\varepsilon_p\half\tr U_p)$. For $s,t\ge0$ let $\cK(s,t)$ be the
+following positive extension. At every site $x$ there is a new loop $h_x$ with the cell $h_x^4$, of coupling $s$. For every link $e$ from $x$ to $y$ there is
+the cell $h_xU_eh_y^{-1}U_e^{-1}$, of coupling $t$. Put $N_s=\int\exp(s\half\tr h^4)\,\dd h$ and $M_t=\sh(t)/t$, with $M_0=1$.
+
+\begin{theorem}\label{thm:u1}
+Let $F$ be a continuous gauge-invariant function of the links of $\cK$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item When $s\to\infty$ and $t$ is fixed, $N_s^{-\abs S}Z_{\SU,\cK(s,t)}\mean F_{\SU,\cK(s,t)}$ tends to
+\begin{equation}\label{eq:higgs}
+ \mathcal Z_t[F]=\int_{(S^2)^S}\!\!\dd\phi\int_{\SU^E}\!\!\dd U\,F(U)\,w(U)\exp\Bigl(t\sum_{e=(x,y)}\phi_x\cdot\Ad(U_e)\phi_y\Bigr),
+\end{equation}
+where $\dd\phi$ is the product of the uniform probability measures.
+\item When $t\to\infty$, $M_t^{-\abs E}\mathcal Z_t[F]$ tends to $Z_{\Uone,\cK}\mean F_{\Uone,\cK}$. Hence
+\begin{equation}\label{eq:u1limit}
+ \lim_{t\to\infty}\lim_{s\to\infty}\mean F_{\SU,\cK(s,t)}=\mean F_{\Uone,\cK}.
+\end{equation}
+\item Suppose that the boundary of every cell of $\cK$ consists of four different links. Let $B_e=\sum_{p\ni e}\beta_p$ and $t>\frac{11}8\max_eB_e$. Then for all signs $\varepsilon$
+\begin{equation}\label{eq:rate}
+ \Bigl|\log\bigl(M_t^{-\abs E}\mathcal Z_t[1]\bigr)-\log Z_{\Uone,\cK}\Bigr|\le-\sum_{e\in E}\log\Bigl(1-\frac{11B_e}{8t}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) We have $\half\tr h^4=\cos4\theta$ if $\theta$ is the angle of $h$. The maxima on $[0,\pi]$ are at $0$, $\pi/2$ and $\pi$. For the weight $e^{s(\cos4\theta-1)}\sin^2\theta$ a neighbourhood of
+$\pi/2$ has a mass of the order $s^{-1/2}$, and neighbourhoods of $0$ and $\pi$ have a mass of the order $s^{-3/2}$. So the probability measure
+$N_s^{-1}\exp(s\half\tr h^4)\dd h$ tends weakly to the uniform measure on $\{\half\tr h=0\}$. We identify $\SU$ with the unit quaternions. This set consists of the imaginary unit quaternions, that is, of the
+points $\phi$ of $S^2$. For two of them, $\half\tr(\phi\,U\phi'^{-1}U^{-1})=\phi\cdot\Ad(U)\phi'$. The rest of the weight is a continuous function of all variables, so~(a) follows.
+
+(b) Write $\phi_x=\Ad(g_x)e_3$ with independent Haar distributed $g_x$, and $U_e=g_x\tau_eg_y^{-1}$. The functions $F$ and $\tr U_p$ are gauge invariant and depend only on $\tau$. Let
+\[
+ \tau_e=\begin{pmatrix}\sqrt{1-v_e}\,e^{ia_e}&\sqrt{v_e}\,e^{ib_e}\\-\sqrt{v_e}\,e^{-ib_e}&\sqrt{1-v_e}\,e^{-ia_e}\end{pmatrix}.
+\]
+Under Haar measure $v_e$ is uniform on $[0,1]$, $a_e$ and $b_e$ are uniform on the circle, and the three are independent. Since $e_3\cdot\Ad(\tau_e)e_3=1-2v_e$,
+the last factor in~\eqref{eq:higgs} gives $v_e$ the density proportional to $e^{-2tv}$ on $[0,1]$, with the total mass $M_t=\int_0^1e^{t(1-2v)}\dd v$. When $t\to\infty$, $v_e\to0$ and $\tau_e$ tends in law to $\operatorname{diag}(e^{ia_e},e^{-ia_e})$, which is Haar distributed in
+$\Uone$. As $F$ and $w$ are continuous, (b) follows.
+
+(c) In the product of the four matrices $\tau_e^{\pm1}$ around $p$, the trace contains only terms with an even number of off-diagonal factors. Let $a_p$ be the sum of the $\pm a_e$. Then
+\[
+ \abs{\half\tr U_p-\cos a_p}\le\sum_{e\in p}\bigl(1-\sqrt{1-v_e}\bigr)+\sum_{\{e,e'\}\subset p}\sqrt{v_ev_{e'}}+\prod_{e\in p}\sqrt{v_e}
+ \le\Bigl(1+\frac32+\frac14\Bigr)\sum_{e\in p}v_e .
+\]
+So $\log w$ differs from its value at $v=0$ by at most $\frac{11}4\sum_eB_ev_e$. Under the product law of~(b), before multiplication by $w$, the $v_e$ given the $a_e$ are independent, and $v_e$ is stochastically smaller than an exponential variable of rate $2t$.
+Hence for $c_e=\frac{11}4B_e$ the mean of $e^{c_ev_e}$ is at most $(1-c_e/2t)^{-1}$, and the mean of $e^{-c_ev_e}$ is at least $e^{-c_e/2t}\ge1-c_e/2t$. This gives~\eqref{eq:rate}.
+\end{proof}
+
+The model in~\eqref{eq:higgs} is $\SU$ gauge theory with a Higgs field of fixed length in the adjoint representation~\cite{FS}. By~(a) it is, for every $t$, itself a limit of $\SU$ gauge
+theories without matter and with positive couplings. The limits of the unnormalised integrals in~(a) and~(b) hold by the same proof for products of continuous class functions $w_p(\varepsilon_pU_p)$.
+For the means we require non-zero limiting denominators, as is the case for strictly positive weights.
+
+\paragraph{When both couplings grow.}
+The successive limits in~\eqref{eq:u1limit} cannot in general be replaced by an unrestricted joint limit. We give the joint asymptotics on a fixed connected graph, with $V=\abs S\ge1$ and a fixed strictly positive continuous gauge-invariant weight $w$.
+Write $\tau=t/s$ and $(\nabla_U Y)_e=Y_x-\Ad(U_e)Y_y$ for $e=(x,y)$ and $Y_x\in\R^3$. Let $\nabla$ denote the ordinary difference on scalar functions of the sites. Put
+\[
+ D_U(\tau)=\det\bigl(1+(\tau/16)\nabla_U^*\nabla_U\bigr)^{-1/2},
+ \qquad D_0(\tau)=\det\bigl(1+(\tau/16)\nabla^*\nabla\bigr)^{-1/2}.
+\]
+The determinants have sizes $3V$ and $V$, respectively. For $s,t\to\infty$ with $\tau$ bounded, put $r=2(2t)^{\abs E}/(32s)^V$. Then
+\[
+ \begin{aligned}
+ &\frac{e^{-sV-t\abs E} Z_{\SU,\cK(s,t)}\mean F_{\SU,\cK(s,t)}}
+ {(2\pi s)^{-V/2}(2t)^{-\abs E}}\\
+ &\qquad=D_0(\tau)\int_{\Uone^E}Fw\,\dd U
+      +r\int_{\SU^E}Fw\,D_U(\tau)\,\dd U+o(1+r).
+ \end{aligned}
+\]
+For the mean divide by this formula for $F=1$. Both determinants raised to the indicated power are bounded away from zero by compactness, so the error in the denominator is relatively small.
+
+To see this, write $h_x=(\cos\theta_x,\sin\theta_x\,\phi_x)$, with $\phi_x\in S^2$. After removal of the exponentials on the left the extra weight is
+\[
+ \exp\Bigl(s\sum_x(\cos4\theta_x-1)
+   -\frac t2\sum_{e=(x,y)}\abs{h_x-U_eh_yU_e^{-1}}^2\Bigr).
+\]
+Choose small disjoint neighbourhoods of $0,\pi/2,\pi$. If a site is outside them the penalty is exponential in $s$, which suffices since $t=O(s)$.
+If the sites are in these neighbourhoods but the choice is not constant, an edge joins two sites whose scalar parts differ by at least a fixed positive number.
+The penalty is then exponential in $t$, and the product of the site integrals is $O(s^{-V/2})$. Both contributions are negligible in the displayed normalisation.
+
+Pass to a subsequence with $\tau\to\tau_*$. At the equator set $\theta_x=\pi/2+z_x/\sqrt{s}$. For $e=(x,y)$ the link factor is
+\[
+ e^{-t(1-\cos(\theta_x-\theta_y))}
+ e^{-t\gamma_e(1-\phi_x\cdot\Ad(U_e)\phi_y)},\qquad \gamma_e=\sin\theta_x\sin\theta_y .
+\]
+The first factor tends to $e^{-\tau_*(z_x-z_y)^2/2}$. With the change of variables in~(b), the second factor multiplied by $2t$ has mass
+$(1-e^{-2t\gamma_e})/\gamma_e$, uniformly bounded since $\gamma_e$ is bounded away from zero. For fixed $z$ this mass tends to one and $v_e$ concentrates at zero.
+This gives the integral on $\Uone^E$ also for loops. The site measure with its weight, divided by $(2\pi s)^{-1/2}$, has limiting density
+$\sqrt{8/\pi}\,e^{-8z_x^2}$ in $z_x$, with a bound $C e^{-c z_x^2}$. Gaussian integration of the first factors gives $D_0(\tau_*)$.
+
+Near either pole set $h_x=(\pm\sqrt{1-\abs{Y_x}^2/s},Y_x/\sqrt{s})$ with the same sign at every site. The weighted site measure is
+\[
+ \frac{s^{-3/2}\exp[-8\abs{Y_x}^2(1-\abs{Y_x}^2/s)]}
+ {2\pi^2\sqrt{1-\abs{Y_x}^2/s}}\,\dd^3Y_x .
+\]
+After removal of $s^{-3/2}$ it is bounded by an integrable Gaussian, and its original mass is asymptotic to
+$(2\pi s)^{-1/2}/(32s)$. For fixed $Y$ the scalar differences are $O(s^{-1})$ and the product of link factors tends to
+$\exp(-\tau_*\norm{\nabla_U Y}^2/2)$. The limiting normalised site Gaussian has variance $1/16$ in each coordinate, giving $D_U(\tau_*)$.
+The two choices of sign give the factor two in $r$. Dominated convergence on each of the three regions and continuity in $\tau$ now give the formula along every such subsequence, hence for bounded $\tau$.
+
+On one site with a single free loop, $s=t$ gives $r=1/8$ and $D_0=1$. Both the equator and the poles retain positive mass.
+On one site with two loops $a,b$, $s=t$ gives $r=t/4$. The limiting link law has density proportional to $w(U)D_U(1)>0$ with respect to Haar measure on $\SU^2$.
+In particular $1-\half\tr aba^{-1}b^{-1}$ has positive mean, whereas its $\Uone$ mean is zero.
+For $s=\lambda t^2$, $0<\lambda<\infty$, the two-loop example has $r=1/(4\lambda)$ and both determinant factors tend to one.
+Table~\ref{tab:numbers} gives finite-coupling values for an example with two loops.
+
+\subsection{All closed subgroups that contain \texorpdfstring{$-1$}{-1}}
+
+\begin{theorem}\label{thm:sub}
+Let $H$ be a closed subgroup of $\SU$ with $-1\in H$, and let $\cK$ be a complex. There is a complex $\cK_H\supset\cK$ whose added cells form finitely many families, with one coupling $s_i\ge0$ for
+each family $i=1,\dots,r$, such that
+\[
+ \lim_{s_r\to\infty}\cdots\lim_{s_1\to\infty}\mean F_{\SU,\cK_H}=\mean F_{H,\cK}
+\]
+for every continuous gauge-invariant function $F$ of the links of $\cK$. $\cK_H$ is a positive extension of $\cK$.
+\end{theorem}
+
+\begin{proof}
+We use unit quaternions with the imaginary units $\bi,\bj,\bk=\bi\bj$. For $a\in\SU$, $a\ne\pm1$, let $T_a$ be the maximal torus that contains $a$, and let $\langle a\rangle_{2m}$ be the group of the $2m$-th
+roots of $1$ in $T_a$. Put $w=\half(1+\bi+\bj+\bk)$ and $w'=(1+\bi)/\sqrt2$. Up to conjugation $H$ is $\SU$ or a group of the following list.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\Z_{2m}=\langle\bi\rangle_{2m}$ & $2\mathrm D_m=\langle\bi\rangle_{2m}\langle\bj\rangle_4$ & $2\mathrm T=\langle\bi\rangle_4\langle\bj\rangle_4\langle w\rangle_6$ & $2\mathrm I=\langle\bi\rangle_4\langle\bj\rangle_4\langle w\rangle_6\langle z\rangle_{10}$\\
+$\Uone=T_{\bi}$ & $\mathrm{Pin}(2)=T_{\bi}\langle\bj\rangle_4$ & $2\mathrm O=\langle\bi\rangle_4\langle\bj\rangle_4\langle w\rangle_6\langle w'\rangle_8$ & ($z$ is described in step~5)\\
+\bottomrule
+\end{tabular}
+\end{center}
+This list follows from the classification of the closed subgroups of $\mathrm{SO}(3)$ by taking inverse images under $\Ad$, whose kernel lies in $H$.
+The first two factors in $2\mathrm T$ give the quaternion group of order eight, and $w$ permutes the three axes cyclically. Together they give $2\mathrm T$ of order $24$.
+The element $w'$ normalises $2\mathrm T$ and its even powers are exactly the powers in $2\mathrm T$, giving $2\mathrm O$ of order $48$.
+In a finite product $AB$ of two subgroups, every element of $AB$ has the same number $\abs{A\cap B}$ of representations $ab$.
+Thus, multiplying independent uniform factors from left to right in the list gives Haar measure in $H$, once the last product for $2\mathrm I$ is verified in step~5.
+For $\mathrm{Pin}(2)$ the two cosets of $T_{\bi}$ are selected with equal probability.
+
+We take the limits successively, in the order of the constraints specified below. Step~5 supplies extra constraints between steps~2 and~3 when needed.
+We describe the reference law with just the constraints taken so far. At each limit the later weights have fixed finite couplings and are included in the continuous tests, together with $Fw(U)$ in the numerator and $w(U)$ in the denominator.
+The variables absent from the constraints taken so far have product Haar measure in the reference law. When a new integral depends on the earlier choices, its mass must be retained in both tests.
+
+\emph{Step 1: frames.} At each site $x$ add two loops $h_x,k_x$ with the cells $h_x^4$ and $k_x^4$, and later the cell $(h_xk_x)^4$. By the proof of Theorem~\ref{thm:u1}(a), $h_x$ and $k_x$ become independent
+and uniform among the imaginary units. Then $c=\half\tr h_xk_x$ is uniform on $[-1,1]$, and the last cell has the weight $\exp(s(8c^4-8c^2+1))$. After removal of $e^s$ its maxima are at $c=0$, with a mass of the order $s^{-1/2}$,
+and at $c=\pm1$, with a mass of the order $s^{-1}$. So $h_x$ and $k_x$ become orthogonal, and $(h_x,k_x)=(g_x\bi g_x^{-1},g_x\bj g_x^{-1})$ with independent Haar distributed $g_x$.
+
+\emph{Step 2: transport.} For each link $e$ of $\cK$ from $x$ to $y$ add a parallel link $V_e$ with the cells $h_xV_eh_y^{-1}V_e^{-1}$ and $k_xV_ek_y^{-1}V_e^{-1}$. Only $\pm1$ commute with $\bi$ and $\bj$, and the
+weight is even in $V_e$. So $V_e=\sigma_eg_xg_y^{-1}$ in the limit, where the signs $\sigma_e$ are independent and uniform.
+
+\emph{Step 3: cyclic groups.} Let $a\ne\pm1$ be the variable of a loop at $y$, after its limit. Add a loop $c$ at $y$ with the cell $cac^{-1}a^{-1}$. Its weight is invariant under $c\mapsto c\tau$, $\tau\in T_a$, and
+is maximal exactly for $c\in T_a$. Thus, conditionally on $a$, $c$ becomes Haar distributed in $T_a$.
+Writing $a_0=\half\tr a$, the integral of this weight at coupling $b$ is, by~\eqref{eq:commutator},
+\[
+ e^b\frac{1-e^{-2b(1-a_0^2)}}{2b(1-a_0^2)}
+ \ \sim\ \frac{e^b}{2b(1-a_0^2)} .
+\]
+The possible $a_0^2$ in our construction form a finite set below one. This formula gives the relative masses when they differ.
+If we then add the cell $c^{2m}$, whose weight on $T_a$ is invariant under multiplication by the $2m$-th roots of $1$ and maximal exactly there, $c$ becomes uniform in $\langle a\rangle_{2m}$. The integral of this last weight against Haar measure on $T_a$ is independent of the axis.
+
+\emph{Step 4: links.} For each link $e$ of $\cK$ from $x$ to $y$ let $c_1,c_2,\dots$ be new loops at $y$ as in step~3, one for each factor of $H$ in the list, with $a=h_y$ for the factor with $\bi$ and $a=k_y$ for the factor with $\bj$. Add the cell
+$U_e(V_ec_1c_2\cdots)^{-1}$. Its integral over $U_e$ is independent of the target by Haar invariance.
+In the limit $U_e=V_ec_1c_2\cdots=g_x\,\sigma_e\eta_e\,g_y^{-1}$. Given the frames and any additional site loops from step~5, the factors defining the $\eta_e$ are independent under the reference law.
+For the first two columns of the list the $\eta_e$ are therefore independent Haar variables in $H$. Multiplication by $\sigma_e$ preserves this law since $-1\in H$.
+Gauge invariance now gives the integrals of $Fw$ and $w$ over $H^E$, whose quotient is the required mean. The case $H=\SU$ requires no extension.
+
+\emph{Step 5: the last two columns.} We need further loops at the sites, which play the role of $a$ in step~3. They are added between steps~2 and~3. For $w$ add a loop $w_x$ with the cells $w_xh_xw_x^{-1}k_x^{-1}$ and $w_xk_xw_x^{-1}(h_xk_x)^{-1}$. As
+$w\bi w^{-1}=\bj$ and $w\bj w^{-1}=\bk$, it tends to $\pm g_xwg_x^{-1}$, with equal weights, and both signs give the same group $\langle w\rangle_6$. For $w'$ take the cells $w'_xh_xw'^{-1}_xh_x^{-1}$ and
+$w'_xk_xw'^{-1}_x(h_xk_x)^{-1}$ in the same way.
+
+For $z$ add a loop $z_x$ with the cells $z_x^{10}$, $(z_xh_x)^{10}$, $(z_xk_x)^6$ and $(z_xh_xk_x)^4$, all of the same coupling. In the frame $g_x$ write $z_x=z_0+z_1\bi+z_2\bj+z_3\bk$. The four weights are maximal at the same time if and only if
+$z_0,z_1\in\{\cos\frac{\pi l}5\}$, $z_2\in\{\cos\frac{\pi l}3\}$ and $z_3\in\{\cos\frac{\pi l}2\}$. The squares are then in $\{1,\frac{3\pm\sqrt5}8\}$, $\{1,\frac{3\pm\sqrt5}8\}$, $\{1,\frac14\}$ and $\{0,1\}$. Their sum is $1$
+only for $\{z_0^2,z_1^2\}=\{\frac{3+\sqrt5}8,\frac{3-\sqrt5}8\}$, $z_2^2=\frac14$, $z_3=0$.
+All $16$ maxima have positive limiting mass. Indeed, at each coordinate used here the corresponding polynomial $T_j(u)=\cos(j\arccos u)$ has $T_j'=0$ and $T_j''=-j^2/(1-u^2)<0$.
+The sum has negative definite Hessian on the tangent space of the sphere. Laplace's method therefore applies, and the coordinate sign changes and the interchange of $z_0,z_1$ give equal masses at this stage.
+
+Put $\rho=(1+\sqrt5)/2$, so that $(3\pm\sqrt5)/8=\rho^{\pm2}/4$. Let $\mathcal I$ be the inverse image under $\Ad$ of the rotations preserving the twelve vertices given by the cyclic permutations of $(\pm\rho,\pm1,0)$.
+These are the vertices of a regular icosahedron. Indeed each vertex has five neighbours with scalar product $\rho$ with it, forming a regular pentagon in their plane, as follows from $\rho^2=\rho+1$. The other six vertices are their negatives and the opposite vertex.
+The cyclic permutations and the changes of two signs preserve this set, so $2\mathrm T\subset\mathcal I$. The eight points $\half(\pm\rho^{-1},\pm\rho,\pm1,0)$ have axes through vertices and induce rotations by multiples of $2\pi/5$, so they belong to $\mathcal I$.
+Conjugation by $w'$ maps $(z_0,z_1,z_2,z_3)$ to $(z_0,z_1,-z_3,z_2)$ and normalises $2\mathrm T$. Thus the eight points $\half(\pm\rho,\pm\rho^{-1},\pm1,0)$ belong to $w'^{-1}\mathcal Iw'$.
+In both cases $z$ has order $5$ or $10$, and $\langle z\rangle_{10}$ lies in the same group as $z$ since $-1$ belongs to both groups.
+It meets $2\mathrm T$ only in $\pm1$ because $2\mathrm T$ has no element of order~$5$. Hence $2\mathrm T\langle z\rangle_{10}$ has $24\cdot10/2=120$ elements.
+A rotation is determined by the images of one vertex and one neighbour, with at most $12\cdot5$ choices. This proves equality with $\mathcal I$ or $w'^{-1}\mathcal Iw'$.
+
+After the four constraints on $z_x$, and still before step~3, add for every link $e$ from $x$ to $y$ the cell $z_xV_ez_y^{-1}V_e^{-1}$.
+In the frames $g_x$ its maximum requires equality of the two points $z$, independently of $\sigma_e$. The joint maximum has positive mass on the finite set of choices.
+The next limit therefore conditions on one common $z$ in each connected component. Call each such choice a branch.
+Apply steps~3 and~4 conditionally on the branch, using the corresponding loops $w_y,w'_y,z_y$ for the extra factors in the list.
+For $w_y,w'_y$ either sign gives the same cyclic group and the same mass in step~3. For $z_y$ the commutator masses in step~3 depend on $z_0^2$.
+Their ratios have positive finite limits by the displayed formula in that step. The subsequent cyclic and link constraints have branch-independent normalisations.
+Thus all the successive limits exist, with the remaining finite weights included in the tests.
+On each branch the final reference law in the frames is product Haar on the indicated group in each component. The two possible groups for $2\mathrm I$ are conjugate separately in each component.
+Gauge invariance gives the same quotient of the integrals of $Fw$ and $w$ on every branch. The full quotient is a weighted average of the conditional quotients with positive weights, so it has this common limit regardless of their relative masses.
+\end{proof}
+
+\subsection{Which inequalities pass to U(1), and which do not}
+
+\begin{corollary}\label{cor:stable}
+Let $F_1,\dots,F_m$ be continuous gauge-invariant functions of the links of $\cK$ and let $\Phi$ be a continuous function on $\R^m$. Suppose that
+$\Phi(\mean{F_1},\dots,\mean{F_m})\ge0$ holds for $\SU$ on every positive extension of $\cK$. Then it holds on $\cK$ for every closed subgroup $H$ of $\SU$ that contains~$-1$.
+If all couplings of $\cK$ are equal to $\beta>0$, it suffices that the inequality holds for $\SU$ on every positive extension in which all couplings are equal to $\beta$.
+\end{corollary}
+
+\begin{proof}
+Take the limit of Theorem~\ref{thm:sub}. For the last claim note that $k$ cells with the same boundary and the coupling $\beta$ have the same effect as one cell with the coupling $k\beta$, and that the
+limits can be taken along the multiples of $\beta$.
+\end{proof}
+
+The quotient of two partition functions of $\cK$ with different signs is the mean, under the denominator law, of the ratio of the two weights. The same argument applies to other strictly positive continuous class weights on the old cells.
+Here a \emph{stable} inequality between means is a closed condition on the means of finitely many fixed continuous gauge-invariant functions of the old links which holds on every positive $\SU$ extension with the same constants.
+The constants may depend on the original complex and its couplings, in particular on $\beta$. Corollary~\ref{cor:stable} transfers such an inequality to $\Uone$.
+Closedness matters. For two free loops $A,B$ at one site, $\mean{1-\half\tr ABA^{-1}B^{-1}}>0$ on every finite positive $\SU$ extension by strict positivity of the density, but the $\Uone$ mean is zero.
+
+For inequalities involving several volumes, the normalisations and limits have to be checked together. A trace inequality requiring a transfer operator can be used along a family of approximations only when that family has the required operator.
+Likewise, an estimate that uses a bound on the total coupling or on the number of cells at a link need not be uniform under extension. The next examples illustrate these local restrictions.
+
+\begin{proposition}\label{prop:local}
+Let $\cK$ be a complex with non-negative couplings and arbitrary signs.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that a link $e$ occurs at most once in the boundary of each cell. Let $D$ be the sum of the $\beta_q$ over the cells $q$ that contain $e$, and let $p$ be one of these cells. Then
+$\abs{\mean{\half\tr U_p}_{\SU,\cK}}\le I_2(D)/I_1(D)$, with the ratio defined as zero at $D=0$.
+\item Let $A$ and $B$ be closed paths from the same site. Suppose that $A$ runs exactly once through a link $a$ which is not in $B$, and $B$ exactly once through a link $b$ which is not in $A$. Let $D$ be the sum of the $\beta_q$ over the cells $q$
+that contain $a$ or $b$. Then $\mean{1-\half\tr ABA^{-1}B^{-1}}_{\SU,\cK}\ge\frac34e^{-2D}$.
+\end{enumerate}
+For $\Uone$ both statements are false, the first one already on cubic tori with a common large coupling.
+\end{proposition}
+
+\begin{proof}
+(a) Fix all links except $e$. The weight of $U_e$ is $\exp(\half\tr U_eM)$, where $M$ is a real combination of elements of $\SU$. So $M=ru$ with $u\in\SU$ and $0\le r\le D$. The conditional mean of $U_e$ is
+$\frac{I_2(r)}{I_1(r)}u^{-1}$, and $I_2/I_1$ increases because its derivative is a variance. For $\Uone$ and one cell of coupling $\beta$ with four different links the mean is $I_1(\beta)/I_0(\beta)$, which is larger than $I_2(\beta)/I_1(\beta)$ by
+Proposition~\ref{prop:handles}. Consider also a torus with $V$ sites, three equal sides of length at least three, all signs positive and coupling $\beta$ on every plaquette. Each link belongs to four plaquettes.
+The map from link angles to plaquette angles has rank $2V-2$, since its Fourier symbol has rank two at each non-zero momentum and vanishes at zero.
+Its image is a torus with the induced Haar law. At the maximum the Hessian of $\sum_p(1-\cos\theta_p)$ is the identity on the tangent space in the induced metric. By symmetry all $3V$ plaquette means are equal, so Laplace's method gives for $\Uone$
+$1-\mean{\half\tr U_p}=\frac{V-1}{3V\beta}+O_V(\beta^{-2})$. This is smaller than $1-I_2(4\beta)/I_1(4\beta)=\frac3{8\beta}+O(\beta^{-2})$ for large $\beta$.
+
+(b) Fix all links except $a$ and $b$. The conditional density of $(U_a,U_b)$ with respect to Haar measure is at least $e^{-2D}$. The function $1-\half\tr ABA^{-1}B^{-1}$ is not negative. Under Haar measure for $U_a$ and $U_b$ the elements $A$ and $B$ are
+independent and Haar distributed, and $\int\half\tr ABA^{-1}B^{-1}\,\dd B=(\half\tr A)^2$ has the integral~$\frac14$. For $\Uone$ the left side is~$0$.
+\end{proof}
+
+In the extension $\cK(s,t)$ the inequalities of Proposition~\ref{prop:local} become empty. The link $e$ occurs twice in the added cell, and the total coupling at a link tends to infinity.
+
+\subsection{The one-box test for U(1)}\label{sec:onebox}
+
+Let $v_\beta(\theta)=\sum_{m\in\Z}\exp(-\frac\beta2(\theta+2\pi m)^2)$ be the Villain weight.
+
+\begin{proposition}\label{prop:box}
+Consider the $\Uone$ theory with the plaquette weight $v_\beta$. If $\beta\ge10$, then for every even $n$ with $2\le n\le e^{\beta/3}$
+\[
+ \alpha(n)>0.17\qquad\text{and}\qquad\alpha(n)>\half\log\frac n\beta .
+\]
+\end{proposition}
+
+Since $\log1.026<0.026$, the first inequality of the one-box test fails throughout this range. That a finite-volume condition of this kind fails for $\Uone$ at every bounded physical size is not new. Francescato~\cite[Section~6.2]{Francescato} found it for the
+Villain weight on cubes, and Cohen~\cite{Cohen} for the Kogut--Susskind Hamiltonian, with formulas of the same type. The value $0.17$ is not sharp. The limit of $\alpha(n)$ for $n,\beta\to\infty$ with fixed $n/\beta$ has a minimum of about $0.482$, near $2n=3.08\,\beta$ (Table~\ref{tab:numbers}).
+
+\begin{proof}
+\emph{Step 1: a formula for $W$.} Consider the torus with the sides $L_0,L_1,L_2$ and $N=L_0L_1L_2$. We have $v_\beta(\theta)=(2\pi\beta)^{-1/2}\sum_{k\in\Z}e^{-k^2/2\beta}e^{ik\theta}$. The integration over the links leaves the integer functions $k$ on the
+plaquettes with $\dd^{\mathsf T}k=0$. On the dual lattice $k$ is a closed $1$-form. So $k=\dd\psi+h$, where $\psi$ is an integer function on the $N$ cubes, unique up to a constant, and where $h\in\Z^3$ stands for the form which has the value $h_i$ on the links of direction $i$ that cross
+one fixed plane and $0$ on the other links. The sum of $k$ over the plaquettes twisted by $\kappa_i$ is $h_i$, so the twist $\kappa$ gives the factor $(-1)^{\kappa\cdot h}$. The mean over $\kappa$ restricts $h$ to $(2\Z)^3$,
+\[
+ W=(2\pi\beta)^{-3N/2}\sum_{h\in(2\Z)^3}\ \sum_{\psi\in\Z^N/\Z}\exp\Bigl(-\frac1{2\beta}\norm{\dd\psi+h}^2\Bigr).
+\]
+The harmonic part of $h$ is the constant form $h_i/L_i$. Poisson summation over $\psi$ gives, with the lattice Laplacian $\Delta$ and the product $\det{}'\Delta$ of its non-zero eigenvalues,
+\begin{equation}\label{eq:W}
+ W=(2\pi\beta)^{-N-\frac12}\Bigl(\frac{\det{}'\Delta}N\Bigr)^{-\frac12}\sum_q e^{-2\pi^2\beta(q,\Delta^{-1}q)}\prod_{i=0}^2\ \sum_{h_i\in2\Z}e^{-h_i^2N/(2\beta L_i^2)}e^{2\pi ih_ip_i(q)/L_i}.
+\end{equation}
+Here $q$ runs over the integer functions with $\sum_xq(x)=0$, and $p_i(q)=\sum_xx_iq(x)$. By Poisson summation in $h_i$ each factor of the product is positive, and it is at most its value for $q=0$. Let $W^{(0)}$ be the term with $q=0$.
+Since $\Delta\le12$, and since $q\ne0$ has at least two non-zero values,
+\begin{equation}\label{eq:monopoles}
+ W^{(0)}\le W\le W^{(0)}\bigl(1+\half(N\zeta)^2e^{N\zeta}\bigr),\qquad \zeta=2\sum_{m\ge1}e^{-\pi^2\beta m^2/6}.
+\end{equation}
+
+\emph{Step 2: $W^{(0)}$ as a function of $L_0$.} For a momentum $k\ne0$ of the section $L_1\times L_2$ let $\omega_k>0$ be defined by $4\sh^2\frac{\omega_k}2=\sum_{i=1,2}4\sin^2\frac{k_i}2$. Then
+$\det{}'\Delta=L_0^2\prod_{k\ne0}4\sh^2(L_0\omega_k/2)$. Put $\Theta(s)=\sum_{j\in\Z}e^{-sj^2}$. For $L_1=L_2=2n$ and $K=n/\beta$, Poisson summation in $h_0$ gives
+\[
+ W^{(0)}=\frac12(2\pi\beta)^{-N}\prod_{k\ne0}\frac{e^{-L_0\omega_k/2}}{1-e^{-L_0\omega_k}}\ \Theta\Bigl(\frac{\pi^2L_0}{8nK}\Bigr)\,\Theta\Bigl(\frac{2KL_0}n\Bigr)^2 .
+\]
+In $\alpha$ the factors that are exponential in $L_0$ cancel, because $4\cdot\frac32n=3\cdot2n$. With $D(s)=4\log\Theta(3s)-3\log\Theta(4s)$ and $\eta(E)=-4\log(1-e^{-3E/2})+3\log(1-e^{-2E})$ this gives
+\begin{equation}\label{eq:alphazero}
+ 4\log W^{(0)}(\tfrac32n,2n,2n)-3\log W^{(0)}(2n,2n,2n)=-\log2+D\Bigl(\frac{\pi^2}{16K}\Bigr)+2D(K)+\sum_{k\ne0}\eta(n\omega_k).
+\end{equation}
+
+\emph{Step 3: bounds.} By expanding the logarithms, $\eta(E)=\sum_{m\ge1}\frac1m(4e^{-3mE/2}-3e^{-2mE})$ is positive and decreasing. There are four momenta $k$ of length $\pi/n$, and for these $\omega_k\le\pi/n$. So the sum in~\eqref{eq:alphazero} is at least
+$4\eta(\pi)>0.1219$. Next, $D'(s)=12\bigl(\frac{\Theta'}\Theta(3s)-\frac{\Theta'}\Theta(4s)\bigr)\le0$, because $\Theta'/\Theta$ increases (its derivative is a variance), and $D\ge\lim_{s\to\infty}D(s)=0$. The values
+\[
+ D(\tfrac\pi4)>0.446,\qquad D(\tfrac65)>0.163,\qquad D(\tfrac{\pi^2}{19.2})>0.751
+\]
+give for the first three terms on the right side of~\eqref{eq:alphazero} the lower bounds $2\cdot0.446-\log2>0.19$ if $K\le\frac\pi4$, then $0.446+2\cdot0.163-\log2>0.07$ if $\frac\pi4\le K\le\frac65$, and $0.751-\log2>0.057$ if $K\ge\frac65$. So the left
+side of~\eqref{eq:alphazero} is larger than $0.178$. For $K\ge1$ we have a second lower bound. By $\Theta(s)=\sqrt{\pi/s}\,\Theta(\pi^2/s)$, $D(\frac{\pi^2}{16K})\ge\half\log\frac{16K}\pi+\log\frac89-3\log\Theta(4K)$, and $3\log\Theta(4K)<0.108$. So the left side of~\eqref{eq:alphazero} is larger than
+$\half\log K+\half\log\frac{16}\pi+\log\frac49-0.108+0.1219>\half\log K+0.016$. (For $K<1$ the second claim follows from the first.)
+For the decimal bounds on $\Theta$ it suffices to put $u=e^{-s}$ and use
+\[
+ 0\le \Theta(s)-1-2(u+u^4+u^9)\le \frac{2u^{16}}{1-u^9}.
+\]
+Finally $n\le e^{\beta/3}$ and $\beta\ge10$ give $N\le8e^\beta$ and
+$N\zeta\le16e^{-(\pi^2/6-1)\beta}/(1-e^{-\pi^2\beta/2})<0.026$.
+By~\eqref{eq:monopoles} only the longer box enters the lower bound with an adverse sign. Thus $\alpha(n)$ is at least the left side of~\eqref{eq:alphazero} minus an error bounded by $\frac32(N\zeta)^2e^{N\zeta}<0.002$.
+\end{proof}
+
+\begin{corollary}\label{cor:box}
+Let $\beta\ge10$ and let $\mathcal V_\beta$ be the class function on $\SU$ with $\mathcal V_\beta(u)=v_\beta(\theta)$ for $\half\tr u=\cos\theta$. On each cubic torus take the $\SU$ theory with the plaquette weight $\mathcal V_\beta$, and add at each site $x$ a loop $h_x$ with the cell
+$h_x^4$ (coupling $s$) and for each link the cell $h_xU_eh_y^{-1}U_e^{-1}$ (coupling $t$). These theories satisfy \textup{(S)} and \textup{(T)} for all $s,t\ge0$. For every finite set of even numbers $2\le n\le e^{\beta/3}$ there are $s,t$ such that
+$\alpha(n)>0.17$ for all $n$ in the set.
+\end{corollary}
+
+\begin{proof}
+$\mathcal V_\beta$ is of positive type. Its coefficient for the character of dimension $m$ is a positive multiple of $e^{-(m-1)^2/2\beta}-e^{-(m+1)^2/2\beta}$. A symmetry of the lattice maps the added loops and cells to each other, up to the orientation of the cells of coupling $t$, which does not matter. This gives~(S).
+For~(T) regard the $h_x$ as further links of the section. The cell $h_xU_eh_y^{-1}U_e^{-1}$ of a link $e$ in the direction of time then plays the role of a plaquette between two sections. One time step is $T_\nu=M_\nu\Pi K\Pi M_\nu$. Here $M_\nu$ multiplies by the square root of the weight of the cells
+inside the section, $\Pi$ is the projection on the functions that are invariant under gauge transformations (with $h_x\mapsto g_xh_xg_x^{-1}$), and $K$ is the integral operator with the kernel $\prod_e\mathcal V_\beta(U_eU'^{-1}_e)\prod_x\exp(t\half\tr h_xh'^{-1}_x)$. This is a product of kernels of positive type, so
+$T_\nu\ge0$, and $T_\nu$ has a trace because the kernel is continuous. The twists multiply certain links $U_e$ of the section by $-1$. This leaves the cells of coupling $t$ invariant and commutes with $M_\nu$ and $\Pi$. Applied to both arguments at once, the twist leaves $K$ invariant.
+By Theorem~\ref{thm:u1}, applied with the weights $\mathcal V_\beta$ to all signs $\varepsilon_\kappa$, the numbers $Z_\kappa$, divided by $N_s^VM_t^{3V}$ on a torus with $V$ sites, tend to those of $\Uone$. These factors cancel in $\alpha$, since $4\cdot6n^3=3\cdot8n^3$.
+Thus $\alpha(n)$ tends to its value for $\Uone$ in the successive limits. By the strict bound of Proposition~\ref{prop:box}, we can choose $t$ large enough for the limits in $s$ at all the finitely many sizes, then $s$ large enough for this same $t$. Both choices may depend on $\beta$ and the list.
+\end{proof}
+
+For every fixed $C>0$ and all sufficiently large $\beta$, we have $C\beta\le e^{\beta/3}$. Taking all admissible sizes up to $C\beta$ in Corollary~\ref{cor:box} gives a single extension on which none passes the test.
+This rules out a proof of the test in that range that applies uniformly to these extensions of the weight $\mathcal V_\beta$, even with \textup{(S)}, \textup{(T)} and gauge group $\SU$.
+Failure of a sufficient test does not by itself give an upper bound on the gap.
+For the Villain correlation length~\cite{GM}, an argument by passage to the subgroup would additionally require estimates on the relevant correlations with constants uniform in the extension and a justified infinite-volume limit.
+For the Wilson weight the transfer of stable inequalities still holds. We do not prove the corresponding quantitative obstruction to the test for that weight.
+
+There is a second obstruction to uniform estimates between sizes. Fix $K>0$. Let $n_0$ be the least even integer at least $K\beta$ and $n_1$ the largest even integer at most $e^{\beta/3}$.
+For the $\Uone$ Villain weight, $\alpha(n_0)$ stays bounded as $\beta\to\infty$. Indeed the two arguments of $D$ in~\eqref{eq:alphazero} stay in a compact subinterval of $(0,\infty)$.
+For $k_i=\pi j_i/n_0$, $\abs{j_i}\le n_0$, the bounds $\sin v\ge2v/\pi$ on $[0,\pi/2]$ and $\operatorname{arsinh} v\ge v/\sqrt{1+v^2}$ for $v\ge0$ give
+$n_0\omega_k\ge2\abs j/\sqrt3$. The sum of $\eta$ is therefore bounded by a convergent exponential sum, and~\eqref{eq:monopoles} controls the error in both boxes.
+By Proposition~\ref{prop:box}, $\alpha(n_1)\to\infty$. For each sufficiently large $\beta$ the same finite $s,t$ can approximate both values to within one by the preceding proof.
+Thus neither a bound independent of $\beta$ nor monotone decrease for all even $n\ge K\beta$ holds uniformly over these extensions. This comparison uses sizes depending on $\beta$ and says nothing about divergence at fixed coupling.
+\section{Removing plaquettes}\label{sec:removing}
+
+\subsection{The set \texorpdfstring{$X$}{X} and the statement}
+
+Let $Q=[0,1]^2$ and $Q'=[-1,2]^2$. Let $X$ consist of the following plaquettes of $\Z^3$ (Figure~\ref{fig:sets}, left).
+\begin{itemize}
+\item The \emph{pipe}: the four plaquettes of $\partial Q\times[z,z+1]$, for every $z\in\Z$.
+\item The \emph{handles}: for every even $z$, the twelve plaquettes of $\partial Q'\times[z,z+1]$, and the eight plaquettes of $Q'$ outside $Q$ at the height $z$ and at the height $z+1$.
+\end{itemize}
+The plaquettes of $X$ have the coupling $B>0$, and all other plaquettes have the coupling~$0$. Let $h_z$ be the path $\partial Q\times\{z\}$ of four links around the pipe. The plaquette $Q\times\{z\}$ does not belong to $X$. We take the lattice periodic in
+the direction $z$ and let the period tend to infinity. The correlation length is defined by
+\begin{equation}\label{eq:xi}
+ \xi(B)^{-1}=-\lim_{\abs z\to\infty}\frac1{\abs z}\log\,\mean{\half\tr h_0\cdot\half\tr h_z}.
+\end{equation}
+
+\begin{theorem}\label{thm:removing}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $\SU$ we have $\mean{\half\tr h_z}=0$, the correlation in~\eqref{eq:xi} is positive, the limit exists, and
+\[
+ \liminf_{B\to\infty}\frac{\log\xi(B)}{\sqrt{B\log B}}\ \ge\ \frac{2\pi}{\sqrt{15}}.
+\]
+\item For $\Uone$ on the same set $X$ with the same coupling, $\xi(B)\le\sqrt{B^2+\frac14}$ for every $B>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62,line cap=round]
+% left: vertical section of X
+\begin{scope}
+\foreach \z in {0,2,4}{
+ \draw[very thick,blue!60!black] (0,\z)--(-1,\z)--(-1,\z+1)--(0,\z+1);
+ \draw[very thick,blue!60!black] (1,\z)--(2,\z)--(2,\z+1)--(1,\z+1);}
+\draw[very thick] (0,-0.6)--(0,5.6); \draw[very thick] (1,-0.6)--(1,5.6);
+\foreach \z in {0,...,5}{\fill (0,\z) circle (2.2pt); \fill (1,\z) circle (2.2pt);}
+\draw[<->,thin] (0.08,2.0)--(0.92,2.0) node[midway,above=-1pt]{\footnotesize $h_2$};
+\node[right] at (2.1,2.5){\footnotesize handle: $8+12+8$};
+\node[right] at (2.1,1.5){\footnotesize pipe: $4$ for each step};
+\draw[->,thin] (-2.2,0)--(-2.2,1.6) node[midway,left]{\footnotesize $z$};
+\end{scope}
+% right: vertical section of a coarse plaquette with two rings
+\begin{scope}[shift={(12.6,2.5)}]
+\draw[very thick] (-4.5,0)--(-0.5,0); \draw[very thick] (0.5,0)--(4.5,0);
+\draw[very thick,red!70!black,densely dotted] (-0.5,0)--(0.5,0);
+\foreach \s in {1,-1}{
+ \draw[very thick] (-0.5,0)--(-0.5,2*\s); \draw[very thick] (0.5,0)--(0.5,2*\s);
+ \draw[very thick] (-0.5,\s)--(-1.5,\s); \draw[very thick] (-0.5,2*\s)--(-1.5,2*\s);
+ \draw[very thick] (0.5,\s)--(1.5,\s); \draw[very thick] (0.5,2*\s)--(1.5,2*\s);
+ \draw[very thick,blue!60!black] (-1.5,\s)--(-1.5,2*\s); \draw[very thick,blue!60!black] (1.5,\s)--(1.5,2*\s);}
+\foreach \x in {-4.5,4.5}{\fill (\x,0) circle (2.6pt);}
+\node at (0,0.38){\footnotesize $\beta_0$}; \node[blue!60!black] at (1.95,1.5){\footnotesize $b$}; \node[blue!60!black] at (1.95,-1.5){\footnotesize $b$};
+\node at (3,0.38){\footnotesize $R$}; \node at (-3,0.38){\footnotesize $R$};
+\draw[<->,thin] (-4.5,-2.7)--(4.5,-2.7) node[midway,below]{\footnotesize $M\ge9$};
+\end{scope}
+\end{tikzpicture}
+\caption{Vertical sections. Left: the set $X$ of Section~\ref{sec:removing}, the pipe in black and the handles in blue. All plaquettes have the coupling $B$. Right: a coarse plaquette of Section~\ref{sec:modulating} with a pipe and a handle on both sides. The plaquettes have the couplings $R$ (black), $b$ (blue) and $\beta_0$ (dotted).}
+\label{fig:sets}
+\end{figure}
+
+So removing plaquettes can create an exponentially long correlation, and it can do so for $\SU$ and not for $\Uone$. The reason is the one of Section~\ref{sec:handles}. If one goes from $h_z$ to $h_{z+1}$ on the pipe and returns on the handle, one obtains a path $U$ with $Uh_zU^{-1}\approx h_z$. There is such a path for every second height, so the loops $h_z$ are attracted by $\pm1$. For $\Uone$ this constraint is empty. A bound $\xi\le f(B)$ which is valid for the coupling $B$ on every subset of the plaquettes of $\Z^3$ must satisfy
+$\log f(B)\ge(2\pi/\sqrt{15}-o(1))\sqrt{B\log B}$.
+
+\subsection{Reduction to one angle for each height}
+
+For $u\in\SU$ with $\half\tr u=\cos\theta$, $\theta\in[0,\pi]$, let $\chi_n(u)=\sin n\theta/\sin\theta$ be the character of dimension $n$. Put $q_n=I_n(B)/I_1(B)$. Then $1=q_1>q_2>\dots>0$ and
+\begin{equation}\label{eq:rho}
+ e^{B\half\tr u}=\frac{2I_1(B)}B\,\rho(u),\qquad \rho(u)=\sum_{n\ge1}nq_n\chi_n(u),
+\end{equation}
+where $\rho$ is a probability density with respect to Haar measure. By $\int\chi_n(aU)\chi_m(U^{-1}b)\dd U=\delta_{nm}\chi_n(ab)/n$ and $\int\chi_n(cgc^{-1}g')\dd c=\chi_n(g)\chi_n(g')/n$ we get the following rule. If $A$ plaquettes of coupling $B$ form an annulus with the
+boundary paths $g$ and $g'$, then the integral of their weight over all links that are not on the boundary is, up to the factor $(2I_1(B)/B)^A$,
+\begin{equation}\label{eq:annulus}
+ \Omega_A(g,g')=\sum_{n\ge1}q_n^A\chi_n(g)\chi_n(g').
+\end{equation}
+Every link of $X$ that is not on a path $h_z$ lies inside a piece of the pipe ($4$ plaquettes) or inside a handle ($28$ plaquettes). After the integration over these links the weight is the product of $\Omega_4(h_z,h_{z+1})$ over all $z$ and of
+$\Omega_{28}(h_z,h_{z+1})$ over the even $z$. It depends only on the angles $\theta_z$ of the $h_z$, whose law under Haar measure is $\frac2\pi\sin^2\theta\,\dd\theta$.
+
+Let $k$ be the operator on $L^2(0,\pi)$ with the eigenfunctions $\sin n\theta$ and the eigenvalues $q_n$. It has norm $1$ and the kernel
+\begin{equation}\label{eq:k}
+ k(\theta,\theta')=\frac2\pi\sum_nq_n\sin n\theta\sin n\theta'=\frac{e^{B\cos(\theta-\theta')}-e^{B\cos(\theta+\theta')}}{2\pi I_1(B)}\ge0 ,
+\end{equation}
+and $\frac2\pi\sin\theta\sin\theta'\,\Omega_A$ is the kernel $k^A(\theta,\theta')$ of the operator $k^A$. Let $\omega=\Omega_{28}$, that is, $\omega(\theta,\theta')=\frac\pi2k^{28}(\theta,\theta')/(\sin\theta\sin\theta')$. Let $R$ be the operator with the kernel $\omega(\theta,\theta')\,k^4(\theta,\theta')$ (a product of
+two functions), and let
+\begin{equation}\label{eq:T}
+ T=k^2Rk^2 .
+\end{equation}
+Then $T$ is the transfer operator over two heights. It is compact and has a continuous kernel which is positive on $(0,\pi)^2$. It is a non-negative operator, because $R$ is a product of two positive definite kernels. All kernels are invariant under
+$(\theta,\theta')\mapsto(\pi-\theta,\pi-\theta')$. So the largest eigenvalue $\lambda_+=\norm T$ is simple, with an eigenfunction $\psi>0$, $\norm\psi=1$, which is even under $\theta\mapsto\pi-\theta$. Let $\lambda_-$ be the largest eigenvalue of $T$ on the odd functions.
+
+\begin{lemma}\label{lem:xi}
+$\mean{\half\tr h_z}=0$, the correlation in~\eqref{eq:xi} is positive, and $\xi(B)=2/\log(\lambda_+/\lambda_-)$.
+\end{lemma}
+
+\begin{proof}
+The function $\cos\theta$ is odd and $\psi$ is even, so the mean is $0$. For $\theta,\theta'\in(0,\frac\pi2)$ we have $\abs{\cos(\theta+\theta')}<\cos(\theta-\theta')$, hence
+\[
+ k(\theta,\theta')-k(\theta,\pi-\theta')=\frac{\cosh(B\cos(\theta-\theta'))-\cosh(B\cos(\theta+\theta'))}{\pi I_1(B)}>0 .
+\]
+The property $A(\theta,\theta')>A(\theta,\pi-\theta')\ge0$ on $(0,\frac\pi2)^2$ is inherited by products of operators and by products of kernels. So $k^2$, $R$ and $T$ have it. In other words, they map odd functions that are positive on $(0,\frac\pi2)$ to such functions. So $\lambda_->0$ is simple among
+the odd functions and has an eigenfunction $\psi_-$ which is positive on $(0,\frac\pi2)$. With $Y=k^2\cos\theta\,Rk^2$ we get for $m\ge1$
+\[
+ \mean{\half\tr h_0\cdot\half\tr h_{2m}}=\lambda_+^{-m-1}\bigl(Y^*\psi,\,T^{m-1}Y\psi\bigr).
+\]
+Since $\psi$, $k^2\psi$ and $Rk^2\psi$ are even and positive, $Y\psi$ and $Y^*\psi=k^2R\cos\theta\,k^2\psi$ are odd and positive on $(0,\frac\pi2)$. So both have a positive scalar product with $\psi_-$, and the correlation is positive and equal to $c(\lambda_-/\lambda_+)^m(1+o(1))$ with $c>0$. If one or both heights are odd, or if $z<0$, the
+same argument applies to distinct blocks with $k^2R\cos\theta\,k^2$ at the odd heights.
+For the two heights $0,1$ within one block, put $v=(\cos\theta)k^2\psi$.
+The correlation is $\lambda_+^{-1}(v,Rv)>0$ by the strict positivity of the odd kernel on the half-interval.
+At zero separation it is the strictly positive mean of the square.
+\end{proof}
+
+\subsection{Estimates of the kernels}
+
+Let $G=\sum_nn^2q_n^{28}$. For $s\ge0$ and a kernel $A\ge0$ let $\norm A_s$ be the norm of the operator with the kernel $A(\theta,\theta')e^{s\abs{\theta-\theta'}}$. Then $\norm{AA'}_s\le\norm A_s\norm{A'}_s$. If $0\le A\le A'$ pointwise, then $\norm A_s\le\norm{A'}_s$. For symmetric $A$, Schur's bound is
+$\norm A_s\le\sup_\theta\int A(\theta,\theta')e^{s\abs{\theta-\theta'}}\dd\theta'$. In the following $c,C>0$ are absolute constants, $C_\epsilon$, $c_\epsilon$, $\delta$ and $B_\epsilon$ depend only on $\epsilon$, and their values may change from line to line.
+
+\begin{lemma}\label{lem:kernels}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $B\ge1$ we have $0\le\omega\le G$, $\ cB^{3/2}\le G\le CB^{3/2}$ and $\lambda_+\ge c_0G$ with an absolute constant $c_0>0$.
+\item Let $0<\epsilon\le\frac1{10}$, $\gamma=\frac1{2(1-\epsilon)}$ and $O=[\epsilon,\pi-\epsilon]$. There are $\delta,B_\epsilon>0$ such that for $B\ge B_\epsilon$ and $0\le s\le\delta B$
+\begin{equation}\label{eq:norms}
+ \norm k_s\le3e^{\gamma s^2/B},\qquad \norm{\one_OR\one_O}_s\le C_\epsilon\,\frac GB\,e^{3.5\gamma s^2/B}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $\abs{\chi_n}\le n$, we have $\abs\omega\le G$, and $\omega\ge0$ by~\eqref{eq:k}. By~\eqref{eq:rho}, $G$ is the value at $1$ of the $28$-fold convolution of $\rho$, so $G\le\sup\rho=Be^B/(2I_1(B))\le CB^{3/2}$. For $\theta,\theta'\in[0,B^{-1/2}]$ write the numerator in~\eqref{eq:k} as
+$2e^{B\cos\theta\cos\theta'}\sh(B\sin\theta\sin\theta')$. This gives $k(\theta,\theta')\ge cB^{3/2}\theta\theta'$. By integrating the intermediate angles over $[0,B^{-1/2}]$ only, $k^j(\theta,\theta')\ge c_jB^{3/2}\theta\theta'$ there for each~$j$. So $\omega\ge cB^{3/2}$ on this
+square, in particular $G=\omega(0,0)\ge cB^{3/2}$. It follows that $T(\theta,\theta')\ge cGB^{3/2}\theta\theta'$ on the square, and the trial function $\theta\,\one_{\theta\le B^{-1/2}}$ gives $\lambda_+\ge c_0G$.
+
+(b) Let $p(x)=e^{B\cos x}/(2\pi I_1(B))$ on the circle $\R/2\pi\Z$, and let $\abs x$ be the distance to $0$. On odd $2\pi$-periodic functions of $\theta$ the operator $k$ acts as the convolution with $p$, so $k^j(\theta,\theta')=p^{*j}(\theta-\theta')-p^{*j}(\theta+\theta')\le p^{*j}(\theta-\theta')$.
+There are $x_\epsilon,c_\epsilon>0$ with $\cos x\le1-(1-\epsilon)\frac{x^2}2$ for $\abs x\le x_\epsilon$ and $\cos x\le1-c_\epsilon$ for $\abs x\ge x_\epsilon$. Recall that $I_1(B)\sim e^B/\sqrt{2\pi B}$. If $\delta$ is small enough, then for $0\le s\le\delta B$ and large $B$
+\begin{equation}\label{eq:p}
+ \int p(x)e^{s\abs x}\dd x\le3e^{\gamma s^2/B},\qquad \sup_xp(x)e^{s\abs x}\le C\sqrt B\,e^{\gamma s^2/B}.
+\end{equation}
+Indeed the part $\abs x\le x_\epsilon$ of the integral is at most $2(1-\epsilon)^{-3/2}e^{\gamma s^2/B}$ for large $B$, and the rest is exponentially small. This proves the first bound in~\eqref{eq:norms}. Since $\abs x$ is subadditive,
+$e^{s\abs x}p^{*j}(x)\le(e^{s\abs\cdot}p)^{*j}(x)\le C_j\sqrt B\,e^{j\gamma s^2/B}$. We choose here $s=(1-\epsilon)B\abs x/j$ if this is at most $\delta B$, and $s=\delta B$ otherwise, and obtain
+\[
+ p^{*j}(x)\le C_j\sqrt B\,e^{-(1-\epsilon)Bx^2/(2j)}\ \text{ for }\abs x\le2\gamma j\delta,\qquad p^{*j}(x)\le C_j\sqrt B\,e^{-\delta B\abs x/2}\ \text{ for }\abs x\ge2\gamma j\delta .
+\]
+On $O\times O$ the kernel of $R$ is at most $C_\epsilon p^{*28}(x)p^{*4}(x)$ with $x=\theta-\theta'$. For $\abs x\le8\gamma\delta$ this is at most $C_\epsilon B\,e^{-(1-\epsilon)Bx^2/7}$, because $\frac1{28}+\frac14=\frac27$. For $\abs x\ge8\gamma\delta$ it is at most
+$C_\epsilon B\,e^{-\delta B\abs x/2}$. Multiply by $e^{s\abs x}$ and integrate. For $0\le s\le\delta B/4$ and large $B$ the result is at most $C_\epsilon\sqrt B\,e^{7s^2/(4(1-\epsilon)B)}$, and $\frac7{4(1-\epsilon)}=3.5\gamma$. As $\sqrt B\le CG/B$, this is the second bound, after replacing $\delta$ by $\delta/4$.
+\end{proof}
+
+The bound $C_\epsilon G/B$ is the point of the construction. Near the centre, that is for $\theta$ near $0$ or $\pi$, a handle contributes a factor of the order $G$. Elsewhere it contributes a factor which is smaller by the order $1/B$. So the angle stays near $0$ or near $\pi$ for a very long time.
+
+\subsection{Proof of Theorem~\ref{thm:removing}}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $\sigma=1$ for $\theta<\frac\pi2$ and $\sigma=-1$ for $\theta>\frac\pi2$. The function $\sigma\psi$ is odd, so $\lambda_-\ge(\sigma\psi,T\sigma\psi)=\lambda_+-4J$ with $J=(\psi\one_<,T\,\one_>\psi)$, where $\one_<$ and $\one_>$ are the indicator functions of $\theta<\frac\pi2$ and
+$\theta>\frac\pi2$. By Lemma~\ref{lem:xi}, $\xi\ge\lambda_+/(4J)$ as soon as $J\le\lambda_+/8$. So we need an upper bound for $J/\lambda_+$.
+
+Fix $\epsilon\in(0,\frac1{10}]$ and let $N=\lceil4\sqrt{B/\log B}\,\rceil$. As $\psi=\lambda_+^{-N}T^N\psi$,
+\begin{equation}\label{eq:J}
+ \frac J{\lambda_+}=\lambda_+^{-2N-1}\bigl(\psi,\ T^N\,\one_<\,T\,\one_>\,T^N\psi\bigr).
+\end{equation}
+Write $T=T'+T''$ with $T'=k^2\one_OR\,\one_Ok^2$. By Lemma~\ref{lem:kernels}(a) we have, for kernels,
+\begin{equation}\label{eq:bad}
+ 0\le T''\le G\bigl(k^2\one_{O^c}k^6+k^6\one_{O^c}k^2\bigr),\qquad \norm{T'}_s\le\norm k_s^4\,\norm{\one_OR\one_O}_s\le\frac{C_\epsilon}B\,G\,e^{7.5\gamma s^2/B}.
+\end{equation}
+We expand the two factors $T^N$ by $T^N=T'^N+\sum_{b=1}^NT'^{b-1}T''T^{N-b}$, and in the same way from the other side. All kernels are non-negative and $\norm{T^j\psi}=\lambda_+^j$. So~\eqref{eq:J} is at most the sum of the following three kinds of terms.
+
+\emph{The central factor is $T''$.} In $\one_<k^2\one_{O^c}k^6\one_>$ and $\one_<k^6\one_{O^c}k^2\one_>$ the path runs through a point of $O^c$. From there to one of the two half intervals it covers at least the length $\frac\pi2-\epsilon$. So these terms are at most $\frac{CG}{\lambda_+}e^{-s(\pi/2-\epsilon)}\norm k_s^6\le e^{-c_\epsilon B}$, if $s$
+is a small multiple of~$B$.
+
+\emph{The central factor and all $N$ factors on one side are $T'$.} These terms are at most $(\norm{T'}/\lambda_+)^{N+1}\le(C_\epsilon/B)^{N+1}\le e^{-3\sqrt{B\log B}}$ for large $B$.
+
+\emph{The central factor is $T'$, and the first factors $T''$ on the two sides are the $a$-th on the left and the $b$-th on the right, $1\le a,b\le N$.} Let $m=a+b+1$. The term is at most
+\begin{equation}\label{eq:third}
+ \lambda_+^{-m}\,\norm{T''\,T'^{\,a-1}\one_<T'\,\one_>T'^{\,b-1}\,T''}.
+\end{equation}
+Insert~\eqref{eq:bad} for both $T''$. The path goes from a point of $O^c$ to a point $<\frac\pi2$, then to a point $>\frac\pi2$ and then to a point of $O^c$. In each of the four cases (each end near $0$ or near $\pi$) its length is at least $\pi-2\epsilon$. Between the two points of $O^c$ there are at most $12$ factors $k$ and
+$m-2$ factors $T'$. As $\lambda_+\ge c_0G$, \eqref{eq:third} is for $0\le s\le\delta B$ at most
+\[
+ C\Bigl(\frac{C_\epsilon}B\Bigr)^{m-2}\exp\Bigl(-s(\pi-2\epsilon)+\frac{7.5\,\gamma ms^2}B\Bigr).
+\]
+Take $s=\min\{\delta B,\ (\pi-2\epsilon)B/(15\gamma m)\}$. If the minimum is the second number, the exponent is $-(1-\epsilon)(\pi-2\epsilon)^2B/(15m)$. Otherwise it is at most $-\frac12\delta(\pi-2\epsilon)B=-c_\epsilon B$. In the first case
+\[
+ m\log B+\frac{(1-\epsilon)(\pi-2\epsilon)^2B}{15m}\ \ge\ \kappa_\epsilon\sqrt{B\log B},\qquad \kappa_\epsilon=2(\pi-2\epsilon)\sqrt{\frac{1-\epsilon}{15}} .
+\]
+Since $m\le2N+1$, the factors $C_\epsilon^m$ and $B^2$ are $e^{o(\sqrt{B\log B})}$. There are at most $N^2$ pairs $(a,b)$.
+
+As $\kappa_\epsilon<3$, the sum of all terms gives $J/\lambda_+\le\exp(-(\kappa_\epsilon-\epsilon)\sqrt{B\log B})$ for all large $B$. So $\log\xi\ge(\kappa_\epsilon-\epsilon)\sqrt{B\log B}-\log4$. Finally $\kappa_\epsilon\to2\pi/\sqrt{15}$ when $\epsilon\to0$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+For $\Uone$ the annulus rule gives $\sum_{n\in\Z}r_n^Ae^{in(\theta-\theta')}$ with $r_n=I_{\abs n}(B)/I_0(B)$. On a circle of $2L$ heights the increments sum to zero modulo $2\pi$. For a fixed finite window of increments, the closing factor in its marginal is the convolution of the remaining normalised increment densities evaluated at the negative of the sum in the window. It tends uniformly to one. Indeed the remaining odd steps alone have Fourier coefficients $r_j^{4k}$ with $k\to\infty$, dominated for $j\ne0$ by the summable sequence $r_j^4$ and tending to zero. All other coefficients have modulus at most one. The normalising factor tends to one by the same argument. Thus in the stated limit the increments $\theta_{z+1}-\theta_z$ are independent, the starting angle is uniform and independent of them, and $\mean{\cos\theta_0\cos\theta_z}$ is half the product of the numbers $\mean{e^{i(\theta_{y+1}-\theta_y)}}$, $0\le y<z$. For odd $y$ this number is $r_1^4$. For even $y$ it is the first
+Fourier coefficient of a probability density with positive coefficients, so it lies in $(0,1]$. Hence $\xi^{-1}\ge2\log(1/r_1)$. The function $r_1(B)$ is the mean of $\cos\theta$ for the density proportional to $e^{B\cos\theta}$. So its derivative is a variance, and by Bessel's equation $0<r_1'=1-r_1/B-r_1^2$. With $y=1/(2B)$ this means
+$r_1<\sqrt{1+y^2}-y=e^{-\operatorname{arsinh}y}$. As $\operatorname{arsinh}y\ge y/\sqrt{1+y^2}$, we get $\xi\le1/(2\operatorname{arsinh}y)\le\sqrt{1+y^2}/(2y)=\sqrt{B^2+\frac14}$.
+\end{proof}
+
+\subsection{A periodic set, and numbers}
+
+\begin{corollary}\label{cor:periodic}
+There is a set $Y$ of plaquettes of $\Z^3$ with the period $20$ in the three directions which is invariant under the reflections $x_i\mapsto1-x_i$ and under cyclic permutations of the axes, such that the $\SU$ theory with the coupling $B$ on $Y$ and $0$ elsewhere has in each direction a correlation length of at least $\xi(B)$. This theory is reflection positive for the planes $x_i\in\half+10\Z$.
+\end{corollary}
+
+\begin{proof}
+Take all translates of $X$ for which the axis of the pipe is at $(x,y)\equiv(\half\pm3,\half\pm7)$ modulo $20$, with the handles between the heights $2j$ and $2j+1$, and the images of all these sets under the two cyclic permutations of the axes. A copy with the axis at $(a,b)$ has its sites in
+$\abs{x-a}\le\frac32$, $\abs{y-b}\le\frac32$. Two different parallel axes have in one coordinate a distance of at least $6$. If a pipe in the direction $z$ meets a pipe in the direction $x$, they must be close in the coordinate $y$. But there the axes are at $\half\pm7$ for the first and at $\half\pm3$ for the second, and the
+distance is at least $4>3$. The other pairs of directions are the same up to a cyclic permutation. So the copies have no common site, and the theory is a product of independent theories, one for each copy, and of free links. The symmetries are clear. A theory with non-negative couplings which is invariant under a reflection in a plane that cuts links in the middle
+is reflection positive~\cite{OS}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Correlation lengths. The first line is $1/(4\log(I_1/I_2))$, for the pipe without handles. The second line is computed with Lemma~\ref{lem:xi} in the basis of the characters, with up to about $200$ digits. $S(B)$ is the estimate of Remark~\ref{rem:semi}.}
+\label{tab:xi}
+\smallskip
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$B$ & 16 & 32 & 64 & 128 & 512 & 2048\\
+\midrule
+$\xi$, $\SU$, pipe alone & 2.58 & 5.25 & 10.58 & 21.25 & 85.25 & 341.25\\
+$\xi$, $\SU$, set $X$ & 2.886 & 11.35 & 314.2 & $2.675\cdot10^5$ & $2.958\cdot10^{18}$ & $3.606\cdot10^{50}$\\
+$\xi$, $\Uone$, set $X$ & 8.26 & 16.80 & 33.87 & 68.00 & 272.8 & 1092\\
+$\log\xi/\sqrt{B\log B}$, $\SU$, set $X$ & 0.159 & 0.231 & 0.352 & 0.501 & 0.753 & 0.932\\
+$\log\xi-S(B)$, $\SU$, set $X$ & 1.05 & 1.10 & 1.32 & 1.40 & 1.50 & 1.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[an estimate, not proved]\label{rem:semi}
+The constant $2\pi/\sqrt{15}\approx1.622$ in Theorem~\ref{thm:removing} is what one expects from the cheapest path between the two ends of $[0,\pi]$. Two heights allow a displacement with the variance $(4+3.5)/B$ and cost a factor $B\lambda_+\sin^2\theta/(14\sqrt{7/8}\,G)$ outside the ends. This suggests that $\log\xi(B)$ is close to
+\[
+ S(B)=2\sqrt{\frac B{15}}\int_0^\pi\sqrt{\Bigl(\log\frac{B\,\lambda_+\sin^2\theta}{14\sqrt{7/8}\;G}\Bigr)_+}\ \dd\theta .
+\]
+In Table~\ref{tab:xi} the difference $\log\xi-S$ only goes from $1.05$ to $1.56$, while $\log\xi$ goes from $1.06$ to $116$. The relative correction of order $1/\log B$ in the estimate $S(B)$ suggests a slow approach to the leading coefficient. We prove neither this rate for $\log\xi$ nor an upper bound for $\xi$.
+\end{remark}
+
+\begin{remark}[numerical test of monotonicity]\label{rem:monotone}
+The following computations suggest that adding plaquettes of the same coupling can lengthen or shorten correlations. For $B=64$ the pipe alone has $\xi=10.6$. With the handles $\xi=314$. If one also adds the plaquettes $Q\times\{z\}$ for all $z$, the decay length of the truncated correlation of $\half\tr h_z$ is $0.28$ (computed, Table~\ref{tab:numbers}). These numerical values suggest a failure of monotonicity. None of the proofs above uses this observation.
+\end{remark}
+\section{Modulating the couplings}\label{sec:modulating}
+
+\subsection{The \texorpdfstring{$\Z_2$}{Z2} gauge theory as a limit}
+
+Let $M\ge9$ be odd. We call the $M\times M$ squares with corners in $M\Z^3$ that are parallel to two axes \emph{coarse plaquettes}, and use the words coarse link and coarse cube in the same way. For $\beta_0,b,R\ge0$ we define couplings on the plaquettes of $\Z^3$ (Figure~\ref{fig:sets}, right). Let $P$ be a coarse plaquette.
+\begin{itemize}
+\item The plaquette in the centre of $P$ has the coupling $\beta_0$, the other $M^2-1$ plaquettes of $P$ have the coupling $R$.
+\item On each of the two sides of $P$ there is a pipe over the central plaquette, up to the height~$2$: four plaquettes for each of the two steps, with the coupling $R$. Between the heights $1$ and $2$ there is a handle as in Section~\ref{sec:removing}. Its $16$ plaquettes parallel to $P$ have the coupling $R$, and its $12$ plaquettes orthogonal to $P$ have the coupling $b$.
+\item All other plaquettes have the coupling $0$.
+\end{itemize}
+The pipes of different coarse plaquettes have no common sites, because $M\ge9$. The couplings are non-negative, have the period $M$, and are invariant under all symmetries of the cubic lattice $M\Z^3$. The theory is reflection positive for the planes $x_i\in\frac M2\Z$. For even multiples of $\frac M2$ they consist of sites, for odd multiples they cut
+links in the middle, and both cases are standard~\cite{OS}.
+
+For a box $\Lambda$ (a finite rectangular box of coarse cubes) we take only the plaquettes that belong to coarse plaquettes $P$ of $\Lambda$ and to their pipes. This is a free boundary condition. For a closed path $\gamma$ of coarse links let $U_\gamma$ be the product of the links along $\gamma$. In the $\Z_2$ gauge theory on $\Lambda$, spins $\sigma_e=\pm1$ on the coarse links have the weight $\exp(\beta_0\sum_Ps_P)$, where $s_P$ is the product of
+the $\sigma_e$ around $P$.
+
+\begin{theorem}\label{thm:z2}
+Let $R\to\infty$ and then $b\to\infty$ with fixed $\beta_0\ge0$ and $\Lambda$. Then the joint law of the numbers $\half\tr U_\gamma$, $\gamma$ a closed path of coarse links in $\Lambda$, tends to the joint law of the products $\prod_{e\in\gamma}\sigma_e$ in the $\Z_2$ gauge theory with the coupling $\beta_0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $R\to\infty$.} We use~\eqref{eq:annulus} with $q_n(B)=I_n(B)/I_1(B)$. Fix the holonomy $u$ around the central plaquette of $P$. Let $g_1,g_2$ be the loops around the pipe at the heights $1$ and $2$ on one side. The integral over the other links of this pipe is, up to a constant,
+\[
+ \int\!\!\int\sum_nq_n(R)^4\chi_n(u)\chi_n(g_1)\ \sum_nq_n(R)^4\chi_n(g_1)\chi_n(g_2)\ \sum_nq_n(R)^{16}q_n(b)^{12}\chi_n(g_1)\chi_n(g_2)\ \dd g_1\dd g_2 .
+\]
+For $R\to\infty$ we have $q_n(R)\to1$, and the convolution with $\sum_nq_n(R)^4\chi_n(u)\chi_n(g)$ tends to the identity on continuous class functions, uniformly. So the integral tends uniformly in $u$ to
+\[
+ w_b(u)=\sum_{n\ge1}q_n(b)^{12}\chi_n(u)^2 .
+\]
+The annulus of $M^2-1$ plaquettes between the central plaquette and $\partial P$ acts in the same way. So the weight of $P$, as a function of $U_{\partial P}$, tends uniformly to a constant times
+\begin{equation}\label{eq:fb}
+ e^{\beta_0\half\tr U_{\partial P}}f_b(U_{\partial P}),\qquad f_b(u)=\bigl(w_b(u)/w_b(1)\bigr)^2 .
+\end{equation}
+The coarse links are now independent Haar variables $U_e$ with these weights.
+
+\emph{Step 2: the function $f_b$.} Let $\epsilon=b^{-1/2}$ and let $\theta$ be the angle of $u$. For $b\ge1$ there are constants $c,C>0$ with
+\begin{equation}\label{eq:fbounds}
+ f_b(-u)=f_b(u),\qquad 0\le f_b\le1,\qquad f_b(u)\le\frac{C\epsilon^4}{\sin^4\theta},\qquad f_b(u)\ge c\ \text{ if }\min(\theta,\pi-\theta)\le\epsilon .
+\end{equation}
+The first two properties hold because $\chi_n(-u)^2=\chi_n(u)^2\le n^2$. The proof of Lemma~\ref{lem:kernels}(a), with $12$ in place of $28$, gives $w_b(1)\ge cb^{3/2}$ and $w_b(u)\ge cw_b(1)$ for $\theta\le\epsilon$, and the case $\pi-\theta\le\epsilon$ follows by symmetry. Finally $w_b(u)\le\sum_nq_n(b)^{12}/\sin^2\theta$, and with the operator $k$ and the function $p$ of Section~\ref{sec:removing} for the coupling $b$,
+$\sum_nq_n(b)^{12}=\Tr k^{12}\le\pi\sup p^{*12}\le C\sup p\le C\sqrt b$. From~\eqref{eq:fbounds} we get for every $\delta>0$
+\begin{equation}\label{eq:fmass}
+ \int f_b\,\dd u\le C\epsilon^3,\qquad \int_{\sin\theta\ge\delta}f_b\,\dd u\le C_\delta\epsilon^4 .
+\end{equation}
+
+\emph{Step 3: all $U_{\partial P}$ come close to $\pm1$.} Let $P_0$ be a coarse plaquette of $\Lambda$ and number the axes so that $P_0$ is parallel to the axis~$1$. By gauge invariance we may put $U_e=1$ on the maximal tree which consists of all links in the direction $1$, the links in the direction $2$ with $x_1=0$, and the links in the
+direction $3$ with $x_1=x_2=0$ (the box starts at the origin). Each remaining link $e$ of the direction $2$ or $3$ is one side of exactly one plaquette $P(e)$ whose opposite side is the link one step back, in the direction $1$ if $x_1\ge1$, and in the direction $2$ if $x_1=0$. The other two sides of $P(e)$ belong to the tree. So the map $(U_e)\mapsto(U_{\partial P(e)})$ is a bijection
+which preserves the product of the Haar measures. The set $\mathcal B$ of all $P(e)$ contains every plaquette that is parallel to the axis $1$, in particular $P_0$. We bound $f_b$ by $1$ outside $\mathcal B$. By~\eqref{eq:fmass}, the event $\{\sin\theta_{P_0}\ge\delta\}$ has at most the mass
+$C_{\Lambda,\delta}\,\epsilon^{3(\abs{\mathcal B}-1)+4}$. On the other hand, if all remaining links are at a distance of at most $\epsilon/8$ from $1$, then all $\theta_P\le\epsilon$. So the total mass is at least $c_\Lambda\epsilon^{3\abs{\mathcal B}}$. Hence $\sin\theta_P\to0$ in probability for every $P$, when $\epsilon\to0$.
+
+\emph{Step 4: the signs.} Let $s_P$ be the sign of $\half\tr U_{\partial P}$. Around a coarse cube, a product of conjugates of the six $U_{\partial P}^{\pm1}$ is $1$. So with probability tending to $1$ the product of the six signs is $1$ for every cube. As $\Lambda$ is a box, then $s_P=\prod_{e\in P}\sigma_e$ for some $\sigma$, and
+in the gauge of step~3 every $U_e$ is close to a sign, which is the product of the $s_P$ along the way back to the tree. So $\half\tr U_\gamma$ is close to $\prod_{e\in\gamma}\sigma_e$ for each fixed finite family of paths $\gamma$, by summing the errors along each path. For $\beta_0=0$ the measure is invariant under $U_e\mapsto\sigma_eU_e$, for every $\sigma$, because $f_b$ is even. So in the limit all fields $s$ of the form
+$s_P=\prod_{e\in P}\sigma_e$ have the same probability. For $\beta_0>0$ the density $\exp(\beta_0\sum_P\half\tr U_{\partial P})$ is bounded and tends to $\exp(\beta_0\sum_Ps_P)$. This proves the theorem.
+\end{proof}
+
+The two sides of $P$ matter. With a single handle, the factor for one face is $w_b/w_b(1)$, of mass of order $\epsilon^2$. To check the joint law on a fixed free box, rescale each factor by a constant so it is
+\[
+ h_b(\theta)=\frac{1-p^{*12}(2\theta)/p^{*12}(0)}{\sin^2\theta}.
+\]
+This follows from the sine kernel on the diagonal. For $0<\theta<\pi$ it is bounded by $H(\theta)=\sin^{-2}\theta$ and converges to $H(\theta)$ since $p^{*12}(0)$ grows as $\sqrt b$ and $p^{*12}(2\theta)$ tends to zero for each such fixed angle by the convolution estimate of Section~\ref{sec:removing}.
+To see that $\prod_P H(\theta_P)$ is integrable under product Haar, choose an axis $i$ uniformly, then choose a starting plane perpendicular to $i$ uniformly among the $L_i+1$ planes of the box in that direction.
+Repeat the tree construction of Step~3 outwards on both sides of this plane. The independent Haar plaquettes $\mathcal B$ are all those parallel to $i$ and those in the starting plane. The inclusion probability of a face of normal $i$ is $u_P=2/3+1/[3(L_i+1)]>2/3$. With $a_{\mathcal B}$ the probability of the choice, H\"older gives
+\[
+ \int\prod_P H(\theta_P)\le
+ \prod_{\mathcal B}\left(\int\prod_{P\in\mathcal B}H(\theta_P)^{1/u_P}\right)^{a_{\mathcal B}}<\infty
+\]
+since $2/u_P<3$. The remaining factor from $\beta_0$ is bounded at fixed volume. Dominated convergence therefore gives an absolutely continuous limit for one handle.
+
+\subsection{No uniform gap for neutral functions}
+
+\begin{corollary}\label{cor:neutral}
+Consider the theories of Section~\ref{sec:modulating} on boxes $\Lambda$ with a free boundary.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\abs{\mean{\half\tr U_{\partial P}}}\le\tanh(4\beta_0)$ for every coarse plaquette $P$ and all $\Lambda$, $b$, $R$.
+\item There is no $c>0$ with the following property. For all $\Lambda$, all $b,R\ge0$, all $\beta_0\in[0,1]$ and all continuous functions $f,g$ of finitely many numbers $\half\tr U_{\partial P}$,
+\begin{equation}\label{eq:decay}
+ \abs{\mean{fg}-\mean f\mean g}\le C(f,g)\,e^{-c\operatorname{dist}(f,g)},
+\end{equation}
+where $\operatorname{dist}(f,g)$ is the distance of the plaquettes on which $f$ and $g$ depend, and $C(f,g)$ does not depend on $\Lambda$, $b$, $R$ and does not change when $f$ or $g$ is translated.
+\end{enumerate}
+\end{corollary}
+
+Part~(a) bounds the mean away from both signs for $0\le\beta_0\le 1$. One can also impose a variance bound throughout the sequence used to contradict uniform decay. Put $v=1/(2\cosh^2 4)$ and $y_P=\half\tr U_{\partial P}$. On each fixed free box Theorem~\ref{thm:z2} gives $\mean{y_P^2}\to1$ for every face. Hence we can take finite parameters far enough along the iterated limit that all the second moments are at least $1-v$. Part~(a) then gives $\operatorname{Var}(y_P)\ge v$ for every face. The argument for (b) still applies with this restriction, since the box is held fixed during the approximation.
+
+\begin{proof}
+(a) Let $e$ be a coarse link of $P$. Each of the at most four coarse plaquettes $P'$ that contain $e$ has a straight strip of plaquettes from the middle of $e$ to its centre. Put $d=(M-1)/2$. On each such strip select the links parallel to $e$ with midpoints at distances $j=0,\ldots,d$ from the midpoint of $e$ towards the centre of $P'$. Include their copies on the pipes and handles at heights $\pm1,\pm2$ where present ($j=d-1,d$). Multiply each link in the union by $-1$ once, including the common link at $j=0$. Every plaquette with a non-zero
+coupling then contains an even number of changed links, except for the central plaquettes $c(P')$. So this map changes the sign of $\eta=\sum_{P'}\half\tr U_{c(P')}$ and of $y=\half\tr U_{\partial P}$, and it preserves the rest of the measure. Hence, with the integrals over the theory with $\beta_0=0$ at the incident central plaquettes $c(P')$,
+$\mean y=\int y\sinh(\beta_0\eta)/\int\cosh(\beta_0\eta)$, and $\abs\eta\le4$ gives~(a).
+
+(b) Suppose that $c$ exists. By Theorem~\ref{thm:z2}, \eqref{eq:decay} holds for the $\Z_2$ gauge theory on boxes with a free boundary, for $\beta_0\in[0,1]$ and functions of the $s_P$. We use Wegner's duality~\cite{Wegner}. Put an Ising spin $\tau$ on each coarse cube of $\Lambda$, and $\tau=1$ outside $\Lambda$, with the weight
+$\exp(\beta^*\sum\tau\tau')$, one term for each $P$ with $\tau,\tau'$ on its two sides, where $\tanh\beta^*=e^{-2\beta_0}$. Expand the constraints on the $s_P$ (their product is $1$ around each cube) in powers of $s_P$. The sum over $s_P$ then gives the weights $2\cosh\beta_0$ for $\tau=\tau'$ and $2\sinh\beta_0$ for $\tau\ne\tau'$. This is the Ising weight, since
+$\tanh\beta_0=e^{-2\beta^*}$. If the factor $e^{-2\beta_0s_P}$ is inserted, the two weights become $2\cosh\beta_0$ and $-2\sinh\beta_0$, which amounts to a factor $\tau\tau'$. So for cubes $x,y$ and a simple path from $x$ to $y$ in the dual lattice
+\begin{equation}\label{eq:dual}
+ \mean{\tau_x\tau_y}_{\text{Ising},+}=\Bigl\langle\prod_Pe^{-2\beta_0s_P}\Bigr\rangle_{\Z_2},
+\end{equation}
+where $P$ runs over the plaquettes crossed by the path, and the same holds for products over disjoint paths. The range $\beta_0\in(0,1]$ is the range $\beta^*\ge\operatorname{artanh}e^{-2}\approx0.136$. Let $\beta_c$ be the critical point of the Ising model on $\Z^3$. It is finite, and $\tanh\beta_c\ge\frac15$ by the expansion in self-avoiding paths, so
+$\beta_c>0.2$. Let $0.2\le\beta^*<\beta_c$. Then the infinite volume state $\mean\cdot$ is unique and $\mean{\tau_x\tau_y}\to0$ for $\abs{x-y}\to\infty$~\cite{ABF}.
+
+Let $x,y$ lie in the plane $x_1=0$ and let $\mathbf t=(t,0,0)$. Apply~\eqref{eq:decay} to the function in~\eqref{eq:dual}, for a path in this plane, and to its translate by $\mathbf t$. For $\Lambda\to\Z^3$ we get $\mean{\tau_x\tau_y\tau_{x+\mathbf t}\tau_{y+\mathbf t}}-\mean{\tau_x\tau_y}^2\le C_{x,y}e^{-ct}$ for $t\ge1$. By reflection positivity the left side
+is $\int_{[0,1]}\lambda^t\,\dd\mu(\lambda)$ with a positive measure $\mu$ of total mass at most $\mean{(\tau_x\tau_y)^2}=1$. So $\mu$ is carried by $[0,e^{-c}]$, and the left side is at most $e^{-ct}$, without the constant $C_{x,y}$. By Griffiths' second inequality~\cite{KS} the first term is at least $\mean{\tau_x\tau_{x+\mathbf t}}\mean{\tau_y\tau_{y+\mathbf t}}=\mean{\tau_0\tau_{\mathbf t}}^2$. Hence
+$\mean{\tau_0\tau_{\mathbf t}}^2\le e^{-ct}+\mean{\tau_x\tau_y}^2$, and for $\abs{x-y}\to\infty$ we get $\mean{\tau_0\tau_{\mathbf t}}\le e^{-ct/2}$. For a general $z\in\Z^3$ whose largest coordinate in absolute value is $t$, in the direction $1$ say, reflection positivity and Schwarz's inequality give $\mean{\tau_0\tau_z}\le\mean{\tau_0\tau_{\mathbf t}}$. So the susceptibility $\sum_z\mean{\tau_0\tau_z}$ is at most
+$\sum_ze^{-c\abs z_\infty/2}$, for all $\beta^*\in[0.2,\beta_c)$. But it tends to infinity when $\beta^*\uparrow\beta_c$~\cite{Simon,ABF}. This is a contradiction.
+\end{proof}
+
+The functions in~(b) are neutral. They are functions of plaquette variables and have no electric flux. The critical coupling of the $\Z_2$ theory is $\beta_0\approx0.7614$ (from numerical values of~$\beta_c$). For large $\beta_0$ the loops of the $\Z_2$ theory have a perimeter law~\cite{Wegner}, so there is no area law with a uniform string tension in this class either.
+
+\begin{remark}[the form of the weight]\label{rem:mixed}
+The proof of Theorem~\ref{thm:z2} uses only~\eqref{eq:fbounds}. The function $f(u)=\exp(-\gamma(1-(\half\tr u)^2))=e^{-\gamma\sin^2\theta}$ satisfies~\eqref{eq:fbounds} with $\epsilon=\gamma^{-1/2}$, because $e^{-y}\le y^{-2}$. So for $\gamma\to\infty$ the theory on the full lattice $\Z^3$ with the homogeneous plaquette weight
+\[
+ \exp\bigl(\beta_0\half\tr u+\gamma\bigl((\half\tr u)^2-1\bigr)\bigr)
+\]
+also tends to the $\Z_2$ gauge theory with the coupling $\beta_0$, and Corollary~\ref{cor:neutral} holds for this family, with $U_p$ in place of $U_{\partial P}$. The weight is of positive type. This limit of the action with a fundamental and an adjoint term is well known in physics~\cite{BC}. So the gauge group $\SU$, the same weight of positive type
+on all plaquettes, all symmetries, and plaquettes that keep fluctuating do not imply uniform exponential decay in the sense of~\eqref{eq:decay}. An argument based on these properties needs an additional restriction on the weights. In Theorem~\ref{thm:z2} each plaquette has a Wilson weight, and only the couplings are modulated.
+\end{remark}
+\section{One layer at a time}\label{sec:layer}
+
+\subsection{The layer between two fixed planes}
+
+Take the isotropic theory on a finite periodic lattice with section $(\Z/L)^2$ and period at least three in the third direction.
+Fix all links within the planes $x_3=0$ and $x_3=1$, with values $A_e$ and $A'_e$, respectively.
+Write $V_r$ for the link from $(r,0)$ to $(r,1)$. Every plaquette containing a $V_r$ lies between these two planes.
+Thus, at fixed $A,A'$, the weight factors into a function of the remaining exterior links and the factor
+\[
+ \exp\Bigl(\beta\sum_{e=(r,s)}\half\tr(V_r A'_e V_s^{-1} A_e^{-1})\Bigr),
+\]
+where each link of the section occurs once. Normalising this last factor against product Haar measure defines the law of $V$
+for every prescribed pair $A,A'$. The argument uses only this finite-volume factorisation.
+This is a two-dimensional spin model with values in $\SU$ in an external gauge field. Durhuus and Fröhlich~\cite{DF} use such models to relate confinement to the decay of spin correlations.
+The following theorem rules out decay of the position-averaged rectangular loop uniform in the two planes and in $L$, even under a small upper bound on $1-\half\tr A_p$ and $1-\half\tr A'_p$.
+
+Let $L,m$ be powers of $2$ and take the torus $(\Z/L)^2$. We write $\bi,\bj$ for the imaginary quaternion units in $\SU$ and consider the field $A$ with
+\begin{equation}\label{eq:face}
+ A_{(x,y)\to(x+1,y)}=\exp\Bigl((-1)^{\lfloor x/m\rfloor}\frac{\pi\bi}m\Bigr),\qquad A_{(x,y)\to(x,y+1)}=\exp\Bigl((-1)^{\lfloor y/m\rfloor}\frac{\pi\bj}m\Bigr).
+\end{equation}
+Every link is at a distance of at most $\pi/m$ from $1$. By~\eqref{eq:commutator}, or by multiplying quaternions, every plaquette has $1-\half\tr A_p=2\sin^4(\pi/m)$.
+
+\begin{theorem}\label{thm:layer}
+Let $m\ge4$ and $L\ge4m$ be powers of $2$, $\beta\ge10^5m^2$ and $L^2\ge\log\beta$. Let both planes carry the field~\eqref{eq:face}, $A=A'$. For $t\in\{2m,4m,\dots,L-2m\}$ let $W_{r,t}$ be half the trace around the vertical rectangle of height $1$ and length $t$ with the lower left corner $r$. Then
+\[
+ \frac1{L^2}\sum_r\mean{W_{r,t}}\ge0.98 .
+\]
+If $\beta\ge1.6\cdot10^6$ and $m$ is the largest power of $2$ with $10^5m^2\le\beta$, then all links of the planes are at a distance of at most $C\beta^{-1/2}$ from $1$, and all their plaquettes satisfy $1-\half\tr A_p\le C\beta^{-2}$, with $C=32\pi^4\cdot10^{10}$.
+\end{theorem}
+
+For example, fix $\beta\ge1.6\cdot10^6$ and choose $m$ as in the last assertion. Take $t=L/2$ and let $L$ tend to infinity through
+powers of two. The lower bound persists along this sequence. If $A=A'=1$, the layer is the $\mathrm O(4)$ spin model in dimension two, whose continuous symmetry is not broken~\cite{DS}. The constants are not optimised. In a Monte Carlo run with $m=4$ at the small coupling $\beta=2$ the mean in the theorem, for $t=L/2$, was $0.371$ for $L=16$, $32$ and $64$. For flat planes it was $0.196$, $0.061$ and $0.006$ (measured, Table~\ref{tab:numbers}).
+
+\subsection{Proof}
+
+Write $V_r=q_r=a_r+v_r$ with the scalar part $a_r=\half\tr V_r$ and the vector part $v_r$. Let $R_eq=A_eqA_e^{-1}$. This is a rotation of the vector part which fixes the scalar part. For $e$ from $r$ to $s$ put $D_e=\abs{q_r-R_eq_s}$. Since $\half\tr(V_rA_eV_s^{-1}A_e^{-1})=q_r\cdot R_eq_s=1-\half D_e^2$, the weight is proportional to
+\[
+ e^{-\beta\mathcal E},\qquad \mathcal E=\half\sum_eD_e^2 .
+\]
+A \emph{block} is a closed square of side $m$ with corners in $m\Z^2$. There are $K=(L/m)^2$ blocks. Let $\mathcal E_b=\half\sum_{e\subset b}D_e^2$, where $e$ runs over the links of the closed block $b$. A block is \emph{good} if $\mathcal E_b<10^{-3}$ and otherwise \emph{bad}. A link belongs to at most two blocks.
+
+\paragraph{Step 1: in a block with small energy the vector part is small.}
+We show
+\begin{equation}\label{eq:vector}
+ \sum_{r\in b}\abs{v_r}^2\le9m^2\mathcal E_b .
+\end{equation}
+In a block the links in the direction $x$ all have the same value $e^{\pm\pi\bi/m}$, and those in the direction $y$ the same value $e^{\pm\pi\bj/m}$. From each site $r$ of $b$ one can go $m/2$ steps in one of the two senses of each axis without leaving $b$. Choose such senses, and let $\gamma_r$ and $\gamma'_r$ be the boundaries, starting at $r$, of the rectangles with the sides
+$(\frac m2,\frac m4)$ and $(\frac m4,\frac m2)$ in these senses. Both have the length $l=\frac32m$. The product of the $A_e$ along $\gamma_r$ is $\bi^{\pm1}e^{\pm\pi\bj/4}\bi^{\mp1}e^{\mp\pi\bj/4}=\pm\bj$, since the conjugation by $\bi$ inverts $e^{\pi\bj/4}$, and the product along $\gamma'_r$ is $\pm\bi$. By the triangle inequality along the path,
+$\abs{q_r-\bj q_r\bj^{-1}}\le\sum_{e\in\gamma_r}D_e$. The left side is $2\abs{v_r^{\perp\bj}}$, twice the part of $v_r$ orthogonal to $\bj$. The same holds for $\bi$ and $\gamma'_r$. As $\abs{v}^2\le\abs{v^{\perp\bi}}^2+\abs{v^{\perp\bj}}^2$, Schwarz's inequality gives
+\[
+ 4\abs{v_r}^2\le l\,\Bigl(\sum_{e\in\gamma_r}D_e^2+\sum_{e\in\gamma'_r}D_e^2\Bigr).
+\]
+Sum over $r\in b$. For a given type of rectangle, given senses and a given position of a link in the path, the link determines $r$. So each link is used at most $2\cdot4\cdot l$ times, and $4\sum_r\abs{v_r}^2\le8l^2\cdot2\mathcal E_b=36m^2\mathcal E_b$.
+
+\paragraph{Step 2: good blocks have a sign.}
+Give to $b$ the $m^2$ sites of the half-open square that starts at its lower left corner, and let $\bar a_b$ be the mean of $a_r$ over them. As the $R_e$ fix the scalar part, $\abs{a_r-a_s}\le D_e$. The Laplacian on a square of $m\times m$ sites with a free boundary has the spectral gap $4\sin^2\frac\pi{2m}\ge4/m^2$. So the mean of $(a_r-\bar a_b)^2$ is at most
+$\frac14\cdot2\mathcal E_b=\half\mathcal E_b$. With~\eqref{eq:vector} and $a_r^2+\abs{v_r}^2=1$,
+\begin{equation}\label{eq:abar}
+ \bar a_b^2\ge1-9\mathcal E_b-\half\mathcal E_b ,\qquad\text{so }\abs{\bar a_b}>0.995\text{ if $b$ is good.}
+\end{equation}
+Two good blocks with a common side have the same sign of $\bar a$. To see this, compare both numbers with the mean of $a$ over $m$ sites of the common side. Join each site of $b$ to the side by a straight path orthogonal to the side. It has at most $m$ links, and each link is used at most $m$ times. By Schwarz's inequality the two means differ by at most
+$\bigl(\frac1{m^2}\cdot m\cdot m\sum_{e\subset b}D_e^2\bigr)^{1/2}=\sqrt{2\mathcal E_b}<0.045$.
+
+\paragraph{Step 3: many bad blocks are unlikely.}
+Let $p^K$ be the probability that all blocks are bad. For every set $\mathcal S$ of blocks
+\begin{equation}\label{eq:chess}
+ \PP(\text{all blocks of }\mathcal S\text{ are bad})\le p^{\abs{\mathcal S}} .
+\end{equation}
+This is the chessboard estimate~\cite{FILS} for the reflections in the lines $x\in m\Z$ and $y\in m\Z$, which consist of sites. The interaction is invariant under them. For example $x\mapsto-x$ maps the link $x\to x+1$ to the link $-x\to-x-1$. Its variable is the inverse of the one of $-x-1\to-x$, and the sign in~\eqref{eq:face} changes too, since
+$\lfloor(-x-1)/m\rfloor=-1-\lfloor x/m\rfloor$. The links in the direction $y$ do not change. If the spins on two opposite lines of reflection are fixed, the two halves of the torus are independent and mirror images of each other. The number of blocks in each direction is a power of~$2$.
+
+\paragraph{Step 4: a bound for $p$.}
+If all blocks are bad, then $\mathcal E\ge\half\sum_b\mathcal E_b\ge K/2000$. Let $Z(\beta)$ be the partition function of $e^{-\beta\mathcal E}$ with the same field $A$, and $\bar N=L^2$ the number of sites. Keeping half of the energy in the integral,
+\[
+ p^K\le e^{-\beta K/4000}\,\frac{Z(\beta/2)}{Z(\beta)} .
+\]
+\emph{Lower bound for $Z(\beta)$.} The set $\abs{q-1}\le\beta^{-1/2}$ has at least the Haar measure $\beta^{-3/2}/16$. If all $q_r$ lie in it, then $D_e\le2\beta^{-1/2}$, because $R_e$ fixes $1$, and $\mathcal E\le4\bar N/\beta$. So $Z(\beta)\ge(e^{-4}\beta^{-3/2}/16)^{\bar N}$.
+\emph{Upper bound for $Z(\beta/2)$.} Keep only the links of a spanning tree and integrate from the leaves. Each link gives, with $\tau=\sin(\vartheta/2)$ for the angle $\vartheta$ of a quaternion $q$ and $a=\cos\vartheta$,
+\[
+ \int e^{-\beta(1-a)/2}\dd q=\frac{16}\pi\int_0^1\tau^2\sqrt{1-\tau^2}\,e^{-\beta\tau^2}\dd\tau\le\frac4{\sqrt\pi}\beta^{-3/2} .
+\]
+Hence $Z(\beta/2)\le(4\beta^{-3/2})^{\bar N-1}$ and, with $\bar N/K=m^2$, $m^2\le10^{-5}\beta$ and $\log\beta\le\bar N$,
+\[
+ \log p\le-\frac\beta{4000}+m^2\log(64e^4)+\frac{3m^2}{2\bar N}\log\beta\le m^2(-25+\log64+4+1.5)<-15m^2\le-240 .
+\]
+
+\paragraph{Step 5: two distant blocks have the same sign.}
+Consider the graph of the blocks, a torus $(\Z/\frac Lm)^2$ with $\frac Lm\ge4$. Call an edge open if both blocks are good, otherwise closed. Suppose that two blocks $b\ne b'$ are not joined by open edges. The edges between the component of $b$ and its complement are closed. The dual edges form a graph with even degrees, that is, a union of simple closed dual paths without common edges, and a fixed path from $b$ to $b'$ crosses it an odd number of times. So
+one simple closed dual path $\Gamma$, whose edges are all closed, crosses the fixed path an odd number of times. For a given $\Gamma$ of length $n$ this has at most the probability $2^np^{n/4}$. Indeed we can choose for each edge a bad block at one of its ends, and a block belongs to four edges, so at least $n/4$ blocks are bad, and~\eqref{eq:chess} applies. If $\Gamma$ is
+contractible, the disk it bounds contains exactly one of $b,b'$. A lift of this disk contains a lift of that block,
+and the boundary has coordinate spans at most $n$. Thus the path can start at one of at most $2(2n+3)^2$ points.
+If it is not contractible, $n\ge L/m$, and it can start at one of $(L/m)^2\le n^2$ points. There are at most $4\cdot3^{n-1}$ paths from a given point. So
+\[
+ \PP(b,b'\text{ are not joined})\le\sum_{n\ge4}\bigl(2(2n+3)^2+n^2\bigr)\,4\cdot3^{n-1}\,2^np^{n/4}\le\sum_{n\ge4}32\,n^2(6p^{1/4})^n<10^{-6}.
+\]
+If they are joined, both are good and $\bar a_b$, $\bar a_{b'}$ have the same sign $\sigma$.
+
+\paragraph{Step 6: the rectangles.}
+Let $b'=b+(t,0)$, and for $r$ in the half-open square of $b$ let $s=r+(t,0)$. As $t$ is a multiple of $2m$, the exponents of the links~\eqref{eq:face} from $r$ to $s$ add up to $0$, and the product of these links is $1$. So $W_{r,t}=q_r\cdot q_s=a_ra_s+v_r\cdot v_s$. If $b$ and $b'$ are joined, then $(1-\sigma a_r)(1-\sigma a_s)\ge0$ gives $a_ra_s\ge\sigma(a_r+a_s)-1$. The mean
+over $r$ is at least $2\cdot0.995-1$. By~\eqref{eq:vector} and Schwarz's inequality the mean of $\abs{v_r}\abs{v_s}$ is at most $0.009$. So the mean of $W_{r,t}$ over the square of $b$ is at least $0.981$ if $b$ and $b'$ are joined, and at least $-1$ in any case. Together with step~5 this proves the first claim. For the second claim note that $m\ge\half\sqrt{\beta/10^5}$, so that $\pi/m\le2\pi\sqrt{10^5}\,\beta^{-1/2}$ and
+$2\sin^4(\pi/m)\le2(\pi/m)^4\le32\pi^410^{10}\beta^{-2}$. \qed
+\section{What these statements forbid}\label{sec:consequences}
+
+We describe the uniform estimates that fail in the four examples and some ways in which an argument for a gap of order $1/\beta$ could avoid them.
+
+\paragraph{Inequalities between means, partition functions or eigenvalues.}
+For fixed $C>0$ and large $\beta$, take all positive multiples of four up to $C\beta$. This finite set lies below $e^{\beta/3}$.
+For the weight $\mathcal V_\beta$, Corollary~\ref{cor:box} gives a single choice of the added couplings for which the
+one-box test fails at every size in the set. Thus even a choice of $n$ depending on the added couplings cannot give
+the test throughout this family. The group is still $\SU$ and \textup{(S)} and \textup{(T)} still hold.
+
+There is a second obstruction to comparing sizes. A bound on $\alpha(n)$ uniform in both $\beta$ and the added couplings
+cannot hold throughout $K\beta\le n\le e^{\beta/3}$ for any fixed $K>0$. Indeed, take the largest multiple of four
+below $e^{\beta/3}$. At each fixed $\beta$ the limits in the proof of Corollary~\ref{cor:box} give the $\Uone$ value,
+which by Proposition~\ref{prop:box} exceeds $\half\log(n/\beta)$. This lower bound tends to infinity with $\beta$.
+The argument leaves open bounds as $n\to\infty$ at fixed $\beta$ with constants depending on $\beta$.
+
+For Wilson weights the transfer of closed inequalities on fixed means in Corollary~\ref{cor:stable} still applies.
+For the one-box test the partition functions must be compared with the common volume normalisation of
+Theorem~\ref{thm:u1}, as in Corollary~\ref{cor:box}. If every such extension passed the test at some $n$ in the above
+finite set, then $\Uone$ with the Wilson weight would pass it too. Indeed, the two test inequalities are closed
+conditions on the positive normalised partition functions, and a finite union of closed sets is closed.
+We have no quantitative contradiction for this weight. Nor is there a general ordering of the two
+groups' loop means in these examples (Proposition~\ref{prop:handles}, $m=0$ and $m\ge2$). Estimates depending
+on the total coupling at a link, as in Proposition~\ref{prop:local}, or on the geometry of $\Z^3$ can change under extension.
+
+\paragraph{Switching off or weakening plaquettes.}
+Let $U(B)$ bound the correlation length in~\eqref{eq:xi} from above uniformly over all choices $0\le\beta_p\le B$
+for which it is defined. By Theorem~\ref{thm:removing},
+$\liminf_{B\to\infty}\log U(B)/\sqrt{B\log B}\ge2\pi/\sqrt{15}$.
+The same obstruction occurs for the translated loop observables in the periodic, reflection symmetric example
+of Corollary~\ref{cor:periodic}. This leaves room for estimates on more restricted sets of plaquettes and for
+a weaker uniform bound, for example one exponential in $B$, followed by an argument using the full lattice.
+
+\paragraph{Disorder at one scale.}
+In the periodic family of Section~\ref{sec:modulating} with $\beta_0\in[0,1]$,
+$\abs{\mean{\half\tr U_{\partial P}}}\le\tanh 4<1$ for every coarse plaquette $P$. Yet no common positive exponent in~\eqref{eq:decay} works
+on the free boxes with the prefactors specified in Corollary~\ref{cor:neutral}. The obstruction concerns neutral observables.
+Remark~\ref{rem:mixed} gives a family of homogeneous weights of positive type with the same property.
+An interpolation could use additional information along its particular path, for instance a monotonicity estimate.
+The one-box test also controls neutral states through $\alpha(n)$.
+
+\paragraph{Freezing two planes.}
+Fix a sufficiently large $\beta$. A bound tending to zero with $t$ for the position-averaged rectangular loop
+of height one cannot be uniform in the period $L$ and the two prescribed planes, even for $t\le L/2$ and
+$1-\half\tr U_p\le C\beta^{-2}$ on both planes with the constant of Theorem~\ref{thm:layer}.
+An estimate averaged over the planes or restricted to a set of high probability remains possible.
+The example gives no bound on the probability of such ordering under the isotropic measure.
+
+\paragraph{Open questions.}
+(1)~Is $\Uone$ gauge theory on $\Z^3$ a limit of $\SU$ theories on $\Z^3$, or on a finer cubic lattice, with non-negative couplings and without variables from outside the lattice? A negative answer would give a statement which is special to $\SU$ in dimension three.
+(2)~How long can the correlation length be for subsets of the plaquettes of $\Z^3$ with the coupling $B$? We have the lower bound of Theorem~\ref{thm:removing}. Is $\exp(cB)$ possible?
+(3)~How likely are planes that order a layer, under the isotropic measure and conditionally on the rest of the lattice?
+\section{Numbers and programs}\label{sec:numbers}
+
+Table~\ref{tab:numbers} lists the numbers used as examples or as checks, with the programs that produce them. The programs and their outputs are in the directory \texttt{programs} that accompanies this article. Except in the last two lines the values contain no random numbers. They are computed by quadrature, by finite sums or by diagonalisation, in double or
+multiple precision, and are not certified by interval arithmetic. The last two lines are Monte Carlo results with standard errors. The proofs do not depend on this table. For the four numbers of Proposition~\ref{prop:box} few terms of rapidly converging series suffice.
+
+\begin{table}[t]
+\centering
+\caption{Numbers and programs.}
+\label{tab:numbers}
+\smallskip
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.515\textwidth}p{0.225\textwidth}@{}}
+\toprule
+Statement & Values & Program\\
+\midrule
+Proposition~\ref{prop:handles}, $h=1$ & limits $0.240194$ ($m=0$), $0.446390$ ($m=1$), $0.761594$ ($m\ge2$); at $b=10^6$: $0.446237$ ($m=1$), $0.761015$ ($m=2$), $0.761593$ ($m=3$) & \texttt{handles.py}\\
+Theorem~\ref{thm:u1}, one site with the loops $a,b$ and four cells & $\mean{\half\tr ab}$: $\SU$ without added cells $0.418253$; with $s=100t^3$ and $t=30$, $300$, $3000$: $0.743106$, $0.757978$, $0.759504$; $\Uone$: $0.759675$; with $s=t=3\cdot10^4$: $0.432740$ & \texttt{u1\_limit.py}\\
+Theorem~\ref{thm:u1}(c), one plaquette, $\beta=2$ & left side of~\eqref{eq:rate} $0.1192$, $0.0137$, $0.0046$ and right side $1.286$, $0.1115$, $0.0368$ for $t=10$, $100$, $300$ & \texttt{u1\_limit.py}\\
+Theorem~\ref{thm:sub} & the $16$ quaternions $z$; the products of the cyclic groups give every element of $2\mathrm T$, $2\mathrm O$, $2\mathrm I$ equally often (orders $24$, $48$, $120$) & \texttt{subgroups.py}\\
+Proposition~\ref{prop:box}, proof & $4\eta(\pi)=0.121952$; $D(\frac\pi4)=0.446174$; $D(\frac65)=0.163854$; $D(\frac{\pi^2}{19.2})=0.751601$; formula~\eqref{eq:W} against a direct sum on $2\times2\times2$ at $\beta=0.8$: relative difference $8\cdot10^{-10}$ & \texttt{u1\_box.py}\\
+Proposition~\ref{prop:box}, limit of $\alpha(n)$, $n/\beta$ fixed & minimum $0.48207$ at $2n=3.0775\,\beta$; for $2n/\beta=1$, $2$, $4$, $10$: $1.1385$, $0.6200$, $0.5261$, $0.9506$ & \texttt{u1\_box.py}\\
+Theorem~\ref{thm:removing} & Table~\ref{tab:xi} & \texttt{removed\_characters.py}\\
+Theorem~\ref{thm:removing}, estimates of the proof & at $B=128$: $\lambda_+/G=0.381$, $1-\lambda_-/\lambda_+=7.476\cdot10^{-6}$, $4J/\lambda_+=1.034\cdot10^{-5}$ & \texttt{removed\_proof.py}\\
+Corollary~\ref{cor:periodic} & $12$ copies of $X$ in a period, no common sites; $Y$ contains $18\,\%$ of the plaquettes & \texttt{periodic\_set.py}\\
+Remark~\ref{rem:monotone}, $B=64$ & pipe $10.58$; $X$ $314.2$; $X$ and the plaquettes $Q\times\{z\}$ $0.2823$ & \texttt{removed\_variants.py}\\
+Theorem~\ref{thm:z2}, column of $5$ coarse cubes, $\beta_0=0.7614$, $R=\infty$ & correlation of the two end plaquettes for $b=10^2$, $10^3$, $10^4$, $4\cdot10^4$: $0.30899$, $0.48043$, $0.49853$, $0.50002$; $\Z_2$: $0.50051$; with one pipe for each $P$, $b=10^4$: $0.13521$. Mean of an end plaquette, $b=10^4$: $0.70607$; $\Z_2$: $0.70747$ & \texttt{modulated\_z2.py}\\
+Section~\ref{sec:modulating}, geometry, $M=9$ & one coarse plaquette with its pipes has $1$, $128$ and $24$ plaquettes of coupling $\beta_0$, $R$, $b$; no common sites (there are some for $M=7$); all symmetries; the map in the proof of Corollary~\ref{cor:neutral}(a) changes exactly four signs & \texttt{modulated\_geometry.py}\\
+Corollary~\ref{cor:neutral}, relation~\eqref{eq:dual} & equality to $10^{-12}$ on a box of $2\times2\times1$ cubes for three values of $\beta_0$ & \texttt{duality.py}\\
+Theorem~\ref{thm:layer} & holonomies, reflections and counts for $m=4,8,16$; best constant in~\eqref{eq:vector} for these $m$: at most $0.34$ in place of $9$ & \texttt{layer\_checks.py}\\
+\midrule
+Section~\ref{sec:removing}, reduction to angles (Monte Carlo) & $\mean{\half\tr h_0\cdot\half\tr h_d}$ on a torus of height $8$, $B=12$, $d=1,2,4$: $0.16214(34)$, $0.10515(40)$, $0.06789(49)$; from the reduction $0.16203$, $0.10494$, $0.06755$ & \texttt{removed\_simulation.py}\\
+Theorem~\ref{thm:layer}, illustration (Monte Carlo) & mean of $W_{r,L/2}$ at $\beta=2$ for $L=16$, $32$, $64$: $0.3710(7)$, $0.3709(2)$, $0.3710(2)$ with the field~\eqref{eq:face}, $m=4$; $0.1962(14)$, $0.0613(19)$, $0.0062(10)$ with flat planes & \texttt{layer\_simulation.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Prior work and use of language models}\label{sec:prior}
+
+We have made only a limited search of the literature, and we do not claim priority for any statement.
+
+\emph{Limits of gauge theories.} That an $\SU$ theory with a frozen Higgs field in the adjoint representation becomes a $\Uone$ theory at large Higgs coupling, and a $\Z_2$ theory for suitable Higgs fields or for an adjoint term in the action, is standard~\cite{FS,BC}. Mack and Petkova~\cite{MP} compare lattice gauge theories with the groups $\Z_2$ and $\SU$,
+and Fröhlich~\cite{Froehlich} derives confinement in $\mathrm{SU}(n)$ theories with Higgs fields from confinement in $\Z_n$ theories. What we add in Section~\ref{sec:adding} is that the Higgs field itself can be replaced by $\SU$ link variables with positive couplings, so that the limit takes place inside the class of pure $\SU$ theories on complexes, and the consequence for
+inequalities. In a similar spirit there are universal models. The partition functions of all classical spin models with discrete variables can be written as special cases of the partition function of the $\Z_2$ gauge theory in dimension four~\cite{DDBM}, and simple universal spin models are characterised in~\cite{DC}. For continuous variables the construction in~\cite{Xu} uses a four-dimensional $\Uone$ theory and Fourier approximation, with an exact result for unconstrained variables and a finite Fourier series.
+We do not know whether Section~\ref{sec:adding} can be derived from such results. The point here is that all couplings stay positive and that the group is $\SU$. Other related constructions include symmetry breaking on an orbifold with an extra dimension~\cite{IK}, double-trace deformations on a compact direction~\cite{UY} and the study of freezing for discrete subsets of $\SU$~\cite{Hartung}. Our question concerns the limiting expectations of fixed observables of the original links when additional variables are integrated out.
+
+\emph{Finite-volume tests.} The one-box test and earlier criteria of this kind are discussed in~\cite{OneBox}. For the failure for $\Uone$ see~\cite{Francescato,Cohen} and the remarks after Proposition~\ref{prop:box}. The infrared behaviour of $\Uone$ in dimension three is due to Polyakov~\cite{Polyakov} and, rigorously, to Göpfert and Mack~\cite{GM}.
+
+\emph{Order in layers.} The method of Section~\ref{sec:layer}, reflection positivity and a contour argument, is that of Fröhlich, Israel, Lieb and Simon~\cite{FL,FILS}. The relation between gauge theories and spin models in a layer is due to Durhuus and Fröhlich~\cite{DF}. That the centre orders the short loops of an $\SU$ theory at high temperature was proved in~\cite{BS,TY}. There the
+order comes from the energy of a short direction. Here it comes from the number of positions of the neighbouring links.
+
+\emph{Use of language models.} As said in the introduction, the statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. No mathematician has reviewed the text and it is not peer reviewed. Several of the older works are quoted for well-known statements and were consulted only through their abstracts or bibliographic records.
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{ABF} M. Aizenman, D. J. Barsky and R. Fernández, \emph{The phase transition in a general class of Ising-type models is sharp}, J. Stat. Phys. \textbf{47} (1987), 343--374, \href{https://doi.org/10.1007/BF01007515}{doi:10.1007/BF01007515}.
+\bibitem{BC} G. Bhanot and M. Creutz, \emph{Variant actions and phase structure in lattice gauge theory}, Phys. Rev. D \textbf{24} (1981), 3212--3217, \href{https://doi.org/10.1103/PhysRevD.24.3212}{doi:10.1103/PhysRevD.24.3212}.
+\bibitem{BS} C. Borgs and E. Seiler, \emph{Lattice Yang--Mills theory at nonzero temperature and the confinement problem}, Commun. Math. Phys. \textbf{91} (1983), 329--380, \href{https://doi.org/10.1007/BF01208780}{doi:10.1007/BF01208780}.
+\bibitem{Cohen} A. R. Cohen, \emph{Short-distance limits of the Kogut--Susskind Hamiltonian in $2+1$ dimensions: U(1), SU(2) and Wilson's lattice}, Zenodo, 26 December 2026, \href{https://doi.org/10.5281/zenodo.25665337}{doi:10.5281/zenodo.25665337}.
+\bibitem{DC} G. De las Cuevas and T. S. Cubitt, \emph{Simple universal models capture all classical spin physics}, Science \textbf{351} (2016), 1180--1183, \href{https://doi.org/10.1126/science.aab3326}{doi:10.1126/science.aab3326}.
+\bibitem{DDBM} G. De las Cuevas, W. Dür, H. J. Briegel and M. A. Martin-Delgado, \emph{Unifying all classical spin models in a lattice gauge theory}, Phys. Rev. Lett. \textbf{102} (2009), 230502, \href{https://doi.org/10.1103/PhysRevLett.102.230502}{doi:10.1103/PhysRevLett.102.230502}.
+\bibitem{DS} R. L. Dobrushin and S. B. Shlosman, \emph{Absence of breakdown of continuous symmetry in two-dimensional models of statistical physics}, Commun. Math. Phys. \textbf{42} (1975), 31--40, \href{https://doi.org/10.1007/BF01609432}{doi:10.1007/BF01609432}.
+\bibitem{DF} B. Durhuus and J. Fröhlich, \emph{A connection between $\nu$-dimensional Yang--Mills theory and $(\nu-1)$-dimensional, non-linear $\sigma$-models}, Commun. Math. Phys. \textbf{75} (1980), 103--151, \href{https://doi.org/10.1007/BF01222514}{doi:10.1007/BF01222514}.
+\bibitem{FS} E. Fradkin and S. H. Shenker, \emph{Phase diagrams of lattice gauge theories with Higgs fields}, Phys. Rev. D \textbf{19} (1979), 3682--3697, \href{https://doi.org/10.1103/PhysRevD.19.3682}{doi:10.1103/PhysRevD.19.3682}.
+\bibitem{Francescato} A. Francescato, \emph{Uniform lattice bounds towards the continuum for three-dimensional Wilson SU(2) gauge theory: a single seed statement at fixed physical size}, version 3, 23 December 2026, \href{https://hexagonmath.org/2612.02333v3}{hexagon:2612.02333v3}.
+\bibitem{Froehlich} J. Fröhlich, \emph{Confinement in $\Z_n$ lattice gauge theories implies confinement in $\mathrm{SU}(n)$ lattice Higgs theories}, Phys. Lett. B \textbf{83} (1979), 195--198, \href{https://doi.org/10.1016/0370-2693(79)90684-1}{doi:10.1016/0370-2693(79)90684-1}.
+\bibitem{FILS} J. Fröhlich, R. Israel, E. H. Lieb and B. Simon, \emph{Phase transitions and reflection positivity. I. General theory and long range lattice models}, Commun. Math. Phys. \textbf{62} (1978), 1--34, \href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}.
+\bibitem{FL} J. Fröhlich and E. H. Lieb, \emph{Phase transitions in anisotropic lattice spin systems}, Commun. Math. Phys. \textbf{60} (1978), 233--267, \href{https://doi.org/10.1007/BF01612891}{doi:10.1007/BF01612891}.
+\bibitem{GM} M. Göpfert and G. Mack, \emph{Proof of confinement of static quarks in $3$-dimensional $\mathrm U(1)$ lattice gauge theory for all values of the coupling constant}, Commun. Math. Phys. \textbf{82} (1982), 545--606, \href{https://doi.org/10.1007/BF01961240}{doi:10.1007/BF01961240}.
+\bibitem{Hartung} T. Hartung, T. Jakobs, K. Jansen, J. Ostmeyer and C. Urbach, \emph{Digitising SU(2) gauge fields and the freezing transition}, \href{https://arxiv.org/abs/2201.09625}{arXiv:2201.09625}.
+\bibitem{IK} N. Irges and K. Knechtli, \emph{Lattice gauge theory approach to spontaneous symmetry breaking from an extra dimension}, \href{https://arxiv.org/abs/hep-lat/0609045}{arXiv:hep-lat/0609045}.
+\bibitem{UY} M. \"Unsal and L. G. Yaffe, \emph{Center-stabilized Yang--Mills theory: confinement and large $N$ volume independence}, \href{https://arxiv.org/abs/0803.0344}{arXiv:0803.0344}.
+\bibitem{KS} D. G. Kelly and S. Sherman, \emph{General Griffiths' inequalities on correlations in Ising ferromagnets}, J. Math. Phys. \textbf{9} (1968), 466--484, \href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+\bibitem{MP} G. Mack and V. B. Petkova, \emph{Comparison of lattice gauge theories with gauge groups $\Z_2$ and $\mathrm{SU}(2)$}, Ann. Phys. \textbf{123} (1979), 442--467, \href{https://doi.org/10.1016/0003-4916(79)90346-4}{doi:10.1016/0003-4916(79)90346-4}.
+\bibitem{OS} K. Osterwalder and E. Seiler, \emph{Gauge field theories on a lattice}, Ann. Phys. \textbf{110} (1978), 440--471, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{doi:10.1016/0003-4916(78)90039-8}.
+\bibitem{Polyakov} A. M. Polyakov, \emph{Quark confinement and topology of gauge theories}, Nucl. Phys. B \textbf{120} (1977), 429--458, \href{https://doi.org/10.1016/0550-3213(77)90086-4}{doi:10.1016/0550-3213(77)90086-4}.
+\bibitem{OneBox} K. Rémondière, \emph{Two inequalities on periodic boxes of one size, and a spectral gap in three dimensions}, 28 December 2026, \href{https://doi.org/10.5281/zenodo.25701241}{doi:10.5281/zenodo.25701241}.
+\bibitem{Simon} B. Simon, \emph{Correlation inequalities and the decay of correlations in ferromagnets}, Commun. Math. Phys. \textbf{77} (1980), 111--126, \href{https://doi.org/10.1007/BF01982711}{doi:10.1007/BF01982711}.
+\bibitem{tHooft} G. 't Hooft, \emph{A property of electric and magnetic flux in non-Abelian gauge theories}, Nucl. Phys. B \textbf{153} (1979), 141--160, \href{https://doi.org/10.1016/0550-3213(79)90595-9}{doi:10.1016/0550-3213(79)90595-9}.
+\bibitem{TY} E. T. Tomboulis and L. G. Yaffe, \emph{Finite temperature $\mathrm{SU}(2)$ lattice gauge theory}, Commun. Math. Phys. \textbf{100} (1985), 313--341, \href{https://doi.org/10.1007/BF01206134}{doi:10.1007/BF01206134}.
+\bibitem{Villain} J. Villain, R. Bidaux, J.-P. Carton and R. Conte, \emph{Order as an effect of disorder}, J. Phys. (Paris) \textbf{41} (1980), 1263--1272, \href{https://doi.org/10.1051/jphys:0198000410110126300}{doi:10.1051/jphys:0198000410110126300}.
+\bibitem{Wegner} F. J. Wegner, \emph{Duality in generalized Ising models and phase transitions without local order parameters}, J. Math. Phys. \textbf{12} (1971), 2259--2272, \href{https://doi.org/10.1063/1.1665530}{doi:10.1063/1.1665530}.
+\bibitem{Xu} Y. Xu, G. De las Cuevas, W. Dür, H. J. Briegel and M. A. Martin-Delgado, \emph{The U(1) lattice gauge theory universally connects all classical models with continuous variables, including background gravity}, J. Stat. Mech. (2011), P02013, \href{https://doi.org/10.1088/1742-5468/2011/02/P02013}{doi:10.1088/1742-5468/2011/02/P02013}.
+\end{thebibliography}
+\endgroup
+\end{document}

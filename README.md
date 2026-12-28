@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes](papers/Paper_GapProof_Obstructions_SU2/) | [10.5281/zenodo.25703727](https://doi.org/10.5281/zenodo.25703727) |
 > | [Lean 4 proof of the one-box test in four dimensions](papers/Paper_OneBoxTest_4D/lean/) | [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions](papers/Paper_OneBoxTest_4D/) | [10.5281/zenodo.25703388](https://doi.org/10.5281/zenodo.25703388) |
 > | [Lean 4 proof of the criterion common to the articles on ordered phases (one inequality on two small boxes implies a gap)](papers/Lean_TwoPhaseCriterion_SU2/) | [10.5281/zenodo.25703205](https://doi.org/10.5281/zenodo.25703205) |

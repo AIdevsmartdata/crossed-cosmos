@@ -10,7 +10,7 @@
 > | Paper | DOI |
 > |---|---|
 > | [A volume-uniform bound on the response of every level of the SU(2) lattice transfer to weak spatial plaquettes](papers/Paper_LevelResponse_SU2/) | [10.5281/zenodo.25725586](https://doi.org/10.5281/zenodo.25725586) |
-> | [Three-dimensional SU(2) lattice gauge theory with widely spaced or stiff spatial layers](papers/Paper_SpacedOrStiffLayers_SU2/) | [10.5281/zenodo.25729785](https://doi.org/10.5281/zenodo.25729785) |
+> | [Three-dimensional SU(2) lattice gauge theory with widely spaced or stiff spatial layers](papers/Paper_SpacedOrStiffLayers_SU2/) | [10.5281/zenodo.25731301](https://doi.org/10.5281/zenodo.25731301) |
 > | [From a certified gap in three dimensions to a gap in four dimensions with one weakly coupled axis](papers/Paper_WeakAxisGap_SU2_4D/) | [10.5281/zenodo.25730483](https://doi.org/10.5281/zenodo.25730483) |
 > | [Switching on the spatial plaquettes: a uniform electric starting point and one conditional inequality for the gap of SU(2) lattice gauge theory in three dimensions](papers/Paper_SwitchingOnPlaquettes_SU2/) | [10.5281/zenodo.25728166](https://doi.org/10.5281/zenodo.25728166) |
 > | [A uniform spectral gap for three-dimensional SU(2) lattice gauge theory at every coupling 0 ≤ β ≤ 2.75: a computer-assisted proof](papers/Paper_CertifiedGap_3D/) | [10.5281/zenodo.25717783](https://doi.org/10.5281/zenodo.25717783) |
@@ -20,6 +20,7 @@
 > | [What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes](papers/Paper_GapProof_Obstructions_SU2/) | [10.5281/zenodo.25730623](https://doi.org/10.5281/zenodo.25730623) |
 > | [Lean 4 proof of the one-box test in four dimensions](papers/Paper_OneBoxTest_4D/lean/) | [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions](papers/Paper_OneBoxTest_4D/) | [10.5281/zenodo.25730235](https://doi.org/10.5281/zenodo.25730235) |
+> | [Exponential decay of the two-dimensional O(n) model on tori, n ≥ 3: a Lean 4 extension of OpenAI's proof](papers/Lean_OnModel_Tori/) | [10.5281/zenodo.25731245](https://doi.org/10.5281/zenodo.25731245) |
 > | [Lean 4 proof of the criterion common to the articles on ordered phases (one inequality on two small boxes implies a gap)](papers/Lean_TwoPhaseCriterion_SU2/) | [10.5281/zenodo.25703205](https://doi.org/10.5281/zenodo.25703205) |
 > | [Two ordered states at selected temporal periods and exponential spatial decay at all sufficiently large periods in high-temperature three-dimensional SU(2) lattice gauge theory](papers/Paper_HighTemperature_UniformDecay/) | [10.5281/zenodo.25730043](https://doi.org/10.5281/zenodo.25730043) |
 > | [The spatial string tension of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_SpatialStringTension_FixedTimeSteps/) | [10.5281/zenodo.25730674](https://doi.org/10.5281/zenodo.25730674) |

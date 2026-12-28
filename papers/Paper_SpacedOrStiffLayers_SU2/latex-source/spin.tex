@@ -1,7 +1,7 @@
 \section{Stiff layers at every step}\label{sec:stiff}
 Here $K=1$. For unit spins $g_v\in S^3$ with weight
 $\exp(\sum_{e=vw}\beta_e\,g_v\cdot g_w)$ relative to Haar measure
-we consider, for a fixed $\beta>0$, the following property.
+we use, for a fixed $\beta>0$, the following property.
 
 \smallskip\noindent\textbf{(H$_\beta$)} \emph{There are $A,\mathfrak m>0$ and an
 integer $L_0\ge3$, depending only on $\beta$, such that
@@ -16,47 +16,46 @@ Finite free subgraphs of $\mathbb Z^2$, and cylinders of circumference at least
 $L_0$, are included.
 Embed them in a sufficiently large torus with the other
 couplings equal to zero. The left side is nonnegative, for instance by
-\eqref{eq:walks} below. All spins are untwisted, and we impose no
-hypothesis for spins in a gauge background.
+\eqref{eq:walks} below. All spins are untwisted, and we state
+nothing for spins in a gauge background.
 
-\paragraph{What is known about \textup{(H$_\beta$)}.}
-Lemma~\ref{lem:saw} proves (H$_\beta$) for $0<\beta<4/\mu$, where $\mu$
-is the connective constant of $\mathbb Z^2$, and in particular for
-$0<\beta\le1.49$. For every $\beta$ two preprints of OpenAI, which are
-not peer reviewed and use two different methods, announce this decay, the first
-on tori and the second on finite free subgraphs.
-The first \cite{O4} proceeds by a scale-by-scale bound
-on the stiffness. Its Theorem~3.1, inequality (3.2), applied to one
-coordinate at two sites, gives (H$_\beta$) on tori. The second \cite{On}
-uses a fourth-order rotation inequality and the cost of a twist on an annulus.
-Its Theorem~1.1 is stated for finite free subgraphs of $\mathbb Z^2$.
-OpenAI's repository also contains a Lean proof of that theorem \cite{OnLean}.
-We found no \texttt{sorry} and no declared axiom in its 117 files, but we have
-not compiled them. We now indicate how the proof of \cite{On} also gives tori.
-This last step is not part of the Lean proof.
+\begin{proposition}\label{prop:H}
+Property {\rm(H$_\beta$)} holds for every $\beta>0$. The constants
+$A,\mathfrak m,L_0$ are not explicit.
+\end{proposition}
 
+\paragraph{Origin and status of the proof.}
+OpenAI proved exponential decay for the O($n$) model, $n\ge3$, on finite
+free subgraphs of $\mathbb Z^2$ \cite[Theorem~1.1]{On}, uniformly over couplings in
+$[0,\beta]$, and formalised the proof in Lean \cite{OnLean}. We compiled their 117 files.
+They contain no \texttt{sorry} and use only the three usual axioms. We then
+extended the Lean proof to tori \cite{OnTori}. For $n=4$ the resulting theorem
+\texttt{torus\_decay} is Proposition~\ref{prop:H}. The independent checker
+nanoda accepts both proofs. The preprint \cite{On} itself is not peer reviewed. An
+earlier OpenAI preprint \cite[Theorem~3.1, inequality (3.2)]{O4} announces the
+decay on tori by a different method, a scale-by-scale bound on the stiffness.
+
+\paragraph{Idea of the extension.}
 Conditionally on the sizes $|\xi_v|$ of one coordinate, the signs of that
-coordinate form an Ising model. The preprint bounds the probability
-that its random-cluster bonds connect $x$ and $y$. Its comparison with
-pinned spins (Proposition~4.5) and its reduction from four to three
-components (Lemma~4.8) hold on every finite graph. Take $N\ge2$ and a
-torus with both sides at least $8N+2$. A box of radius $4N$ then induces the
-same graph as in $\mathbb Z^2$. The proof of Proposition~4.6 thus applies to annuli
-of radii $2N$ and $4N$ with disjoint outer boxes. The probability
-that all of them are crossed is at most a power of $p_{2N}$, with $p_N\to0$, and the
-exponent is their number. Tile the torus by blocks with sides in
-$[N,2N)$. If $x,y$ are connected and $d(x,y)>8N$, the blocks visited by an open
-path contain a simple chain of $k+1$ blocks with
-$d(x,y)\le2N(k+1)$. The annulus around a corner of each of these
-blocks is crossed. Each outer box meets at most $17^2=289$ of the outer boxes,
-counting itself, because corners more than $8N$ apart give disjoint boxes. So at least $(k+1)/289$ of them are disjoint. There are at most $4^k$
-chains of this length from a given block. The sum over $k$ converges
-exponentially once $4p_{2N}^{1/289}<1$. This bounds the probability that $x$
-and $y$ are connected, and (H$_\beta$) then follows as at the end of the
-preprint's proof.
+coordinate form an Ising model. The two-point function is at most a constant times
+the probability that its random-cluster bonds connect $x$ and $y$. For every
+$\varepsilon>0$ the method of \cite{On} gives an $N$ such that the annulus of radii
+$N$ and $2N$, with both boundaries pinned, is crossed with probability at most
+$\varepsilon$, uniformly over couplings in $[0,\beta]$. If both sides of the
+torus are at least $4N+2$, such an annulus embeds in the torus. Pinning the boundaries
+of disjoint annuli increases the probability that all of them are crossed, and
+makes the crossings independent. Put a net of mesh $N$ on the torus. Among
+the net points of the cells met by the cluster of $x$, take a maximal set
+that contains the net point of $x$ and has mutual distances above $4N$. Its
+points are linked by jumps of at most $11N$, and for $d(x,y)$ large each of their annuli is
+crossed. At most $75^2=5625$ net points lie within $11N$ of a given one.
+A chain of $m$ jumps therefore has at most $5625^m$ choices, each of
+probability at most $\varepsilon^{m+1}$. With $\varepsilon=1/11250$ the connection
+probability is at most $2^{-m}$ once $d(x,y)\ge N(11m+10)$.
 
-For $\beta<4/\mu$ we use neither preprint as an input. For
-$\beta\ge4/\mu$ our conclusions are conditional on (H$_\beta$).
+The next lemma is a short direct proof of (H$_\beta$) for
+$0<\beta<4/\mu$, where $\mu$ is the connective constant of $\mathbb Z^2$, and
+in particular for $0<\beta\le1.49$. It uses neither preprint.
 
 \begin{lemma}\label{lem:saw}
 On every finite graph without loops, for $\beta_e\ge0$ and $x\ne y$,
@@ -204,15 +203,15 @@ function $Z^o(n,m)$ at coupling $\beta$ we also use
 Constants in these sections can depend on the fixed positive $\beta$.
 
 \begin{proposition}\label{prop:input}
-Under {\rm(H$_\beta$)} the bounds \eqref{eq:mix} and \eqref{eq:O4square}
+For every $\beta>0$ the bounds \eqref{eq:mix} and \eqref{eq:O4square}
 hold.
 \end{proposition}
 
-The proof is in Appendix~\ref{app:local}. It rewrites an argument of
+The proof uses only (H$_\beta$) and is in Appendix~\ref{app:local}. It rewrites an argument of
 \cite[Sections~3.11 and~3.12.3]{O4}.
 
 \begin{theorem}\label{thm:stiff}
-Take $K=1$, fix $\beta>0$ and assume {\rm(H$_\beta$)}. With spatial
+Take $K=1$ and fix $\beta>0$. With spatial
 coupling $\kappa$, write $u(\ell,M)$ and $u_{\rm free}(\ell,M)$
 for the second eigenvalue divided by the first of the physical
 time transfer on the $\ell\times M$ torus and the rectangle with
@@ -230,7 +229,6 @@ $m=-\log u$ has a positive lower bound depending only on
 $\beta,B_{\rm asp}$ for $3\le\ell\le M\le B_{\rm asp}\ell$ and all
 sufficiently large $\kappa$. Along such sections with
 $\ell\to\infty$ and $\kappa\to\infty$ one has $u\to0$.
-
-In particular these conclusions hold without any hypothesis for
-$0<\beta<4/\mu$, hence for $0<\beta\le1.49$.
 \end{theorem}
+
+The proof uses the O(4) model only through \eqref{eq:mix} and \eqref{eq:O4square}.

@@ -10,7 +10,7 @@
 > | Paper | DOI |
 > |---|---|
 > | [One small box decides the rest: SU(2) lattice gauge theory in three and four dimensions, a Lean 4 package](papers/Lean_OneSmallBox_SU2/) | [10.5281/zenodo.25706991](https://doi.org/10.5281/zenodo.25706991) |
-> | [How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap](papers/Paper_VacuumMemory/) | [10.5281/zenodo.25704732](https://doi.org/10.5281/zenodo.25704732) |
+> | [How much does a gauge vacuum remember? Information shared by two opposite sections of a periodic box and the spectral gap](papers/Paper_VacuumMemory/) | [10.5281/zenodo.25713213](https://doi.org/10.5281/zenodo.25713213) |
 > | [What a proof of the mass gap of SU(2) lattice gauge theory in three dimensions has to use: adding, removing and modulating plaquettes](papers/Paper_GapProof_Obstructions_SU2/) | [10.5281/zenodo.25703727](https://doi.org/10.5281/zenodo.25703727) |
 > | [Lean 4 proof of the one-box test in four dimensions](papers/Paper_OneBoxTest_4D/lean/) | [10.5281/zenodo.25703390](https://doi.org/10.5281/zenodo.25703390) |
 > | [Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions](papers/Paper_OneBoxTest_4D/) | [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979) |

@@ -1,8 +1,10 @@
 # A uniform spectral gap for three-dimensional SU(2) lattice gauge theory at every coupling 0 ≤ β ≤ 2.75: a computer-assisted proof
 
-28 December 2026. Version 1.0. Preprint, not refereed. Kévin Rémondière, ORCID 0009-0008-2443-7166.
+28 December 2026. Version 1.1. Preprint, not refereed. Kévin Rémondière, ORCID 0009-0008-2443-7166.
 
-DOI 10.5281/zenodo.25714499. Repository name `gap-su2-three-dimensions-certified`.
+DOI 10.5281/zenodo.25717783 (previous version 10.5281/zenodo.25714499). Repository name `gap-su2-three-dimensions-certified`.
+
+Changes in version 1.1. One sentence of the abstract is corrected: the text treats neither the continuum limit nor the four-dimensional theory. The former wording could be read as saying that no four-dimensional continuum theory is known. The theorems, proofs, calculations and programs are unchanged.
 
 ## Result and scope
 
@@ -16,7 +18,7 @@ The results depend on the programs and arithmetic assumptions in the manuscript.
 
 ## Verification and files
 
-- The article is `gap.pdf`. Its source archive contains `gap.tex` and the input files. Run pdfLaTeX three times with shell escape disabled to resolve references.
+- The article is `gap-su2-three-dimensions-certified.pdf`. Its source archive contains `gap.tex` and the input files. Run pdfLaTeX three times with shell escape disabled to resolve references.
 - The calculation archive `YM55_calculs.zip` contains raw bounds, archived sources by batch, logs, the numerical manifest and the reproduction scripts. Run `bash reproduce.sh quick` from its top directory for the 566 cells. The README in that directory gives the commands for the separate calculations.
 - From the calculations directory run `python3 -I VERROU4_R16.py` for the extra rational bounds starting at time 16. These checks use the table in Section 7 as input. The output is recorded in `VERROU4_R16.sortie.txt`.
 - Three internal reviews covered the argument through 2.70, including an independent assembly of 540 cells. Two further reviews covered the last 26 cells through 2.75 and the original volume argument. The additional rational computation for rectangles from side 32 received a separate check.

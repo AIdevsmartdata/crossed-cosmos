@@ -1,11 +1,13 @@
 # A uniform spectral gap for three-dimensional SU(2) lattice gauge theory at every coupling 0 ≤ β ≤ 2.75: a computer-assisted proof
 
-- Version 1.0, 28 December 2026. Preprint, not refereed
+- Version 1.1, 28 December 2026. Preprint, not refereed
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25714499](https://doi.org/10.5281/zenodo.25714499)
+- Zenodo: [10.5281/zenodo.25717783](https://doi.org/10.5281/zenodo.25717783) (previous version: [10.5281/zenodo.25714499](https://doi.org/10.5281/zenodo.25714499))
 - Licence: CC BY 4.0
 
 In this repository the two archives of the Zenodo record are unpacked: `latex-source/` holds the contents of `YM55_sources.zip`, and `certificate/` holds the contents of `YM55_calculs.zip`.
+
+Changes in version 1.1. One sentence of the abstract is corrected: the text treats neither the continuum limit nor the four-dimensional theory. The theorems, proofs, calculations and programs are unchanged.
 
 ## Result and scope
 

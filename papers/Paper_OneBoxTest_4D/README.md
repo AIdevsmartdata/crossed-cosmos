@@ -1,11 +1,15 @@
 # Two inequalities on periodic boxes of one size, and a spectral gap in four dimensions
 
-- Version 1.2, 28 December 2026
+- Version 1.3, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25717172](https://doi.org/10.5281/zenodo.25717172) (previous version: [10.5281/zenodo.25706979](https://doi.org/10.5281/zenodo.25706979))
+- Zenodo: [10.5281/zenodo.25730235](https://doi.org/10.5281/zenodo.25730235) (previous version: [10.5281/zenodo.25717172](https://doi.org/10.5281/zenodo.25717172))
 - Licence: CC BY 4.0
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Changes in version 1.3
+
+The abstract now gives the shape of the box in the test with cuts and speaks of SU(N) instead of any gauge theory. For the group Z2 the two inequalities are not expected at weak coupling in four dimensions, where that theory is deconfined. One cross-reference is corrected. The theorems and proofs are unchanged.
 
 ## Changes in version 1.2
 
@@ -21,11 +25,11 @@ The article considers partition functions on four-dimensional periodic boxes wit
 
 - Theorem 1. Two inequalities between partition functions on the boxes (3n/2) × (2n)³ and (2n)⁴, for one multiple n of 4, imply a gap of at least 1/(4n) of the transfer operator on every cubic section of even side at least 8n. For N = 2 the constants are 1 + 1/200 and 1/64, for general N they are 1 + 1/(25N³) and 1/(8N³).
 - Theorem 2. Without twists the inequality Z(3n/2, 2n, 2n, 2n)⁴ ≤ 1.014 Z(2n, 2n, 2n, 2n)³ implies a gap of at least 1/(5n) on every rectangular section with even sides at least 2n.
-- Section 5. The second inequality follows if the entropy of the transfer state on the section (2n)³ at time n is at most h(3/124), or if two opposite sections of the box share at most 1/31 nat of information. The conclusion also follows if the squared partition function with one temporal cut, divided by the product of those with zero and with two opposite cuts, is at least 40/41.
+- Section 5. The second inequality follows if the entropy of the transfer state on the section (2n)³ at time n is at most h(3/124), or if two opposite sections of the box share at most 1/31 nat of information. The conclusion also follows if, on the untwisted Wilson box n × (2n)³ with 4 | n, the squared partition function with one temporal cut, divided by the product of those with zero and with two opposite cuts, is at least 40/41.
 
 ## What is not proved
 
-**The inequalities are hypotheses.** They are not proved for any gauge theory at weak coupling, and they have not been measured in four dimensions. There is no continuum limit, no statement on infinite-volume correlations and no mass gap theorem for Yang–Mills theory. Tests of a similar kind have been given by several authors. They are cited, and no claim of priority is made.
+**The inequalities are hypotheses.** They are not proved for SU(N) gauge theory at weak coupling, and they have not been measured in four dimensions. There is no continuum limit, no statement on infinite-volume correlations and no mass gap theorem for Yang–Mills theory. Tests of a similar kind have been given by several authors. They are cited, and no claim of priority is made.
 
 ## Files
 

@@ -1,11 +1,15 @@
-# Two ordered states at selected temporal periods and exponential spatial decay at all sufficiently large periods in three-dimensional SU(2) lattice gauge theory
+# Two ordered states at selected temporal periods and exponential spatial decay at all sufficiently large periods in high-temperature three-dimensional SU(2) lattice gauge theory
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25702893](https://doi.org/10.5281/zenodo.25702893)
+- Zenodo: [10.5281/zenodo.25730043](https://doi.org/10.5281/zenodo.25730043) (previous version: [10.5281/zenodo.25702893](https://doi.org/10.5281/zenodo.25702893))
 - Licence: CC BY 4.0
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of those models, with additional checks on parts of the argument by models of a third company. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Changes in version 1.1
+
+The title now says that the result concerns high temperature: the periods are large at a fixed large ratio β/s. The online description of the selected periods is corrected. The theorems and proofs are unchanged.
 
 ## Main claims
 

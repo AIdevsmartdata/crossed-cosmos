@@ -1,18 +1,22 @@
 # The spatial string tension of the SU(2) Wilson model with a fixed number of time steps
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25702665](https://doi.org/10.5281/zenodo.25702665)
+- Zenodo: [10.5281/zenodo.25730674](https://doi.org/10.5281/zenodo.25730674) (previous version: [10.5281/zenodo.25702665](https://doi.org/10.5281/zenodo.25702665))
 - Licence: CC BY 4.0
 
 The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two companies, and checked by other runs of models from the same two companies. No mathematician has reviewed the text and it is not peer reviewed.
+
+## Changes in version 1.1
+
+A sentence about simulations without a source is removed from Remark 5.3, which is a heuristic. The description now gives the condition on the periods in Theorem 1.2. The theorems and proofs are unchanged.
 
 ## Result
 
 The article studies the isotropic SU(2) Wilson measure with two infinite spatial directions and a periodic time direction of s steps, at fixed lattice spacing. The integer s ≥ 1 is fixed. W(a,b) is the expectation of the normalized trace around a spatial rectangle with sides a and b in one layer.
 
 - Theorem 1.1. For s = 1, −β log W(a,b)/(ab) tends to 3/2 as β tends to infinity, uniformly on all rectangles.
-- Theorem 1.2. For every fixed s there is an explicit function L_s(a,b) such that −β log W(a,b)/(ab) = L_s(a,b) + O(ab β^(−1/16) (log β)^(3/4)) as long as the last term is small. The bound is uniform in the volume. For s ≥ 2 the limit L_s(a,b) is larger than 3/(2s) for every rectangle.
+- Theorem 1.2. For every fixed s there is an explicit function L_s(a,b) such that −β log W(a,b)/(ab) = L_s(a,b) + O(ab β^(−1/16) (log β)^(3/4)) as long as the last term is small. The bound is uniform over all tori with both spatial periods at least β^(1/8) + 1. For s ≥ 2 the limit L_s(a,b) is larger than 3/(2s) for every rectangle.
 - Theorem 1.3. For every fixed s the spatial string tension σ exists for large β and βσ tends to 3/(2s). The same limit holds for −β log W(a,b)/(ab) when β and min(a,b) tend to infinity together.
 
 - Theorem 6.1. At each fixed s the approximation by L_s(a,b) holds with error tending to zero uniformly over all positive integer side lengths. For fixed width a and any diverging length b, −β log W(a,b)/b tends to 3R_s(a)/2 as β and b tend to infinity. Here R_s is the effective resistance across a separation of a lattice steps on the transverse cylinder.

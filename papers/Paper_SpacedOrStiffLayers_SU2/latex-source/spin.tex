@@ -1,0 +1,236 @@
+\section{Stiff layers at every step}\label{sec:stiff}
+Here $K=1$. For unit spins $g_v\in S^3$ with weight
+$\exp(\sum_{e=vw}\beta_e\,g_v\cdot g_w)$ relative to Haar measure
+we consider, for a fixed $\beta>0$, the following property.
+
+\smallskip\noindent\textbf{(H$_\beta$)} \emph{There are $A,\mathfrak m>0$ and an
+integer $L_0\ge3$, depending only on $\beta$, such that
+\[
+ \langle g_x\cdot g_y\rangle\le A e^{-\mathfrak m\,d(x,y)}
+\]
+for all sites $x,y$ of every unpinned $L_1\times L_2$ torus with
+$L_1,L_2\ge L_0$ and for all couplings $0\le\beta_e\le\beta$.}
+
+\smallskip\noindent Here $d$ is the periodic maximum-norm distance.
+Finite free subgraphs of $\mathbb Z^2$, and cylinders of circumference at least
+$L_0$, are included.
+Embed them in a sufficiently large torus with the other
+couplings equal to zero. The left side is nonnegative, for instance by
+\eqref{eq:walks} below. All spins are untwisted, and we impose no
+hypothesis for spins in a gauge background.
+
+\paragraph{What is known about \textup{(H$_\beta$)}.}
+Lemma~\ref{lem:saw} proves (H$_\beta$) for $0<\beta<4/\mu$, where $\mu$
+is the connective constant of $\mathbb Z^2$, and in particular for
+$0<\beta\le1.49$. For every $\beta$ two preprints of OpenAI, which are
+not peer reviewed and use two different methods, announce this decay, the first
+on tori and the second on finite free subgraphs.
+The first \cite{O4} proceeds by a scale-by-scale bound
+on the stiffness. Its Theorem~3.1, inequality (3.2), applied to one
+coordinate at two sites, gives (H$_\beta$) on tori. The second \cite{On}
+uses a fourth-order rotation inequality and the cost of a twist on an annulus.
+Its Theorem~1.1 is stated for finite free subgraphs of $\mathbb Z^2$.
+OpenAI's repository also contains a Lean proof of that theorem \cite{OnLean}.
+We found no \texttt{sorry} and no declared axiom in its 117 files, but we have
+not compiled them. We now indicate how the proof of \cite{On} also gives tori.
+This last step is not part of the Lean proof.
+
+Conditionally on the sizes $|\xi_v|$ of one coordinate, the signs of that
+coordinate form an Ising model. The preprint bounds the probability
+that its random-cluster bonds connect $x$ and $y$. Its comparison with
+pinned spins (Proposition~4.5) and its reduction from four to three
+components (Lemma~4.8) hold on every finite graph. Take $N\ge2$ and a
+torus with both sides at least $8N+2$. A box of radius $4N$ then induces the
+same graph as in $\mathbb Z^2$. The proof of Proposition~4.6 thus applies to annuli
+of radii $2N$ and $4N$ with disjoint outer boxes. The probability
+that all of them are crossed is at most a power of $p_{2N}$, with $p_N\to0$, and the
+exponent is their number. Tile the torus by blocks with sides in
+$[N,2N)$. If $x,y$ are connected and $d(x,y)>8N$, the blocks visited by an open
+path contain a simple chain of $k+1$ blocks with
+$d(x,y)\le2N(k+1)$. The annulus around a corner of each of these
+blocks is crossed. Each outer box meets at most $17^2=289$ of the outer boxes,
+counting itself, because corners more than $8N$ apart give disjoint boxes. So at least $(k+1)/289$ of them are disjoint. There are at most $4^k$
+chains of this length from a given block. The sum over $k$ converges
+exponentially once $4p_{2N}^{1/289}<1$. This bounds the probability that $x$
+and $y$ are connected, and (H$_\beta$) then follows as at the end of the
+preprint's proof.
+
+For $\beta<4/\mu$ we use neither preprint as an input. For
+$\beta\ge4/\mu$ our conclusions are conditional on (H$_\beta$).
+
+\begin{lemma}\label{lem:saw}
+On every finite graph without loops, for $\beta_e\ge0$ and $x\ne y$,
+\[
+ 0\le\langle g_x\cdot g_y\rangle\le
+ \sum_{\gamma}\prod_{e\in\gamma}\frac{\beta_e}{4},
+\]
+where $\gamma$ runs over the self-avoiding paths from $x$ to $y$.
+Hence {\rm(H$_\beta$)} holds for $0<\beta<4/\mu$, with $L_0=3$. This includes
+$0<\beta\le1.49$ since $\mu\le2.6792$ \cite{PT}.
+\end{lemma}
+
+For homogeneous couplings and free boundaries Ito, Kugo and Tamura
+\cite[Eq.~(5.1) and Corollary~2(i)]{IKT} already have the threshold
+$4/\mu$ and a sharper bound, with $\beta/4$ replaced by
+$I_2(\beta)/I_1(\beta)$. We give a short separate proof because we need
+unequal couplings and tori. It uses the random walk representation of
+Brydges, Fr\"ohlich and Spencer \cite{BFS} in the form of the pairings
+that appear again in Section~\ref{sec:loops}.
+
+\begin{proof}
+Put $c_0=1$ and $c_m=1/(4\cdot6\cdots(2m+2))$. The mean of a product
+of $2m$ coordinates of a uniform point of $S^3$ is $c_m$ times the
+number of pairings of its factors that match the coordinate labels.
+For $p=(p_v)$ with nonnegative integer entries let
+\[
+ W(p)=\sum\prod_e\frac{\beta_e^{n_e}}{n_e!}
+       \prod_v c_{m_v+p_v}\,4^{\#\{\text{loops}\}},
+\]
+summed over multiplicities $n_e$ of labelled edge copies and over pairings of the
+half-edges at each vertex, whose degree is $2m_v$. For $m\ge1$ the ratio
+$c_{m+p}/c_p=1/((2p+4)(2p+6)\cdots(2p+2m+2))$ is the corresponding
+moment coefficient for the projection to $\mathbb R^4$ of a uniform
+point of $S^{3+2p}$. Thus $W(p)/\prod_vc_{p_v}$ is the partition
+function of independent rotation-invariant spins $s_v\in\mathbb R^4$ of
+norm at most one, with the same weight. Write $s^1$ for the first
+coordinate. By rotation invariance the integral of $s_x^1s_x^1$ against
+this weight is one quarter of that of $|s_x|^2$, hence at most a quarter
+of the partition function. Expand this integral. The strand that
+starts at the first extra factor is a closed walk $\eta$ from $x$ to $x$.
+Choosing its labelled edge copies in order turns $1/n_e!$ into the factorial of
+the number of remaining copies. This gives
+\begin{equation}\label{eq:closed}
+ \sum_{\eta:x\to x}\beta^\eta\,W(p+p(\eta))\le\tfrac14W(p),
+\end{equation}
+where $\beta^\eta$ is the product of the couplings along $\eta$ and
+$p_v(\eta)$ counts the times at which $\eta$ is at $v$, both ends
+included. The walk of length zero is allowed. In the same way
+\begin{equation}\label{eq:walks}
+ W(0)\,\langle g_x^1g_y^1\rangle
+   =\sum_{\gamma:x\to y}\beta^\gamma\,W(p(\gamma))
+\end{equation}
+over all walks. All terms are nonnegative and the sums converge, since the
+spins are bounded.
+
+Cut $\gamma$ at successive last visits. This writes it uniquely as
+$\eta_0(v_0v_1)\eta_1\cdots(v_{n-1}v_n)\eta_n$, where $v_0=x$ and
+$v_n=y$, the $v_i$ are distinct, and $\eta_i$ is a closed walk at $v_i$
+avoiding $v_0,\ldots,v_{i-1}$. Moreover
+$p(\gamma)=\sum_ip(\eta_i)$. Drop the avoidance conditions and sum over
+$\eta_0$, then $\eta_1$, and so on, using \eqref{eq:closed} each time
+with $p$ equal to the sum over the remaining walks. The right side of
+\eqref{eq:walks} is therefore at most
+$W(0)\sum4^{-(n+1)}\prod_{i=1}^n\beta_{v_{i-1}v_i}$, summed over
+self-avoiding paths. Multiply by four.
+
+A self-avoiding path on a torus lifts to a self-avoiding path in
+$\mathbb Z^2$ from a fixed lift of $x$. Its length is at least $d(x,y)$.
+The number of self-avoiding paths of length $r$ from a given site of
+$\mathbb Z^2$ is at most $C_\varepsilon(\mu+\varepsilon)^r$ for each
+$\varepsilon>0$. If $\beta<4/\mu$, choose $\varepsilon$ with
+$(\mu+\varepsilon)\beta<4$ and sum the geometric series over
+$r\ge d(x,y)$. The case $x=y$ is covered by taking $A\ge1$.
+\end{proof}
+
+With the elementary count $4\cdot3^{r-1}$ in place of \cite{PT}, the same
+proof gives (H$_\beta$) for $\beta<4/3$.
+
+\begin{lemma}\label{lem:flip}
+Let $x\ne y$ and let $F,G$ be bounded measurable functions on $S^3$ of
+Haar mean zero. On every finite graph with $\beta_e\ge0$,
+\[
+ |\langle F(g_x)G(g_y)\rangle|\le 24\,\|F\|_\infty\|G\|_\infty
+ \langle g_x\cdot g_y\rangle^{1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a unit vector $r$, put $\xi_v=g_v\cdot r$ and let
+$R_rg=g-2(g\cdot r)r$. Given all $|\xi_v|$ and all components orthogonal to
+$r$, the signs of the $\xi_v$ form an Ising model with couplings
+$\beta_{vw}|\xi_v\xi_w|\ge0$ and no field. Add its random-cluster bonds
+\cite{FK,ES}. Given the bonds, the signs are constant on clusters, fair, and
+independent between clusters. In particular the conditional mean of the
+product of the signs at $x$ and $y$ is the conditional probability of
+$x\leftrightarrow y$. Such embedded signs were used by Wolff \cite{Wolff}.
+Let $\varrho$ be the full probability of $x\leftrightarrow y$. It does not depend on
+$r$ by rotation invariance.
+
+Reflecting by $R_r$ all spins of the cluster of $y$ preserves the joint
+law. It leaves $g_x$ unchanged when $x\not\leftrightarrow y$. Hence
+\[
+ |\langle F(g_x)\{G(g_y)-G(R_rg_y)\}\rangle|
+   \le2\|F\|_\infty\|G\|_\infty\,\varrho .
+\]
+Average over uniform $r$ and set $TG(g)=\int G(R_rg)\,dr$. For the angle
+$\psi$ between $g$ and $R_rg$ one has $|g\cdot r|=\sin(\psi/2)$, so
+$\psi$ has density $(2/\pi)\cos^2(\psi/2)$ on $[0,\pi]$, against
+$(2/\pi)\sin^2\psi$ under Haar measure. Thus $T$ has the kernel
+$|g-g'|^{-2}\ge1/4$ with respect to Haar measure. It is a Markov
+kernel preserving Haar measure, so on functions of mean zero
+$\|TG\|_\infty\le\frac34\|G\|_\infty$. The function
+$H=\sum_{n\ge0}T^nG$ satisfies $H-TH=G$ and
+$\|H\|_\infty\le4\|G\|_\infty$. The averaged bound for $H$ gives
+$|\langle F(g_x)G(g_y)\rangle|\le8\|F\|_\infty\|G\|_\infty\,\varrho$.
+
+We now bound $\varrho$ as in \cite[Section~3.11.2]{O4}, where this is done for
+circle spins. Let $c=\langle g_x\cdot g_y\rangle$. The density of $\xi_v$ is
+at most $2/\pi$, and $\mathbb E[|\xi_x\xi_y|\mathbf 1_{x\leftrightarrow y}]
+=\langle\xi_x\xi_y\rangle=c/4$. For $\delta>0$ we get
+\[
+ \varrho\le\Pr(|\xi_x|\le\delta)+\Pr(|\xi_y|\le\delta)
+   +\delta^{-2}\,\mathbb E[|\xi_x\xi_y|\mathbf 1_{x\leftrightarrow y}]
+ \le\frac{8\delta}{\pi}+\frac{c}{4\delta^2}.
+\]
+Take $\delta=c^{1/3}$, or let $\delta\to0$ if $c=0$. Then
+$\varrho\le3c^{1/3}$.
+\end{proof}
+
+\paragraph{The two consequences used below.}
+On unpinned rectangular tori with both sides sufficiently large at
+fixed $\beta$, and on unpinned free subgraphs, for all
+$0\le\beta_e\le\beta$, we use
+\begin{equation}\label{eq:mix}
+ |\operatorname{Cov}(F,G)|\le C_\beta
+ (1+|B|+|B'|+d)^{20} L_F L_G e^{-c_\beta d}.
+\end{equation}
+Here $B,B'$ are the supports, $d$ is their ambient or periodic maximum-norm
+distance and $L_F$ is the sup norm plus the largest single-site
+Lipschitz constant in round distance. For the homogeneous partition
+function $Z^o(n,m)$ at coupling $\beta$ we also use
+\begin{equation}\label{eq:O4square}
+ 4\log Z^o(n,n)-\log Z^o(2n,2n)\longrightarrow0
+ \qquad(n\to\infty,\ n\ \text{even}).
+\end{equation}
+Constants in these sections can depend on the fixed positive $\beta$.
+
+\begin{proposition}\label{prop:input}
+Under {\rm(H$_\beta$)} the bounds \eqref{eq:mix} and \eqref{eq:O4square}
+hold.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:local}. It rewrites an argument of
+\cite[Sections~3.11 and~3.12.3]{O4}.
+
+\begin{theorem}\label{thm:stiff}
+Take $K=1$, fix $\beta>0$ and assume {\rm(H$_\beta$)}. With spatial
+coupling $\kappa$, write $u(\ell,M)$ and $u_{\rm free}(\ell,M)$
+for the second eigenvalue divided by the first of the physical
+time transfer on the $\ell\times M$ torus and the rectangle with
+free spatial boundaries, respectively. All sectors are included.
+Set the ratio to zero on a one-dimensional physical space.
+For some finite, non-explicit $C_\beta$,
+\[
+ \lim_{\kappa\to\infty}
+ \ \sup_{M\ge\ell\ge\max\{3,C_\beta\log(2+\kappa)\}}u(\ell,M)=0,
+ \qquad
+ \lim_{\kappa\to\infty}\ \sup_{1\le\ell\le M}u_{\rm free}(\ell,M)=0.
+\]
+For every fixed $1\le B_{\rm asp}<\infty$, the periodic gap
+$m=-\log u$ has a positive lower bound depending only on
+$\beta,B_{\rm asp}$ for $3\le\ell\le M\le B_{\rm asp}\ell$ and all
+sufficiently large $\kappa$. Along such sections with
+$\ell\to\infty$ and $\kappa\to\infty$ one has $u\to0$.
+
+In particular these conclusions hold without any hypothesis for
+$0<\beta<4/\mu$, hence for $0<\beta\le1.49$.
+\end{theorem}

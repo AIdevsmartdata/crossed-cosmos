@@ -1,11 +1,19 @@
 # Eight twisted Wilson partition functions at fixed physical size in three dimensions
 
-- Version 1.0, 28 December 2026
+- Version 1.1, 28 December 2026
 - Kévin Rémondière, independent researcher, ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
-- Zenodo: [10.5281/zenodo.25713843](https://doi.org/10.5281/zenodo.25713843)
+- Zenodo: [10.5281/zenodo.25730580](https://doi.org/10.5281/zenodo.25730580) (previous version: [10.5281/zenodo.25713843](https://doi.org/10.5281/zenodo.25713843))
 - Licence: CC BY 4.0
 
-Preprint, not refereed.
+[ORCID 0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166)
+
+28 December 2026. Version 1.1. Preprint, not refereed.
+
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+
+## Changes in version 1.1
+
+Section 1 now credits A. Francescato for earlier reductions of the gap problem to one physical box size under other hypotheses. The theorems and proofs are unchanged.
 
 ## Results and scope
 
@@ -19,7 +27,7 @@ Theorem 1.1 states the convergence result. Theorem 8.1 compares the tests, and C
 
 ## Earlier work
 
-A. R. Cohen announced a periodic limit and, conditional on his Theorem 2, positive limits for twist ratios. E. W. Sussman and L. Alpöge announced related ratio limits under their hypothesis (Hess). Their argument already uses two block sizes. The proof here uses local estimates from the author’s earlier high-temperature paper and is independent of those announcements.
+A. R. Cohen announced a periodic limit and, conditional on Theorem 2 of that work, positive limits for twist ratios. E. W. Sussman and L. Alpöge announced related ratio limits under their hypothesis (Hess). Their argument already uses two block sizes. A. Francescato has reductions of the gap problem to one physical box size under other hypotheses. The proof here uses local estimates from the author’s earlier high-temperature paper and is independent of those announcements.
 
 Section 1 discusses earlier periodic criteria by Sussman and Alpöge, A. Francescato, D. Titov and H. Sun. We make no priority claim for the use of a single periodic number or for the threshold.
 
@@ -29,7 +37,7 @@ The author proposed ideas, leads and analogies, guided the research through prom
 
 ## Files and compilation
 
-`cold-boxes-su2-three-dimensions.pdf` is the article. Its main source, `latex-source/cold-boxes-su2-three-dimensions.tex`, reads ten files from `01_intro.tex` through `10_references.tex`. Keep the eleven source files in one directory and run the following command three times there.
+`cold-boxes-su2-three-dimensions.pdf` is the article. Its main source, `cold-boxes-su2-three-dimensions.tex`, reads ten files from `01_intro.tex` through `10_references.tex`. Keep the eleven source files in one directory and run the following command three times there.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode cold-boxes-su2-three-dimensions.tex

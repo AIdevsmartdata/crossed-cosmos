@@ -2,6 +2,14 @@
 
 Transparency statement for ECI v4 and subsequent versions, aligned with the emerging 2026 norm for AI-assisted publication.
 
+## Lattice gauge theory papers of December 2026 (section added on 28 December 2026)
+
+The rest of this file concerns ECI v4 (April 2026). It does not apply to the nine lattice gauge theory papers and the Lean 4 files deposited on 27 December 2026, which are listed at the top of the [README](README.md). For these:
+
+- **Role of the author.** The questions, ideas and intuitions of the author, given to the models as prompts, guided the reasoning and moved the work forward. The author directed the work and approved each publication.
+- **Role of the language models.** The precise statements and the proofs were found, written and checked by large language models (Claude, GPT-Astra; for one paper also DeepSeek). So were the programs, the Lean files and the searches for earlier work.
+- **Review.** No mathematician has reviewed these papers, and they are not peer reviewed. None of them proves the Yang–Mills mass gap.
+
 ## Author
 
 Kevin Remondière, sole human author. ORCID [0009-0008-2443-7166](https://orcid.org/0009-0008-2443-7166).
@@ -17,7 +25,7 @@ Kevin Remondière, sole human author. ORCID [0009-0008-2443-7166](https://orcid.
 | Symbolic re-derivation of Section 2 equations | Cadabra2 (planned, not yet run) | `derivations/` (see README) |
 | Numerical sanity checks of predictions | SymPy + NumPy (planned) | `numerics/` (see README) |
 
-## What AI was NOT used for
+## What AI was NOT used for (ECI v4 only)
 
 - Generating claims without a verifiable source. Every in-text citation in `paper/eci.tex` maps to a `.bib` entry that was independently re-fetched from Crossref or arXiv in April 2026.
 - Fabricating numerical values. All constraints ($f_{\mathrm{EDE}}$, $N_{\mathrm{eff}}$, $\dot G/G$, DESI $w_0$ / $w_a$ centrals) are pulled directly from the cited primary sources, not synthesised by the model.

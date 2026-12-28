@@ -1,5 +1,24 @@
 # crossed-cosmos — ECI v7.0.2.0 (2026-05-21)
 
+> **Lattice gauge theory papers of 27 December 2026.** Nine preprints and one set of
+> Lean 4 files, each with its own DOI. **None of them proves the Yang–Mills mass gap.**
+> The questions, ideas and intuitions of the author, given as prompts, guided the work.
+> The statements and the proofs were found, written and checked by large language
+> models. No mathematician has reviewed them. See [AI_USE.md](AI_USE.md).
+>
+> | Paper | DOI |
+> |---|---|
+> | [Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}](papers/Paper_HiggsDoublet_SU2/) | [10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275) |
+> | [A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β](papers/Paper_HiggsDoublet_LogBeta/) | [10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860) |
+> | [Mass gap for the three-dimensional SU(2) lattice gauge theory with a frozen adjoint Higgs field of strength K ≥ Cβ⁵](papers/Paper_HiggsAdjoint_Beta5/) | [10.5281/zenodo.25694944](https://doi.org/10.5281/zenodo.25694944) |
+> | [Electric screening in the SU(2) Wilson model with one periodic time step](papers/Paper_ElectricScreening_SU2/) | [10.5281/zenodo.25694870](https://doi.org/10.5281/zenodo.25694870) |
+> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with one time step](papers/Paper_OrderedPhases_SU2/) | [10.5281/zenodo.25699497](https://doi.org/10.5281/zenodo.25699497) |
+> | [Stiffness of a three-dimensional Wilson slab with two fixed faces](papers/Paper_WilsonSlabStiffness/) | [10.5281/zenodo.25694703](https://doi.org/10.5281/zenodo.25694703) |
+> | [Slow modes of the heat bath in three-dimensional SU(2) lattice gauge theory](papers/Paper_SlowModes_SU2/) | [10.5281/zenodo.25687462](https://doi.org/10.5281/zenodo.25687462) |
+> | [Entropy contraction of the Gibbs sampler from a logarithmic Sobolev inequality](papers/Paper_GibbsEntropy/) | [10.5281/zenodo.25683381](https://doi.org/10.5281/zenodo.25683381) |
+> | [Two plaquettes on a common link: a loss of correlation uniform in the coupling for SU(2), and none for U(1)](papers/Paper_TwoPlaquettes/) | [10.5281/zenodo.25690991](https://doi.org/10.5281/zenodo.25690991) |
+> | [Lean 4 proof of the finite-volume results on electric screening](papers/Paper_ElectricScreening_SU2/lean/) | [10.5281/zenodo.25699501](https://doi.org/10.5281/zenodo.25699501) |
+
 > **This repository is a dated record. It contains no proof of the Yang–Mills
 > mass gap.** The corrected archive is v10.0.1 (25 December 2026,
 > [doi:10.5281/zenodo.25625566](https://doi.org/10.5281/zenodo.25625566)); its

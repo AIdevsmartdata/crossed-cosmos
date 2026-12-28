@@ -1,13 +1,14 @@
 # crossed-cosmos — ECI v7.0.2.0 (2026-05-21)
 
-> **Lattice gauge theory papers of 27 December 2026.** Nine preprints and one set of
-> Lean 4 files, each with its own DOI. **None of them proves the Yang–Mills mass gap.**
+> **Lattice gauge theory papers of 27 and 28 December 2026.** Preprints and Lean 4
+> files, each with its own DOI. **None of them proves the Yang–Mills mass gap.**
 > The questions, ideas and intuitions of the author, given as prompts, guided the work.
 > The statements and the proofs were found, written and checked by large language
 > models. No mathematician has reviewed them. See [AI_USE.md](AI_USE.md).
 >
 > | Paper | DOI |
 > |---|---|
+> | [Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps](papers/Paper_OrderedPhases_FixedTimeSteps/) | [10.5281/zenodo.25701259](https://doi.org/10.5281/zenodo.25701259) |
 > | [Mass gap for the SU(2) lattice gauge theory with a frozen doublet Higgs field at coupling K ≥ C(β ln β)^{1/2}](papers/Paper_HiggsDoublet_SU2/) | [10.5281/zenodo.25683275](https://doi.org/10.5281/zenodo.25683275) |
 > | [A mass gap for SU(2) lattice gauge theory with a frozen Higgs doublet at K ≥ C log β](papers/Paper_HiggsDoublet_LogBeta/) | [10.5281/zenodo.25688860](https://doi.org/10.5281/zenodo.25688860) |
 > | [Mass gap for the three-dimensional SU(2) lattice gauge theory with a frozen adjoint Higgs field of strength K ≥ Cβ⁵](papers/Paper_HiggsAdjoint_Beta5/) | [10.5281/zenodo.25694944](https://doi.org/10.5281/zenodo.25694944) |

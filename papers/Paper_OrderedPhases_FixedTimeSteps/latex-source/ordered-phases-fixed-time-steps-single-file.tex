@@ -1,0 +1,3498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.55cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\Bo}{\mathcal B}
+\newcommand{\Eo}{\E_\infty^0}
+\newcommand{\ED}{\E_D^0}
+\newcommand{\PD}{\PP_D^0}
+\newcommand{\Pj}{\PP_D}
+\newcommand{\hb}{\widehat\beta}
+\newcommand{\vct}{\mathbf v}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\by}{\mathbf y}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\Shift}{\mathsf S}
+\newcommand{\Jrel}{\mathsf J_s}
+\newcommand{\Hroot}{\mathsf H_s}
+\newcommand{\crel}{\mathsf c^{\rm rel}_s}
+\newcommand{\cgr}{\mathsf c^{\rm gr}_s}
+\newcommand{\shift}{\varkappa}
+% Numbers of the companion article. \cp{label} prints the number that the
+% companion article gives to the statement with that label.
+\makeatletter
+\newcommand{\cpdef}[2]{\expandafter\gdef\csname cp@#1\endcsname{#2}}
+\newcommand{\cp}[1]{\ifcsname cp@#1\endcsname\csname cp@#1\endcsname\else
+ \errmessage{Unknown companion label #1}\fi}
+\makeatother
+% Numbers of the statements quoted from the companion article [Slab1].
+% They refer to its version of 27 December 2026 (46 pages). This is the only
+% file to change if the companion article is renumbered.
+\cpdef{thm:main}{1.1}
+\cpdef{lem:holes}{1.2}
+\cpdef{eq:law6}{1.1}
+\cpdef{eq:shape}{1.4}
+\cpdef{eq:pureratio}{1.9}
+\cpdef{sec:two-tori}{1.2}
+\cpdef{sec:pure}{1.3}
+\cpdef{prop:order}{2.1}
+\cpdef{eq:order-projector}{2.5}
+\cpdef{eq:chess}{2.11}
+\cpdef{eq:order-bad}{2.12}
+\cpdef{prop:coercivity}{3.1}
+\cpdef{eq:coercivity-hessian}{3.5}
+\cpdef{eq:comp-cov}{4.4}
+\cpdef{eq:comp-mean}{4.5}
+\cpdef{eq:comp-var}{4.7}
+\cpdef{eq:comp-two}{4.8}
+\cpdef{prop:locality}{5.1}
+\cpdef{eq:phi}{5.1}
+\cpdef{eq:short-radius}{5.3}
+\cpdef{eq:short-excursion}{5.5}
+\cpdef{prop:short}{5.3}
+\cpdef{eq:short-cut}{5.13}
+\cpdef{eq:long-one}{6.1}
+\cpdef{eq:long-centered}{6.2}
+\cpdef{lem:gradient}{6.1}
+\cpdef{lem:mgf}{6.2}
+\cpdef{eq:one-cell}{6.4}
+\cpdef{prop:long}{7.1}
+\cpdef{eq:higher}{7.6}
+\cpdef{prop:ratio}{7.2}
+\cpdef{lem:test}{8.1}
+\cpdef{eq:dp}{8.4}
+\cpdef{eq:ratio-tail}{8.5}
+\cpdef{eq:transfer-norm}{8.7}
+\cpdef{prop:frozen}{A.1}
+\cpdef{sec:coercivity}{3}
+\cpdef{sec:long}{6}
+\cpdef{sec:cumulants}{7}
+\cpdef{sec:transfer}{8}
+\cpdef{sec:states}{9}
+\cpdef{sub:slabdet}{2.1}
+\cpdef{sub:uniform}{2.2}
+\cpdef{sub:bad}{2.4}
+\cpdef{sub:components}{2.5}
+\cpdef{sub:smallball}{3.2}
+\cpdef{sub:energy}{3.3}
+\cpdef{sub:mean}{4.2}
+\cpdef{sub:fluct}{4.3}
+\cpdef{sub:lines}{8.1}
+\cpdef{sub:dyadic}{8.3}
+\cpdef{sub:directions}{9.2}
+\cpdef{sub:parity}{9.3}
+\newcommand{\Sthm}[1]{\cite[Theorem~\cp{#1}]{Slab1}}
+\newcommand{\Sprop}[1]{\cite[Proposition~\cp{#1}]{Slab1}}
+\newcommand{\Slem}[1]{\cite[Lemma~\cp{#1}]{Slab1}}
+\newcommand{\Seq}[1]{\cite[(\cp{#1})]{Slab1}}
+\newcommand{\Ssec}[1]{\cite[Section~\cp{#1}]{Slab1}}
+\title{Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps}
+\author{Kévin Rémondière}
+\date{28 December 2026}
+\hypersetup{pdftitle={Exponential decay of correlations in the two ordered phases of the SU(2) Wilson model with a fixed number of time steps},pdfauthor={Kévin Rémondière}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the isotropic SU(2) Wilson measure with two infinite spatial
+directions and a periodic time direction of $s$ steps, where $s\ge1$ is a
+fixed integer. For sufficiently large inverse coupling $\beta$, depending
+on $s$, we prove exponential decay of truncated correlations in each of
+two ordered states. For every fixed $\gamma_0>0$ the spatial decay rate is
+at least $\gamma_0/\sqrt{s\beta}$ for all sufficiently large $\beta$
+depending on $s$ and $\gamma_0$. The case $s=1$ is the subject of a
+companion article, whose results we use. For $s\ge2$ we replace the
+spatial links of the $s$ layers by their normalized mean. The reference
+theory for this mean is exactly two-dimensional pure gauge theory at
+inverse coupling $s\beta$. The relative modes between the layers are
+massive at fixed $s$. Their integral leaves a local determinant and lowers
+the covariant Laplacian acting on the temporal loops by an explicit
+constant $2\theta_s/\beta$. At fixed $s$ neither effect changes the
+comparison of two tori on which the companion article rests. The estimates
+are not uniform in $s$. The threshold is not explicit and it is
+astronomically large. There is no continuum limit and no statement at zero
+temperature. The proofs were found, written and checked by large language
+models, and no mathematician has reviewed them.
+\end{abstract}
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\section{Model and main theorem}\label{sec:model}
+
+The companion article \cite{Slab1} proves exponential decay of
+correlations in the two ordered states of the SU(2) Wilson model with one
+periodic time step. Here we treat every fixed number $s$ of time steps.
+The temporal line through a spatial site now consists of $s$ links. The
+normalized trace of their ordered product distinguishes the two states.
+
+\paragraph{Status.}
+The questions, ideas and intuitions of the author, given as prompts, guided the work. The statements and the proofs were found and written by large language models of two companies, and checked by models of three companies. No mathematician has reviewed the text and it is not peer reviewed.
+
+\paragraph{Dependence on the companion article.}
+The proof uses results of \cite{Slab1}, which has the same status. We
+state them with their numbers where they are used and do not repeat their
+proofs, except for two arguments that we need in a more general form
+(Section~\ref{sec:two-lemmas}). What changes when $s>1$ is proved here.
+Appendix~\ref{sec:used}
+lists the quoted results, the places where they are used and what is
+adapted in each of them.
+
+\paragraph{What is not proved.}
+The number $s$ of time steps is fixed before $\beta$ is taken large. The
+estimates are not uniform in $s$, and we have no explicit function
+$s(\beta)$ tending to infinity for which the statement is proved. The
+lattice spacing is fixed, and the centre symmetry is broken in the states
+that we study. The proof gives no continuum limit. It gives no mass gap at
+zero temperature, where the time direction is infinite, and no mass gap
+for Yang--Mills theory with three or four infinite directions. We do not
+prove that the two states are extremal among all Gibbs states, and we do
+not determine the sharp decay rate. The threshold in $\beta$ is not
+explicit and it is astronomically large. One condition inherited from
+\cite{Slab1} by itself needs $s\beta>\exp(\exp(395))$ even with the
+unspecified constants set to one, and another needs much more. No
+simulation can test the regime of the proof.
+
+\subsection{The Gibbs measure and the main theorem}
+Identify $\SU$ with the unit quaternions. Write $\Rea g=\tfrac12\tr g$ in
+the fundamental representation and $\Ima g\in\R^3$ for the vector part, so
+that $g=\Rea g+\Ima g$. The distance $|g-g'|$ is that of $\R^4$, so that
+$|1-g|^2=2(1-\Rea g)$, and $\Ad(g)$ is the rotation
+$\mathbf w\mapsto g\mathbf w g^{-1}$ of $\R^3$. All reference measures are
+probability Haar measures.
+
+Let $D=(\Z/N_1)\times(\Z/N_2)$ be the spatial torus, with
+$|D|=N_1N_2$ sites. The lattice is $D\times(\Z/s)$, and the elements
+$j\in\Z/s$ are called layers. For a positive spatial edge $e=xy$ of $D$
+the spatial link $U_{e,j}=U_{xy,j}$ carries the fibre at $(y,j)$ to the
+fibre at $(x,j)$. The temporal link $V_{x,j}$ carries the fibre at
+$(x,j+1)$ to the fibre at $(x,j)$. There is one link for each positive
+direction at every site and one plaquette for each pair of positive
+directions at every site. For $s=2$ the two temporal links that join the
+same two sites are distinct, and both mixed plaquettes over a spatial edge
+are counted. For $s=1$ a temporal link returns to its site. The action is
+\begin{equation}\label{eq:action}
+ \calA_D=\beta\sum_{j\in\Z/s}\sum_p\big(1-\Rea (U_j)_p\big)
+ +\beta\sum_{j\in\Z/s}\sum_{e=xy}
+   \big(1-\Rea(V_{x,j}U_{e,j+1}V_{y,j}^{-1}U_{e,j}^{-1})\big),
+\end{equation}
+where $p$ runs over the elementary squares of $D$, $(U_j)_p$ is the
+product of the links of the layer $j$ around $p$, and $e$ runs over the
+positive spatial edges. All plaquettes have the same coupling. Write $Z_D$
+for the integral of $e^{-\calA_D}$, $\Pj$ for the normalized law and
+$\E_D$ for its expectation. In infinite volume the Gibbs specification
+uses the same interactions on all plaquettes meeting the resampled
+variables.
+
+The temporal loop at $x$ is
+\begin{equation}\label{eq:loop}
+ P_x=V_{x,0}V_{x,1}\cdots V_{x,s-1}.
+\end{equation}
+The centre transformation $\mathsf B_j$ changes the sign of the links
+$V_{x,j}$ of the single layer $j$ at all sites $x$. It preserves the
+action, since a mixed plaquette contains none or two of these links, and it
+changes the sign of every $P_x$. For two different layers these
+transformations differ by a gauge transformation with values $\pm1$. We
+write $\mathsf B=\mathsf B_0$.
+
+A local observable is a function of finitely many links. The support of a
+link is the set of the spatial projections of its endpoints. Thus the
+support of $U_{xy,j}$ is $\{x,y\}$ and the support of $V_{x,j}$ is $\{x\}$,
+in every layer. The support of an observable is the union of the supports
+of its links.
+
+\begin{theorem}\label{thm:main}
+Let $s\ge1$ be a fixed integer. For all $\beta\ge\beta_0(s)$, as both
+spatial periods tend to infinity, with no restriction on their parity, the
+periodic measures converge locally to a unique limit $\mu$, which is itself a
+Gibbs state. There are
+gauge-invariant Gibbs states $\mu_+,\mu_-$, invariant under all spatial and
+temporal translations and interchanged by $\mathsf B_j$ for every $j$, such
+that $\mu=(\mu_++\mu_-)/2$ and
+\begin{equation}\label{eq:ordmain}
+ \mu_\pm\{\pm\Rea P_x\ge\sqrt{1-4\beta^{-1/16}}\}
+      \ge 1-C_s\exp(-c_s\beta^{3/16}).
+\end{equation}
+Let $\nu$ be either of these two states. Suppose $F,G$ are square
+integrable local observables supported on $x_i\le0$ and $x_i\ge d$
+respectively, $i=1$ or $2$, with $d$ a nonnegative integer. They need not
+be gauge invariant and may involve all the layers. Then
+\begin{equation}\label{eq:cluster}
+ \left|\nu(\bar F G)-\overline{\nu(F)}\,\nu(G)\right|
+ \le e^{-\gamma d}\norm{F}_{L^2(\nu)}\norm{G}_{L^2(\nu)} .
+\end{equation}
+For every fixed $\gamma_0>0$ one may take
+$\gamma=\gamma_0/\sqrt{s\beta}$ for all $\beta\ge\beta_0(s,\gamma_0)$.
+
+Equivalently, let $\gamma_*(\beta,s)$ be the supremum of the numbers $\gamma\ge0$
+such that \eqref{eq:cluster} holds for both states $\nu=\mu_+$ and $\nu=\mu_-$,
+for both directions $i=1$ and $i=2$, for every integer $d\ge0$ and for all square
+integrable local observables $F$ and $G$ supported on $x_i\le0$ and $x_i\ge d$.
+Then $\sqrt{s\beta}\,\gamma_*(\beta,s)\to\infty$ as $\beta\to\infty$ at each fixed
+$s$.
+\end{theorem}
+
+The order of the choices matters. First $s$ is fixed, then $\gamma_0$, and
+$\beta$ is taken large last. The thresholds $\beta_0(s)$ and
+$\beta_0(s,\gamma_0)$ are not explicit. They result from the conditions listed in
+Appendix~\ref{sec:conditions}. For $s=1$ the statement is
+\Sthm{thm:main}, and we claim nothing new in this case. The new cases are
+$s\ge2$. Distances are in lattice steps and the separation $d$ is
+spatial. As in \cite{Slab1} the bound \eqref{eq:cluster} needs no condition
+on the parity of the observables under $\mathsf B$, and it implies that
+$\mu_+$ and $\mu_-$ are ergodic under the translations along either spatial
+axis. The covariance of the traces $\Rea P_x$ does not tend to zero in the
+symmetric mixture $\mu$, where the common sign retains information.
+
+\paragraph{Related results.}
+High-temperature deconfinement has a long history. Weiss \cite{Weiss}
+computed the one-loop effective potential of the trace of the temporal
+line, in the continuum and on the lattice. In this approximation the
+centre symmetry is broken at high temperature, and on the lattice at
+sufficiently weak coupling for every fixed number of time sites. The
+perturbative picture of the high-temperature phase is presented by Gross,
+Pisarski and Yaffe \cite{GPY}. For the perturbation theory of
+three-dimensional gauge theory at finite temperature see D'Hoker
+\cite{DHoker}. Borgs and Seiler \cite{BorgsSeiler} proved a deconfinement
+transition for at least three spatial dimensions and studied inequalities
+among finite-temperature string tensions \cite{BorgsSeilerCMP}. Tomboulis
+and Yaffe \cite{TY} obtained high-temperature deconfinement results for
+$\SU$. Borgs \cite{Borgs} studied the area law for spatial Wilson loops in
+this regime. The universality argument of Svetitsky and Yaffe \cite{SY}
+concerns the critical behaviour at continuous transitions. We study decay
+within an ordered phase away from criticality. Our proof of order compares
+Gaussian integrals and controls contours by chessboard estimates. This
+method is close to the rigorous treatment of order by disorder in a
+two-dimensional spin system by Biskup, Chayes and Kivelson \cite{BCK}.
+
+For short periods from four up to a small power of $\beta$, Geiger
+\cite[Theorem 10]{Geiger} states the existence of at least two Gibbs states
+permuted by the centre, also for other groups and in dimension four. The
+fluctuation determinant at a prescribed temporal loop and the use of
+reflections are present there. The local neutral spectrum is listed there
+among the open questions. For a single time step a first version of the
+ordering argument is in \cite{Odd}.
+
+The integration over the relative modes of the layers is a form of dimensional
+reduction, in which one integrates over the modes that are not constant along the
+short direction. For four-dimensional gauge theories in the continuum the
+reduction to three dimensions at high temperature was studied by Appelquist and
+Pisarski \cite{AP}. Reisz \cite{Reisz} treated four-dimensional
+$\mathrm{SU}(N_c)$ lattice gauge theory in perturbation theory and also proposed an
+effective theory on a lattice with one time slice. In the dimension considered here, Bialas, Morel, Petersson,
+Petrov and Reisz \cite{Bialas} derived an effective two-dimensional action for
+$\mathrm{SU}(3)$ and compared it with simulations of the full theory. It consists
+of the Wilson action with the coupling multiplied by the number of time steps, of
+the kinetic term of an adjoint scalar field and of a potential induced by the
+integration, whose quadratic term is negative. Formula~\eqref{eq:reduction}
+below is a statement of this kind with error estimates, at fixed $s$ and on two
+special tori. The number $\theta_s$ that appears in it is not new. Up to
+normalization it is the one-loop coefficient of \cite{Bialas}, as we check in
+Section~\ref{sec:range}.
+
+In physical terms the decay of correlations of the temporal loops in an ordered
+phase is electric screening. For classical Coulomb systems at low density or high
+temperature Brydges and Federbush \cite{BF} proved the exponential clustering
+known as Debye screening. For lattice gauge theories with finite gauge groups in
+dimension four Adhikari and Cao \cite{AC} proved exponential decay of
+correlations at weak coupling for a wide class of gauge-invariant functions.
+
+There are earlier weak-coupling gap results in other geometries. Misumi
+\cite{Misumi} treats two compact directions with an imposed 't~Hooft flux.
+Theorem C of Ursachi \cite{Ursachi} considers the full four-dimensional
+lattice with strongly anisotropic couplings. Our model has one compact
+direction, no imposed flux and equal Wilson couplings. Eriksson
+\cite{Eriksson} studies one time step with anisotropic weights, at small
+spatial $\beta$. Yates \cite{YatesWalk,YatesGreen} studies adjoint
+transport and covariant Green functions in a pure gauge background in
+dimensions at least three. The projected transfers and the doubling used in
+\cite{Slab1} and below are related to \cite{Doublet}.
+
+Apart from \cite{Slab1}, which treats one time step, we are not aware of an earlier
+proof of exponential decay of correlations inside the ordered phases of this model
+at large $\beta$ with equal couplings and no imposed flux. Our search was
+limited, and several of the older articles were consulted only through
+their abstracts. We make no claim of priority.
+
+\subsection{A comparison involving only two tori}\label{sec:two-tori}
+Put $\hb=s\beta$ and fix a number $\vartheta\ge1$ throughout the
+finite-volume estimates. Set $\ell=2\lceil\vartheta\sqrt{\hb}/2\rceil$ and
+$S(u)=\sum_{d\ge1}\exp(-(d^2-1)u)$ for $u>0$. As in \cite{Slab1} we use the
+two spatial tori $A=(\ell,2\ell)$ and $B=(2\ell,2\ell)$, denoted by their
+periods, with $|B|=2|A|$. The central estimate is
+\begin{equation}\label{eq:shape}
+ \lim_{\beta\to\infty}\frac{Z_A^2}{Z_B}
+  =2\,\frac{S(\vartheta^2)^2}{S(2\vartheta^2)} < \frac52
+  \qquad (s\ \text{fixed}).
+\end{equation}
+For $s=1$ this is \Seq{eq:shape}. The right side does not depend on $s$. The rate
+of convergence that we obtain is very slow, see the end of
+Section~\ref{sec:partition}.
+Bounds on the limiting free energy per site would lose the terms of order
+one that matter here.
+
+The reference theory is two-dimensional. For links $M_e$ on the positive
+edges of $D$ let
+\begin{equation}\label{eq:pure}
+ \calA_D^0(M)=\hb\sum_p(1-\Rea M_p),
+\end{equation}
+let $Y_D$ be the integral of $e^{-\calA_D^0}$ and let $\PD$ and $\ED$ be
+the normalized law and its expectation. Let $\Eo$ be the expectation on the
+plane defined in \Ssec{sec:pure}. These symbols always refer to the
+inverse coupling $\hb=s\beta$. The exact integration rules of this theory go
+back to Migdal \cite{Migdal}. For gauge theory on surfaces see Witten
+\cite{Witten}. For a vector field $f\colon D\to\R^3$ and
+$e=xy$ put $R_e=\Ad(M_e)$ and $\nabla_M f(e)=f_x-R_e f_y$, and let
+$\Delta_M=\nabla_M^*\nabla_M$, using counting measure with one copy of each
+undirected edge.
+
+For $s\ge2$ we show that, for $D=A,B$,
+\begin{equation}\label{eq:reduction}
+ Z_D=2\,Y_D\,\mathsf C_{\beta,s}^{|D|}\,
+ \ED\!\left[\one_{\Bo}(M)\,(\det\calK_M)^{-1/2}
+   \det\!\Big(\Delta_M-\frac{2\theta_s}{\beta}\Big)^{-1/2}\right]
+   \big(1+O(\beta^{-1/40})\big).
+\end{equation}
+Here $M_e$ is the normalized mean of the $s$ spatial links over $e$ in a
+suitable gauge. The number $\mathsf C_{\beta,s}$ is the same for $A$ and
+$B$. Here and below, an integrand that contains the factor $\one_{\Bo}$ is zero outside $\Bo$,
+also where the determinants need not be positive. The form $\calK_M$ acts on the relative modes of the $s$ links over
+each edge and is bounded below at fixed $s$. On the event $\Bo$ the
+plaquettes of $M$ are small and $\Delta_M\ge c_*(\log\hb)/\hb$. The
+residual shift contains the explicit number
+\begin{equation}\label{eq:theta-intro}
+ \theta_s=\frac1s\int_{[-\pi,\pi]^2}
+ \Big(\frac1{\sinh^2 \mathsf x}-\frac{s^2}{\sinh^2(s\mathsf x)}\Big)
+ \frac{d^2k}{(2\pi)^2},\qquad
+ 4\sinh^2\mathsf x=4-2\cos k_1-2\cos k_2 ,
+\end{equation}
+which vanishes for $s=1$ and is positive for $s\ge2$. Both determinants in
+\eqref{eq:reduction} are then averaged under the exact two-dimensional law.
+The relative determinant contributes an area term and a fluctuation that
+tends to zero. The shift changes the logarithm of the second determinant by
+an area term and another fluctuation that tends to zero. The remaining
+determinant of $\Delta_M$ is the one treated in \cite{Slab1}, at coupling
+$\hb$.
+
+Sections~\ref{sec:coordinates} to~\ref{sec:slow} prove
+\eqref{eq:reduction}. Section~\ref{sec:ratio} averages the determinants and
+proves \eqref{eq:shape}. Sections~\ref{sec:transfer} and~\ref{sec:states}
+pass from \eqref{eq:shape} to Theorem~\ref{thm:main}.
+Section~\ref{sec:range} discusses the dependence on $s$ and is not part of
+the proof.
+
+\subsection{What changes with several time steps}\label{sec:changes}
+\paragraph{Order.}
+The effective spin is the loop $P_x$. The comparison of Gaussian integrals
+now involves a determinant along the temporal circle, which we compute
+exactly. Neighbouring loops are compared along a ribbon of $s$ mixed
+plaquettes. Section~\ref{sec:order} contains the proof. All reflections are
+taken in lines of spatial sites, so the parity of $s$ plays no role.
+
+\paragraph{The mean link.}
+If one keeps the links of one layer and integrates the others, the density
+relative to two-dimensional Wilson theory at coupling $\hb$ is not close to
+a constant. For two time steps and trivial loops, for instance, the
+quadratic form in the curvature of the first layer is multiplied, at
+frequency $\lambda$ of the scalar Laplacian on faces, by
+$(\lambda+4)/(\lambda+2)$ instead of $2$. The normalized mean $M_e$ behaves
+better. For the product Haar measure it is exactly Haar distributed and
+independent of the relative modes, and when these vanish the action is
+exactly the one of \cite{Slab1} at coupling $\hb$. We distribute the loop
+evenly over the $s$ temporal links before taking the mean. The action is
+then invariant under cyclic shifts of the layers, and this removes the
+terms linear in the relative modes. Section~\ref{sec:coordinates} contains
+these identities.
+
+\paragraph{The relative modes.}
+Their quadratic form is bounded below by $\sin^2(\pi/s)$. For $s\ge3$ the
+action also contains cubic terms. On our tori the variance of their sum is
+of order one, and half of it enters the area term. The determinant of the
+quadratic form depends on the loops. For constant loops its longitudinal
+part cancels exactly the Jacobian of the root $T^s=P$, and its transverse
+part gives $\theta_s$.
+
+\paragraph{The transfer.}
+A line of the spatial transfer becomes a thick line with $s$ layers. The
+two involutions of \cite{Slab1} act on the $s$ links over one transverse
+edge and on the temporal links of one layer.
+
+\paragraph{The abelian case.}
+For $\Uone$ conjugation is trivial. The identities for the mean link and the
+integration of the relative modes go through, with $\theta_s=0$. The proof
+fails at two other places. The Gaussian determinant that selects the two
+caps does not depend on the loop at the root, and $\Delta_M$ is the ordinary
+Laplacian, which has a zero mode.
+
+\subsection{Scales and constants}\label{sec:scales}
+All logarithms are natural.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Scale or threshold & Use\\
+\midrule
+$s$, \quad $\hb=s\beta$ & Number of time steps, coupling of the reference theory\\
+$\vartheta,\quad \ell=2\lceil\vartheta\sqrt{\hb}/2\rceil$ & Ratio of the short period to $\sqrt{\hb}$, and the short period\\
+$b=\log\hb,\quad w=\log b$ & Logarithmic factors\\
+$L=\lceil\beta^{1/8}\rceil,\quad a=2\beta^{-1/32}$ & Ordering blocks and cap for the loops\\
+$n=\lfloor\beta^{1/100}\rfloor,\quad\delta=\beta^{-2/5}$ & Curvature boxes and plaquette cutoff\\
+$\delta_s=C_1\delta,\quad C_1=C_1(s)$ & Cutoff for the mean link and the relative modes\\
+$m^2=c_*b/\hb$ & Lower bound for $\Delta_M$\\
+$\shift=2\theta_s/\beta=2s\theta_s/\hb$ & Residual shift\\
+$r_1=\lceil C_3 b\rceil,\quad C_3=C_3(s)$ & Range of the massive kernels\\
+$r_G=\lfloor\beta^{4/25}\rfloor$ & Radius for the local Green function\\
+$R=\lceil K w/m\rceil,\quad T_*=\lceil R/m\rceil$ & Walk radius and time cutoff\\
+$T_0=\lfloor\hb/b^{20}\rfloor$ & Short walks\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants are chosen in the following order. The integer $s$ comes
+first and $\vartheta$ second. The constant $c_*>0$ is absolute. It is the
+smaller of the two constants produced by \Sprop{prop:coercivity} and by
+Proposition~\ref{prop:coercivity} below, and it depends neither on $s$ nor
+on $\vartheta$. Then $K$ is fixed, large compared with the constants in
+\Sprop{prop:locality}, which depend neither on $c_*$ nor on $K$. The
+numbers $C_1$ and $C_3$ depend on $s$ and are chosen in
+Lemma~\ref{lem:relative-small} and in Section~\ref{sec:site-constant}.
+Finally $\beta$ is taken large, depending on all these choices.
+Appendix~\ref{sec:conditions} lists the conditions that $\beta$ has to satisfy,
+with the places where they are used.
+
+Lower-case $c$ and upper-case $C$ denote positive constants independent of
+$\beta$, of the choice between $A$ and $B$ and of the gauge field. Unless
+they are called absolute, they may depend on $s$, $\vartheta$, $c_*$ and
+$K$, and they may vary from line to line. The symbol $o(1)$ refers to
+$\beta\to\infty$ at fixed $s$ and $\vartheta$, uniformly in $D=A,B$ and in
+the gauge fields under the stated conditions.
+
+Results of \cite{Slab1} on two-dimensional Wilson theory are applied with
+$\hb$ in place of $\beta$. The scales $b,w,m,R,T_0$ of the table are those
+of \cite{Slab1} at this coupling, and $T_*$ is the time cutoff denoted by
+$T$ there. The scales $L,a,n,\delta,r_G$ are powers of $\beta$ itself. At fixed
+$s$ equal powers of $\beta$ and of $\hb$ differ by a constant factor, and we use
+this without comment where both occur. The constant $c_*$ may be smaller than the
+one in \cite{Slab1}.
+This is harmless, since it only enlarges the event on which
+$\Delta_M\ge m^2$, and the later estimates of \cite{Slab1} hold for every
+fixed positive value of $c_*$. The threshold therefore inherits the
+conditions of \Ssec{sec:two-tori} with $s\beta$ in place of $\beta$,
+together with further conditions that depend on $s$. We have not computed the
+constants in these conditions.
+\section{Order of the temporal loops}\label{sec:order}
+
+Put $r=a/2=\beta^{-1/32}$ and $\Gamma=L^2r^2\asymp\beta^{3/16}$. The two
+caps are
+\begin{equation}\label{eq:caps}
+ \mathcal C_\pm=\{\pm\Rea P_x>0\ \text{and}\ |\Ima P_x|<a
+     \ \text{for every}\ x\in D\}.
+\end{equation}
+On the spatial lattice a closed block is a rectangle of elementary squares,
+including all its vertices. It is good if $|\Ima P_x|<a$ at every vertex
+and the numbers $\Rea P_x$ have one strict sign throughout. Otherwise it is
+bad. Two good blocks sharing a vertex have the same sign. The numbers
+$\Rea P_x$ and $|\Ima P_x|$ are gauge invariant. They do not depend on the
+layer at which the loop starts, since a change of the starting layer
+conjugates $P_x$.
+
+\begin{proposition}\label{prop:order}
+Let $s\ge1$ be fixed. For all sufficiently large $\beta$ and all even
+periods $N_i\ge 2L$,
+\begin{align}
+ \Pj\{|\Ima P_x|\ge a\}&\le C e^{-c\Gamma}\qquad(x\in D),
+ \label{eq:order-site}\\
+ \Pj\big((\mathcal C_+\cup\mathcal C_-)^c\big)
+     &\le C |D| e^{-c\Gamma}.
+ \label{eq:order-all}
+\end{align}
+In any weak limit $\mu$ as both even periods tend to infinity, each
+translate of the grid of closed $L$ by $L$ blocks has almost surely a
+unique infinite component of good blocks connected by sides. All these
+components have the same sign $\sigma$. For each prescribed block of each
+such grid,
+\begin{equation}\label{eq:order-infinity}
+ \mu\{\text{the block is outside its infinite good component}\}
+       \le C e^{-c\Gamma}.
+\end{equation}
+The sign is a tail variable. It is invariant under gauge transformations,
+under spatial translations and reflections in coordinate lines preserving
+the lattice, and under temporal translations. Each $\mathsf B_j$ changes
+it. Its two values have equal probability. The conditional measures
+$\mu_\pm=\mu(\,\cdot\mid\sigma=\pm1)$ are gauge-invariant Gibbs states,
+invariant under spatial and temporal translations and exchanged by every
+$\mathsf B_j$, with
+\begin{equation}\label{eq:order-states}
+ \mu_\pm\{\pm\Rea P_x\ge\sqrt{1-a^2}\}\ge 1-C e^{-c\Gamma}.
+\end{equation}
+\end{proposition}
+
+For $s=1$ this is \Sprop{prop:order}. The proof has the same structure for
+every $s$, and we include $s=1$ in the formulas. We give the parts in which
+the layers enter. The scales $L$ and $a$ are those of \cite{Slab1}. No
+reflection acts on the temporal direction, so $s$ may be even or odd.
+
+\subsection{The Gaussian integral on a slab}\label{sec:slab}
+Let $Q$ be a rectangle with $L$ to $2L$ vertices along each axis. Write
+$|Q|$ for its number of vertices, $F_Q$ for its number of elementary
+squares and $E_Q=|Q|-1+F_Q$ for its number of edges. On the slab
+$Q\times(\Z/s)$ use all interactions supported there with their full
+weights,
+\[
+ \calA_Q=\frac\beta2\sum_{j\in\Z/s}\Big(\sum_{p\subset Q}|1-(U_j)_p|^2
+ +\sum_{e=xy\subset Q}|V_{x,j}U_{e,j+1}-U_{e,j}V_{y,j}|^2\Big).
+\]
+Choose the spanning tree of the slab that consists of the temporal links
+$V_{x,j}$ with $0\le j\le s-2$ and, in the layer $0$, of all edges in the
+first direction together with the edges in the second direction in the
+leftmost column. Fix the frame at the lower left corner $o$ of the layer
+$0$ and change frames so that the tree links are one. Conditional on the
+original tree links, the reference measures of the other links are still
+independent Haar measures. This change preserves $\Rea P_x$ and
+$|\Ima P_x|$, and in the new frames $V_{x,s-1}=P_x$. Besides the root loop
+$q=P_o$ there remain $|Q|-1$ loops, $F_Q$ spatial links in the layer $0$
+and $E_Q$ spatial links in each of the other $s-1$ layers. These are
+$sE_Q$ variables.
+
+For $q$ fixed introduce imaginary quaternions $\bA_{e,j}$ and $\xi_x$ by
+\[
+ U_{e,j}=\exp(\bA_{e,j}/\sqrt\beta),\qquad
+ P_x=\exp(\xi_x/\sqrt\beta)q,
+\]
+with $\bA_{e,0}=0$ on the edges of the tree and $\xi_o=0$. Let $d_0$ be the
+forward difference from vertex functions vanishing at $o$ to edge
+functions, and $d_1$ the oriented circulation around the squares. By
+\Seq{eq:order-projector} the operator $\Pi=d_1^*\Lambda^{-1}d_1$ with
+$\Lambda=d_1d_1^*$ is the orthogonal projection off the gradients, that is
+off the range of $d_0$, and $0<\Lambda\le8$. All norms on fields use
+counting measure, and these operators act componentwise on vector fields.
+The quadratic part of the action is
+\begin{equation}\label{eq:slab-quadratic}
+ \mathcal Q_q=\frac12\Big(\sum_{j=0}^{s-1}\norm{d_1\bA_j}^2
+  +\sum_{j=0}^{s-2}\norm{\bA_{j+1}-\bA_j}^2
+  +\norm{d_0\xi-\Ad(q)\bA_0+\bA_{s-1}}^2\Big).
+\end{equation}
+The last term comes from the mixed plaquettes between the layers $s-1$ and
+$0$. Their defect is $|P_xU_{e,0}P_y^{-1}-U_{e,s-1}|$, and
+\[
+ P_xU_{e,0}P_y^{-1}
+ =\exp\big(\xi_x/\sqrt\beta\big)\exp\big(\Ad(q)\bA_{e,0}/\sqrt\beta\big)
+  \exp\big(-\xi_y/\sqrt\beta\big).
+\]
+The formula holds for $s=1$, where the second sum is empty, and for $s=2$,
+where the two mixed plaquettes over an edge are counted separately. The form
+$\mathcal Q_1$ is positive definite. If it vanishes, all $\bA_j$ are equal,
+$\bA_0$ is a gradient that vanishes on the tree, hence $\bA_0=0$, and then
+$\xi=0$.
+
+\begin{lemma}[Temporal determinant]\label{lem:temporal}
+For $\lambda>0$ let $\omega_\lambda>0$ be defined by
+$2\cosh\omega_\lambda=2+\lambda$. Then
+\begin{equation}\label{eq:order-ratio}
+ \frac{\int e^{-\mathcal Q_q}\,d\bA\,d\xi}
+      {\int e^{-\mathcal Q_1}\,d\bA\,d\xi}
+  =\prod_{\lambda\in\operatorname{spec}\Lambda}
+      \left(1+\frac{2|\Ima q|^2}{\cosh(s\omega_\lambda)-1}\right)^{-1}
+  \le e^{-c |Q|\,|\Ima q|^2},
+\end{equation}
+where the product counts multiplicities.
+\end{lemma}
+\begin{proof}
+Split each $\bA_j$ into its gradient part and its part
+$\mathbf C_j=\Pi\bA_j$ in the range $W$ of $\Pi$. The last term in
+\eqref{eq:slab-quadratic} splits accordingly. Its gradient part is
+$\norm{d_0\xi-(1-\Pi)(\Ad(q)\bA_0-\bA_{s-1})}^2$, since $\Ad(q)$ commutes
+with $\Pi$. For fixed $\bA$ a translation of $\xi$ removes the second term,
+because $d_0$ is injective. The integral over $\xi$ is then a constant that
+does not depend on $q$. The gradient parts of $\bA_{j+1}-\bA_j$,
+$0\le j\le s-2$, now enter only through their squares, and they contribute
+another constant. The map $\bA_0\mapsto\mathbf C_0$ from fields vanishing on
+the tree to $W$ is a bijection, since a gradient that vanishes on the tree
+is zero and both spaces have dimension $F_Q$ per colour. Its determinant
+does not depend on $q$.
+
+It remains to integrate over $\mathbf C_0,\dots,\mathbf C_{s-1}\in W$. On
+$W$ the operator $d_1^*d_1$ has the spectrum of $\Lambda$. On an eigenspace
+with eigenvalue $\lambda$ the component along the axis of $\Ima q$ is not
+affected by $\Ad(q)$. Identify the plane orthogonal to this axis with
+$\mathbb C$. There $\Ad(q)$ is the multiplication by $e^{i\psi}$ with
+$1-\cos\psi=2|\Ima q|^2$. With the convention $c_s=e^{i\psi}c_0$ twice the
+quadratic form is
+\[
+ \lambda\sum_{j=0}^{s-1}|c_j|^2+\sum_{j=0}^{s-1}|c_{j+1}-c_j|^2 .
+\]
+The substitution $c_j=e^{ij\psi/s}c'_j$ makes the sequence periodic, and
+the modes $e^{2\pi ikj/s}$ diagonalize the form with the eigenvalues
+$\lambda+2-2\cos((2\pi k+\psi)/s)$, $0\le k<s$. Since
+$\lambda+2-2\cos\varphi=e^{-\omega_\lambda}
+|e^{\omega_\lambda}-e^{i\varphi}|^2$ and
+$\prod_{k}(X-e^{i(2\pi k+\psi)/s})=X^s-e^{i\psi}$, their product is
+\begin{equation}\label{eq:cyclic-product}
+ \prod_{k=0}^{s-1}\Big(\lambda+2-2\cos\frac{2\pi k+\psi}s\Big)
+ =2\cosh(s\omega_\lambda)-2\cos\psi .
+\end{equation}
+The Gaussian integral over $\mathbb C^s$ is inversely proportional to this
+complex determinant. Division by its value at $\psi=0$ gives the identity
+in \eqref{eq:order-ratio}. Finally $\lambda\le8$ bounds
+$\cosh(s\omega_\lambda)-1$ by a constant depending on $s$, and
+$F_Q\ge|Q|/4$.
+\end{proof}
+
+For short periods at least four and for compact connected groups this
+determinant is computed by Geiger \cite[Lemma 3]{Geiger}. We have included a
+proof in the present coordinates, which covers all $s\ge1$.
+
+\subsection{Ribbons and the uniform comparison}\label{sec:ribbon}
+Let $e=xy$ be a spatial edge. The $s$ mixed plaquettes over $e$ form a
+closed ribbon that compares the two loops,
+\begin{equation}\label{eq:ribbon}
+ |P_xU_{e,0}-U_{e,0}P_y|
+ \le\sum_{j\in\Z/s}|V_{x,j}U_{e,j+1}-U_{e,j}V_{y,j}| .
+\end{equation}
+To see this, put
+$W_j=V_{x,0}\cdots V_{x,j-1}\,U_{e,j}\,V_{y,j}\cdots V_{y,s-1}$ for
+$0\le j\le s$ with $U_{e,s}=U_{e,0}$. Then $W_0=U_{e,0}P_y$ and
+$W_s=P_xU_{e,0}$. The difference $W_{j+1}-W_j$ is the defect
+$V_{x,j}U_{e,j+1}-U_{e,j}V_{y,j}$ multiplied by unit quaternions on both
+sides.
+
+For an event $\Omega$ on the slab let $Z_Q^{\rm op}\{\Omega\}$ be the
+integral of $e^{-\calA_Q}$ over $\Omega$, without normalization. In the tree
+gauge let $\mathcal H_Q$ require that $|1-U_{e,j}|\le\beta^{-1/2}$ for every
+boundary edge $e$ of $Q$ and every layer $j$, and that
+$|1-P_x|\le2\beta^{-1/2}$ for every boundary vertex $x$ of $Q$. Put
+\[
+ \mathcal G_Q=(2\pi^2\beta^{3/2})^{-sE_Q}\int e^{-\mathcal Q_1}\,d\bA\,d\xi
+ \ \ge\ e^{-C|Q|\log\beta}.
+\]
+The lower bound holds since $\mathcal Q_1$ is bounded by a constant times
+the squared norm of its $3sE_Q\le C|Q|$ real variables. We claim that for
+some $\epsilon_\beta=o(r^2)$, uniformly in the rectangles above,
+\begin{align}
+ Z_Q^{\rm op}\{|\Ima P_x|\ge r \text{ for all }x\in Q\}
+       &\le \mathcal G_Q e^{-c |Q| r^2},
+ \label{eq:order-upper}\\
+ Z_Q^{\rm op}\{\mathcal H_Q\}
+       &\ge \mathcal G_Q e^{-C L\log\beta-|Q|\epsilon_\beta}.
+ \label{eq:order-lower}
+\end{align}
+
+At fixed $q$ the integral over $\calA_Q>K_0|Q|\log\beta$ is at most
+$e^{-K_0|Q|\log\beta}$. Choose the constant $K_0$ large compared with the
+constant in the lower bound for $\mathcal G_Q$. On the remaining set the
+root sum of squares of all plaquette defects is at most
+$(2K_0|Q|\log\beta/\beta)^{1/2}\le CL(\log\beta/\beta)^{1/2}$. A spatial
+link of the layer $0$ outside the tree is a product along a row of at most
+$2L$ plaquettes. A link $U_{e,j}$ differs from $U_{e,0}$ by at most $s-1$
+defects of mixed plaquettes. Over an edge of the tree in the layer $0$ the
+inequality \eqref{eq:ribbon} bounds $|P_x-P_y|$, and each vertex is
+connected to $o$ by at most $4L$ such edges. By the triangle inequality and
+Cauchy--Schwarz over at most $4Ls$ distinct plaquettes, the principal
+logarithms satisfy
+\begin{equation}\label{eq:order-chart}
+ \max_{e,j} |\bA_{e,j}|+\max_x|\xi_x|
+      \le \rho=C L^{3/2}\sqrt{\log\beta},\qquad \rho/\sqrt\beta=o(1).
+\end{equation}
+The same bound holds on $\mathcal Q_1\le K_0|Q|\log\beta$ by summing linear
+differences along the same paths.
+
+In this chart each defect, multiplied by $\sqrt\beta$ and with a unit
+quaternion factored out, differs from its linear part by at most
+$C\rho^2/\sqrt\beta$. This follows by Taylor expansion of at most four
+factors, uniformly in $q$. There are at most $C|Q|$ defects. If either the
+exact or the quadratic action is at most $K_0|Q|\log\beta$, comparison of
+the two squared norms bounds the error of the action by
+$C|Q|(\rho^2\sqrt{\log\beta}/\sqrt\beta+\rho^4/\beta)$. The density of a
+scaled Haar variable in exponential coordinates is
+$(2\pi^2\beta^{3/2})^{-1}(\sin z/z)^2$ with $z$ the length of the unscaled
+logarithm, so its logarithmic correction is $O(\rho^2/\beta)$. We may take
+\[
+ \epsilon_\beta=C\Big(\frac{\rho^2\sqrt{\log\beta}}{\sqrt\beta}
+  +\frac{\rho^4}\beta+\frac{\rho^2}\beta\Big)
+  =O\big(\beta^{-1/8}(\log\beta)^{3/2}\big)=o(r^2),
+\]
+since $r^2=\beta^{-1/16}$. For \eqref{eq:order-upper} use $|\Ima q|\ge r$ at
+the root, extend the Gaussian integral to the full space, apply
+\eqref{eq:order-ratio}, integrate over $q$ and add the discarded tail.
+
+For \eqref{eq:order-lower} restrict $|1-q|\le\beta^{-1/2}$, at the cost of a
+factor at least $c\beta^{-3/2}$, and compare directly with $\mathcal Q_1$ on
+its cutoff set. The additional error in the last linear defect is at most
+$C\rho/\sqrt\beta$ per edge and is absorbed in $\epsilon_\beta$. Under the
+normalized Gaussian law with action $\mathcal Q_1$ the vector of all linear
+defects in \eqref{eq:slab-quadratic} is the orthogonal projection of a
+standard Gaussian vector onto the space of possible defects. By the paths
+used for \eqref{eq:order-chart} every coordinate of $\bA_{e,j}$ and $\xi_x$
+is a sum of at most $CL$ of these defects with coefficients $\pm1$, so its
+variance is at most $CL$. The boundary coordinates that enter $\mathcal H_Q$
+are at most $CL$ in number, and their covariance has trace at most $CL^2$.
+Represent them by the square root of the covariance applied to a standard
+Gaussian vector. Their norm is at most one if every standard coordinate has
+modulus at most $cL^{-3/2}$, an event of probability at least
+$e^{-CL\log L}$. This suffices for $\mathcal H_Q$. The discarded tail
+$\mathcal Q_1>K_0|Q|\log\beta$ has probability at most
+$2^{3sE_Q/2}e^{-K_0|Q|\log\beta/2}$ by the exponential moment at parameter
+$1/2$. Subtracting it proves \eqref{eq:order-lower}.
+
+\subsection{Tori, reflections and bad blocks}\label{sec:columns}
+Partition each cycle of $D$ into intervals of disjoint vertices of lengths
+between $L$ and $2L$ and use the resulting rectangles $Q$. Dropping the
+interactions between different slabs and applying \eqref{eq:order-upper}
+gives
+$Z_D\Pj\{|\Ima P_x|\ge r\ \text{everywhere}\}\le e^{-c|D|r^2}\prod_Q\mathcal G_Q$.
+For a lower bound on $Z_D$ fix the tree gauges in all slabs, use
+\eqref{eq:order-lower}, and require the spatial links over the
+$O(|D|/L)$ edges between different rectangles to be within $\beta^{-1/2}$ of
+one in every layer. In these gauges they are still independent Haar
+variables. A spatial plaquette that crosses a cut contains only boundary
+and crossing links. A mixed plaquette over a crossing edge contains two
+crossing links and two temporal links over boundary vertices. The latter
+are one, or loops $P_x$ within $2\beta^{-1/2}$ of one. Each of these
+plaquettes costs $O(1)$ in the action, and
+\[
+ Z_D\ge\exp\big(-C(|D|/L)\log\beta-|D|\epsilon_\beta\big)
+   \prod_Q\mathcal G_Q .
+\]
+Since $L^{-1}r^{-2}\log\beta=O(\beta^{-1/16}\log\beta)$, we obtain
+\begin{equation}\label{eq:order-everywhere}
+ \Pj\{|\Ima P_x|\ge r\ \text{everywhere}\}\le e^{-c|D|r^2}.
+\end{equation}
+
+\paragraph{Chessboard estimate for columns.}
+For an elementary square $p$ of $D$ the column over $p$ consists of the
+spatial links $U_{e,j}$ over the four sides $e$ of $p$ and the temporal
+links $V_{x,j}$ over its four corners $x$, in all layers. Let $N_1,N_2$ be
+even. Let $E_p$ be an event depending on the links of the column over $p$,
+translated to every square and invariant under the reflections of the
+square, which act trivially on the layers. Then for every set $\mathcal J$
+of distinct squares
+\begin{equation}\label{eq:chess}
+ \Pj\Big(\bigcap_{p\in\mathcal J}E_p\Big)
+   \le\Pj\Big(\bigcap_{p\subset D}E_p\Big)^{|\mathcal J|/|D|}.
+\end{equation}
+For $s=1$ this is \Seq{eq:chess}. Such estimates go back to
+\cite{FL,FILS}, see also \cite[Theorem 5.8 of the preprint]{Biskup}. The
+proof in \cite{Slab1} cuts the torus along two opposite lines of sites and
+needs one change. Condition now on all links over these two lines, that is
+on the temporal links over their sites and on the tangential spatial links,
+in every layer. The plaquettes consisting only of such links are mixed
+plaquettes over tangential edges. Split their weights equally between the
+two halves. The other weights are exchanged by the reflection, which
+preserves the layer and inverts a link whose orientation is reversed. Each
+column belongs to one half. The Cauchy--Schwarz inequality and the
+maximization over marked sets of squares then proceed as in \cite{Slab1},
+since they concern the squares of $D$ only.
+
+\paragraph{Marks.}
+Use two separate applications of \eqref{eq:chess}. For the first mark
+require $|\Ima P_x|\ge r$ at the four corners of the square. By
+\eqref{eq:order-everywhere}, $k$ prescribed marks have probability at most
+$e^{-ckr^2}$. For the second mark require that some side $e=xy$ of the
+square satisfy
+\[
+ |P_xU_{e,0}-U_{e,0}P_y|\ge\alpha,\qquad\alpha=r/(8L).
+\]
+By \eqref{eq:ribbon} and Cauchy--Schwarz the sum of the squared defects of
+the $s$ mixed plaquettes over such a side is at least $\alpha^2/s$. If all
+squares are marked, at least $|D|/2$ distinct sides have this property, so
+$\calA_D\ge\beta|D|\alpha^2/(4s)$. Restricting every link to within
+$\beta^{-1/2}$ of one gives $Z_D\ge e^{-C|D|\log\beta}$. Since
+$\beta\alpha^2\asymp\beta^{11/16}$, the probability of $k$ prescribed marks
+of the second kind is at most $e^{-ck\beta\alpha^2}$.
+
+Let each of $k$ prescribed closed blocks have between $L$ and $2L$ steps in
+each direction, and suppose that they share no elementary square. If a block
+has no mark of the second kind, then $|\Ima P_x|$ and $\Rea P_x$ vary by at
+most $4L\alpha=r/2$ over it, since both are invariant under conjugation. A
+vertex with $|\Ima P_x|\ge a$ then forces the first mark on every square of
+the block. If $|\Ima P_x|<a$ at all its vertices, a change of sign of
+$\Rea P_x$ would require a variation of at least $2\sqrt{1-a^2}$. A bad
+block therefore carries all its first marks or a second mark. Sum over the
+two choices and over at most $4L^2$ positions of the second mark, and apply
+Cauchy--Schwarz between the two kinds of marks. This gives
+\begin{equation}\label{eq:order-bad}
+ \Pj\{\text{all these blocks are bad}\}
+ \le\big(e^{-cL^2r^2}+4L^2e^{-c\beta\alpha^2}\big)^k\le e^{-c'\Gamma k}.
+\end{equation}
+Partitioning the cycles into intervals of steps with shared endpoints, of
+lengths from $L$ to $2L$, yields \eqref{eq:order-site} and
+\eqref{eq:order-all}.
+
+\subsection{Infinite volume}
+The statements on infinite components, on the sign $\sigma$ and on the two
+conditional measures are derived in \Ssec{sub:components} from the following
+facts. Families of bad blocks satisfy the bound \Seq{eq:order-bad} on every
+translate of the grid, two good blocks sharing a vertex have the same sign, the
+thresholds in the definition of good blocks are null sets, and the periodic
+measures and their limits have the symmetries of the lattice and satisfy the
+Gibbs equations. All of this holds here. The bound is \eqref{eq:order-bad}. Conditional on
+all links except $V_{x,0}$ the loop $P_x$ has a bounded density, so
+$\{|\Ima P_x|=a\}$ and $\{\Rea P_x=0\}$ are null. The interactions have
+finite range because the temporal direction is finite. The argument in
+\cite{Slab1} uses no other property of the spins. It gives the unique
+infinite components, their common sign $\sigma$, \eqref{eq:order-infinity},
+the tail property and the invariance of $\sigma$ under gauge transformations
+and spatial symmetries, and \eqref{eq:order-states}.
+
+Two points are specific to several layers. A temporal translation conjugates
+each $P_x$ and preserves the good blocks, so $\sigma$ is invariant under it.
+Every $\mathsf B_j$ changes the sign of all $P_x$ and hence of $\sigma$. The
+limit $\mu$ is invariant under temporal translations and under every
+$\mathsf B_j$. The measures $\mu_\pm$ are therefore invariant under temporal
+translations and exchanged by every $\mathsf B_j$, which completes the proof
+of Proposition~\ref{prop:order}.
+\section{The mean link and the relative modes}\label{sec:coordinates}
+
+From here on $s\ge2$. For $s=1$ Theorem~\ref{thm:main} is
+\Sthm{thm:main}. The first three subsections contain exact identities. The
+last one restricts the integral under the joint law.
+
+\subsection{Distributing the loops}
+Exclude the null set where some $P_x=-1$. Write
+$P_x=\cos\alpha_x+\boldsymbol\omega_x\sin\alpha_x$ with
+$0\le\alpha_x<\pi$ and $|\boldsymbol\omega_x|=1$, and put
+\begin{equation}\label{eq:root}
+ T_x=\cos(\alpha_x/s)+\boldsymbol\omega_x\sin(\alpha_x/s)=c_x+\vct_x,
+ \qquad T_x^s=P_x,
+\end{equation}
+with $c_x>0$ real and $\vct_x\in\R^3$. If $\alpha_x=0$ then $T_x=1$. The
+gauge transformation
+\[
+ g_{x,j}=T_x^{-j}V_{x,0}\cdots V_{x,j-1},\qquad 0\le j\le s-1,
+\]
+acts by $U_{xy,j}\mapsto g_{x,j}U_{xy,j}g_{y,j}^{-1}$ and
+$V_{x,j}\mapsto g_{x,j}V_{x,j}g_{x,j+1}^{-1}$ with $g_{x,s}=g_{x,0}=1$. It
+turns every temporal link over $x$ into $T_x$. For the last one this reads
+$g_{x,s-1}V_{x,s-1}=T_x^{-(s-1)}P_x=T_x$. We call the resulting frames the
+distributed gauge. At fixed temporal links the transformation preserves the
+product Haar measure of the spatial links. Afterwards the
+integrand depends on the temporal links only through the loops, which are
+independent Haar variables. Thus $Z_D$ is the integral of $e^{-\calA_D}$
+over the loops and the spatial links, all with Haar measure, where
+\begin{equation}\label{eq:action-root}
+ \calA_D=\beta\sum_{j}\sum_p\big(1-\Rea (U_j)_p\big)
+ +\beta\sum_{j}\sum_{e=xy}
+   \big(1-\Rea(T_xU_{e,j+1}T_y^{-1}U_{e,j}^{-1})\big).
+\end{equation}
+Three symmetries remain. The common frames act by
+\begin{equation}\label{eq:frames}
+ U_{xy,j}\mapsto g_xU_{xy,j}g_y^{-1},\qquad
+ T_x\mapsto g_xT_xg_x^{-1}\qquad(g_x\in\SU).
+\end{equation}
+The cyclic shift is $U_{e,j}\mapsto U_{e,j+1}$ at fixed $T$. The temporal
+reversal is $U_{e,j}\mapsto U_{e,-j}$, $T_x\mapsto T_x^{-1}$, and it
+preserves \eqref{eq:action-root} because $\Rea g=\Rea g^{-1}$. The cyclic
+shift would not be a symmetry if the loop were kept on a single temporal
+link. All three exist for even and odd $s$.
+
+\subsection{The mean link}
+Put
+\[
+ \calX_s=\Big\{\bz=(\bz_j)_{j\in\Z/s}\colon\ \bz_j\in\R^3,\
+   \sum_j\bz_j=0\Big\},\qquad
+ h(\bz_j)=\sqrt{1-|\bz_j|^2},
+\]
+with the Euclidean structure induced from $(\R^3)^s$. Its dimension is
+$3(s-1)$.
+
+\begin{lemma}\label{lem:mean}
+The map $(M,\bz)\mapsto(U_j)_j$ given by
+\begin{equation}\label{eq:mean}
+ U_j=(h(\bz_j)+\bz_j)M
+\end{equation}
+is a bijection from $\SU\times\{\bz\in\calX_s\colon|\bz_j|<1\ \forall j\}$
+onto the set of sequences with $\sum_jU_j\ne0$ and
+$\Rea(U_jM^{-1})>0$ for all $j$, where
+$M=\sum_jU_j/|\sum_jU_j|$. In these coordinates
+\begin{equation}\label{eq:haar-mean}
+ \prod_jdU_j=\Jrel(\bz)\,dM\,d\bz,\qquad
+ \Jrel(\bz)=(2\pi^2)^{1-s}\Big(\frac1{\sqrt s}\sum_jh(\bz_j)\Big)^3
+      \prod_jh(\bz_j)^{-1},
+\end{equation}
+where $dM$ is Haar measure and $d\bz$ is Lebesgue measure on $\calX_s$.
+\end{lemma}
+\begin{proof}
+By $\sum_j\bz_j=0$ the sum of the quaternions \eqref{eq:mean} is
+$(\sum_jh(\bz_j))M$ with a positive factor. This determines $M$ and then
+$\bz_j=\Ima(U_jM^{-1})$. Conversely, for a sequence in the stated set the
+imaginary part of $\sum_jU_jM^{-1}=|\sum_jU_j|$ vanishes.
+
+Write $\mathbf m=dM\,M^{-1}$, an imaginary quaternion. The imaginary part of
+$dU_j\,M^{-1}$ is $d\bz_j+h(\bz_j)\mathbf m+\bz_j\times\mathbf m$. Decompose
+$(\R^3)^s$ into constant sequences and $\calX_s$. The component on the
+normalized constant sequences is $s^{-1/2}(\sum_jh(\bz_j))\mathbf m$, since
+both $\bz$ and $d\bz$ have sum zero. The component on $\calX_s$ is $d\bz$
+plus a linear function of $\mathbf m$. The determinant is therefore
+$(s^{-1/2}\sum_jh(\bz_j))^3$. On the unit sphere of $\R^4$ the area is
+$h(\bz_j)^{-1}$ times the volume of the projection to the imaginary part,
+and Haar measure is the area divided by $2\pi^2$. For $M$ this gives
+$d\mathbf m=2\pi^2dM$.
+\end{proof}
+
+Under the product Haar measure restricted to this set, $M$ is thus Haar
+distributed and independent of $\bz$. This is a property of the reference
+measure. Under $\Pj$ the law of $M$ is weighted by the integral over the
+other variables, and it is not the law of two-dimensional Wilson theory.
+
+We apply the lemma over each edge $e$ and write $M_e$, $\bz_{e,j}$,
+$\bz_e=(\bz_{e,j})_j$ and $R_e=\Ad(M_e)$. Under the frames
+\eqref{eq:frames}
+\begin{equation}\label{eq:covariance}
+ M_{xy}\mapsto g_xM_{xy}g_y^{-1},\qquad
+ \bz_{xy,j}\mapsto\Ad(g_x)\bz_{xy,j},\qquad
+ \vct_x\mapsto\Ad(g_x)\vct_x .
+\end{equation}
+The density $\Jrel$ is invariant, since it depends only on the lengths
+$|\bz_j|$. By expansion of $h$,
+\begin{equation}\label{eq:jac-expansion}
+ \log\frac{\Jrel(\bz)}{\Jrel(0)}
+ =\frac12\Big(1-\frac3s\Big)\sum_j|\bz_j|^2+O(|\bz|^4),\qquad
+ \Jrel(0)=(2\pi^2)^{1-s}s^{3/2}.
+\end{equation}
+
+\subsection{The action at zero relative modes and the linear term}
+\begin{lemma}\label{lem:linear}
+At $\bz=0$ the action is
+\begin{equation}\label{eq:base}
+ \calA_D\big|_{\bz=0}=\calA_D^0(M)+\frac{\hb}2\sum_{e=xy}
+   \big(|\vct_x-R_e\vct_y|^2+(c_x-c_y)^2\big).
+\end{equation}
+At fixed $M$ and $T$ the differential of $\calA_D$ at $\bz=0$ vanishes on
+$\bigoplus_e\calX_s$.
+\end{lemma}
+\begin{proof}
+At $\bz=0$ all layers carry the links $M$. The mixed term over $e$ is
+$s\beta$ times $1-\Rea(T_xM_eT_y^{-1}M_e^{-1})=
+1-c_xc_y-\vct_x\cdot R_e\vct_y$, and $c_x^2+|\vct_x|^2=1$. Extend the
+formula \eqref{eq:mean} to small sequences $\bz_e$ with arbitrary sum. The
+cyclic shift, acting on all edges at once, preserves the action and fixes
+$\bz=0$. The differential at zero is therefore a linear form
+$\sum_{e,j}\mathbf l_e\cdot\bz_{e,j}$ whose coefficients do not depend on
+$j$. It vanishes when $\sum_j\bz_{e,j}=0$ for every $e$.
+\end{proof}
+
+The right side of \eqref{eq:base} is the action \Seq{eq:law6} of the model
+with one time step at coupling $\hb$, with links $M$ and with $T_x$ in the
+place of the temporal link.
+
+\subsection{The good event under the joint law}\label{sec:good-event}
+Let $D=A$ or $B$. Both periods are even and exceed $2L$ for large $\beta$.
+Put
+\[
+ a_s=\sin\big(s^{-1}\arcsin a\big)\le 2a/s .
+\]
+By \eqref{eq:root} the cap $\mathcal C_+$ of \eqref{eq:caps} is exactly the
+set $\{|\vct_x|<a_s\ \text{for every}\ x\}$. The cap is defined through the
+loops. The angles $\alpha_x$ then stay below $\arcsin a$, which tends to
+zero, so that the expansions in $\alpha_x=s\arcsin|\vct_x|$ used below are
+legitimate on the whole cap.
+
+\begin{lemma}\label{lem:plaquettes}
+For $D=A,B$ and large $\beta$ the probability under $\Pj$ that some
+spatial or mixed plaquette satisfies $|1-U|>\delta$ is at most
+$C|D|\exp(C\log\beta-\beta^{1/5}/4)$.
+\end{lemma}
+\begin{proof}
+Let $E_p$ be the event that some plaquette contained in the column over
+$p$, spatial or mixed, has defect larger than $\delta$. It is invariant
+under the reflections of $p$. If all squares are marked, there are at least
+$|D|/2$ distinct plaquettes with this property, because a mixed plaquette
+lies in the columns of two squares. The action is then at least
+$\beta\delta^2|D|/4=\beta^{1/5}|D|/4$. Restricting all links to within
+$\beta^{-1/2}$ of one gives $Z_D\ge e^{-C|D|\log\beta}$. Apply
+\eqref{eq:chess} to one square and sum over the squares.
+\end{proof}
+
+\begin{lemma}\label{lem:relative-small}
+There is a constant $C_1=C_1(s)$ such that for large $\beta$ the following
+holds with $\delta_s=C_1\delta$. If the configuration lies in $\mathcal C_+$
+and all its plaquettes satisfy $|1-U|\le\delta$, then over every edge the
+spatial links in the distributed gauge lie in the image of
+\eqref{eq:mean}, and
+\[
+ \max_{e,j}|\bz_{e,j}|\le\delta_s,\qquad \max_p|1-M_p|\le\delta_s .
+\]
+\end{lemma}
+\begin{proof}
+Fix $e=xy$, omit it from the notation and let
+$\mathsf T(g)=T_xgT_y^{-1}$, an orthogonal map of $\R^4$ with
+$\norm{\mathsf T-I}\le|T_x-1|+|T_y-1|\le3a_s$. The mixed plaquettes give
+$|\mathsf TU_{j+1}-U_j|\le\delta$ for all $j$. Let
+$\bar U=s^{-1}\sum_jU_j$ and $G_j=U_j-\bar U$. Projecting the sequence
+$(\mathsf TU_{j+1}-U_j)_j$ on the sequences of sum zero gives
+$(\mathsf TG_{j+1}-G_j)_j$, whose norm is thus at most $\sqrt s\,\delta$. By
+the discrete Fourier transform on $\Z/s$ the norm of $(G_{j+1}-G_j)_j$ is at
+least $2\sin(\pi/s)\norm{G}$, so
+\[
+ \big(2\sin(\pi/s)-3a_s\big)\norm{G}\le\sqrt s\,\delta .
+\]
+For large $\beta$ this gives $\norm{G}\le\sqrt s\,\delta/\sin(\pi/s)$. In
+particular $\bar U\ne0$. With $M=\bar U/|\bar U|$ we have
+$|M-\bar U|=1-|\bar U|\le\norm{G}$ and $|U_j-M|\le2\norm{G}$. Hence
+$\Rea(U_jM^{-1})>0$ and
+$|\bz_j|=|\Ima(U_jM^{-1})|\le|U_jM^{-1}-1|\le2\norm{G}$. Replacing the four
+links of a face in the layer $0$ by the mean links changes the product by at
+most $8\max_e\norm{G_e}$. The assertion holds with
+$C_1=1+8\sqrt s/\sin(\pi/s)$.
+\end{proof}
+
+We keep the domain described by the two conditions
+\begin{align}
+ \Bo&=\Big\{M\colon\ \max_p|1-M_p|\le\delta_s,\ \Delta_M\ge m^2I\Big\},
+      \label{eq:good}\\
+ \Omega&=\Big\{\bz\in{\textstyle\bigoplus_e}\calX_s\colon\
+           \max_{e,j}|\bz_{e,j}|\le\delta_s\Big\},\label{eq:Omega}
+\end{align}
+and by the cap $\mathcal C_+$. The bounds on $M$ and $\bz$ are proved under
+the joint law, before any integration, so no estimate of the tail of the
+relative modes at fixed $M$ is needed. The plaquettes of the original links
+are not restricted in this domain. The lower bound on $\Delta_M$ is the
+subject of the next section.
+\section{The covariant Laplacian of the mean link}\label{sec:coercivity}
+
+The mean links $M_e$ are defined almost everywhere as the normalized sums of
+the spatial links in the distributed gauge.
+
+\begin{proposition}\label{prop:coercivity}
+There is an absolute constant $c_*>0$, independent of $s$, with the
+following property. For every fixed $s\ge2$, for $D=A,B$ and all
+sufficiently large $\beta$, with $m^2=c_*b/\hb$,
+\begin{equation}\label{eq:coercivity}
+ \Pj\{\Delta_M\not\ge m^2I\mid\mathcal C_+\}\le C e^{-c\beta^{1/100}} .
+\end{equation}
+\end{proposition}
+
+For the pure law at coupling $\hb$ we use \Sprop{prop:coercivity}. Its
+plaquette cutoff $\hb^{-2/5}$ is smaller than $\delta_s$, since $C_1\ge1$
+and $\hb\ge\beta$. Decreasing $c_*$ if necessary we therefore have, with
+$\Bo$ defined in \eqref{eq:good},
+\begin{equation}\label{eq:coercivity-pure}
+ \PD(\Bo^c)\le C e^{-c\beta^{1/100}} .
+\end{equation}
+The proposition does not follow from \eqref{eq:coercivity-pure}, because the
+law of $M$ under $\Pj$ is not $\PD$. We repeat the argument of
+\Ssec{sec:coercivity} with the other variables fixed. The part that changes
+is the bound on the second derivative of the conditional density.
+
+\subsection{The conditional density on a rectangle}\label{sec:conditional-density}
+Let $\mathcal P$ be the event that the configuration is in $\mathcal C_+$
+and that $\Rea(U_{e,j}M_e^{-1})>0$ for all $e,j$. Let $\PP_+$ be the law
+$\Pj$ conditioned on $\mathcal P$. By Lemma~\ref{lem:mean} it has a density
+proportional to $e^{-\calA_D}\prod_e\Jrel(\bz_e)$ relative to
+$\prod_edM_e\,d\bz_e\prod_xdP_x$ on the product domain
+$\{|\bz_{e,j}|<1,\ |\vct_x|<a_s\}$. For events contained in $\mathcal P$ we
+have $\Pj(\,\cdot\mid\mathcal C_+)\le\PP_+(\,\cdot\,)$. Let
+$\mathcal S\subset\mathcal P$ be the event that
+$|1-M_p|\le\delta_s$ for all $p$ and $|\bz_{e,j}|\le\delta_s$ for all $e,j$.
+By Lemmas~\ref{lem:plaquettes} and~\ref{lem:relative-small},
+\begin{equation}\label{eq:S-prob}
+ \Pj(\mathcal C_+\setminus\mathcal S)
+ \le C|D|\exp(C\log\beta-\beta^{1/5}/4),
+\end{equation}
+and $\Pj(\mathcal C_+)=1/2+o(1)$ by \eqref{eq:order-all} and the centre
+symmetry. It remains to bound $\PP_+\{\mathcal S,\ \Delta_M\not\ge m^2I\}$.
+
+As in \cite{Slab1} partition each period into sets of $n+1$ to $2n+1$
+consecutive vertices. Each product rectangle $Q$ has vertices
+$\{0,\dots,n_1\}\times\{0,\dots,n_2\}$ with $n\le n_i\le2n$. In $Q$ change
+frames so that the horizontal links of $M$ and those of the first column are
+one, acting trivially outside $Q$. These frames depend only on the links of
+$M$ on this tree. By \eqref{eq:covariance} they also rotate $\vct_x$ and
+$\bz_{xy,j}$ for $x\in Q$. Given the original tree links they preserve the
+reference measure of all other variables, since $\Jrel$ and Haar measure on
+the loops are invariant under these rotations. Condition on the original
+tree links, on all transformed $\vct_x$ and $\bz_e$, and on all transformed
+links of $M$ except the vertical links $M_{x,y}$ with $1\le x\le n_1-1$ and
+$0\le y<n_2$. The free links meet only faces of $Q$, and the face at
+$(x,y)$ has holonomy $M_{x+1,y}M_{x,y}^{-1}$.
+
+On $\mathcal S$ we have $|1-M_{x,y}|\le2n\delta_s$ by summation along a row.
+Use the chart $M_{x,y}=h(\bu_{x,y})+\bu_{x,y}$ and the face variables
+$F_{x,y}=\bu_{x+1,y}-\bu_{x,y}$, whose row sums are fixed by the first and
+last columns. The passage from the free $\bu$ to $F$ is affine with constant
+Jacobian. Up to a constant the conditional log density relative to Lebesgue
+measure is
+\begin{align}
+ \mathcal L(F)={}&-\frac{\hb}2\sum_{x,y}\big(|F_{x,y}|^2
+   +|h(\bu_{x+1,y})-h(\bu_{x,y})|^2\big)
+   -\sum_{e\ {\rm free}}\log h(\bu_e)\notag\\
+ &-\beta\,\mathsf E^{\rm sp}(\bu)-\beta\,\mathsf E^{\rm mix}(\bu).
+ \label{eq:logdensity}
+\end{align}
+The first line is the density for two-dimensional Wilson theory at coupling
+$\hb$. The other terms contain the dependence on the free links that comes
+from $\bz$ and $\vct$,
+\begin{align*}
+ \mathsf E^{\rm sp}&=\sum_p\sum_j\Rea\big(M_p-(U_j)_p\big),\\
+ \mathsf E^{\rm mix}&=\sum_{e=xy\ {\rm free}}\sum_j
+    \big(1-\Rea(T_xU_{e,j+1}T_y^{-1}U_{e,j}^{-1})\big),
+\end{align*}
+where $p$ runs over the faces of $Q$.
+
+\begin{lemma}\label{lem:hessian}
+Let $\max|\bu|\le1/n$, $\max|\bz_{e,j}|\le\delta_s$ and $|\vct_x|<a_s$. For
+$\beta\ge\beta_0(s)$ and every variation $\dot F$ of $F$ with zero row
+sums, $|D^2\mathcal L(F)[\dot F,\dot F]|\le C\hb\lVert\dot F\rVert_2^2$ with an
+absolute constant $C$.
+\end{lemma}
+\begin{proof}
+Let $\bu'$ be the row primitive of $\dot F$ with zero values at both ends,
+so that $\norm{\bu'}_2\le2n\lVert\dot F\rVert_2$. The first line of
+\eqref{eq:logdensity} contributes at most
+$C\hb\lVert\dot F\rVert_2^2+C(\hb n^{-2}+1)\norm{\bu'}_2^2$ with absolute
+constants, as in \Seq{eq:coercivity-hessian}. This is at most
+$C\hb\lVert\dot F\rVert_2^2$ since $n^2=o(\hb)$.
+
+In $\mathsf E^{\rm sp}$ the product $(U_j)_p$ arises from $M_p$ by inserting
+$q_{e,j}=h(\bz_{e,j})+\bz_{e,j}$ before each factor $M_e$ and
+$\bar q_{e,j}=h(\bz_{e,j})-\bz_{e,j}$ after each factor $M_e^{-1}$. Expand
+in $\pm\bz_{e,j}$ and $h(\bz_{e,j})-1$. The terms without insertion cancel
+against $M_p$. The terms with a single $\bz_{e,j}$ and no other insertion
+vanish after summation over $j$, because $\sum_j\bz_{e,j}=0$. Every other
+term contains a factor $h(\bz_{e,j})-1=O(\delta_s^2)$ or two factors of size
+$\delta_s$. It is a product of at most four links $M_e^{\pm1}$ with fixed
+quaternions, so its first two derivatives in $\bu$ are $O(\delta_s^2)$.
+
+For $\mathsf E^{\rm mix}$ use
+$M_eT_y^{-1}M_e^{-1}=c_y-R_e\vct_y$. Omitting $e$ in $q_{e,j}$,
+\[
+ \Rea(T_xU_{e,j+1}T_y^{-1}U_{e,j}^{-1})
+ =c_y\Rea(\bar q_jT_xq_{j+1})
+   +\Ima(\bar q_jT_xq_{j+1})\cdot R_e\vct_y .
+\]
+Only the last term depends on $M_e$. Its first factor is $O(a_s+\delta_s)$
+and $|\vct_y|<a_s$, so its first two derivatives in $\bu_e$ are
+$O(a_s(a_s+\delta_s))$.
+
+Each free link lies in two faces. The last two terms of
+\eqref{eq:logdensity} therefore contribute at most
+\[
+ C_s\beta\big(\delta_s^2+a_s(a_s+\delta_s)\big)\norm{\bu'}_2^2
+ \le C_s\beta n^2(\delta_s^2+a_s^2)\lVert\dot F\rVert_2^2=o(\beta)\lVert\dot F\rVert_2^2,
+\]
+since $n^2a_s^2=O(\beta^{-17/400})$ and $n^2\delta_s^2\to0$.
+\end{proof}
+
+The constants in the lemma are absolute because the main term is
+proportional to $\hb$, and the contributions with constants depending on $s$
+tend to zero relative to it.
+
+\subsection{Two lemmas on a rectangle}\label{sec:two-lemmas}
+The next two lemmas contain the arguments of \Ssec{sub:smallball} and
+\Ssec{sub:energy}. They appear there within the proof for one particular
+density. We state them with all their hypotheses and repeat the short proofs,
+since we need them for the density \eqref{eq:logdensity}.
+
+Let $Q$ be a rectangle with vertices
+$\{0,\dots,n_1\}\times\{0,\dots,n_2\}$, where $n\le n_i\le2n$. Let
+$M_{x,y}\in\SU$, $0\le x\le n_1$, $0\le y<n_2$, be its vertical links in the
+tree gauge, so that $M_{0,y}=1$. The links with $1\le x\le n_1-1$ are free, and
+those of the last column are fixed. Where $\Rea M_{x,y}>0$ we use the
+coordinates $\bu_{x,y}=\Ima M_{x,y}$ and the face field
+$F_{x,y}=\bu_{x+1,y}-\bu_{x,y}$ as above. Let $\Lambda=d_1d_1^*$ now denote the
+Dirichlet Laplacian on the faces of $Q$.
+
+\begin{lemma}[Small projections of the curvature]\label{lem:smallball}
+For every $C_H\ge1$ there are constants $c_0>0$ and $C$, depending only on
+$C_H$, with the following property. Let $\kappa\ge1$, $\eta>0$ and an integer
+$n\ge2^{12}$ satisfy
+\begin{equation}\label{eq:smallball-hyp}
+ n^2\eta\le\tfrac14,\qquad n^3\le\sqrt\kappa .
+\end{equation}
+Let $\Upsilon$ be a finite measure on the values of the free links. Suppose
+that on the set $\{\max|\bu|\le1/n\}$ it has a density $e^{\mathcal L(F)}$
+relative to Lebesgue measure on the affine space of the face fields with the
+given row sums, where $\mathcal L$ is twice continuously differentiable and
+\begin{equation}\label{eq:hessian-hyp}
+ |D^2\mathcal L(F)[\dot F,\dot F]|\le C_H\,\kappa\,\lVert\dot F\rVert_2^2
+ \qquad\text{for all $\dot F$ with zero row sums.}
+\end{equation}
+Let $\mathcal S'$ be a measurable set of values of the free links on which
+$|M_{x+1,y}-M_{x,y}|\le\eta$ for all faces of $Q$. Then
+\begin{equation}\label{eq:curvature}
+ \langle F\cdot\boldsymbol\omega,
+   \Lambda^{-1}(F\cdot\boldsymbol\omega)\rangle
+   \ge c_0\,n^2\,\frac{\log n}\kappa
+   \qquad\text{for all unit vectors }\boldsymbol\omega\in\R^3
+\end{equation}
+on $\mathcal S'$, except on a subset of $\Upsilon$-measure at most
+$C\kappa\,e^{-n/2}|\Upsilon|$, where $|\Upsilon|$ is the total mass.
+\end{lemma}
+\begin{proof}
+We may assume that $\mathcal S'$ is not empty. On $\mathcal S'$ summation along
+the rows gives $|1-M_{x,y}|\le2n\eta\le1/(2n)$ for all vertical links,
+including the last column. Hence $|\bu_{x,y}|\le1/(2n)$ and $|F_{x,y}|\le\eta$
+there.
+
+\emph{Eigenfunctions.} The functions
+\[
+ \psi_{jk}(x,y)=\frac2{\sqrt{(n_1+1)(n_2+1)}}
+  \sin\frac{\pi j(x+1)}{n_1+1}\,\sin\frac{\pi k(y+1)}{n_2+1},
+  \qquad 1\le j\le n_1,\ 1\le k\le n_2,
+\]
+are an orthonormal basis of eigenfunctions of $\Lambda$, with eigenvalues at
+most $\pi^2(j^2+k^2)/n^2$. For even $j$ their row sums vanish by reflection. For
+a power of two $p$ with $\sqrt n\le p\le n/4$ let $\mathcal I_p$ be the set of
+the pairs with $p\le j,k<2p$ and $j$ even. It has $d_p=p^2/2$ elements, and the
+corresponding eigenvalues are at most $8\pi^2p^2/n^2$.
+
+\emph{One vector and one scale.} Fix $\boldsymbol\omega$ and $p$ and put
+$\rho=(d_p/\kappa)^{1/2}$. The $d_p$ fields
+$\psi_{jk}\boldsymbol\omega$, $(j,k)\in\mathcal I_p$, are orthonormal and have
+zero row sums. Let $\zeta\in\R^{d_p}$ be the vector of the coordinates
+$\langle F\cdot\boldsymbol\omega,\psi_{jk}\rangle$ of $F$ along them, and fix
+the component of $F$ orthogonal to them. On the fibre obtained in this way let
+$F$ be a point of $\mathcal S'$, and let $F_v$ be the point with $\zeta+v$ in
+place of $\zeta$, where $|v|\le\rho$. By Cauchy--Schwarz along the rows the
+coordinates $\bu$ of $F_v$ differ from those of $F$ by at most
+$(2n)^{1/2}\rho\le n^{3/2}/(4\sqrt\kappa)\le1/(4n)$. Thus $F_v$ belongs to
+the set $\{\max|\bu|\le1/n\}$, which is convex in $F$. Taylor's formula and
+\eqref{eq:hessian-hyp} give
+\[
+ \mathcal L(F_v)+\mathcal L(F_{-v})
+ \ge2\mathcal L(F)-C_H\kappa|v|^2\ge2\mathcal L(F)-C_Hd_p .
+\]
+By convexity of the exponential function the integral of $e^{\mathcal L}$ over
+the part of the fibre in $\{\max|\bu|\le1/n\}$ is therefore at least
+$e^{\mathcal L(F)-C_Hd_p/2}$ times the volume of the ball
+$\{|v|\le\rho\}$. This bounds $e^{\mathcal L(F)}$ at every point of
+$\mathcal S'$ on the fibre. Put $\varepsilon=e^{-1-C_H/2}/\sqrt2$. The ball
+$\{|\zeta|\le\varepsilon p/\sqrt\kappa\}$ has the radius $\sqrt2\varepsilon\rho$, so
+its volume is $(\sqrt2\varepsilon)^{d_p}$ times that of $\{|v|\le\rho\}$.
+Integrate over the points of $\mathcal S'$ in this ball and then over the other
+coordinates. The contribution of the complement of the chart to $|\Upsilon|$ is
+nonnegative, so
+\begin{equation}\label{eq:smallball}
+ \Upsilon\big(\mathcal S'\cap\{|\zeta|\le\varepsilon p/\sqrt\kappa\}\big)
+ \le\big(\sqrt2\,\varepsilon\,e^{C_H/2}\big)^{d_p}\,|\Upsilon|
+ =e^{-p^2/2}\,|\Upsilon| .
+\end{equation}
+
+\emph{All vectors and all scales.} Choose at most $C\kappa$ unit vectors such
+that every unit vector has distance at most $\varepsilon/\sqrt\kappa$ from one
+of them. The sum of $e^{-p^2/2}$ over the scales $p$ is at most $2e^{-n/2}$. By
+\eqref{eq:smallball}, outside a subset of $\mathcal S'$ of the measure stated
+in the lemma we have $|\zeta|>\varepsilon p/\sqrt\kappa$ for all $p$ and all the
+chosen vectors. On $\mathcal S'$ we also have
+$\norm F_2\le2n\eta\le1/(2n)$. Passing from a chosen vector to a unit vector
+$\boldsymbol\omega$ near it changes $\zeta$ by at most
+$\varepsilon/(2n\sqrt\kappa)$. Therefore $|\zeta|\ge\varepsilon p/(2\sqrt\kappa)$
+for all $\boldsymbol\omega$ and all $p$. The sets $\mathcal I_p$ are disjoint,
+so each $p$ contributes at least
+\[
+ \frac{\varepsilon^2p^2}{4\kappa}\cdot\frac{n^2}{8\pi^2p^2}
+ =\frac{\varepsilon^2n^2}{32\pi^2\kappa}
+\]
+to the left side of \eqref{eq:curvature}. The number of scales is at least
+$\frac12\log_2n-3$, which is at least $\frac14\log n$ for $n\ge2^{12}$. This proves
+\eqref{eq:curvature} with $c_0=\varepsilon^2/(128\pi^2)$.
+\end{proof}
+
+\begin{lemma}[From curvature to energy]\label{lem:energy}
+For every $c_0>0$ there are $c_1>0$ and $c_2\in(0,1]$, depending only on $c_0$,
+with the following property. Let $m_0,\eta_0>0$ satisfy
+\begin{equation}\label{eq:energy-hyp}
+ n\eta_0\le c_2,\qquad nm_0\le c_2,\qquad n\eta_0^2\le c_2m_0 .
+\end{equation}
+Let the links of $Q$ in the tree gauge satisfy $|1-M_e|\le\eta_0$, and suppose
+that
+$\langle F\cdot\boldsymbol\omega,\Lambda^{-1}(F\cdot\boldsymbol\omega)\rangle
+\ge c_0n^2m_0^2$ for all unit vectors $\boldsymbol\omega\in\R^3$. Then
+\begin{equation}\label{eq:energy}
+ \sum_{e\subset Q}|\nabla_Mf(e)|^2\ge c_1m_0^2\sum_{x\in Q}|f_x|^2
+ \qquad\text{for all}\ f\colon Q\to\R^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+All norms are those of $\ell^2$ over the vertices or the edges of $Q$. Constants
+$C$ are absolute, and $C_0$ depends only on $c_0$. Put $d_0f(xy)=f_y-f_x$, let
+$\bar f$ be the mean of $f$ and $f'=f-\bar f$. Since
+$d_0f(xy)=-\nabla_Mf(xy)+(I-R_e)f_y$ for $e=xy$, the Poincar\'e inequality with
+free boundary gives
+\begin{equation}\label{eq:energy-mean}
+ \norm{f'}\le Cn\norm{d_0f}\le Cn\big(\norm{\nabla_Mf}+\eta_0\norm f\big).
+\end{equation}
+Put $\bu_e=\Ima M_e$, which is zero on the links of the tree. Quaternion
+multiplication gives
+$R_e\mathbf w=\mathbf w+2\bu_e\times\mathbf w+O(\eta_0^2|\mathbf w|)$. Hence
+\[
+ \norm{\nabla_Mf+d_0f+2\bu\times\bar f}
+ \le C\big(\eta_0\norm{f'}+\eta_0^2\norm f\big).
+\]
+The projection $\Pi=d_1^*\Lambda^{-1}d_1$ of \Seq{eq:order-projector}
+annihilates $d_0f$, and $d_1\bu=F$. With two orthogonal unit vectors
+$\boldsymbol\omega_1,\boldsymbol\omega_2$ perpendicular to $\bar f$ we obtain
+\[
+ \norm{\Pi(\bu\times\bar f)}^2
+ =\big\langle F\times\bar f,\Lambda^{-1}(F\times\bar f)\big\rangle
+ =|\bar f|^2\sum_{i=1,2}\big\langle F\cdot\boldsymbol\omega_i,
+   \Lambda^{-1}(F\cdot\boldsymbol\omega_i)\big\rangle
+ \ge2c_0n^2m_0^2|\bar f|^2 .
+\]
+Apply $\Pi$ to the sum in the previous display and insert
+\eqref{eq:energy-mean}. This gives
+\[
+ nm_0|\bar f|\le C_0\big((1+n\eta_0)\norm{\nabla_Mf}+n\eta_0^2\norm f\big).
+\]
+There are at most $9n^2$ vertices in $Q$, so $\norm f\le3n|\bar f|+\norm{f'}$.
+With \eqref{eq:energy-mean} and \eqref{eq:energy-hyp}, after an increase of
+$C_0$,
+\[
+ m_0\norm f\le C_0\big((1+n\eta_0+nm_0)\norm{\nabla_Mf}
+   +(n\eta_0^2+nm_0\eta_0)\norm f\big)
+ \le C_0\big(3\norm{\nabla_Mf}+2c_2m_0\norm f\big).
+\]
+Choose $c_2\le1/(4C_0)$ and absorb the last term. Then
+$m_0\norm f\le6C_0\norm{\nabla_Mf}$, which is \eqref{eq:energy} with
+$c_1=(6C_0)^{-2}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:coercivity}}
+\label{sec:coercivity-proof}
+Fix a rectangle $Q$ and the variables on which we conditioned in
+Section~\ref{sec:conditional-density}. Let $\Upsilon$ be the measure on the free
+links with the density $e^{-\calA_D}$ relative to Haar measure. Its total mass is
+the denominator in the conditional probabilities under $\PP_+$. It is an
+integral over all values of the free links at the same values of the fixed
+variables, and in it neither a bound on $M_p$ nor any bound on the original
+plaquettes is imposed. Let
+$\mathcal S'$ be the set of values for which $\mathcal S$ holds. On it
+$|M_{x+1,y}-M_{x,y}|=|1-M_p|\le\delta_s$. If $\mathcal S'$ is not empty, the
+fixed $\bz$ and $\vct$ satisfy the bounds of Lemma~\ref{lem:hessian}. Hence
+\eqref{eq:hessian-hyp} holds with $\kappa=\hb$ and an absolute constant $C_H$.
+The hypotheses \eqref{eq:smallball-hyp} with $\eta=\delta_s$ hold for
+$\beta\ge\beta_0(s)$, since $n^2\delta_s=O(\beta^{-19/50})$ and
+$n^3\le\beta^{3/100}$. We apply Lemma~\ref{lem:smallball} to each of the at most
+$|D|$ rectangles. Except on a subset of $\mathcal S$ of $\PP_+$-probability at
+most $C|D|\hb\,e^{-n/2}$, every rectangle satisfies \eqref{eq:curvature} with
+$\kappa=\hb$ and an absolute constant $c_0$.
+
+On $\mathcal S$ the links of $M$ in the tree gauge of $Q$ are within
+$\eta_0=2n\delta_s$ of one. We apply Lemma~\ref{lem:energy} with this $\eta_0$
+and with $m_0^2=(\log n)/\hb$. The first two conditions in
+\eqref{eq:energy-hyp} hold for large $\beta$. The third one restricts $\delta_s$
+most. It is implied by
+\begin{equation}\label{eq:tight}
+ n^3\delta_s^2=o\big((\log n/\hb)^{1/2}\big),
+\end{equation}
+which holds since the left side is $O(\beta^{-77/100})$. For
+$\beta\ge\beta_0(s)$ we have $\log n\ge b/300$. Thus \eqref{eq:energy} gives
+\[
+ \sum_{e\subset Q}|\nabla_Mf(e)|^2\ge c_*\frac b{\hb}\sum_{x\in Q}|f_x|^2
+ \qquad\text{for all}\ f\colon Q\to\R^3,\qquad c_*=\frac{c_1}{300},
+\]
+and $c_*$ is absolute, because $c_1$ depends only on the absolute constant
+$c_0$. Summing over the disjoint rectangles and dropping the edges between them
+gives $\Delta_M\ge m^2I$. The exceptional probability is at most
+$C\beta^2e^{-c\beta^{1/100}}$. Together with \eqref{eq:S-prob} this proves
+Proposition~\ref{prop:coercivity}.
+\hfill$\square$\par
+
+\subsection{Restriction of the integral}
+For $M\in\Bo$ define
+\begin{equation}\label{eq:I}
+ \mathcal I_D(M)=\int_{\{|\vct_x|<a_s\,\forall x\}}\prod_xdP_x
+   \int_\Omega\prod_e\Jrel(\bz_e)\,d\bz_e\;
+   e^{-(\calA_D-\calA_D^0(M))} .
+\end{equation}
+
+\begin{corollary}\label{cor:domain}
+For $D=A,B$,
+\[
+ Z_D=2\big(1+O(e^{-c\beta^{1/100}})\big)
+     \int_{\Bo}e^{-\calA_D^0(M)}\,\mathcal I_D(M)\,dM .
+\]
+\end{corollary}
+\begin{proof}
+The integral is that of $e^{-\calA_D}$ over the set of configurations in
+$\mathcal C_+$ whose coordinates satisfy $M\in\Bo$ and $\bz\in\Omega$. By
+Lemma~\ref{lem:relative-small} this set contains the configurations in
+$\mathcal C_+$ with all plaquettes at most $\delta$ and
+$\Delta_M\ge m^2I$. By Lemma~\ref{lem:plaquettes} and
+Proposition~\ref{prop:coercivity} it has probability
+$\Pj(\mathcal C_+)-O(e^{-c\beta^{1/100}})$. The sets $\mathcal C_+$ and
+$\mathcal C_-$ are disjoint and exchanged by $\mathsf B$, so
+$\Pj(\mathcal C_+)=1/2-O(|D|e^{-c\Gamma})$ by \eqref{eq:order-all}.
+\end{proof}
+\section{Integration of the relative modes}\label{sec:relative}
+
+Fix $M$ with $\max_p|1-M_p|\le\delta_s$ and loops with $|\vct_x|<a_s$ at
+every $x$. All estimates of this section are uniform in such $M$ and $T$.
+The lower bound on $\Delta_M$ is not used here.
+
+\subsection{The quadratic form}\label{sec:form}
+By Lemma~\ref{lem:linear} the expansion of the action in
+$\bz\in\bigoplus_e\calX_s$ starts with a quadratic form,
+\begin{equation}\label{eq:K}
+ \beta^{-1}\big(\calA_D-\calA_D|_{\bz=0}\big)
+ =\langle\bz,\calK_{M,T}\bz\rangle+\text{terms of degree at least three}.
+\end{equation}
+Put $\calK_M=\calK_{M,1}$, the form at trivial loops. We describe the two
+parts of $\calK_{M,T}$.
+
+\emph{Spatial part.} For a face $p$ and a layer $j$ let
+$\mathbf w_1,\dots,\mathbf w_4$ be the vectors $\bz_{e,j}$ of its four
+edges, with a minus sign for an edge run backwards, transported to the
+origin of the face by the prefixes of the product $M_p$. Then
+$(U_j)_p=\big(\prod_{i=1}^4(h(\mathbf w_i)+\mathbf w_i)\big)M_p$ with quaternion
+products, and the contribution of this face to the quadratic form is
+\begin{equation}\label{eq:face-form}
+ \Rea\Big[\Big(\tfrac12\sum_i|\mathbf w_i|^2
+    -\sum_{i<k}\mathbf w_i\mathbf w_k\Big)M_p\Big]
+ =\tfrac12\Big|\sum_i\mathbf w_i\Big|^2
+   +O(|1-M_p|)\sum_i|\mathbf w_i|^2 .
+\end{equation}
+
+\emph{Mixed part.} For $e=xy$ put $\bp=\vct_x$ and $\bp'=R_e\vct_y$. Let
+$(\Shift\bz)_j=\bz_{j+1}$ and $[\bu]_\times\mathbf w=\bu\times\mathbf w$.
+The mixed plaquettes over $e$ contribute the form of the operator
+\begin{equation}\label{eq:mixed-form}
+\begin{split}
+ &\ell_e-\tfrac12\big(\mathsf A_e\Shift+\mathsf A_e^\top\Shift^{-1}\big),
+ \qquad \ell_e=c_xc_y+\bp\cdot\bp',\\
+ &\mathsf A_e=(c_xc_y-\bp\cdot\bp')I+[c_y\bp+c_x\bp']_\times
+   +\bp\,\bp'^\top+\bp'\bp^\top .
+\end{split}
+\end{equation}
+Indeed, put $T'=M_eT_yM_e^{-1}=c_y+\bp'$ and $q_j=h(\bz_j)+\bz_j$. These
+plaquettes contribute $\sum_j(1-\langle q_j,T_xq_{j+1}T'^{-1}\rangle)$ with
+the scalar product of $\R^4$. One has $\ell_e=\Rea(T_xT'^{-1})$ and
+$\mathsf A_e\mathbf w=\Ima(T_x\mathbf wT'^{-1})$ by quaternion
+multiplication. The terms linear in $\bz$ vanish because $\sum_j\bz_j=0$,
+and the expansion of $h$ gives $\ell_e\sum_j|\bz_j|^2$. For trivial loops
+the mixed form is
+$\tfrac12(2-\Shift-\Shift^{-1})$, that is $\tfrac12\sum_j|\bz_{j+1}-\bz_j|^2$.
+
+\begin{lemma}\label{lem:elliptic}
+Put $d_s=\sin^2(\pi/s)$. There is an absolute constant $C_2\ge2$ such that
+for $\beta\ge\beta_0(s)$
+\begin{equation}\label{eq:elliptic}
+ d_sI\le\calK_{M,T}\le C_2I .
+\end{equation}
+The form couples the columns $\bz_e,\bz_f$ of two different edges only if
+these are sides of a common elementary square. In particular the starting
+points of $e$ and $f$ then have distance at most one in the maximum norm.
+\end{lemma}
+\begin{proof}
+On $\calX_s$ the operator $\tfrac12(2-\Shift-\Shift^{-1})$ has the
+eigenvalues $1-\cos(2\pi k/s)$, $1\le k<s$, which are at least
+$2\sin^2(\pi/s)$. By \eqref{eq:mixed-form} the mixed form at $T$ differs
+from this by at most $Ca_s$ in norm. By \eqref{eq:face-form} the spatial
+form is at least $-C\delta_s$, since each edge lies in two faces. Both
+corrections tend to zero at fixed $s$. The upper bound and the last
+assertion follow from bounded incidence.
+\end{proof}
+
+\subsection{A Gaussian estimate}\label{sec:gauss}
+For $s\ge3$ the terms of degree three have a total variance of order one.
+The following lemma gives the logarithm of the exponential moment with an
+error that depends polynomially on the energy of the gradient, and not on
+the dimension.
+
+The tools are standard. The logarithmic Sobolev inequality for Gaussian
+measures goes back to Gross \cite{Gross}. Its proof by the Ornstein--Uhlenbeck
+semigroup and the argument of Herbst, which passes from this inequality to
+exponential moments of Lipschitz functions, are presented by Ledoux
+\cite[Sections 2.2 and 2.3]{Ledoux}. The function $\tau$ at the end of the proof
+is the one used by Chatterjee \cite[Lemma 5.3 of the preprint]{Chatterjee} for
+second order Poincar\'e inequalities. We include the short arguments, since we
+need the dependence on $\varepsilon$ and $\mathfrak m$.
+
+\begin{lemma}\label{lem:gauss}
+Let $Z$ be a standard Gaussian vector in a Euclidean space of finite
+dimension. Let $F$ be a bounded smooth function on this space with bounded
+derivatives. Suppose that $\E F(Z)=0$, that $\norm{D^2F}\le\varepsilon$
+everywhere with $0<\varepsilon\le1/4$, and that
+$\E|\nabla F(Z)|^2\le\mathfrak m$. Then for $|t|\le2$
+\begin{equation}\label{eq:gauss}
+ \Big|\log\E e^{tF(Z)}-\tfrac12t^2\Var F(Z)\Big|
+ \le Ct^2\varepsilon(1+\mathfrak m)
+\end{equation}
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+We omit the argument $Z$ under expectations. Let
+$P_uf(z)=\E f(e^{-u}z+\sqrt{1-e^{-2u}}Z)$ for $u\ge0$. Then
+$\nabla P_uf=e^{-u}P_u\nabla f$, and Gaussian integration by parts gives
+$\frac{d}{du}\E[fP_ug]=-e^{-u}\E[\nabla f\cdot P_u\nabla g]$.
+
+\emph{Two standard inequalities.} For bounded smooth $f$ with bounded
+derivatives, $\Var f=2\int_0^\infty\E|\nabla P_uf|^2du\le\E|\nabla f|^2$.
+If moreover $f$ is bounded below by a positive constant, then
+\[
+ \Ent f:=\E[f\log f]-\E f\log\E f
+ =\int_0^\infty\E\frac{|\nabla P_uf|^2}{P_uf}\,du
+ \le\frac12\,\E\frac{|\nabla f|^2}f ,
+\]
+since $|\nabla P_uf|^2\le e^{-2u}P_uf\;P_u(|\nabla f|^2/f)$ by
+Cauchy--Schwarz. Both extend to Lipschitz functions of the same kind by
+mollification.
+
+\emph{Squares of Lipschitz functions.} Let $R\ge0$ be Lipschitz with
+constant $\varepsilon\le1/4$ and $\E R^2\le\mathfrak m'$. The second
+inequality for $e^{vR}$ shows that $v^{-1}\log\E e^{vR}$ has derivative at
+most $\varepsilon^2/2$, so
+$\log\E e^{vR}\le v\E R+v^2\varepsilon^2/2$ for all real $v$. This is the
+argument of Herbst. Let $g$ be an independent standard Gaussian variable, a
+device that \cite[Section 2.3]{Ledoux} attributes to Gross. Then
+\begin{equation}\label{eq:square-moment}
+ \E e^{4R^2}=\E e^{\sqrt8\,gR}
+ \le\E e^{\sqrt8\,g\,\E R+4\varepsilon^2g^2}
+ =(1-8\varepsilon^2)^{-1/2}
+   \exp\Big(\frac{4(\E R)^2}{1-8\varepsilon^2}\Big)
+ \le\sqrt2\,e^{8\mathfrak m'} .
+\end{equation}
+
+\emph{Exponential moments.} Let $V$ be bounded and smooth with bounded
+derivatives, $\E V=0$ and $|\nabla V|\le R$ with $R$ as above. Put
+$L_V(u)=\log\E e^{uV}$ and let $\E_u$ be the expectation with density
+$e^{uV-L_V(u)}$. Its relative entropy is $H_V(u)=uL_V'(u)-L_V(u)$. The
+second inequality gives $H_V(u)\le\frac{u^2}2\E_uR^2$. By the variational
+principle for the entropy and \eqref{eq:square-moment},
+$\E_u[4R^2]\le H_V(u)+\log\E e^{4R^2}\le H_V(u)+1+8\mathfrak m'$. For
+$|u|\le2$ this yields $H_V(u)\le\frac12H_V(u)+\frac{u^2}8(1+8\mathfrak m')$.
+Since $(L_V(u)/u)'=H_V(u)/u^2$ and $L_V(u)/u\to0$ as $u\to0$,
+\begin{equation}\label{eq:entropy-bound}
+ 0\le H_V(u)\le2u^2(1+\mathfrak m'),\qquad
+ 0\le L_V(u)\le2u^2(1+\mathfrak m')\qquad(|u|\le2).
+\end{equation}
+
+\emph{Conclusion.} Apply \eqref{eq:entropy-bound} to $V=F$ with
+$R=|\nabla F|$ and $\mathfrak m'=\mathfrak m$. Put
+$\mathbf G=\int_0^\infty e^{-u}P_u\nabla F\,du$. Integrating
+$\frac{d}{du}\E[fP_uF]$ gives $\E[fF]=\E[\nabla f\cdot\mathbf G]$ for
+bounded smooth $f$ with bounded derivatives. Moreover
+$\E|\mathbf G|^2\le\mathfrak m$ and
+$\norm{D\mathbf G}\le\varepsilon\int_0^\infty e^{-2u}du=\varepsilon/2$. The
+function $\tau=\nabla F\cdot\mathbf G$ satisfies $\E\tau=\Var F$ and
+$|\nabla\tau|\le\varepsilon(|\mathbf G|+\frac12|\nabla F|)$. Hence
+$V=(\tau-\E\tau)/\varepsilon$ satisfies the hypotheses above with
+$R=|\mathbf G|+\frac12|\nabla F|$, which has Lipschitz constant at most
+$\varepsilon$ and $\E R^2\le\frac52\mathfrak m$. Let $\E_t$ be the
+expectation with density $e^{tF-L_F(t)}$ for $|t|\le2$. The identity with
+$f=e^{tF}$ gives $L_F'(t)=t\,\E_t\tau$. By the variational principle and
+\eqref{eq:entropy-bound} for $F$ and for $\pm V$,
+\[
+ \pm\E_tV\le H_F(t)+\log\E e^{\pm V}\le C(1+\mathfrak m).
+\]
+Thus $|L_F'(t)-t\Var F|\le C|t|\varepsilon(1+\mathfrak m)$, and integration
+from zero proves \eqref{eq:gauss}.
+\end{proof}
+
+\subsection{The integral on the cutoff domain}\label{sec:cutoff}
+\begin{proposition}\label{prop:relative}
+Let $s\ge2$. There is a number $\crel$ depending only on $s$ such that,
+for $D=A,B$ and uniformly for $\max_p|1-M_p|\le\delta_s$ and $|\vct_x|<a_s$,
+\begin{equation}\label{eq:relative}
+\begin{split}
+ &\int_\Omega e^{-(\calA_D-\calA_D|_{\bz=0})}\prod_e\Jrel(\bz_e)\,d\bz_e\\
+ &\qquad=\Big[\Jrel(0)\,(\pi/\beta)^{3(s-1)/2}\Big]^{2|D|}
+  (\det\calK_{M,T})^{-1/2}
+  \exp\big(\crel|D|/\beta+O(\beta^{-1/40})\big).
+\end{split}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof, except for the value of $\crel$]
+\emph{Rescaling.} There are $2|D|$ edges and $\dim\calX_s=3(s-1)$. Put
+$\by=\sqrt\beta\,\bz$ and let $\mathsf Q$ and $\E_{\mathsf Q}$ be the law
+and the expectation of the centred Gaussian on $\bigoplus_e\calX_s$ with
+density proportional to $e^{-\langle\by,\calK_{M,T}\by\rangle}$. Its
+covariance $(2\calK_{M,T})^{-1}$ is at most $(2d_s)^{-1}I$. Put
+$R_0=\sqrt{s\beta}\,\delta_s=O(\beta^{1/10})$, so that $|\by_e|\le R_0$ on
+$\Omega$. Let $\chi\colon[0,\infty)\to[0,1]$ be smooth, equal to one on
+$[0,1]$ and to zero beyond $2$, and set
+$\tau(\by)_e=\by_e\,\chi(|\by_e|/R_0)$. This map multiplies each column by a
+scalar, so it preserves $\calX_s$. It is odd and it is the identity on
+$\Omega$. Define
+\[
+ W(\by)=\Big[-\big(\calA_D-\calA_D|_{\bz=0}\big)
+   +\beta\langle\bz,\calK_{M,T}\bz\rangle
+   +\sum_e\log\frac{\Jrel(\bz_e)}{\Jrel(0)}\Big]_{\bz=\beta^{-1/2}\tau(\by)} .
+\]
+Here $|\bz_e|\le2R_0\beta^{-1/2}=O(\beta^{-2/5})$, so $W$ is a bounded smooth
+function with bounded derivatives. The left side of \eqref{eq:relative} is
+the Gaussian normalization, which is the product of the first two factors on
+the right side, times $\E_{\mathsf Q}[\one_\Omega e^W]$.
+
+\emph{Local bounds.} Group the plaquettes by the lower left corner $x$ of
+their spatial projection, so that $W=\sum_xW_x$ with $W_x$ depending on
+$\by_e$ for $e$ in a set $B_x$ of edges near $x$ of bounded size. Before the
+substitution the term with index $x$ has first and second derivatives in
+$\bz$ at most $C(\beta|\bz_{B_x}|^2+|\bz_{B_x}|)$ and $C(\beta|\bz_{B_x}|+1)$.
+Since $|D\tau|\le C$ and $|D^2\tau|\le C/R_0$, the chain rule gives
+\[
+ |\nabla W_x|\le C\big(\beta^{-1/2}|\by_{B_x}|^2+\beta^{-1}|\by_{B_x}|\big),
+ \qquad
+ \norm{D^2W_x}\le C(\beta^{-1/2}R_0+\beta^{-1})\le C\beta^{-2/5}.
+\]
+Write $\by=(2\calK_{M,T})^{-1/2}Z$ with $Z$ standard. The sets $B_x$ have
+bounded overlap and the covariance is bounded, so in the variable $Z$
+\[
+ \E|\nabla_ZW|^2\le C\sum_x\E_{\mathsf Q}
+   \big(\beta^{-1/2}|\by_{B_x}|^2+\beta^{-1}|\by_{B_x}|\big)^2
+   \le C|D|/\beta\le C,\qquad
+ \norm{D_Z^2W}\le C\beta^{-2/5}.
+\]
+The part of $W$ of degree three in $\tau(\by)$ is odd and has mean zero. The
+rest is bounded by $C\beta^{-1}\sum_x(|\by_{B_x}|^4+|\by_{B_x}|^2)$. Hence
+$|\E_{\mathsf Q}W|\le C$. Lemma~\ref{lem:gauss} applied to
+$W-\E_{\mathsf Q}W$ at $t=1$ and $t=2$ gives
+\begin{equation}\label{eq:W-log}
+ \log\E_{\mathsf Q}e^W=\E_{\mathsf Q}W
+   +\tfrac12\Var_{\mathsf Q}W+O(\beta^{-2/5}),\qquad
+ \E_{\mathsf Q}e^{2W}\le C .
+\end{equation}
+
+\emph{Removing the complement of $\Omega$.} On $\Omega^c$ some coordinate
+$\by_{e,j}$ exceeds $\sqrt\beta\,\delta_s=C_1\beta^{1/10}$ in length, so
+$\mathsf Q(\Omega^c)\le C|D|e^{-c\beta^{1/5}}$. By Cauchy--Schwarz
+$\E_{\mathsf Q}[\one_{\Omega^c}e^W]=O(e^{-c\beta^{1/5}})$, while
+$\E_{\mathsf Q}e^W\ge e^{\E_{\mathsf Q}W}\ge c$ by Jensen's inequality.
+Therefore \eqref{eq:W-log} also holds for
+$\log\E_{\mathsf Q}[\one_\Omega e^W]$.
+
+\emph{The first two moments.} Let $\mathsf P_{3,x}$ and $\mathsf P_{4,x}$ be
+the parts of degree three and four in $\bz$ of the plaquettes with index
+$x$ in \eqref{eq:K}, and put
+\[
+ \mathsf N_x(\by)=\tfrac12\Big(1-\frac3s\Big)
+   \sum_{e\ {\rm from}\ x}|\by_e|^2-\mathsf P_{4,x}(\by),
+\]
+with the sum over the two positive edges starting at $x$. By Taylor
+expansion and \eqref{eq:jac-expansion}, on $\Omega$
+\[
+ W=-\beta^{-1/2}\sum_x\mathsf P_{3,x}(\by)+\beta^{-1}\sum_x\mathsf N_x(\by)
+  +O\Big(\sum_x\big(\beta^{-3/2}|\by_{B_x}|^5+\beta^{-2}|\by_{B_x}|^4\big)\Big).
+\]
+Off $\Omega$ all these functions are bounded by polynomials in $|\by|$ and
+$\beta$, and $\mathsf Q(\Omega^c)$ is exponentially small in a power of
+$\beta$. The error in the last display therefore has norm
+$O(|D|\beta^{-3/2})=O(\beta^{-1/2})$ in $L^2(\mathsf Q)$ on the whole space.
+The first sum is odd and the second is even in $\by$. The variance of
+$\beta^{-1}\sum_x\mathsf N_x$ is $O(|D|/\beta^2)$ by the Poincar\'e
+inequality. Consequently
+\begin{equation}\label{eq:two-moments}
+ \E_{\mathsf Q}W+\tfrac12\Var_{\mathsf Q}W
+ =\frac1\beta\sum_x\E_{\mathsf Q}\mathsf N_x
+ +\frac1{2\beta}\sum_{x,y}\E_{\mathsf Q}[\mathsf P_{3,x}\mathsf P_{3,y}]
+ +O(\beta^{-1/2}).
+\end{equation}
+The comparison of the right side with its value at $M=1$ and $T=1$ is made in
+the next subsection and completes the proof.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\subsection{The constant per site}\label{sec:site-constant}
+Let $q_s=1-d_s/C_2<1$. By Lemma~\ref{lem:elliptic} the covariance is
+\begin{equation}\label{eq:neumann}
+ (2\calK_{M,T})^{-1}=\frac1{2C_2}\sum_{k\ge0}(I-\calK_{M,T}/C_2)^k,\qquad
+ \norm{I-\calK_{M,T}/C_2}\le q_s .
+\end{equation}
+The $k$-th power vanishes between edges whose starting points have distance
+larger than $k$. The block between two edges at distance $k$ is therefore
+bounded by $Cq_s^k$. Fix $C_3=C_3(s)$ such that $q_s^{r_1}\le\hb^{-5}$ for
+$r_1=\lceil C_3b\rceil$.
+
+By Wick's formula every pairing in
+$\E_{\mathsf Q}[\mathsf P_{3,x}\mathsf P_{3,y}]$ contains at least one
+contraction between the two factors, since three is odd. The expectation is
+thus at most $Cq_s^{|x-y|}$, and the pairs with $|x-y|>r_1$ contribute
+$O(\hb^{-3})$ to \eqref{eq:two-moments}. For the others consider the square
+of radius $4r_1$ around $x$. It embeds in $D$. In its tree gauge every link
+of $M$ is within $Cr_1\delta_s$ of one, by summation of the plaquettes along
+rows. The change of frames rotates the columns $\by_e$ and conjugates the
+$T_x$ as in \eqref{eq:covariance}, so it does not change the expectations.
+In this gauge the coefficients of $\mathsf P_{3,y}$, of $\mathsf N_y$ and of
+the form $\calK_{M,T}$ on the square differ from those at $M=1$, $T=1$ by
+$O(r_1\delta_s+a_s)$. Truncate \eqref{eq:neumann} at $k\le r_1$. The
+retained terms involve only edges of the square, and the $k$-th powers of
+the two compressed operators differ by
+$O(kq_s^{k-1}(r_1\delta_s+a_s))$. Each covariance block between edges within
+distance $2r_1$ of $x$ is thus equal to the corresponding block on the plane
+with $M=1$ and $T=1$, up to $O(r_1\delta_s+a_s+\hb^{-4})$. The number of
+pairs $(x,y)$ kept is $O(|D|r_1^2)$, so the right side of
+\eqref{eq:two-moments} equals $\crel|D|/\beta+O(\beta^{-1/40})$ with
+\begin{equation}\label{eq:crel}
+ \crel=\E_{\rm flat}[\mathsf N_0]
+  +\frac12\sum_{y\in\Z^2}\E_{\rm flat}[\mathsf P_{3,0}\mathsf P_{3,y}],
+\end{equation}
+where $\E_{\rm flat}$ is the Gaussian expectation on the plane with
+covariance $(2\calK_1)^{-1}$. The sum converges by the same bound on the
+covariance. The error is $O(r_1^2(r_1\delta_s+a_s))=O(\beta^{-1/32}b^2)$, which
+is $O(\beta^{-1/40})$ and larger than the errors in \eqref{eq:W-log} and
+\eqref{eq:two-moments}.
+This completes the proof of Proposition~\ref{prop:relative}.
+\hfill$\square$\par
+
+\begin{remark}\label{rem:two-steps}
+For $s=2$ one has $\bz_{e,1}=-\bz_{e,0}$, and the cyclic shift shows that
+the action is even in $\bz$. The cubic terms vanish in this case. For
+$s\ge3$ they do not, and the two terms in \eqref{eq:crel} are of the same
+order.
+\end{remark}
+\section{The relative determinant as a function of the loops}\label{sec:loops}
+
+Keep $M$ with $\max_p|1-M_p|\le\delta_s$ and loops with $|\vct_x|<a_s$. Put
+\begin{equation}\label{eq:Psi}
+ \Psi_M(\vct)=-\tfrac12\log\frac{\det\calK_{M,T}}{\det\calK_M},
+ \qquad T_x=\sqrt{1-|\vct_x|^2}+\vct_x .
+\end{equation}
+We show that $\Psi_M$ is a multiple of $\norm{\vct}_2^2$ plus a form
+controlled by the covariant gradient, up to small errors, and we compute the
+multiple.
+
+\subsection{Parity and the quadratic part}
+\begin{lemma}\label{lem:parity}
+The function $\Psi_M$ is even in $\vct$, and on the whole cap
+\begin{equation}\label{eq:Psi-expansion}
+\begin{split}
+ \Psi_M(\vct)&=\mathsf K_M(\vct)+O\Big(\sum_x|\vct_x|^4\Big),\\
+ \mathsf K_M(\vct)&=-\tfrac12\Tr\big(\calK_M^{-1}\mathsf E_2\big)
+   +\tfrac14\Tr\big(\calK_M^{-1}\mathsf E_1\calK_M^{-1}\mathsf E_1\big).
+\end{split}
+\end{equation}
+Here $\mathsf E_1$ and $\mathsf E_2$ are the parts of degree one and two in
+$\vct$ of $\calK_{M,T}-\calK_M$. They are block diagonal in the edges. On
+$e=xy$ they are, with $\bp=\vct_x$ and $\bp'=R_e\vct_y$,
+\begin{align}
+ \mathsf E_1&=-\tfrac12[\bp+\bp']_\times(\Shift-\Shift^{-1}),\notag\\
+ \mathsf E_2&=-\tfrac12|\bp-\bp'|^2
+  +\tfrac14\big(|\bp+\bp'|^2-2\bp\,\bp'^\top-2\bp'\bp^\top\big)
+     (\Shift+\Shift^{-1}).\label{eq:E12}
+\end{align}
+\end{lemma}
+\begin{proof}
+The formulas \eqref{eq:E12} follow from \eqref{eq:mixed-form}. The map
+$(\Theta\bz)_j=\bz_{-j}$ preserves $\calX_s$ and commutes with $\calK_M$. By
+the temporal reversal of \eqref{eq:action-root} it conjugates $\calK_{M,T}$
+to $\calK_{M,T^{-1}}$, and $T^{-1}$ has the vector part $-\vct$. Hence
+$\Psi_M$ is even. In particular $\Tr(\calK_M^{-1}\mathsf E_1)=0$.
+
+For $u\in[0,1]$ let $T(u)$ have the vector parts $u\vct_x$ and put
+$\psi(u)=\Psi_M(u\vct)$. This function is even with $\psi(0)=0$. The
+expansion of the logarithm of the determinant gives
+$\frac12\psi''(0)=\mathsf K_M(\vct)$, and
+$\psi(1)-\frac12\psi''(0)=\frac16\int_0^1(1-u)^3\psi^{(4)}(u)\,du$. For
+$1\le k\le4$ the $k$-th derivative in $u$ of $\calK_{M,T(u)}$ is block
+diagonal in the edges with blocks of bounded dimension and norm at most
+$C(|\vct_x|+|\vct_y|)^k$. Its Schatten norm of exponent $4/k$ is therefore at
+most $C(\sum_x|\vct_x|^4)^{k/4}$. The function $\psi^{(4)}$ is a finite sum
+of traces of products of $\calK_{M,T(u)}^{-1}$ and such derivatives, whose
+orders add up to four. Hölder's inequality for traces and
+\eqref{eq:elliptic} bound it by $C\sum_x|\vct_x|^4$.
+\end{proof}
+
+For $s=2$ we have $\Shift=\Shift^{-1}$ and $\mathsf E_1=0$. For $s\ge3$ the
+second trace in \eqref{eq:Psi-expansion} is of the same order as the first
+and cannot be omitted.
+
+\subsection{Transport of the flat kernel}\label{sec:kernel}
+Write $\mathsf K_M(\vct)=\sum_{x,y}\vct_x\cdot\mathsf K_M(x,y)\vct_y$ with
+$3\times3$ blocks satisfying $\mathsf K_M(y,x)=\mathsf K_M(x,y)^\top$. By
+\eqref{eq:covariance} a change of frames replaces $\mathsf K_M(x,y)$ by
+$\Ad(g_x)\mathsf K_M(x,y)\Ad(g_y)^\top$. At $M=1$ the blocks commute with all
+rotations of $\R^3$, so they are multiples of the identity. On the plane
+write $\mathsf K_1(x,x+z)=k_s(z)I_3$ for $z\in\Z^2$, where
+$k_s(-z)=k_s(z)$. For $|z|_1\le r_1$ let $R_{x,z}$ be the adjoint transport by
+$M$ from $x+z$ to $x$ along the path that runs first in direction $1$ and
+then in direction $2$.
+
+\begin{lemma}\label{lem:transport}
+One has $|k_s(z)|\le Ce^{-c|z|}$. Put $\mathsf k_s=\sum_{z\in\Z^2}k_s(z)$ and
+\begin{equation}\label{eq:JM}
+ J_M(\vct)=-\frac12\sum_{x\in D}\sum_{|z|_1\le r_1}
+    k_s(z)\,|\vct_x-R_{x,z}\vct_{x+z}|^2 .
+\end{equation}
+For $D=A,B$ and all $\vct\in(\R^3)^D$,
+\begin{equation}\label{eq:K-split}
+ \mathsf K_M(\vct)=\mathsf k_s\norm{\vct}_2^2+J_M(\vct)
+   +O(\beta^{-1/3})\norm{\vct}_2^2,\qquad
+ |J_M(\vct)|\le C\norm{\nabla_M\vct}_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first trace in \eqref{eq:Psi-expansion} couples only the endpoints of
+one edge. The second one couples an endpoint of $e$ and an endpoint of $f$
+through the product of the blocks of $\calK_M^{-1}$ between $e$ and $f$ and
+between $f$ and $e$. By \eqref{eq:neumann} at $T=1$ each of them is at most
+$Cq_s^{\dist(e,f)}$. This gives the decay of the blocks on the torus and on
+the plane. In particular the blocks with $|z|_1>r_1$ have row sums
+$O(\hb^{-4})$.
+
+Let $|z|_1\le r_1$ and use the tree gauge of $M$ in the square of radius
+$4r_1$ around $x$, as in Section~\ref{sec:site-constant}. The blocks of
+$\calK_M^{-1}$ that enter agree with those on the plane at $M=1$ up to
+$O(r_1\delta_s+\hb^{-4})$. The coefficients in \eqref{eq:E12} change by
+$O(r_1\delta_s)$ through $R_e$. Hence
+$\mathsf K_M(x,x+z)=k_s(z)I_3+O(r_1\delta_s+\hb^{-4})$ in this gauge. There
+$R_{x,z}=I_3+O(r_1^2\delta_s)$, so that
+\[
+ \mathsf K_M(x,x+z)=k_s(z)R_{x,z}+O(r_1^2\delta_s+\hb^{-4}).
+\]
+By covariance this holds in every gauge. Summing over $x$ and over
+$O(r_1^2)$ displacements, the error in the quadratic form is at most
+$C(r_1^4\delta_s+\hb^{-3})\norm{\vct}_2^2\le C\beta^{-1/3}\norm{\vct}_2^2$.
+Insert
+$2\vct_x\cdot R_{x,z}\vct_{x+z}=|\vct_x|^2+|\vct_{x+z}|^2
+-|\vct_x-R_{x,z}\vct_{x+z}|^2$ and use
+$\sum_x|\vct_{x+z}|^2=\norm{\vct}_2^2$. This proves the first formula.
+
+Telescope the difference $\vct_x-R_{x,z}\vct_{x+z}$ along the $|z|_1$ edges
+of the path. By Cauchy--Schwarz its square is at most $|z|_1$ times the sum
+of $|\nabla_M\vct(e)|^2$ over the path. After summation over $x$ each edge
+occurs at most $|z|_1$ times. Thus
+$|J_M(\vct)|\le\frac12\sum_z|k_s(z)||z|_1^2\,\norm{\nabla_M\vct}_2^2$.
+\end{proof}
+
+\subsection{Constant loops and the exact cancellation}\label{sec:constant}
+The multiple $\mathsf k_s$ can be read off from constant loops on a flat
+background. Let $\lambda(k)=4-2\cos k_1-2\cos k_2$ and let $\omega_\lambda$
+be as in Lemma~\ref{lem:temporal}. Define
+\begin{equation}\label{eq:product}
+ \Pi_s(\eta,\varphi)
+ =\prod_{j=1}^{s-1}\Big(\eta+2-2\cos\big(\tfrac{2\pi j}s+\varphi\big)\Big)
+ =\frac{2\cosh(s\omega_\eta)-2\cos(s\varphi)}{\eta+2-2\cos\varphi} .
+\end{equation}
+The second equality is \eqref{eq:cyclic-product} with $\psi=s\varphi$, after
+division by the factor with $j=0$. At $\eta=0$ it reads
+$\Pi_s(0,\varphi)=\sin^2(s\varphi/2)/\sin^2(\varphi/2)$, with the value
+$s^2$ at $\varphi=0$.
+
+\begin{lemma}\label{lem:constant}
+Let $M=1$ on $D$ and let $T_x=\cos u+\boldsymbol\omega\sin u$ for all $x$,
+with $|\boldsymbol\omega|=1$ and $0\le su<\pi/2$. Then
+\begin{equation}\label{eq:constant}
+ \Psi_1=-2|D|\log\frac{\sin(su)}{s\sin u}
+   -\sum_k\log\frac{\Pi_s(\lambda(k),2u)}{\Pi_s(\lambda(k),0)},
+\end{equation}
+where $k$ runs over the $|D|$ frequencies of the torus $D$.
+\end{lemma}
+\begin{proof}
+Here $\bp=\bp'$, $\ell_e=1$ and $\mathsf A_e=\Ad(T)$ in
+\eqref{eq:mixed-form}. By \eqref{eq:face-form} the spatial form is
+$\frac12d_1^*d_1$ in every layer and colour. At the frequency $k$ the
+operator $d_1^*d_1$ acts on the two edge directions with the eigenvalues $0$
+and $\lambda(k)$. The rotation $\Ad(T)$ has the eigenvalues $1$ and
+$e^{\pm2iu}$. The shift acts on $\calX_s$ with the eigenvalues
+$e^{2\pi ij/s}$, $1\le j<s$. The eigenvalues of $\calK_{1,T}$ are therefore
+$\frac12(\eta+2-2\cos(2\pi j/s+\varphi))$ with $\varphi\in\{0,2u,-2u\}$ and
+$\eta\in\{0,\lambda(k)\}$. The factors with $\varphi=0$ cancel in the
+quotient of determinants. Those with $\varphi=\pm2u$ give equal products, by
+$j\mapsto s-j$. Hence $\Psi_1$ is the sum of
+$-\log(\Pi_s(\eta,2u)/\Pi_s(\eta,0))$ over the $|D|$ zero eigenvalues and
+over all $\lambda(k)$. The former give the first term of
+\eqref{eq:constant}.
+\end{proof}
+
+The first term in \eqref{eq:constant} comes from the longitudinal modes. It
+cancels a factor of the Haar density of the loop. In the coordinate $\vct$
+of the root,
+\begin{equation}\label{eq:haar-root}
+ dP=\Hroot(\vct)\,d^3\vct,\qquad
+ \Hroot(\vct)=\frac{s}{2\pi^2}\,\frac{\sin^2(su)}{\sin^2u\,\cos u},
+ \qquad \sin u=|\vct|,\quad \Hroot(0)=\frac{s^3}{2\pi^2} .
+\end{equation}
+Indeed Haar measure is $\sin^2(su)\,s\,du\,d\boldsymbol\omega/(2\pi^2)$ in
+the angle $u$ and the direction $\boldsymbol\omega$, with
+$d\boldsymbol\omega$ the area on the unit sphere, while
+$d^3\vct=\sin^2u\cos u\,du\,d\boldsymbol\omega$. For constant loops on a flat
+background the sum of the two logarithms is exactly
+\[
+ |D|\log\frac{\Hroot(\vct)}{\Hroot(0)}+\Psi_1
+ =-|D|\log\cos u-\sum_k\log\frac{\Pi_s(\lambda(k),2u)}{\Pi_s(\lambda(k),0)} .
+\]
+The quotient of sines has disappeared to all orders in $u$.
+
+\begin{lemma}\label{lem:theta}
+For $\lambda>0$ write $\lambda=4\sinh^2\mathsf x$ with $\mathsf x>0$ and put
+\begin{equation}\label{eq:fs}
+ f_s(\lambda)=\frac1{\sinh^2\mathsf x}-\frac{s^2}{\sinh^2(s\mathsf x)},
+ \qquad f_s(0)=\frac{s^2-1}3 .
+\end{equation}
+This function is continuous and positive on $[0,8]$ for $s\ge2$, and
+$f_1=0$. With
+$\theta_s=\frac1s\int_{[-\pi,\pi]^2}f_s(\lambda(k))\frac{d^2k}{(2\pi)^2}$
+as in \eqref{eq:theta-intro},
+\begin{equation}\label{eq:ks}
+ \mathsf k_s=\frac{s^2-1}3+s\theta_s .
+\end{equation}
+Moreover $0\le s\theta_s\le C(1+\log s)$ with an absolute constant $C$. For
+$s=2$ one has $f_2(\lambda)=4/(4+\lambda)$.
+\end{lemma}
+\begin{proof}
+With $\omega_\lambda=2\mathsf x$ and $\cosh2y-1=2\sinh^2y$ the last formula
+in \eqref{eq:product} gives for $\lambda>0$, as $u\to0$,
+\[
+ -\log\frac{\Pi_s(\lambda,2u)}{\Pi_s(\lambda,0)}
+ =\log\Big(1+\frac{2-2\cos2u}\lambda\Big)
+  -\log\Big(1+\frac{1-\cos2su}{2\sinh^2(s\mathsf x)}\Big)
+ =f_s(\lambda)u^2+O(u^4).
+\]
+For fixed $s$ the error is uniform in $0\le\lambda\le8$, since all factors of
+the product \eqref{eq:product} are bounded below there for small $\varphi$.
+The same product at $\lambda=0$ gives
+$-2\log(\sin(su)/(s\sin u))=\frac{s^2-1}3u^2+O(u^4)$. This is the value
+$f_s(0)$, and $f_s$ is continuous. For $s\ge2$ and $\mathsf x>0$ strict
+convexity gives $\sinh(s\mathsf x)>s\sinh\mathsf x$, so $f_s>0$.
+
+Compare the terms of order $u^2$ in \eqref{eq:constant} and in
+\eqref{eq:Psi-expansion} for constant loops on the flat torus $D$. Per site
+they are $\frac{s^2-1}3+|D|^{-1}\sum_kf_s(\lambda(k))$ and the sum of the
+kernel of $\mathsf K_1$ over the torus. As both periods tend to infinity the
+latter tends to $\mathsf k_s$ by the decay of the kernel, and the former to
+the integral. This is \eqref{eq:ks}.
+
+The function $y^{-2}-\sinh^{-2}y$ is at most $1/3$. With $y=s\mathsf x$ and
+$\sinh\mathsf x\ge\mathsf x$ this gives $f_s\le s^2/3$, while
+$f_s(\lambda)\le4/\lambda$. Integrating the smaller of the two bounds gives
+the logarithm. The formula for $s=2$ follows from
+$\sinh2\mathsf x=2\sinh\mathsf x\cosh\mathsf x$.
+\end{proof}
+
+On the cap the angles $\alpha_x=su_x$, with $\sin u_x=|\vct_x|$, stay below
+$\arcsin a$. The expansion of \eqref{eq:haar-root} is thus valid there, and
+\begin{equation}\label{eq:haar-expansion}
+ \log\frac{\Hroot(\vct_x)}{\Hroot(0)}
+ =\Big(\frac12-\frac{s^2-1}3\Big)|\vct_x|^2+O(|\vct_x|^4).
+\end{equation}
+\section{The integral over the loops}\label{sec:slow}
+
+Let $M\in\Bo$. By Proposition~\ref{prop:relative}, \eqref{eq:base},
+\eqref{eq:Psi} and \eqref{eq:haar-root} the integral \eqref{eq:I} is
+\begin{equation}\label{eq:I-reduced}
+\begin{split}
+ \mathcal I_D(M)={}&\Big[\Jrel(0)(\pi/\beta)^{3(s-1)/2}\Big]^{2|D|}
+   e^{\crel|D|/\beta+O(\beta^{-1/40})}\,(\det\calK_M)^{-1/2}\\
+ &\times\int_{\{|\vct_x|<a_s\,\forall x\}}
+   e^{-\frac{\hb}2\sum_{e=xy}(|\vct_x-R_e\vct_y|^2+(c_x-c_y)^2)
+      +\Psi_M(\vct)}\prod_x\Hroot(\vct_x)\,d^3\vct_x .
+\end{split}
+\end{equation}
+
+\subsection{The weight after the cancellation}
+Put $\phi_x=\sqrt{\hb}\,\vct_x$, $\rho_x=|\phi_x|^2$ and
+$\shift=2\theta_s/\beta=2s\theta_s/\hb$. The cap is
+$\{|\phi_x|<a_s\sqrt{\hb}\ \forall x\}$. The form $J_M$ of \eqref{eq:JM} is
+quadratic, so $J_M(\vct)=\hb^{-1}J_M(\phi)$.
+
+\begin{lemma}\label{lem:weight}
+On the cap the integrand in the second line of \eqref{eq:I-reduced} equals
+\[
+ \Hroot(0)^{|D|}\,
+ \exp\big(-\tfrac12\langle\phi,(\Delta_M-\shift)\phi\rangle
+        +\mathcal R(\phi)\big),
+\]
+where, with
+$|\mathcal E|\le C\hb^{-1}\beta^{-1/3}\norm\phi_2^2+C\hb^{-2}\sum_x\rho_x^2$,
+\begin{equation}\label{eq:R}
+ \mathcal R(\phi)=\hb^{-1}\big(\tfrac12\norm\phi_2^2+J_M(\phi)\big)
+  -\frac{\hb}2\sum_{e=xy}(c_x-c_y)^2+\mathcal E .
+\end{equation}
+For $\beta\ge\beta_0(s)$ one has on the whole cap
+\begin{equation}\label{eq:R-upper}
+ \mathcal R(\phi)\le\hb^{-1}\norm\phi_2^2+C\hb^{-1}\norm{\nabla_M\phi}_2^2 .
+\end{equation}
+If $\max_x\rho_x\le b^6$, then
+\begin{equation}\label{eq:R-typical}
+ \mathcal R(\phi)=\hb^{-1}\big(A_1+J_M(\phi)\big)+O(\beta^{-1/4}),\qquad
+ A_1=\frac12\sum_x\rho_x-\frac18\sum_{e=xy}(\rho_x-\rho_y)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Add \eqref{eq:haar-expansion}, \eqref{eq:Psi-expansion} and
+\eqref{eq:K-split}. By \eqref{eq:ks} the coefficient of $\norm{\vct}_2^2$ is
+\[
+ \frac12-\frac{s^2-1}3+\mathsf k_s=\frac12+s\theta_s ,
+\]
+and $s\theta_s\norm\vct_2^2=\frac12\shift\norm\phi_2^2$. This gives
+\eqref{eq:R}. On the cap $\hb^{-2}\sum_x\rho_x^2\le a_s^2\hb^{-1}\norm\phi_2^2$,
+so $|\mathcal E|\le\frac12\hb^{-1}\norm\phi_2^2$ for large $\beta$. The sum of
+the squares $(c_x-c_y)^2$ enters with a negative sign, and
+\eqref{eq:K-split} bounds $J_M$. If $\max_x\rho_x\le b^6$, insert
+$c_x=1-\rho_x/(2\hb)+O(\rho_x^2/\hb^2)$. The errors are at most
+$C|D|(\hb^{-1}\beta^{-1/3}b^6+\hb^{-2}b^{18})$.
+\end{proof}
+
+The bound \eqref{eq:R-upper} is taken after the terms $(s^2-1)/3$ from the
+Haar density and from the determinant have cancelled. If they were bounded
+separately, the coefficient of $\hb^{-1}\norm\phi_2^2$ would grow like $s^2$.
+This would still suffice at fixed $s$, but only for $\log(s\beta)$ large
+compared with $s^2/c_*$.
+
+\subsection{The Gaussian field with the shift}
+For $\beta\ge\beta_0(s)$ we have $8s\theta_s\le c_*b$, which means
+$\shift\le m^2/4$. Put $G_0=\Delta_M^{-1}$ and $G=(\Delta_M-\shift)^{-1}$.
+Then $\Delta_M-\shift\ge\frac34\Delta_M$ and
+\begin{equation}\label{eq:G}
+ G_0\le G\le\tfrac43G_0,\qquad \norm G\le2m^{-2},\qquad
+ \norm{G^{1/2}\Delta_MG^{1/2}}\le\tfrac43 .
+\end{equation}
+Write $\E_G,\PP_G$ for expectation and probability under the centred
+Gaussian field $\phi$ with covariance $G$. By \Seq{eq:comp-cov} at coupling
+$\hb$, whose proof uses $\Delta_M\ge m^2$ and the bounded ratio of the
+periods, the blocks of $G_0$ are at most $Cb$ in norm. For diamagnetic
+inequalities in general lattice gauge theories see Brydges, Fröhlich and
+Seiler \cite{BFS}. By \eqref{eq:G} and Cauchy--Schwarz
+\begin{equation}\label{eq:G-blocks}
+ \max_{x,y}\norm{G_{xy}}\le M_G:=Cb,\qquad \Tr G\le3|D|M_G\le C\hb b .
+\end{equation}
+The same proof bounds the diagonal blocks of the heat kernel
+$e^{-t\Delta_M}$ by $Ce^{-tm^2/2}((1+t)^{-1}+|D|^{-1})$. Integration against
+$t\,dt$ gives
+\begin{equation}\label{eq:G2}
+ \Tr G_0^2\le C|D|\big(m^{-2}+|D|^{-1}m^{-4}\big)\le C\hb^2/b .
+\end{equation}
+
+\begin{proposition}\label{prop:slow}
+Let $s\ge2$ and $D=A,B$. Uniformly for $M\in\Bo$,
+\begin{equation}\label{eq:slow}
+ \E_G\big[\one_{\{|\phi_x|<a_s\sqrt{\hb}\ \forall x\}}e^{\mathcal R(\phi)}\big]
+ =\exp\Big(\Big(\frac3{16}+\cgr\Big)\frac{|D|}{\hb}+O(\beta^{-1/20})\Big),
+\end{equation}
+where, with the potential kernel $\mathsf a$ of the simple random walk,
+\begin{equation}\label{eq:cgr}
+ \cgr=-3\sum_{z\in\Z^2}k_s(z)\,\mathsf a(z),\qquad
+ \mathsf a(z)=\int_{[-\pi,\pi]^2}\frac{1-\cos(k\cdot z)}{\lambda(k)}\,
+    \frac{d^2k}{(2\pi)^2} .
+\end{equation}
+\end{proposition}
+
+The sum in \eqref{eq:cgr} converges since $\mathsf a(z)\le C|z|^2$ and $k_s$
+decays exponentially. The proposition is proved in the remaining
+subsections. First we record its consequence. Since
+$\prod_xd^3\vct_x=\hb^{-3|D|/2}\prod_xd^3\phi_x$ and the Gaussian integral
+equals $(2\pi)^{3|D|/2}\det(\Delta_M-\shift)^{-1/2}$, the formulas
+\eqref{eq:I-reduced} and \eqref{eq:slow} give, uniformly on $\Bo$,
+\begin{equation}\label{eq:I-final}
+ \mathcal I_D(M)=\mathsf C_{\beta,s}^{|D|}\,(\det\calK_M)^{-1/2}
+   \det\!\Big(\Delta_M-\frac{2\theta_s}\beta\Big)^{-1/2}
+   \big(1+O(\beta^{-1/40})\big),
+\end{equation}
+\begin{equation}\label{eq:Cbs}
+ \mathsf C_{\beta,s}=
+ \Big[\Jrel(0)(\pi/\beta)^{3(s-1)/2}\Big]^2\,
+ \Hroot(0)\Big(\frac{2\pi}{\hb}\Big)^{3/2}
+ \exp\Big(\frac{\crel}\beta+\frac{3/16+\cgr}{\hb}\Big).
+\end{equation}
+The error is that of \eqref{eq:relative}, which comes from the term
+$O(\beta^{-1/32}b^2)$ in Section~\ref{sec:site-constant}. With
+Corollary~\ref{cor:domain} this proves \eqref{eq:reduction}.
+
+\begin{remark}\label{rem:linear}
+Expanding the last determinant to first order in $\theta_s$ would replace it
+by $\det(\Delta_M)^{-1/2}\exp((\theta_s/\beta)\Tr\Delta_M^{-1})$. The
+logarithm then changes by
+$(\theta_s/\beta)^2\Tr\Delta_M^{-2}(1+o(1))$, for which \eqref{eq:G2} gives
+the bound $O((s\theta_s)^2/\log(s\beta))$. This tends to zero at fixed $s$,
+but the upper bound obtained in this way decays only like an inverse logarithm. The form \eqref{eq:I-final} has a power
+of $\beta$ as error.
+\end{remark}
+
+\subsection{The local Green function}
+\begin{lemma}\label{lem:green}
+Let $M\in\Bo$ and $|z|_1\le r_1$. Let $R'$ be the adjoint transport by $M$
+from $x+z$ to $x$ along a path of $|z|_1$ edges. Then
+\[
+ \norm{G_{xx}-G_{x,x+z}R'^\top-\mathsf a(z)I_3}\le Cb^2\beta^{-2/25}.
+\]
+\end{lemma}
+\begin{proof}
+This extends the argument of \Ssec{sub:mean} from neighbours to
+displacements $z$ and includes the shift. Work in the square of radius
+$r_G$ around $x$ in the tree gauge of $M$. There
+$\norm{I_3-R_e}\le\delta_G:=4r_G\delta_s$. Put $g(y)=G_{yx}$ and let
+$\mathsf P$ be the scalar lazy walk on $\Z^2$, with probability $1/8$ for
+each neighbour and $1/2$ for staying put. Let $p_i$ be the kernel of
+$\mathsf P^i$. From $\Delta_MG=I+\shift G$ we get in the interior
+\[
+ (I-\mathsf P)g(y)=\tfrac18\one_{\{y=x\}}I_3+O((\delta_G+\shift)M_G).
+\]
+Use $g=\mathsf P^kg+\sum_{i<k}\mathsf P^i(I-\mathsf P)g$ at $x$ and at $x+z$
+with $k=\lfloor r_G/2\rfloor$. The walks stay in the square, since
+$r_1=o(r_G)$. The source contributes to $g(x)-g(x+z)$ the multiple
+\[
+ \frac18\sum_{i<k}\big(p_i(0)-p_i(z)\big)
+ =\int\frac{1-\cos(k'\cdot z)}{\lambda(k')}
+   \Big(1-\big(1-\tfrac18\lambda(k')\big)^k\Big)\frac{d^2k'}{(2\pi)^2}
+ =\mathsf a(z)+O(|z|^2/k)
+\]
+of the identity. Here we used $1-\cos(k'\cdot z)\le C|z|^2\lambda(k')$ and
+that the integral of $(1-\lambda/8)^k$ is $O(1/k)$. The total variation
+distance between $p_k$ and its translate by one step is $O(k^{-1/2})$, see
+\Ssec{sub:mean}. Along the path this gives
+$|\mathsf P^kg(x)-\mathsf P^kg(x+z)|\le C|z|_1M_Gk^{-1/2}$. The remaining
+terms are $O(k(\delta_G+\shift)M_G)$. Transpose, using
+$G_{x,x+z}=G_{x+z,x}^\top$, and restore the transport, which is
+$I_3+O(|z|_1\delta_G)$ in this gauge. With $k\asymp\beta^{4/25}$,
+$\delta_G=O(\beta^{-6/25})$ and $|z|_1\le Cb$ the total error is
+\[
+ C\big(b^2k^{-1}+b\,M_Gk^{-1/2}+k(\delta_G+\shift)M_G+b\delta_G M_G\big)
+ \le Cb^2\beta^{-2/25}.\qedhere
+\]
+\end{proof}
+
+For a neighbour $y$ of $x$ one has $\mathsf a=1/4$, since the four values
+are equal and their sum is $\int\lambda/\lambda=1$.
+
+\subsection{Means}
+\begin{lemma}\label{lem:means}
+Uniformly for $M\in\Bo$,
+\[
+ \E_GA_1=\tfrac3{16}|D|+O(|D|\beta^{-1/10}),\qquad
+ \E_GJ_M(\phi)=\cgr|D|+O(|D|\beta^{-1/20}).
+\]
+\end{lemma}
+\begin{proof}
+Put $C_x=G_{xx}$, $D_{xy}=C_x-G_{xy}R_{xy}^\top$ and
+$\tau_{xy}=\tr C_x-\tr C_y$ for neighbours $x,y$, with $R_{xy}=R_e$ for
+$e=xy$. The equation $G(\Delta_M-\shift)=I$ gives
+\begin{equation}\label{eq:sum-rule}
+ \sum_{y\sim x}D_{xy}=I_3+\shift C_x .
+\end{equation}
+By Wick's formula
+$\E_G(\rho_x-\rho_y)^2=\tau_{xy}^2+2\tr(C_x^2+C_y^2)-4\norm{G_{xy}}_{\rm F}^2$,
+and
+$\tr C_x^2-\norm{G_{xy}}_{\rm F}^2
+ =2\tr(C_xD_{xy})-\norm{D_{xy}}_{\rm F}^2$ by expansion of the square. Sum
+over the edges and insert \eqref{eq:sum-rule}. The terms $\frac12\tr C_x$
+cancel, as in \Seq{eq:comp-mean}, and
+\begin{equation}\label{eq:mean-A1}
+ \E_GA_1=\frac14\sum_{x\to y}\norm{D_{xy}}_{\rm F}^2
+   -\frac18\sum_{e=xy}\tau_{xy}^2-\frac\shift2\sum_x\tr(C_x^2),
+\end{equation}
+where $\sum_{x\to y}$ counts both orientations of every edge. By
+Lemma~\ref{lem:green} with $|z|_1=1$ we have $D_{xy}=\frac14I_3+L_{xy}$ with
+$\norm{L_{xy}}\le Cb^2\beta^{-2/25}$. Moreover
+$\tau_{xy}=\tr(D_{xy}-D_{yx})=\tr(L_{xy}-L_{yx})$, since
+$\tr(G_{xy}R_{xy}^\top)=\tr(G_{yx}R_{yx}^\top)$. By \eqref{eq:sum-rule} the
+unweighted sum $\sum_{x\to y}\norm{D_{xy}}_{\rm F}^2$ equals
+$4|D|\cdot\frac3{16}+\frac\shift2\sum_x\tr C_x
+ +\sum_{x\to y}\norm{L_{xy}}_{\rm F}^2$. All terms with $\shift$ are
+$O(\shift|D|b^2)=O(b^2)$. This proves the first formula, with the error
+$O(|D|b^4\beta^{-4/25}+b^2)$.
+
+For $|z|_1\le r_1$ and the transport $R_{x,z}$ of \eqref{eq:JM},
+\[
+ \E_G|\phi_x-R_{x,z}\phi_{x+z}|^2
+ =\tr\big(G_{xx}-G_{x,x+z}R_{x,z}^\top\big)
+  +\tr\big(G_{x+z,x+z}-G_{x+z,x}R_{x,z}\big).
+\]
+Lemma~\ref{lem:green} applies to both terms, to the second one with the
+reversed path. The right side is $6\,\mathsf a(z)+O(b^2\beta^{-2/25})$.
+Insert this in \eqref{eq:JM}. The sum over $|z|_1>r_1$ in \eqref{eq:cgr} is
+$O(\hb^{-3})$.
+\end{proof}
+
+\subsection{Fluctuations}
+\begin{lemma}\label{lem:fluct}
+For every fixed integer $p\ge1$, uniformly for $M\in\Bo$,
+\[
+ \E_G|A_1-\E_GA_1|^{2p}\le C_p(|D|b^3)^p,\qquad
+ \E_G|J_M(\phi)-\E_GJ_M(\phi)|^{2p}\le C_p|D|^p .
+\]
+\end{lemma}
+\begin{proof}
+For the second bound write $\phi=G^{1/2}Z$ with $Z$ standard in
+$\R^{3|D|}$. By \eqref{eq:K-split} and \eqref{eq:G} the quadratic form
+$J_M(G^{1/2}Z)$ has a symmetric matrix of norm at most $C$. After
+diagonalization its centred version is $\sum_i\lambda_i(Z_i^2-1)$ with
+$|\lambda_i|\le C$ and independent $Z_i$.
+
+For $A_1$ the case $\shift=0$ is \Seq{eq:comp-var} and the moment bound that
+follows it in \Ssec{sub:fluct}. The proof there splits $A_1-\E_GA_1$ into
+its Wick components of degree two and four and bounds the Frobenius norms of
+their kernels in the variable $Z$. It uses the blocks
+$P_e=(\ev_x+R_{xy}\ev_y)G^{1/2}$ and $Q_e=(\ev_x-R_{xy}\ev_y)G^{1/2}$, where
+$\ev_x$ is evaluation at $x$, stacked over the edges into matrices $P_*$ and
+$Q_*$. With the shift there are two changes.
+
+First, $Q_*^\top Q_*=G^{1/2}\Delta_MG^{1/2}$ is no longer the identity, but
+its norm is at most $4/3$ by \eqref{eq:G}. The bounds on
+$\norm{Q_*Q_*^\top}_{\rm F}^2$ and on $\norm{Q_*P_*^\top}_{\rm F}^2$ by
+$C|D|$ and $C|D|M_G$ change only by constant factors.
+
+Second, the component of degree two contains one more term. In the matrix
+$I-\sum_eJ_eGJ_e$ with
+$J_e=\ev_x^\top\ev_x-\ev_y^\top\ev_y$ the diagonal block at $x$ is
+$I_3-4C_x=-\sum_{y\sim x}G_{xy}R_{xy}^\top-\shift C_x$ by
+\eqref{eq:sum-rule}. Hence \Seq{eq:comp-two} acquires the term
+$-\frac\shift2\sum_x\phi_x^\top C_x\phi_x$. In the variable $Z$ its kernel has
+Frobenius norm at most
+$\frac\shift2M_G(\Tr G^2)^{1/2}\le C\hb^{-1}\,b\,\hb\,b^{-1/2}=Cb^{1/2}$ by
+\eqref{eq:G2}. This is smaller than the bound $C(|D|M_G^3)^{1/2}$ for the
+other terms. The rest of the proof in \cite{Slab1} is unchanged.
+\end{proof}
+
+\subsection{End of the proof}
+Let $\mathcal T$ be the event that $\max_x\rho_x\le b^6$ and that $A_1$ and
+$J_M(\phi)$ differ from their means by at most $\hb^{3/4}$. By
+\eqref{eq:G-blocks} a union bound over the coordinates gives probability at
+most $C|D|e^{-cb^5}$ for the failure of the first condition. By
+Lemma~\ref{lem:fluct} and Markov's inequality the others fail with
+probability at most $C_p(b^3\hb^{-1/2})^p$. Hence
+$\PP_G(\mathcal T^c)=O_j(\hb^{-j})$ for every fixed $j$. For large $\beta$ the
+cap contains $\{\max_x\rho_x\le b^6\}$. On $\mathcal T$,
+\eqref{eq:R-typical} and Lemma~\ref{lem:means} give
+\[
+ \mathcal R(\phi)=\Big(\frac3{16}+\cgr\Big)\frac{|D|}{\hb}
+   +O(\beta^{-1/20}).
+\]
+
+On the complement use \eqref{eq:R-upper}. The quadratic form
+$2\hb^{-1}\norm\phi_2^2+2C\hb^{-1}\norm{\nabla_M\phi}_2^2$ has in the
+variable $Z$ a nonnegative matrix $\mathsf q$ with
+\[
+ \norm{\mathsf q}\le2\hb^{-1}\norm G+C\hb^{-1}\le C/b\le\tfrac14,\qquad
+ \Tr\mathsf q\le2\hb^{-1}\Tr G+C\hb^{-1}|D|\le Cb .
+\]
+Since $-\frac12\log(1-2v)\le2v$ for $0\le v\le\frac14$,
+\[
+ \E_G\big[\one_{\{|\phi_x|<a_s\sqrt{\hb}\ \forall x\}}e^{2\mathcal R}\big]
+ \le\det(I-2\mathsf q)^{-1/2}\le e^{2\Tr\mathsf q}\le\hb^{C}.
+\]
+By Cauchy--Schwarz with $j$ large the contribution of $\mathcal T^c$ to the
+left side of \eqref{eq:slow} is $O(\hb^{-1})$. The main term is bounded below
+by a positive constant. This proves Proposition~\ref{prop:slow}.
+\hfill$\square$\par
+\section{Average over the mean link and the partition ratio}\label{sec:ratio}
+
+By \eqref{eq:reduction}, proved in the previous section, it remains to
+average two determinants under the pure law $\PD$ at coupling $\hb$. All
+probabilities and expectations in this section refer to this law. The joint
+law is no longer used.
+
+\subsection{The determinant of the relative modes}
+Put $\mathcal U=\{\max_p|1-M_p|\le\delta_s\}$. This event contains $\Bo$.
+
+\begin{lemma}\label{lem:massive}
+Let $s\ge2$. There are a number $\mathsf d_{\beta,s}$, the same for $D=A$ and
+$D=B$, and for each of these tori a gauge-invariant function $\Xi_D$ of the
+field, defined for all fields, such that on $\mathcal U$
+\begin{equation}\label{eq:massive}
+ -\tfrac12\log\det\calK_M=|D|\,\mathsf d_{\beta,s}+\Xi_D(M)+O(\beta^{-3}),
+\end{equation}
+and
+\begin{equation}\label{eq:massive-moment}
+ \ED\,e^{|\Xi_D|/\tau_\beta}\le C,\qquad
+ \tau_\beta=C b^3\beta^{-3/10}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Local diagonals.} By Lemma~\ref{lem:elliptic}, on $\mathcal U$ the
+spectrum of $\calK_M$ is contained in $[d_s,C_2]$. With $q_s=1-d_s/C_2$ and
+$r_1$ as in Section~\ref{sec:site-constant} put
+\[
+ \mathsf p(\calK)=(\log C_2)I-\sum_{k=1}^{r_1}\frac1k(I-\calK/C_2)^k .
+\]
+The error in the trace of the logarithm is at most
+$C|D|q_s^{r_1}=O(\beta^{-3})$. Let $\mathsf h_x(M)$ be the trace of the
+diagonal blocks of $\mathsf p(\calK_M)$ over the two positive edges starting at
+$x$. It can be computed from the compression of $\calK_M$ to the edges whose
+starting points have distance at most $r_1+1$ from $x$. The faces that meet
+these edges lie in the square $B_x$ of radius $r_1+3$ around $x$, which embeds
+in $D$. The function $\mathsf h_x$ is gauge invariant, since a change of frames
+rotates the columns $\bz_e$.
+
+\emph{Second order.} Suppose that all plaquettes of $B_x$ satisfy
+$|1-M_p|\le\delta_s$. In the tree gauge of $B_x$ write
+$M_e=\exp\mathbf X_e$ with $|\mathbf X_e|\le Cr_1\delta_s=:\varrho$, and
+consider the path $M_e(v)=\exp(v\mathbf X_e)$, $0\le v\le1$. The compressed
+matrix $\calK(v)$ satisfies $\norm{\calK'(v)}\le C\varrho$ and
+$\norm{\calK''(v)}\le C\varrho^2$ by locality. At $v=0$ its spectrum lies in
+$[2d_s,C_2]$, so for large $\beta$ it lies in $[d_s,2C_2-d_s]$ for all $v$
+and $\norm{I-\calK(v)/C_2}\le q_s$. Differentiating the powers twice and
+using $\sum_kkq_s^{k-2}\le C$ we obtain
+$|\partial_v^2\mathsf h_x(M(v))|\le C\varrho^2$.
+The first derivative at $v=0$ is a linear form in the vectors $\mathbf X_e$.
+By gauge invariance under constant frames it is invariant under simultaneous
+rotations of all $\mathbf X_e$. Such a form is zero. With
+$\mathsf h_*=\mathsf h_x(1)$, which depends neither on $x$ nor on the torus,
+\begin{equation}\label{eq:quadratic-small}
+ |\mathsf h_x(M)-\mathsf h_*|\le C\varrho^2\le C b^2\beta^{-4/5}=:\epsilon .
+\end{equation}
+
+\emph{Definition of the fluctuation.} Let $g_x=\mathsf h_x-\mathsf h_*$ if all
+plaquettes of $B_x$ satisfy $|1-M_p|\le\delta_s$ and $g_x=0$ otherwise. Then
+$|g_x|\le\epsilon$ for all fields. Let $\bar g=\Eo g_x$ on the plane and
+\[
+ \mathsf d_{\beta,s}=-\tfrac12(\mathsf h_*+\bar g),\qquad
+ \Xi_D=-\tfrac12\sum_{x\in D}(g_x-\bar g).
+\]
+This gives \eqref{eq:massive} on $\mathcal U$.
+
+\emph{Concentration.} The graph joining $x$ and $y$ when $B_x$ and $B_y$
+meet has degree $O(r_1^2)$. Colour the sites greedily with
+$\nu_0=O(r_1^2)$ colours so that the squares of one colour are disjoint
+including vertices, and split each class into a bounded number of classes
+whose squares have total area at most $|D|/2$. By \Slem{lem:holes} the law
+of the fields in the squares of one class has a density bounded by a constant
+relative to the product of the laws on the plane. Under this product the
+variables $g_x-\bar g$ of the class are independent and centred, with
+$|g_x-\bar g|\le2\epsilon$. Hölder's inequality over the classes and
+Hoeffding's bound within each class give, for real $t$,
+\[
+ \ED\exp\Big(t\sum_x(g_x-\bar g)\Big)
+ \le C\exp\big(C\nu_0t^2|D|\epsilon^2\big).
+\]
+The logarithms of the density bounds enter with the Hölder weights, whose sum
+is one. Choose $t=\pm c(\nu_0|D|)^{-1/2}\epsilon^{-1}$. Since
+$(\nu_0|D|)^{1/2}\epsilon=O(b\,\beta^{1/2}b^2\beta^{-4/5})$, this proves
+\eqref{eq:massive-moment}.
+\end{proof}
+
+\subsection{The shift in the covariant Laplacian}
+We recall the decomposition of $\log\det\Delta_M$ from \cite{Slab1}, at
+coupling $\hb$. Let $(Z_k)$ be the lazy walk on $D$ with holding probability
+$1/2$ and probability $1/8$ for each neighbour, with law $\PP_x$ and
+expectation $\E_x$ from $x$. Let $\gamma_k$ be its path up to time $k$, let
+$M_{\gamma_k}$ be the transport along it and let $\rad(\gamma_k)$ be its
+maximal displacement in the maximum norm on the lift to $\Z^2$. There are
+functions $X_D^\circ$ and $S_D$ of the field, defined for all fields. The
+first comes from the times $k\le T_0$ and the second from the times
+$T_0<k\le T_*$. Both are centred by expectations on the plane. The function
+$X_D^\circ$ is defined in
+\cite[Propositions~\cp{prop:locality} and~\cp{prop:short}]{Slab1}, and
+$S_D$ is
+\begin{equation}\label{eq:SD}
+ S_D=\sum_{x\in D}\Big(\sum_uF_{x,u}-\Eo\sum_uF_{0,u}\Big),
+\end{equation}
+where $u$ runs over the powers of two for which $[u,2u)$ meets
+$(T_0,T_*]$, and with $r_u=\min(R,\lceil w\sqrt u\,\rceil)$
+\[
+ F_{x,u}=-\sum_{\substack{u\le k<2u\\T_0<k\le T_*}}\frac1{2k}\,
+  \E_x\Big[\one_{\{Z_k=x,\ \rad(\gamma_k)\le r_u\}}
+     \big(3-\Tr\Ad(M_{\gamma_k})\big)\Big],
+\]
+see \cite[(\cp{eq:long-one}) and (\cp{eq:long-centered})]{Slab1}. By
+\Sprop{prop:locality} and the beginning of \Ssec{sec:long}, uniformly for
+$M\in\Bo$,
+\begin{equation}\label{eq:logdet}
+ -\tfrac12\log\det\Delta_M
+ =|D|\,\mathsf a'_\beta-\tfrac12X_D^\circ+S_D+o(1),
+\end{equation}
+with $\mathsf a'_\beta$ the same for $A$ and $B$, see the proof of
+\Sprop{prop:ratio}. The proof of \eqref{eq:logdet} uses only the condition
+$\Delta_M\ge m^2I$ on the field, so the larger plaquette cutoff $\delta_s$
+in $\Bo$ does not matter. We use the following results at coupling $\hb$.
+By \Sprop{prop:short},
+\begin{equation}\label{eq:short}
+ \PD(|X_D^\circ|>1/b)\le C\hb^{-18},\qquad
+ \ED e^{-pX_D^\circ}=1+o(1)\quad(0\le p\le b^5).
+\end{equation}
+By \Slem{lem:mgf}, for each fixed $p>0$,
+\begin{equation}\label{eq:long-moment}
+ \ED e^{p|S_D|}\le e^{C_pw^4}.
+\end{equation}
+By \Sprop{prop:long}, with $f_x$ the summand of \eqref{eq:SD},
+\begin{equation}\label{eq:cumulant}
+ \log\ED e^{S_D}=\frac{|D|}2\sum_{z\in\Z^2}\Eo(f_0f_z)+o(1),
+\end{equation}
+where the sum is nonnegative and does not depend on the torus.
+
+The shift contributes a sum over the same walks with much smaller weights.
+Let $S_D^\flat$ be defined as $S_D$ in \eqref{eq:SD}, with the weights
+$-1/(2k)$ replaced by the constant weight $-1/(2T_*)$ in $F_{x,u}$ and in its
+mean on the plane. The bound \eqref{eq:long-moment} carries over to
+$S_D^\flat$ for the following reason. Let $I$ be a set of starting points in a
+square of side at most $2r_u+2$. The proof of \Slem{lem:gradient} bounds the
+derivative of the contribution of $I$ at one time $k$, before multiplication by
+the weight, by $C(|I|/k)^{1/2}\lVert\dot M\rVert_2$. The return probability bounds
+this contribution itself by $C|I|/k$. There are at most $\min(u,T_*)$ times $k$
+in $[u,2u)$ with $k\le T_*$, so with the constant weight the derivative of the
+sum over these times is at most
+\[
+ \sum_{\substack{u\le k<2u\\k\le T_*}}\frac1{2T_*}\,
+   C\Big(\frac{|I|}k\Big)^{1/2}\lVert\dot M\rVert_2
+ \le C\Big(\frac{|I|}u\Big)^{1/2}\lVert\dot M\rVert_2 ,
+\]
+and the sum itself is at most $C|I|/u$. These are the bounds that hold with the
+weights $1/(2k)$. The concentration estimate \Seq{eq:one-cell} and the proof of
+\Slem{lem:mgf} use only these two bounds on $F_{x,u}$, its centring and the size
+of the squares that support it. Hence
+\begin{equation}\label{eq:flat-moment}
+ \ED e^{p|S_D^\flat|}\le e^{C_pw^4}\qquad\text{for each fixed}\ p>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:shift}
+There are numbers $\mathsf e_{\beta,s}$, $\eta_\beta$ and
+$\varepsilon^\flat_\beta$, the same for $A$ and $B$, with
+$0\le\eta_\beta\le Cw/b$ and $0\le\varepsilon^\flat_\beta=o(1)$, such that the
+function $\varepsilon^\flat_D$ defined on $\Bo$ by
+\begin{equation}\label{eq:shift}
+ -\tfrac12\log\det\Big(\Delta_M-\frac{2\theta_s}\beta\Big)
+ =-\tfrac12\log\det\Delta_M+|D|\,\mathsf e_{\beta,s}
+   +\eta_\beta S_D^\flat(M)+\varepsilon^\flat_D(M)
+\end{equation}
+satisfies
+\begin{equation}\label{eq:shift-error}
+\begin{aligned}
+ \varepsilon^\flat_D(M)&\le\varepsilon^\flat_\beta
+   &&\text{for every}\ M\in\Bo,\\
+ |\varepsilon^\flat_D(M)|&\le\varepsilon^\flat_\beta
+   &&\text{for every}\ M\in\Bo\ \text{with}\ |X_D^\circ(M)|\le1/b .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+All constants $C$ and all error terms below are uniform on $\Bo$. The condition
+on $X_D^\circ$ is used at one place only, for the short times.
+
+\emph{First order.} On $\Bo$ we have $\shift\norm{G_0}\le1/4$ for
+$G_0=\Delta_M^{-1}$ and large $\beta$. By \eqref{eq:G2}
+\[
+ -\tfrac12\log\det(I-\shift G_0)
+ =\tfrac\shift2\Tr G_0+O(\shift^2\Tr G_0^2)
+ =\tfrac\shift2\Tr G_0+O(1/b).
+\]
+Put $\mathcal P=I-\Delta_M/8$, so that $0\le\mathcal P\le1-m^2/8$ and
+$G_0=\frac18\sum_{k\ge0}\mathcal P^k$. Then
+\[
+ \tfrac\shift2\Tr G_0=\tfrac\shift{16}\sum_{k\ge0}\Tr\mathcal P^k .
+\]
+
+\emph{Large times.} By the proof of \Sprop{prop:locality},
+$0\le\Tr\mathcal P^k\le Ce^{-m^2k/16}(|D|/k+1)$. Since
+$m^2T_*\ge Kw$ and $|D|/T_*\le Cb/w$, the times $k>T_*$ contribute at most
+\[
+ C\shift\Big(\frac{|D|}{T_*}+1\Big)m^{-2}e^{-cm^2T_*}
+ \le\frac Cb\Big(\frac bw+1\Big)e^{-cKw}=o(1).
+\]
+
+\emph{Large excursions.} For $1\le k\le T_*$ write
+$\Tr\mathcal P^k=\sum_x\E_x[\one_{\{Z_k=x\}}\Tr\Ad(M_{\gamma_k})]$. The paths
+with $\rad(\gamma_k)>R$ contribute at most
+\[
+ C\shift T_*\sum_x\sum_{k\le T_*}\frac1k\PP_x(Z_k=x,\,\rad(\gamma_k)>R)
+ \le C\shift T_*|D|R^{-2}e^{-cR^2/T_*}\le\frac Cwe^{-cKw}=o(1),
+\]
+by \Seq{eq:short-excursion}, with $\shift T_*\le Cw/b$ and
+$|D|R^{-2}\le Cb/w^2$. For the other paths the return on the torus is the
+planar one, since $R\le\ell/8$. In
+$\Tr\Ad=3-(3-\Tr\Ad)$ the constant $3$ gives a term proportional to $|D|$
+with a factor common to $A$ and $B$.
+
+\emph{Short times.} It remains to consider
+$-\frac\shift{16}\sum_x\sum_{k\le T_*}
+ \E_x[\one_{\{Z_k=x,\,\rad(\gamma_k)\le R\}}(3-\Tr\Ad(M_{\gamma_k}))]$.
+The defect $3-\Tr\Ad$ is nonnegative. The absolute value of the part with
+$k\le T_0$ is thus at most $\frac\shift{16}T_0$ times the same sum with the
+weights $1/k$, denoted by $\Phi_{1:T_0,R}$ in \Seq{eq:phi}. By
+\Seq{eq:short-radius} the latter differs by $o(1)$ from the sum $X_D$ of
+which $X_D^\circ$ is the centred version. The mean of $X_D$ on the plane is
+at most $Cb^4/\hb$ per site. This follows from \Seq{eq:short-cut}, where a
+block of at least $r_0^2$ starting points has a contribution of at most
+$Cr_0^2b^4/\hb$ except with probability $C\hb^{-20}$, and at most $Cr_0^2$
+always. Hence on $\{|X_D^\circ|\le1/b\}$ the part with $k\le T_0$ is
+$O(\shift T_0b^4)=O(b^{-16})$. On all of $\Bo$ this part is nonpositive, because
+$\theta_s\ge0$.
+
+\emph{Long times.} For $T_0<k\le T_*$ reduce the radii from $R$ to $r_u$ on
+the dyadic intervals. By the beginning of \Ssec{sec:long} the cost is at most
+$C\shift T_*(|D|/T_0)e^{-cw^2}=o(1)$. Put $\eta_\beta=\shift T_*/8$. Then
+$\frac\shift{16}=\eta_\beta\frac1{2T_*}$ and
+$\eta_\beta\le Cw/b$. The remaining sum is $\eta_\beta S_D^\flat$ plus
+$\eta_\beta|D|$ times the mean of its summand on the plane.
+
+\emph{Conclusion.} Let $p_{k,R}$ be the probability that the planar walk
+returns to its starting point at time $k$ without leaving the square of radius
+$R$, and let $F^\flat_{x,u}$ be $F_{x,u}$ with the weights $-1/(2T_*)$. The
+terms proportional to $|D|$ add up to $|D|\,\mathsf e_{\beta,s}$ with
+\[
+ \mathsf e_{\beta,s}=\frac{3\shift}{16}\sum_{k=0}^{T_*}p_{k,R}
+   +\eta_\beta\,\Eo\sum_uF^\flat_{0,u},
+\]
+which does not depend on the torus. Let $\varepsilon^\flat_\beta$ be the sum of
+the bounds on the absolute values of the errors met above, including the bound
+$Cb^{-16}$ for the short times. It tends to zero. If $|X_D^\circ|\le1/b$, all
+these bounds apply and give the second line of \eqref{eq:shift-error}. For
+$M\in\Bo$ without this condition the contribution of the short times is
+nonpositive and the other errors are bounded as before. This gives the first
+line.
+\end{proof}
+
+\begin{remark}\label{rem:theta}
+The lemma keeps the residual shift out of the cumulant expansion of
+\Ssec{sec:cumulants}. The comparison of the two tori at fixed $s$ is
+therefore insensitive to the value of $\theta_s$. It would be the same with
+any other fixed nonnegative number in its place. Likewise the values of
+$\crel$, $\cgr$, $\mathsf d_{\beta,s}$ and $\mathsf e_{\beta,s}$ play no role
+beyond the fact that they are common to $A$ and $B$.
+\end{remark}
+
+\subsection{The partition ratio}\label{sec:partition}
+\begin{proposition}\label{prop:average}
+There is a number $\mathsf f_{\beta,s}$ such that, for $D=A$ and $D=B$,
+\[
+ \log\ED\Big[\one_{\Bo}\,(\det\calK_M)^{-1/2}
+   \det\Big(\Delta_M-\frac{2\theta_s}\beta\Big)^{-1/2}\Big]
+ =|D|\,\mathsf f_{\beta,s}+o(1).
+\]
+\end{proposition}
+\begin{proof}
+Put $\mathsf f'=\mathsf a'_\beta+\mathsf d_{\beta,s}+\mathsf e_{\beta,s}$ and
+let $\mathcal N$ be the union of $\Bo^c$ and of the events
+$|X_D^\circ|>1/b$, $|\Xi_D|>1/b$ and $|S_D^\flat|>w^5$. The first two have
+probabilities at most $Ce^{-c\beta^{1/100}}$ and $C\hb^{-18}$ by
+\eqref{eq:coercivity-pure} and \eqref{eq:short}. The third has probability at
+most $C\exp(-c\beta^{3/10}/b^4)$ by \eqref{eq:massive-moment}, and the fourth
+at most $e^{-w^5+Cw^4}$ by \eqref{eq:flat-moment}. Since
+$b=e^w$, for large $\beta$
+\[
+ \PD(\mathcal N)\le2e^{-w^5/2} .
+\]
+
+On the complement of $\mathcal N$ the formulas \eqref{eq:logdet},
+\eqref{eq:massive} and \eqref{eq:shift}, with the second line of
+\eqref{eq:shift-error}, show that the integrand equals
+$e^{|D|\mathsf f'}e^{S_D}(1+o(1))$ uniformly, since
+$\eta_\beta w^5=O(w^6/b)$. On $\Bo\cap\mathcal N$ the condition on $X_D^\circ$
+may fail, and we use the first line of \eqref{eq:shift-error}, which holds on all
+of $\Bo$ with the same $\varepsilon^\flat_\beta$. The integrand is therefore at
+most
+\[
+ C\,e^{|D|\mathsf f'}
+ \exp\big(-\tfrac12X_D^\circ+S_D+\Xi_D+\eta_\beta S_D^\flat\big)
+\]
+there. These functions are defined
+for all fields. Hölder's inequality with the exponents $8,8,8,8$ for the four
+exponentials and $2$ for the indicator bounds the integral of the last
+expression over $\mathcal N$ by $e^{|D|\mathsf f'}$ times
+\[
+ C\,\PD(\mathcal N)^{1/2}
+ \big(\ED e^{-4X_D^\circ}\big)^{1/8}\big(\ED e^{8|S_D|}\big)^{1/8}
+ \big(\ED e^{8|\Xi_D|}\big)^{1/8}
+ \big(\ED e^{8\eta_\beta|S_D^\flat|}\big)^{1/8}
+ \le Ce^{-w^5/4+Cw^4}=o(1).
+\]
+In the same way $\ED[\one_{\mathcal N}e^{S_D}]=o(1)$. By \eqref{eq:cumulant}
+we have $\ED e^{S_D}\ge1-o(1)$. The expectation in the proposition is
+therefore $e^{|D|\mathsf f'}\,\ED e^{S_D}\,(1+o(1))$. Apply
+\eqref{eq:cumulant} once more. The result holds with
+$\mathsf f_{\beta,s}=\mathsf f'+\frac12\sum_z\Eo(f_0f_z)$.
+\end{proof}
+
+The $o(1)$ in Proposition~\ref{prop:average} is not a power of $\beta$. The
+bound proved in \cite{Slab1} for the terms of order three in the cumulant
+expansion, see \Seq{eq:higher}, is a power of $w=\log\log\hb$ divided by
+$(\log\hb)^{1/2}$. The threshold in $\beta$ is therefore at least the one
+imposed by the two-dimensional estimates of \cite{Slab1}. The conditions of the
+type $\log\hb\ge C_s$ met above come in addition. All conditions are listed in
+Appendix~\ref{sec:conditions}.
+
+\begin{proposition}\label{prop:ratio}
+For every fixed $s\ge1$ and $\vartheta\ge1$ the partition functions $Z_A$
+and $Z_B$ satisfy \eqref{eq:shape}.
+\end{proposition}
+\begin{proof}
+For $s=1$ this is \Sprop{prop:ratio}. For $s\ge2$, \eqref{eq:reduction} and
+Proposition~\ref{prop:average} give
+\begin{equation}\label{eq:logZ}
+ \log Z_D=\log2+\log Y_D+|D|\,\mathsf c_{\beta,s}+o(1),\qquad D=A,B,
+\end{equation}
+with $\mathsf c_{\beta,s}=\log\mathsf C_{\beta,s}+\mathsf f_{\beta,s}$. Since
+$|B|=2|A|$ the area terms cancel in $2\log Z_A-\log Z_B$. By
+\Seq{eq:pureratio} at coupling $\hb$, for the tori with
+$\ell=2\lceil\vartheta\sqrt{\hb}/2\rceil$,
+\[
+ \lim_{\beta\to\infty}\frac{Y_A^2}{Y_B}
+ =\frac{S(\vartheta^2)^2}{S(2\vartheta^2)} .
+\]
+The strict inequality in \eqref{eq:shape} does not involve $s$ and is part of
+\Sprop{prop:ratio}.
+\end{proof}
+\section{Transfer between thick lines}\label{sec:transfer}
+
+We pass from the ratio \eqref{eq:shape} to projected transfers as in
+\Ssec{sec:transfer}. A line of the spatial transfer now has $s$ layers. We
+check the properties of these transfers on which the argument of
+\cite{Slab1} rests.
+
+\subsection{Thick lines, twists and involutions}\label{sec:lines}
+On a spatial torus of periods $(u,n)$, $u,n\ge4$, use $x$ for the direction
+of propagation and $y\in\Z/n$ for the transverse coordinate. A thick line
+\[
+ X=(V_{y,j},U_{y,j})_{y\in\Z/n,\ j\in\Z/s}
+\]
+consists of the $ns$ temporal links over the sites of a line and of the $ns$
+spatial links along it, where $U_{y,j}$ joins $y$ and $y+1$ in the layer
+$j$. Between two consecutive thick lines $X$ and $X'$ let $g_{y,j}$ be the
+connecting spatial links, one at each of the $ns$ sites. The mixed plaquette
+that contains $V_{x,j}$ lies between the layers $j$ and $j+1$, and we call it
+a mixed plaquette of the layer $j$.
+
+For $a_1,a_2,a_3\in\{0,1\}$ define $Z_{a_1a_2a_3}(u,n)$ by the following
+changes of sign in the real parts in \eqref{eq:action}. The constant in every
+plaquette weight stays the same.
+\begin{itemize}[nosep]
+\item $a_1=1$ reverses the sign on the $s$ spatial plaquettes, one in each
+layer, over the elementary square at the intersection of the two periodic
+seams.
+\item $a_2=1$ reverses the signs of the mixed plaquettes of the layer $0$
+over the edges that cross the $x$ seam, one per transverse coordinate.
+\item $a_3=1$ reverses the signs of the mixed plaquettes of the layer $0$
+over the edges that cross the $y$ seam, one per line.
+\end{itemize}
+The case $Z=Z_{000}$ is called untwisted. As in \cite{Slab1} put
+\[
+ P(u,n)=2W(u,n),\qquad
+ W(u,n)=\tfrac18\sum_{a_1,a_2,a_3}Z_{a_1a_2a_3}(u,n).
+\]
+This partition sum always carries two arguments and has nothing to do with
+the loops $P_x$.
+
+Let $E$ change the sign of the $s$ links $U_{y_0,j}$, $j\in\Z/s$, over the
+single transverse edge that crosses the $y$ seam, and let $\mathsf B$ change
+the sign of the $n$ links $V_{y,0}$, $y\in\Z/n$, of the layer $0$. We use the
+same symbols for the pullbacks on the $L^2$ space of a thick line with product
+Haar measure. Let $D_c(X)>0$ be the product of the weights of the mixed
+plaquettes contained in the thick line, with the transverse sign $c$. With
+$\varpi(g)=e^{\beta(\Rea g-1)}$ the symmetric transfer has the kernel
+\begin{align}
+ \mathsf T_c(X,X')={}&D_c(X)^{1/2}D_c(X')^{1/2}
+  \int\prod_{y,j}\varpi\big(V_{y,j}\,g_{y,j+1}V_{y,j}'^{-1}g_{y,j}^{-1}\big)
+  \notag\\
+ &{}\times\prod_{y,j}
+   \varpi\big(U_{y,j}\,g_{y+1,j}U_{y,j}'^{-1}g_{y,j}^{-1}\big)
+   \prod_{y,j}dg_{y,j}.
+ \label{eq:kernel}
+\end{align}
+We write $\mathsf T_c(n)$ when the width matters.
+
+\begin{lemma}\label{lem:transfer}
+Let $s\ge1$, $n\ge4$ and $c\in\{0,1\}$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The operator $\mathsf T_c(n)$ is nonnegative and Hilbert--Schmidt,
+with a continuous strictly positive kernel. Its largest eigenvalue is simple,
+with a strictly positive eigenfunction. It vanishes on the orthogonal
+complement of the functions invariant under the gauge transformations at the
+$ns$ sites of the thick line.
+\item $E$ and $\mathsf B$ are unitary involutions that commute with each
+other and with $\mathsf T_c(n)$.
+\item For $u\ge4$
+\begin{align*}
+ Z_{a_1a_2c}(u,n)&=\Tr\big(E^{a_1}\mathsf B^{a_2}\mathsf T_c(n)^u\big),\\
+ P(u,n)&=\sum_{c=0,1}\Tr\big((\mathsf T_c(n)|_{E=\mathsf B=+1})^u\big).
+\end{align*}
+\item $Z_{a_1a_2a_3}(u,n)=Z_{a_1a_3a_2}(n,u)$, hence $P(u,n)=P(n,u)$.
+\item Let $\mathsf M$ be the multiplication by the sign of
+$\sum_{y}\Rea P_y$, where $P_y=V_{y,0}\cdots V_{y,s-1}$. It preserves the
+gauge-invariant functions, commutes with $E$ and anticommutes with
+$\mathsf B$.
+\item In the integrand of $Z_{a_1a_2a_3}(u,n)$ the connecting links between two
+consecutive thick lines occur only in the weights between these two lines. Given
+all thick lines, the connecting links of different steps are therefore
+independent.
+\item Write $E_y$ for the involution $E$ with the seam at $y$ in place of $y_0$.
+The operator $\mathsf T_0(n)$ commutes with every $E_y$ and with the cyclic
+translation along the line. This translation is unitary, commutes with
+$\mathsf B$ and conjugates $E_y$ to $E_{y'}$ for neighbouring $y,y'$.
+\item All weights in the integrand of $Z_{a_1a_2a_3}(u,n)$ are invariant if, for
+a fixed $y$, the signs of the links $U_{y,j}$, $j\in\Z/s$, are changed on every
+thick line. They are also invariant if the signs of the links $V_{y,0}$,
+$y\in\Z/n$, are changed on every thick line.
+\item Let $F$ be a bounded function of $r\ge1$ consecutive steps, that is of
+$r+1$ consecutive thick lines and of the connecting links between them. Let
+$A_{F,c}$ be the operator whose kernel is given by the integral for the kernel
+of $\mathsf T_c(n)^r$ with the factor $F$ inserted in the integrand. Then
+\[
+ |A_{F,c}(X,X')|\le\norm F_\infty\,\mathsf T_c(n)^r(X,X'),\qquad
+ \norm{A_{F,c}}\le\norm F_\infty\,\norm{\mathsf T_c(n)}^r .
+\]
+Suppose that $F$ is invariant if the signs of the links $V_{y,0}$, $y\in\Z/n$,
+are changed on all its lines, and that it does not depend on the links
+$U_{y_0,j}$ of the seam. Then $A_{F,c}$ commutes with $E$ and $\mathsf B$. If $u>r$
+and the $x$ seam is not among these steps, the integral of $F$ against the
+integrand of $Z_{a_1a_2c}(u,n)$ is
+$\Tr\big(E^{a_1}\mathsf B^{a_2}A_{F,c}\mathsf T_c(n)^{u-r}\big)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A gauge transformation $g=(g_{y,j})$ acts on a thick line by
+$V_{y,j}\mapsto g_{y,j}V_{y,j}g_{y,j+1}^{-1}$ and
+$U_{y,j}\mapsto g_{y,j}U_{y,j}g_{y+1,j}^{-1}$. For $s\ge2$ the two variables
+that act on a temporal link sit at different sites, while for $s=1$ they
+coincide. This is the only difference from \cite{Slab1}. Without the two
+multipliers the integral in \eqref{eq:kernel} is the kernel of
+$\mathsf W\,\Pi_{\rm g}$, where $\mathsf W$ is the convolution with $\varpi$
+in each of the $2ns$ coordinates and $\Pi_{\rm g}$ is the average over the
+gauge transformations. The latter is an orthogonal projection, since Haar
+measure is invariant. The class function $\varpi$ has positive character
+coefficients, see \Ssec{sec:pure}. Hence $\mathsf W$ is nonnegative and
+commutes with all left and right translations, in particular with
+$\Pi_{\rm g}$. The product $\mathsf W\,\Pi_{\rm g}$ is thus nonnegative, and
+it stays so after multiplication by $D_c^{1/2}$ on both sides. The function
+$D_c$ is gauge invariant, so $\mathsf T_c=\mathsf T_c\Pi_{\rm g}$. The kernel
+is an integral of a continuous strictly positive function over a compact
+group. The simplicity of the largest eigenvalue follows as in
+\Ssec{sub:lines}.
+
+(b) A mixed plaquette contained in the thick line contains $U_{y,j}$ and
+$U_{y,j+1}$ over the same edge, and $V_{y,j}$ and $V_{y+1,j}$ in the same
+layer. Each of $E$ and $\mathsf B$ changes none or two of these signs, so
+$D_c$ is invariant. In the connecting weights the signs cancel when a link is
+changed in $X$ and in $X'$.
+
+(c) Inserting $E$ at the closure changes the sign of the $s$ spatial
+plaquettes over one elementary square, one in each layer, and leaves the
+mixed weights unchanged. Inserting $\mathsf B$ changes the sign of the $n$
+mixed plaquettes of the layer $0$ over the edges that cross the $x$ seam. A
+seam can be moved by changing the signs of links, so its position does not
+matter. The sum over $a_1,a_2$ gives four times the trace on the sector
+$E=\mathsf B=+1$.
+
+(d) Exchanging the axes preserves the $s$ plaquettes of the first twist and
+exchanges the two rows of mixed plaquettes of the layer $0$.
+
+(e) Each loop $P_y$ contains exactly one link changed by $\mathsf B$ and no
+spatial link, and $\Rea P_y$ is gauge invariant.
+
+(f) This is read off from the integrand, in which each plaquette contains
+connecting links of one step at most.
+
+(g) For $c=0$ no seam occurs in \eqref{eq:kernel}. A cyclic translation permutes
+the factors of the integrand, and the argument in (b) applies to every $E_y$.
+
+(h) A spatial plaquette contains the links $U_{y,j}$, for a given $y$ and $j$, of
+two consecutive lines or of none. A mixed plaquette in a thick line contains none
+or two of the links $U_{y,j}$ with the given $y$, and none or two of the links
+$V_{y,0}$. A mixed plaquette between two lines contains no link $U_{y,j}$, and it
+contains the links $V_{y,0}$ of both lines or of none. The signs in the
+definition of $Z_{a_1a_2a_3}$ are fixed factors of the real parts.
+
+(i) The other factors of the integrand are positive. This gives the bound on the
+kernel, and the bound on the norm follows from
+$|\langle f,A_{F,c}g\rangle|
+ \le\norm F_\infty\langle|f|,\mathsf T_c(n)^r|g|\rangle$. The commutation follows
+from (h) by changing the signs in all lines over which one integrates. The trace
+formula is that of (c) with $F$ inserted.
+\end{proof}
+
+The layer $0$ may be replaced by any other layer, which amounts to a gauge
+transformation with values $\pm1$. The parity of $s$ does not enter.
+
+\subsection{The test on the two tori}
+For $i=1,2$ let $\mathsf r_i$ be the expectation under $\PP_A$ of the product
+of the signs of $\sum\Rea P_x$ along two lines perpendicular to the axis $i$
+at half a period from each other. Put
+\[
+ u_i=\sqrt{1-\mathsf r_i^2},\qquad
+ \eta=u_1+u_2+\min(u_1,u_2),\qquad z=Z_A^2/Z_B .
+\]
+If the configuration lies in one of the two caps, all these signs agree. By
+\eqref{eq:order-all} we have $1-\mathsf r_i\le C|A|e^{-c\Gamma}$, and
+$\eta=o(1)$.
+
+\begin{lemma}[{\cite[Lemma~\cp{lem:test}]{Slab1}}]\label{lem:test}
+If $z(1+\eta)^2\le5/2$, then
+$P(\ell,2\ell)^2/P(2\ell,2\ell)\le z(1+\eta)^2/2\le5/4$.
+\end{lemma}
+
+The proof in \cite{Slab1} uses the properties (a) to (e) of
+Lemma~\ref{lem:transfer}, the fact that $\ell$ is even, and the positivity of
+all $Z_{a_1a_2a_3}$, which are integrals of positive functions. It applies
+without change. The properties (f) to (i) serve only in
+Section~\ref{sec:states}. By Proposition~\ref{prop:ratio} the hypothesis of
+Lemma~\ref{lem:test} holds for all $\beta\ge\beta_0(s,\vartheta)$.
+
+\subsection{Doubling}
+Put
+\begin{equation}\label{eq:zeta}
+ h_\beta=\tfrac12z(1+\eta)^2-1,\qquad
+ \zeta_\beta=-\frac1\ell\log\Big(\frac{371}{100}h_\beta\Big),\qquad
+ h(\vartheta)=\frac{S(\vartheta^2)^2}{S(2\vartheta^2)}-1 .
+\end{equation}
+By Proposition~\ref{prop:ratio}, $h_\beta\to h(\vartheta)\in(0,1/4)$ as
+$\beta\to\infty$ at fixed $s$ and $\vartheta$, so $\zeta_\beta>0$ is well
+defined for large $\beta$. For a width $n$ let
+$\lambda_0(n)\ge\lambda_1(n)\ge\cdots$ be the eigenvalues of
+$\mathsf T_0(n)|_{E=\mathsf B=+1}\oplus\mathsf T_1(n)|_{E=\mathsf B=+1}$ with
+multiplicity.
+
+\begin{proposition}[{\cite[Section~\cp{sub:dyadic}]{Slab1}}]\label{prop:doubling}
+Let $\beta\ge\beta_0(s,\vartheta)$. The number $\lambda_0(n)$ is the largest
+eigenvalue of $\mathsf T_0(n)$ for every width $n\ge4$. There are $C$ and
+$k_0$ such that for $t=2^k\ell$, $k\ge k_0$, and for every integer $n$ with
+$2t\le n\le4t$
+\begin{equation}\label{eq:gap}
+ \sum_{i>0}\Big(\frac{\lambda_i(n)}{\lambda_0(n)}\Big)^t
+   \le Ce^{-\zeta_\beta t},\qquad
+ \frac{\norm{\mathsf T_0(n)'}}{\lambda_0(n)}\le C^{1/t}e^{-\zeta_\beta}.
+\end{equation}
+Here $\mathsf T_0(n)'$ is the restriction of $\mathsf T_0(n)$ to the
+orthogonal complement of its leading eigenvector in the sector
+$E=\mathsf B=+1$.
+\end{proposition}
+
+This is contained in
+\cite[(\cp{eq:dp}), (\cp{eq:ratio-tail}) and (\cp{eq:transfer-norm})]{Slab1}.
+The derivation there consists of inequalities between the traces of powers in
+Lemma~\ref{lem:transfer}(c) at the widths $t$, $2t$, $4t$ and at intermediate
+widths, started from Lemma~\ref{lem:test}. It uses that the operators are
+nonnegative, the symmetry (d), and
+\[
+ \Tr\mathsf T_1(n)^u=Z_{001}(u,n)=Z_{010}(n,u)
+ =\Tr\big(\mathsf B\,\mathsf T_0(u)^n\big)\le\Tr\mathsf T_0(u)^n
+ =\Tr\mathsf T_0(n)^u ,
+\]
+which holds here for the same reason. The number of layers enters neither
+these inequalities nor the numerical constants. It enters only through $\ell$
+and $h_\beta$.
+\section{Infinite volume and the two ordered states}\label{sec:states}
+
+We complete the proof of Theorem~\ref{thm:main} for $s\ge2$. The argument is
+that of \Ssec{sec:states} for thick lines. We state its steps and check the
+points at which the layers enter. The argument uses the properties of the
+transfers in Lemma~\ref{lem:transfer}, Proposition~\ref{prop:doubling},
+Proposition~\ref{prop:order}, and the following general facts. The periodic
+measures are invariant under translations, gauge transformations and every
+$\mathsf B_j$, and they satisfy the Gibbs equations, whose conditional
+expectations have finite range and depend continuously on the other links.
+No other property of the model is used. Fix $\vartheta\ge1$ and $\beta$ so large
+that Propositions~\ref{prop:order} and~\ref{prop:doubling} apply.
+
+\subsection{Even observables on cylinders}
+At width $n$ let $\psi_n$ be the positive unit leading eigenfunction of
+$\mathsf T_0(n)$. As the propagation length tends to infinity the untwisted
+periodic laws converge to a stationary law $\mu_n^x$ on the cylinder. Its
+thick lines form the Markov chain with invariant density $\psi_n^2$ and
+transition kernel
+$\mathsf T_0(X,X')\psi_n(X')/(\lambda_0(n)\psi_n(X))$. Given the thick lines
+the $ns$ connecting links of one step are independent of those of the other
+steps by Lemma~\ref{lem:transfer}(f).
+
+Let $F,G$ be bounded local functions, even under $\mathsf B$, with supports
+separated by $d$ steps in the $x$ direction. Condition on the two thick lines
+that bound the strip between the supports. The conditional expectations are
+functions of one thick line each. They are even under $\mathsf B$ acting on
+this line, since all weights are invariant when $\mathsf B$ acts on all lines,
+see Lemma~\ref{lem:transfer}(h).
+Choose the transverse edge $y_0$ of the seam so far from the supports that
+neither $F$ nor $G$ depends on a link $U_{y_0,j}$, $j\in\Z/s$, of any line.
+All these links lie over the same transverse edge, so a distant seam avoids
+the observables even if these involve all layers. A change of sign of
+$U_{y_0,j}$ for all $j$ on every line preserves every weight, again by (h). The
+conditional expectations are therefore even under $E$ as well. The choice of
+$y_0$ is free, because by Lemma~\ref{lem:transfer}(g) a cyclic translation gives a
+unitary equivalence between the sectors for different seams. The conditional
+expectations need not be gauge invariant. By Lemma~\ref{lem:transfer}(a) the operator $\mathsf T_0(n)$
+vanishes on the orthogonal complement of the gauge-invariant functions, so
+\eqref{eq:gap} covers all functions orthogonal to $\psi_n$ in the sector
+$E=\mathsf B=+1$. The Markov property gives, for $t=2^k\ell$ and
+$2t\le n\le4t$, for all $k$ that are large enough depending on the supports,
+\begin{equation}\label{eq:cylinder}
+ |\mu_n^x(\bar F G)-\overline{\mu_n^x(F)}\,\mu_n^x(G)|
+ \le\big(C^{1/t}e^{-\zeta_\beta}\big)^d
+   \norm{F}_{L^2(\mu_n^x)}\norm{G}_{L^2(\mu_n^x)} .
+\end{equation}
+The same holds for the cylinder laws $\mu_n^y$ in the other direction.
+
+\subsection{The periodic limit}
+In \Ssec{sub:directions} the cylinder laws of the two directions are compared
+through the probability mixture of the eight twisted laws on rectangles of
+periods $(u,n)$, with weights proportional to the partition functions
+$Z_{a_1a_2a_3}(u,n)$. The comparison uses Lemma~\ref{lem:transfer} and the first
+bound in \eqref{eq:gap}. Let $F$
+be bounded, local and even under $\mathsf B$, with its support in $r_F$
+consecutive steps and far from the seams. These steps, with the
+insertion of $F$, form the operator $A_{F,c}$ of
+Lemma~\ref{lem:transfer}(i) with $r=r_F$. The bound on its kernel, its
+commutation with $E$ and $\mathsf B$ and the trace formula given there are what
+\cite{Slab1} needs. Functions
+odd under $\mathsf B$ have mean zero in the mixtures and in the cylinder laws, by
+Lemma~\ref{lem:transfer}(h).
+The conclusion of \cite{Slab1} is that the
+cylinder laws in both directions and the mixtures on rectangles with both
+periods tending to infinity converge to one and the same measure $\mu$ on
+local observables. The periods may have any parity, since only the positivity
+of the transfers is used.
+
+For every twist $0\le Z_{a_1a_2c}\le Z_{00c}\le Z_{000}$ by
+Lemma~\ref{lem:transfer}. The untwisted law thus has weight at least $1/8$ in
+the mixture. As in \cite{Slab1}, any limit of untwisted periodic laws is
+bounded by $8\mu$, its density relative to $\mu$ is invariant under spatial
+translations and even under $\mathsf B$, and \eqref{eq:cylinder} forces it to
+be one. The untwisted periodic laws therefore converge to $\mu$ for periods of
+either parity.
+
+The measure $\mu$ satisfies the Gibbs equations and is invariant under spatial
+translations and gauge transformations. It is invariant under temporal
+translations and under every $\mathsf B_j$, since this holds in every finite
+volume. Passing to the limit in \eqref{eq:cylinder} we obtain
+\eqref{eq:cluster} with $\gamma=\zeta_\beta$ for $\mu$ and for square
+integrable local functions that are even under $\mathsf B$, in either spatial
+direction.
+
+\subsection{Removing the parity condition}
+The measure $\mu$ is in particular the limit of untwisted tori with even
+periods, so Proposition~\ref{prop:order} applies to it. The sign $\sigma$ is a
+tail variable, invariant under all translations and odd under $\mathsf B$. For
+a bounded local function $F$ let $F_{\rm e}$ and $F_{\rm o}$ be its even and
+odd parts under $\mathsf B$ and put
+$\widehat F=F_{\rm e}+\sigma F_{\rm o}$. This function equals $F$ where
+$\sigma=1$ and the transform of $F$ under $\mathsf B$ elsewhere. Hence
+\[
+ \mu(\widehat F)=\mu_+(F),\qquad
+ \mu(\overline{\widehat F}\,\widehat G)=\mu_+(\bar F G),\qquad
+ \norm{\widehat F}_{L^2(\mu)}=\norm F_{L^2(\mu_+)} .
+\]
+Let $F$ and $G$ be supported on $x_i\le0$ and $x_i\ge d$. Approximate $\sigma$
+in $L^2(\mu)$ by local functions, odd under $\mathsf B$ and at most one in
+absolute value. In $\widehat F$ translate each approximant along the axis $i$
+into $x_i\le0$, and in $\widehat G$ into $x_i\ge d$. This preserves the errors,
+since $\mu$ and $\sigma$ are invariant. The resulting functions are local, even
+under $\mathsf B$ and separated by $d$ steps. The even case and passage to the
+limit give \eqref{eq:cluster} for $\mu_+$. With $-\sigma$ in place of $\sigma$
+the same argument gives it for $\mu_-$. Truncation extends it to all square
+integrable local functions. The bound \eqref{eq:ordmain}, the invariance of
+$\mu_\pm$ under temporal translations and their exchange by every
+$\mathsf B_j$ are contained in Proposition~\ref{prop:order}.
+
+\subsection{The rate}
+For every fixed $\vartheta\ge1$ we have proved \eqref{eq:cluster} with
+$\gamma=\zeta_\beta$ for $\beta\ge\beta_0(s,\vartheta)$. The states $\mu_\pm$
+do not depend on $\vartheta$. Since $\ell/\sqrt{s\beta}\to\vartheta$ and
+$h_\beta\to h(\vartheta)$,
+\[
+ \liminf_{\beta\to\infty}\sqrt{s\beta}\;\gamma_*(\beta,s)
+ \ \ge\ -\frac1\vartheta\log\Big(\frac{371}{100}h(\vartheta)\Big).
+\]
+The right side does not depend on $s$. By \Ssec{sub:parity} it exceeds $0.99$
+at $\vartheta=1$, and it tends to infinity with $\vartheta$, because
+$h(\vartheta)=2e^{-3\vartheta^2}(1+O(e^{-3\vartheta^2}))$. Given $\gamma_0$
+choose $\vartheta$ so that it exceeds $\gamma_0$, and then take $\beta$ large
+at this $\vartheta$ and $s$. This proves Theorem~\ref{thm:main}.
+\hfill$\square$\par
+\section{The range of the method}\label{sec:range}
+
+This section is not part of the proof. It explains why the theorem is stated
+for fixed $s$. Apart from Lemma~\ref{lem:theta-large} and the identity
+\eqref{eq:one-loop}, what it says about growing $s$ concerns orders of magnitude
+and is not proved.
+
+\paragraph{Temperature.}
+In the conventions of three-dimensional Yang--Mills theory the temperature is
+$1/s$ in units of the inverse lattice spacing and the squared coupling is
+$4/\beta$ in the same units. A fixed ratio of the two corresponds to $s$
+proportional to $\beta$. At fixed $s$ the ratio of temperature to squared
+coupling tends to infinity with $\beta$, while the lattice spacing remains a
+fixed fraction of the short period. The theorem therefore concerns neither the
+continuum limit at a given temperature nor low temperatures. One expects the
+ordered phase itself to end when $s$ is of order $\beta$.
+
+\paragraph{Where the number of layers enters.}
+The relative modes have the gap $d_s=\sin^2(\pi/s)$, of order $s^{-2}$. The
+constant $C_1(s)$ of Lemma~\ref{lem:relative-small} is of order $s^{3/2}$. The
+bound \eqref{eq:elliptic} needs $s^2(a_s+\delta_s)$ to be small, and the range
+$r_1$ of the kernels is of order $s^2\log\hb$. The estimates of
+Sections~\ref{sec:slow} and~\ref{sec:ratio} require
+\begin{equation}\label{eq:margin}
+ 8s\theta_s\le c_*\log(s\beta),
+\end{equation}
+and the error in Lemma~\ref{lem:shift} contains
+$(s\theta_s)^2/\log(s\beta)$. All conditions on $\beta$ are listed in
+Appendix~\ref{sec:conditions}. We have not followed how their constants depend on
+$s$ beyond these remarks, and we claim nothing when $s$ grows.
+
+\paragraph{The size of the shift.}
+For large $s$ the number $s\theta_s$ grows like the logarithm of $s$.
+\begin{lemma}\label{lem:theta-large}
+As $s\to\infty$,
+\begin{equation}\label{eq:theta-large}
+ s\theta_s=\frac2\pi\Big(\log s+\frac52\log2-1\Big)+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a function $q$ on $[0,8]$ let $\langle q\rangle$ be the integral of
+$q(\lambda(k))$ over $[-\pi,\pi]^2$ against $d^2k/(2\pi)^2$, so that
+$s\theta_s=\langle f_s\rangle$ by Lemma~\ref{lem:theta}. Put $\epsilon=e/s$ with
+$e=\exp(1)$, and compare $f_s$ with $g_\epsilon(\lambda)=4/(\lambda+\epsilon^2)$.
+
+We first show that $\langle f_s-g_\epsilon\rangle\to0$. With $t=s^2\lambda$ and
+$\lambda=4\sinh^2\mathsf x$,
+\[
+ s^{-2}(f_s-g_\epsilon)(\lambda)
+ =\frac4t-\frac1{\sinh^2(s\mathsf x)}-\frac4{t+e^2} .
+\]
+For $t\le1$ this is bounded, since $0\le f_s\le s^2/3$. For $t\ge1$ it is
+$O(t^{-2})$, since $s\mathsf x\ge c\sqrt t$. The part of the integral with
+$\lambda(k)\ge1$ is therefore $O(s^{-2})$. In the coordinates $2\sin(k_i/2)$ the
+number $\lambda(k)$ is the square of the Euclidean norm. Thus on $[0,1]$ the image
+of $d^2k/(2\pi)^2$ under $\lambda$ has the density $(1+O(\lambda))/(4\pi)$. By
+dominated convergence, with $t=4y^2$ in the second step,
+\[
+ \langle f_s-g_\epsilon\rangle\to\frac1{4\pi}\int_0^\infty
+  \Big(\frac4t-\frac1{\sinh^2(\sqrt t/2)}-\frac4{t+e^2}\Big)dt
+ =\frac2\pi\int_0^\infty
+  \Big(\frac1y-\frac y{\sinh^2y}-\frac y{y^2+e^2/4}\Big)dy=0 .
+\]
+The last integral vanishes because the primitive
+$\log y+y\coth y-\log\sinh y-\frac12\log(y^2+e^2/4)$ tends to $\log2$ at both
+ends.
+
+It remains to compute $\langle g_\epsilon\rangle$ as $\epsilon\to0$. Integration over $k_2$
+gives
+$\int\frac{dk_2}{2\pi}\,(2+\tau-2\cos k_2)^{-1}=(\tau(\tau+4))^{-1/2}$ with
+$\tau=4\sin^2(k_1/2)+\epsilon^2$. With $v=\sin(k_1/2)$ and dominated convergence
+\begin{align*}
+ \langle g_\epsilon\rangle
+ &=\frac2\pi\int_0^1\frac{dv}
+   {\sqrt{1-v^2}\,\sqrt{1+v^2+\epsilon^2/4}\,\sqrt{v^2+\epsilon^2/4}}\\
+ &=\frac2\pi\bigg(\int_0^1\frac{dv}{\sqrt{v^2+\epsilon^2/4}}
+   +\int_0^1\Big(\frac1{\sqrt{1-v^4}}-1\Big)\frac{dv}v\bigg)+o(1)\\
+ &=\frac2\pi\Big(\log\frac4\epsilon+\frac12\log2\Big)+o(1).
+\end{align*}
+Since $\log\epsilon=1-\log s$, this is \eqref{eq:theta-large}.
+\end{proof}
+
+The shift is thus
+\[
+ \frac{2\theta_s}\beta=\frac{2s\theta_s}{\hb}
+ =\frac4\pi\,\frac{\log s+\frac52\log2-1+o(1)}{\hb}.
+\]
+At fixed $s$ it is small compared with the lower bound $c_*(\log\hb)/\hb$ for
+$\Delta_M$. Both are of logarithmic type, however, and this limits the method.
+
+\paragraph{Relation to dimensional reduction.}
+The number $\theta_s$ is known from perturbation theory. By the proof of
+Lemma~\ref{lem:theta} the number $f_s(\lambda)$ is twice the second derivative of
+$-\log\Pi_s(\lambda,\varphi)$ at $\varphi=0$. From the product
+\eqref{eq:product}, with $\varphi_j=2\pi j/s$,
+\begin{equation}\label{eq:one-loop}
+ s\theta_s=4\int_{[-\pi,\pi]^2}\sum_{j=1}^{s-1}
+ \bigg(\frac{2\sin^2\varphi_j}{(\lambda(k)+2-2\cos\varphi_j)^2}
+   -\frac{\cos\varphi_j}{\lambda(k)+2-2\cos\varphi_j}\bigg)
+   \frac{d^2k}{(2\pi)^2} .
+\end{equation}
+Bialas, Morel, Petersson, Petrov and Reisz \cite[Section 2.2]{Bialas} integrate
+to one loop over the modes that are not constant in time, for $\mathrm{SU}(3)$ in
+the same dimension. In formula (27) of the preprint the contribution of these
+modes to the vacuum polarization at zero momentum is given by the sum in
+\eqref{eq:one-loop}. For $s$ time steps and infinite spatial volume it equals
+$3\theta_s/4$, and the quadratic coupling of their effective action is $-6/\beta$
+times this number. For $\SU$ the colour factor $3$ becomes $2$ and $6/\beta$
+becomes $4/\beta$. The result is $-2\theta_s/\beta$, the shift in
+\eqref{eq:reduction}. Their formula (25) for the continuum limit contains the
+combination $\log s+\frac52\log2-1$ of Lemma~\ref{lem:theta-large}.
+
+\paragraph{The size of the squares.}
+The lower bound for $\Delta_M$ was obtained from the curvature in squares of side
+$n=\lfloor\beta^{1/100}\rfloor$. For a pure gauge field at coupling $\beta$ and
+free squares of side close to $\sqrt\beta$ the lowest eigenvalue is
+$2\log\beta/(\pi\beta)$ to leading order by
+\cite[Proposition~\cp{prop:frozen}]{Slab1}. This is
+$\frac4\pi(\log\sqrt\beta)/\beta$. It suggests that squares of side $n$ cannot
+give more than about $\frac4\pi(\log n)/\hb$, whatever the constants. The
+difference with the shift would be $\frac4\pi\log(n/s)/\hb$. With the squares
+used here the positivity of $\Delta_M-2\theta_s/\beta$ could then not be proved
+for $s$ larger than about $\beta^{1/100}$, whatever care is taken elsewhere.
+Squares of side close to $\sqrt{\hb}$ would give $\frac2\pi\log(\beta/s)/\hb$
+by the same count, which is positive as long as $s$ is small compared with
+$\beta$. This also suggests a screening mass of order
+$\sqrt{\log(\beta/s)/(s\beta)}$, in place of the lower bound in
+Theorem~\ref{thm:main}. For $s=1$ this scale is a conjecture in \cite{Slab1}.
+It is a conjecture here as well.
+
+\paragraph{The reference coupling.}
+By \eqref{eq:quadratic-small} the local terms of $\log\det\calK_M$ are of
+second order in the curvature of $M$. A sum of squares of the plaquette
+defects could be absorbed in the pure action by replacing $\hb$ by
+$\hb-c_s$ for a suitable number $c_s$, since the comparison of the two tori
+holds at every large coupling. At fixed $s$ there is no need for
+such a change, because $\Xi_D$ tends to zero. It would be natural for growing
+$s$.
+\par\clearpage
+\appendix
+\section{Results used from the companion article}\label{sec:used}
+
+The table lists what is taken from \cite{Slab1}. The numbers are those of its
+version of 27 December 2026. The third column says at which coupling a result
+is used and what is adapted. When it only names the coupling, the result is
+used as stated there. When it says that an argument is applied, the hypotheses
+of that argument are checked at the place given in the second column.
+
+{\small
+\begin{longtable}{@{}p{0.29\textwidth}p{0.20\textwidth}p{0.43\textwidth}@{}}
+\toprule
+In \cite{Slab1} & Used in & Coupling and changes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\cp{thm:main} & Theorem~\ref{thm:main} & The case $s=1$.\\
+Section~\cp{sec:pure}, Lemma~\cp{lem:holes} & Lemma~\ref{lem:massive} & Coupling $\hb$. Density of the law on disjoint squares relative to the product of the laws on the plane.\\
+(\cp{eq:pureratio}) & Proposition~\ref{prop:ratio} & Coupling $\hb$.\\
+(\cp{eq:order-projector}) & Section~\ref{sec:slab} & Projection off the gradients on a rectangle.\\
+Sections~\cp{sub:slabdet} and~\cp{sub:uniform} & Sections~\ref{sec:slab} and~\ref{sec:ribbon} & Replaced by the temporal determinant of Lemma~\ref{lem:temporal}, the ribbon \eqref{eq:ribbon} and their consequences. The structure of the proof is the same.\\
+(\cp{eq:chess}) & \eqref{eq:chess} & Coupling $\beta$, $s$ layers. Events on columns instead of squares, conditioning on all layers over the lines of reflection.\\
+Section~\cp{sub:bad} & Section~\ref{sec:columns} & The marks are defined with the loops $P_x$.\\
+Section~\cp{sub:components} & Section~\ref{sec:order} & Applied to the loops. Its input is \eqref{eq:order-bad}. Temporal translations and the choice of the layer are treated separately.\\
+Proposition~\cp{prop:coercivity} & \eqref{eq:coercivity-pure} & Coupling $\hb$, pure law only. The plaquette cutoff is larger.\\
+Sections~\cp{sub:smallball} and~\cp{sub:energy} & Lemmas~\ref{lem:smallball} and~\ref{lem:energy} & The two arguments are stated for a general density and proved again. They are applied at the coupling $\hb$ with $\delta_s$ in place of $\delta$, and Lemma~\ref{lem:hessian} replaces (\cp{eq:coercivity-hessian}).\\
+(\cp{eq:comp-cov}) & \eqref{eq:G-blocks}, \eqref{eq:G2} & Coupling $\hb$. The shift is included through \eqref{eq:G}.\\
+Section~\cp{sub:mean} & Lemmas~\ref{lem:green} and~\ref{lem:means} & Coupling $\hb$. Extended to displacements $z$ and to the operator $\Delta_M-\shift$.\\
+Section~\cp{sub:fluct}, (\cp{eq:comp-var}) & Lemma~\ref{lem:fluct} & Coupling $\hb$. Two changes due to the shift.\\
+Proposition~\cp{prop:locality}, (\cp{eq:short-excursion}) & \eqref{eq:logdet}, Lemma~\ref{lem:shift} & Coupling $\hb$. Only $\Delta_M\ge m^2I$ is used on the field.\\
+Proposition~\cp{prop:short}, (\cp{eq:short-cut}) & \eqref{eq:short}, Lemma~\ref{lem:shift} & Coupling $\hb$.\\
+Lemmas~\cp{lem:gradient} and~\cp{lem:mgf}, (\cp{eq:one-cell}) & \eqref{eq:long-moment}, \eqref{eq:flat-moment} & Coupling $\hb$. For \eqref{eq:flat-moment} the weights $1/(2k)$ are replaced by the smaller weight $1/(2T_*)$. The two bounds on which the proofs rest are checked before \eqref{eq:flat-moment}.\\
+Proposition~\cp{prop:long} & \eqref{eq:cumulant} & Coupling $\hb$.\\
+Proposition~\cp{prop:ratio} & \eqref{eq:logdet}, Proposition~\ref{prop:ratio} & The formula for $\log\det\Delta_M$ and the strict inequality in \eqref{eq:shape}.\\
+Section~\cp{sub:lines} & Lemma~\ref{lem:transfer} & Thick lines with $s$ layers.\\
+Lemma~\cp{lem:test} & Lemma~\ref{lem:test} & Applied to thick lines.\\
+Section~\cp{sub:dyadic} & Proposition~\ref{prop:doubling} & Applied to thick lines, with $\ell$ and $h_\beta$ from \eqref{eq:zeta}.\\
+Section~\cp{sec:states} & Section~\ref{sec:states} & Applied to thick lines. The properties of the transfers that it uses are those of Lemma~\ref{lem:transfer}. Temporal translations are added.\\
+Proposition~\cp{prop:frozen} & Section~\ref{sec:range} & Only in the discussion, not in the proof.\\
+\end{longtable}
+}
+
+If one of these results had to be corrected, the corresponding step above
+would have to be examined again. The parts that do not depend on
+\cite{Slab1} are the temporal determinant and the ribbons, the identities for
+the mean link in Section~\ref{sec:coordinates}, the two lemmas of
+Section~\ref{sec:two-lemmas}, the integration of the
+relative modes in Section~\ref{sec:relative} and the dependence of their
+determinant on the loops in Section~\ref{sec:loops}.
+\section{Index of notation and of the laws}\label{sec:index}
+
+The scales are defined in the table of Section~\ref{sec:scales}. The constants
+$c,C$ may change from line to line.
+
+{\small
+\begin{longtable}{@{}p{0.27\textwidth}p{0.49\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Place\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$s$, $j\in\Z/s$, $\hb=s\beta$ & number of time steps, layer, coupling of the reference theory & Section~\ref{sec:model}\\
+$D$, $A$, $B$ & spatial torus, tori of periods $(\ell,2\ell)$ and $(2\ell,2\ell)$ & Section~\ref{sec:two-tori}\\
+$U_{e,j}$, $V_{x,j}$ & spatial and temporal links & \eqref{eq:action}\\
+$P_x$, $\mathsf B_j$, $\mathsf B=\mathsf B_0$ & temporal loop, centre transformation of one layer & \eqref{eq:loop}\\
+$\Pj$, $\PD$, $\Eo$ & joint law, pure law on $D$ and expectation on the plane, both at coupling $\hb$ & Section~\ref{sec:model}\\
+$Z_D$, $Y_D$, $\mathsf C_{\beta,s}$ & partition functions, constant per site & \eqref{eq:reduction}, \eqref{eq:Cbs}\\
+$\mathcal C_\pm$, $\Gamma$, $\sigma$, $\mu_\pm$ & caps, exponent of order, sign at infinity, states & Section~\ref{sec:order}\\
+$\omega_\lambda$ & $2\cosh\omega_\lambda=2+\lambda$ & Lemma~\ref{lem:temporal}\\
+$T_x=c_x+\vct_x$, $a_s$ & root of the loop, radius of the cap for $\vct_x$ & \eqref{eq:root}, Section~\ref{sec:good-event}\\
+$M_e$, $R_e=\Ad(M_e)$ & mean link and its adjoint transport & Lemma~\ref{lem:mean}\\
+$\bz_e$, $\calX_s$, $h(\bz_j)$ & relative modes, sequences of sum zero, $\sqrt{1-|\bz_j|^2}$ & \eqref{eq:mean}\\
+$\Jrel$, $\Hroot$ & Jacobians of $(M,\bz)$ and of the root & \eqref{eq:haar-mean}, \eqref{eq:haar-root}\\
+$\Bo$, $\Omega$ & good event for $M$, cutoff for $\bz$ & \eqref{eq:good}, \eqref{eq:Omega}\\
+$\Upsilon$, $\kappa$, $\eta$, $m_0$, $\eta_0$ & measure on the free links, parameters & Section~\ref{sec:two-lemmas}\\
+$\mathcal I_D(M)$ & integral over loops and relative modes at fixed $M$ & \eqref{eq:I}\\
+$\nabla_M$, $\Delta_M$ & covariant difference and Laplacian & Section~\ref{sec:two-tori}\\
+$\calK_{M,T}$, $\calK_M$, $d_s$, $C_2$ & form of the relative modes, at $T=1$, its bounds & \eqref{eq:K}, \eqref{eq:elliptic}\\
+$\Shift$, $\ell_e$, $\mathsf A_e$ & shift of the layers, coefficients of the mixed form & \eqref{eq:mixed-form}\\
+$\crel$, $\cgr$ & constants per site & \eqref{eq:crel}, \eqref{eq:cgr}\\
+$\Psi_M$, $\mathsf K_M$, $J_M$ & logarithm of the determinant, quadratic part, gradient part & \eqref{eq:Psi}, \eqref{eq:Psi-expansion}, \eqref{eq:JM}\\
+$k_s(z)$, $\mathsf k_s$, $f_s$, $\theta_s$ & flat kernel, its sum, spectral function, residual coefficient & Section~\ref{sec:loops}\\
+$\phi_x$, $\rho_x$, $A_1$, $\mathcal R$ & scaled root, $|\phi_x|^2$, compensated polynomial, remaining weight & Lemma~\ref{lem:weight}\\
+$G_0$, $G$, $M_G$, $\shift$ & inverses of $\Delta_M$ and $\Delta_M-\shift$, bound on blocks, shift $2\theta_s/\beta$ & \eqref{eq:G}, \eqref{eq:G-blocks}\\
+$\mathsf a(z)$ & potential kernel & \eqref{eq:cgr}\\
+$\Xi_D$, $\mathsf d_{\beta,s}$, $\tau_\beta$ & fluctuation of the relative determinant, area constant, scale & Lemma~\ref{lem:massive}\\
+$X_D^\circ$, $S_D$, $S_D^\flat$ & centred walk sums for short and long times, with smaller weights & Section~\ref{sec:ratio}\\
+$\eta_\beta$, $\mathsf e_{\beta,s}$, $\varepsilon^\flat_D$, $\varepsilon^\flat_\beta$ & factor and area constant of the shift, error and its uniform bound & Lemma~\ref{lem:shift}\\
+$Z_{a_1a_2a_3}$, $W$, $P(u,n)$ & twisted partition functions, their mean, projected sum & Section~\ref{sec:lines}\\
+$\mathsf T_c(n)$, $E$, $\mathsf M$, $A_{F,c}$ & transfer between thick lines, seam involution, line sign, transfer with an observable inserted & Lemma~\ref{lem:transfer}\\
+$h_\beta$, $h(\vartheta)$, $\zeta_\beta$ & initial defect, its limit, explicit rate & \eqref{eq:zeta}\\
+$\gamma$, $\gamma_0$, $\gamma_*(\beta,s)$ & rates & Theorem~\ref{thm:main}\\
+\end{longtable}
+}
+
+Some letters have several local meanings.
+
+{\small
+\begin{longtable}{@{}p{0.10\textwidth}p{0.84\textwidth}@{}}
+\toprule
+Letter & Meanings\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$T$ & $T_x$ is the root of a loop. $T_*$ and $T_0$ are time cutoffs of walks, and $\mathsf T_c$ is the transfer.\\
+$P$ & $P_x$ and $P_y$ are loops. $P(u,n)$ is a partition sum, $\Pi_s(\eta,\varphi)$ a cyclic product, $\mathsf P$ and $\mathcal P$ walk operators, $\mathsf P_{3,x},\mathsf P_{4,x}$ polynomials in Section~\ref{sec:relative}. In Section~\ref{sec:conditional-density} $\mathcal P$ is an event.\\
+$h$ & $h(\bz)$ and $h(\bu)$ are square roots, $h_\beta$ and $h(\vartheta)$ belong to Section~\ref{sec:transfer}.\\
+$k$ & frequency, number of marks in Section~\ref{sec:order}, time of a walk in Sections~\ref{sec:slow} and~\ref{sec:ratio}, dyadic index in Sections~\ref{sec:transfer} and~\ref{sec:states}. The kernel is $k_s(z)$.\\
+$m$ & $m^2$ is the lower bound for $\Delta_M$. The number $m_0$ belongs to Lemma~\ref{lem:energy}, the form $\mathbf m$ to Lemma~\ref{lem:mean} and the bound $\mathfrak m$ to Lemma~\ref{lem:gauss}.\\
+$n$ & side of the curvature boxes in Section~\ref{sec:coercivity}, width in Sections~\ref{sec:transfer} and~\ref{sec:states}.\\
+$u$ & angle of a root in Section~\ref{sec:loops}, parameter of the semigroup in Section~\ref{sec:gauss}, dyadic time in Section~\ref{sec:ratio}, propagation length in Sections~\ref{sec:transfer} and~\ref{sec:states}. The bold $\bu_{x,y}$ is a link coordinate.\\
+$q$ & root loop in Section~\ref{sec:order}, quaternions $q_j$ near one, $q_s=1-d_s/C_2$.\\
+$F,G$ & observables in Theorem~\ref{thm:main} and Section~\ref{sec:states}, functions in Section~\ref{sec:gauss}. $F$ is also the face field in Section~\ref{sec:coercivity} and $G$ the Green function in Section~\ref{sec:slow}.\\
+$E$ & seam involution in Section~\ref{sec:transfer}, event $E_p$ on a column, number of edges $E_Q$. The symbols $\mathsf E^{\rm sp},\mathsf E^{\rm mix},\mathsf E_1,\mathsf E_2$ are defined where they are used.\\
+$\Lambda$ & Laplacian on the faces of a rectangle in Sections~\ref{sec:order} and~\ref{sec:coercivity}.\\
+$\eta$ & bound on the face defects in Lemma~\ref{lem:smallball}, zero or $\lambda(k)$ in \eqref{eq:product}, defect of the signs in Section~\ref{sec:transfer}. The numbers $\eta_0$ and $\eta_\beta$ are local.\\
+$\tau$ & cutoff map $\tau(\by)$ in Section~\ref{sec:cutoff}, a function in the proof of Lemma~\ref{lem:gauss}, differences of traces $\tau_{xy}$ in Lemma~\ref{lem:means}, scale $\tau_\beta$ in Lemma~\ref{lem:massive}.\\
+$R$ & walk radius $R$, radii $R_0$ and $r_u$, transports $R_e$, $R_{x,z}$ and $R'$. In the proof of Lemma~\ref{lem:gauss} $R$ is a Lipschitz function.\\
+$W$ & exponent $W(\by)$ in Section~\ref{sec:cutoff}, mean $W(u,n)$ of the twisted partition functions, range $W$ of $\Pi$ in Lemma~\ref{lem:temporal}, $w=\log b$.\\
+$C,D$ & constants $C,C_1,C_2,C_3$ and torus $D$. The constants $c_0,c_1,c_2,C_0,C_H$ belong to Section~\ref{sec:two-lemmas}. The blocks $C_x$ and $D_{xy}$ belong to Section~\ref{sec:slow}, and $D_c(X)$ to \eqref{eq:kernel}.\\
+$L$ & side of the ordering blocks in Section~\ref{sec:order}. The blocks $L_{xy}$ belong to Lemma~\ref{lem:means}, the functions $L_V,L_F$ to Lemma~\ref{lem:gauss}.\\
+$f,g$ & test functions. $f_s$ is the spectral function \eqref{eq:fs} and $f_x$ the summand of \eqref{eq:SD}. $g_x,g_{x,j}$ are frames, $g_{y,j}$ connecting links, $g(y)$ a column of $G$ in Lemma~\ref{lem:green}, $g_x$ a local term in Lemma~\ref{lem:massive}.\\
+\end{longtable}
+}
+
+The next table states the law under which each estimate is proved. The
+passage from the joint law to the pure law is made in
+Corollary~\ref{cor:domain} and \eqref{eq:reduction}, after the restriction of
+the domain and before the average over $M$.
+
+{\small
+\begin{longtable}{@{}p{0.31\textwidth}p{0.63\textwidth}@{}}
+\toprule
+Statement & Law\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Proposition~\ref{prop:order}, \eqref{eq:chess}, \eqref{eq:order-bad} & $\Pj$, then its infinite-volume limits\\
+Lemma~\ref{lem:mean}, Lemma~\ref{lem:linear} & none, exact identities\\
+Lemma~\ref{lem:plaquettes} & $\Pj$\\
+Lemma~\ref{lem:relative-small} & none, the estimate holds for every configuration in the event\\
+Proposition~\ref{prop:coercivity} & $\Pj(\,\cdot\mid\mathcal C_+)$, through $\PP_+$ given the loops, the relative modes and the links of $M$ that are not free\\
+Lemma~\ref{lem:smallball} & a general finite measure $\Upsilon$ on the free links of one rectangle\\
+Lemma~\ref{lem:energy} & none, the estimate is deterministic\\
+\eqref{eq:coercivity-pure} & $\PD$\\
+Corollary~\ref{cor:domain} & $\Pj$\\
+Lemma~\ref{lem:elliptic}, Proposition~\ref{prop:relative}, Section~\ref{sec:loops} & none, uniform in $M$ with small plaquettes and in the loops of the cap\\
+Proposition~\ref{prop:slow}, \eqref{eq:I-final} & none, uniform in $M\in\Bo$. The auxiliary Gaussian law of $\phi$ has covariance $(\Delta_M-\shift)^{-1}$\\
+Lemma~\ref{lem:massive}, \eqref{eq:short} to \eqref{eq:flat-moment} & $\PD$, by comparison with laws on the plane\\
+\eqref{eq:logdet} & none, uniform in $M\in\Bo$\\
+Lemma~\ref{lem:shift} & none. The two-sided bound on $\varepsilon^\flat_D$ holds for $M\in\Bo$ with $|X_D^\circ|\le1/b$, the upper bound for all $M\in\Bo$\\
+Proposition~\ref{prop:average} & $\PD$\\
+Lemma~\ref{lem:test}, Proposition~\ref{prop:doubling} & traces of transfers. The numbers $\mathsf r_i$ are expectations under $\PP_A$\\
+\eqref{eq:cylinder} & cylinder limits of $\Pj$\\
+Theorem~\ref{thm:main} & limits of $\Pj$, compared through the mixture of the eight twisted laws\\
+\end{longtable}
+}
+\section{The conditions on the coupling}\label{sec:conditions}
+
+The numbers $s$, $\vartheta$, $c_*$, $K$, $C_1(s)$ and $C_3(s)$ are fixed first,
+in the order given in Section~\ref{sec:scales}. The threshold
+$\beta_0(s,\vartheta)$ is then any number beyond which all conditions of the
+following table hold, and beyond which the results of \cite{Slab1} listed in
+Appendix~\ref{sec:used} hold at the coupling $\hb$. In the table a quantity is called small or large if it is
+smaller or larger than a constant that may depend on $s$, $\vartheta$, $c_*$ and
+$K$.
+
+{\small
+\begin{longtable}{@{}r@{\hspace{0.8em}}p{0.42\textwidth}@{\hspace{1.2em}}p{0.47\textwidth}@{}}
+\toprule
+ & Condition & Where it is used\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\ell\ge2L$ & Section~\ref{sec:good-event}. The tori $A$ and $B$ have the periods required in Proposition~\ref{prop:order}.\\
+2 & $\beta^{-1/16}(\log\beta)^{3/2}$ small & \eqref{eq:order-upper} to \eqref{eq:order-everywhere}. The errors $\epsilon_\beta$ and $L^{-1}\log\beta$ are small compared with $r^2$.\\
+3 & $\Gamma\asymp\beta^{3/16}$ large, $\beta\alpha^2\asymp\beta^{11/16}$ large compared with $\Gamma$ & \eqref{eq:order-bad}, the sums over contours in \Ssec{sub:components}, and the estimates $|D|e^{-c\Gamma}=o(1)$ after \eqref{eq:S-prob} and in Corollary~\ref{cor:domain}.\\
+4 & $\beta^{1/5}$ large compared with $\log\beta$ & Lemma~\ref{lem:plaquettes} and \eqref{eq:S-prob}.\\
+5 & $3a_s\le\sin(\pi/s)$ and $2\sqrt s\,\delta\le\sin(\pi/s)$ & Lemma~\ref{lem:relative-small}. The mean link exists and $C_1(s)$ is as stated.\\
+6 & $n^2(\delta_s^2+a_s^2)$ small, a quantity of order $\beta^{-17/400}$ & Lemma~\ref{lem:hessian}. The constant in the bound on the second derivative is absolute.\\
+7 & $n\ge2^{12}$, $n^2\delta_s\le\frac14$, $n^3\le\sqrt{\hb}$ and $\log n\ge b/300$ & Lemma~\ref{lem:smallball} and Section~\ref{sec:coercivity-proof}. The number of scales $p$ is at least an absolute constant times $b$, so that $c_*$ is absolute.\\
+8 & $n^2\delta_s$, $n(b/\hb)^{1/2}$ and $n^3\delta_s^2(\hb/b)^{1/2}$ small & Lemma~\ref{lem:energy}, \eqref{eq:tight}.\\
+9 & $a_s+\delta_s$ and $r_1\delta_s$ small compared with $d_s=\sin^2(\pi/s)$ & Lemma~\ref{lem:elliptic}, and the path $\calK(v)$ in the proof of Lemma~\ref{lem:massive}.\\
+10 & $\beta^{-2/5}$ small & Proposition~\ref{prop:relative}. This is the hypothesis $\varepsilon\le1/4$ of Lemma~\ref{lem:gauss}.\\
+11 & $8r_1<\ell-1$, $2r_G<\ell-1$ and $4r_1\le r_G$ & The squares used in Sections~\ref{sec:site-constant}, \ref{sec:kernel} and in Lemmas~\ref{lem:green} and~\ref{lem:massive} embed in $D$, and the walks in Lemma~\ref{lem:green} stay in their square.\\
+12 & $b^2\beta^{-1/32}\le C\beta^{-1/40}$, $b^4\beta^{-2/5}\le C\beta^{-1/3}$ and similar bounds, where powers of $b$ are absorbed & \eqref{eq:relative}, \eqref{eq:K-split}, \eqref{eq:R-typical}, Lemmas~\ref{lem:green} and~\ref{lem:means}, \eqref{eq:massive-moment}.\\
+13 & $\beta^{-1/3}+a_s^2$ small & \eqref{eq:R-upper}.\\
+14 & $8s\theta_s\le c_*b$ & \eqref{eq:G}, \eqref{eq:shift}. On $\Bo$ the shift is at most $m^2/4$.\\
+15 & $b$ large, $b^6\le a_s^2\hb$ & End of the proof of Proposition~\ref{prop:slow}. The exponential moment of $\mathcal R$ is at most a power of $\hb$, and the cap contains $\{\max_x\rho_x\le b^6\}$.\\
+16 & the conditions of \Ssec{sec:two-tori} at the coupling $\hb$, among them $b\ge256K^2w^2/c_*$ and $w^{199}b^{-1/2}$ small & \eqref{eq:logdet} to \eqref{eq:flat-moment}. The first one gives $R\le\ell/8$. The second one bounds the cumulants of order three and higher.\\
+17 & $(s\theta_s)^2$ small compared with $b$, $e^{-cKw}$ and $b^{20}e^{-cw^2}$ small & Lemma~\ref{lem:shift}. The number $\varepsilon^\flat_\beta$ is small.\\
+18 & $w$ large, $w^6$ small compared with $b$ & Proposition~\ref{prop:average}.\\
+19 & $z(1+\eta)^2\le5/2$ and $0<h_\beta<1/4$ & Lemma~\ref{lem:test}, Proposition~\ref{prop:doubling}. The error in \eqref{eq:shape} and the number $|A|e^{-c\Gamma}$ are small compared with the distances of the limit from $2$ and from $5/2$.\\
+\end{longtable}
+}
+
+For fixed $s$ and $\vartheta$ each condition holds for all large $\beta$. The
+conditions 1 to 13 compare powers of $\beta$ with constants or logarithms. The
+conditions 14 to 19 involve essentially $b=\log\hb$ and $w=\log\log\hb$ only, and
+they determine the size of the threshold. In Theorem~\ref{thm:main} one may take
+$\beta_0(s)=\beta_0(s,1)$, that is $\vartheta=1$. For a given $\gamma_0$ one first
+chooses $\vartheta$ as at the end of Section~\ref{sec:states}. Then
+$\beta_0(s,\gamma_0)$ is a number beyond which these conditions hold for this $\vartheta$ and
+moreover $\sqrt{s\beta}\,\zeta_\beta\ge\gamma_0$. The last condition holds for large $\beta$, because
+$h_\beta\to h(\vartheta)$ and $\ell/\sqrt{s\beta}\to\vartheta$. We have not computed
+the constants, and we do not claim that the conditions are necessary for the
+theorem.
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{Slab1} K. Rémondière,
+\emph{Exponential decay of correlations in the two ordered phases of the
+SU(2) Wilson model with one time step},
+version of 27 December 2026, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25699497}{doi:10.5281/zenodo.25699497}.
+Referred to as the companion article.
+\bibitem{Weiss} N. Weiss,
+\emph{Effective potential for the order parameter of gauge theories at
+finite temperature},
+Physical Review D \textbf{24} (1981), 475--480,
+\href{https://doi.org/10.1103/PhysRevD.24.475}{doi:10.1103/PhysRevD.24.475}.
+\bibitem{GPY} D. J. Gross, R. D. Pisarski and L. G. Yaffe,
+\emph{QCD and instantons at finite temperature},
+Reviews of Modern Physics \textbf{53} (1981), 43--80,
+\href{https://doi.org/10.1103/RevModPhys.53.43}{doi:10.1103/RevModPhys.53.43}.
+\bibitem{DHoker} E. D'Hoker,
+\emph{Perturbative results on QCD$_3$ at finite temperature},
+Nuclear Physics B \textbf{201} (1982), 401--428,
+\href{https://doi.org/10.1016/0550-3213(82)90441-2}{doi:10.1016/0550-3213(82)90441-2}.
+\bibitem{BorgsSeiler} C. Borgs and E. Seiler,
+\emph{Quark deconfinement at high temperature. A rigorous proof},
+Nuclear Physics B \textbf{215} (1983), 125--135,
+\href{https://doi.org/10.1016/0550-3213(83)90270-5}{doi:10.1016/0550-3213(83)90270-5}.
+\bibitem{BorgsSeilerCMP} C. Borgs and E. Seiler,
+\emph{Lattice Yang--Mills theory at nonzero temperature and the confinement problem},
+Communications in Mathematical Physics \textbf{91} (1983), 329--380,
+\href{https://doi.org/10.1007/BF01208780}{doi:10.1007/BF01208780}.
+\bibitem{TY} E. T. Tomboulis and L. G. Yaffe,
+\emph{Finite temperature SU(2) lattice gauge theory},
+Communications in Mathematical Physics \textbf{100} (1985), 313--341,
+\href{https://doi.org/10.1007/BF01206134}{doi:10.1007/BF01206134}.
+\bibitem{Borgs} C. Borgs,
+\emph{Area law for spatial Wilson loops in high-temperature lattice gauge theories},
+Nuclear Physics B \textbf{261} (1985), 455--460,
+\href{https://doi.org/10.1016/0550-3213(85)90582-6}{doi:10.1016/0550-3213(85)90582-6}.
+\bibitem{SY} B. Svetitsky and L. G. Yaffe,
+\emph{Critical behavior at finite-temperature confinement transitions},
+Nuclear Physics B \textbf{210} (1982), 423--447,
+\href{https://doi.org/10.1016/0550-3213(82)90172-9}{doi:10.1016/0550-3213(82)90172-9}.
+\bibitem{BCK} M. Biskup, L. Chayes and S. A. Kivelson,
+\emph{Order by disorder, without order, in a two-dimensional spin system
+with O(2) symmetry},
+Annales Henri Poincar\'e \textbf{5} (2004), 1181--1205,
+\href{https://doi.org/10.1007/s00023-004-0196-2}{doi:10.1007/s00023-004-0196-2}.
+\bibitem{Geiger} L. Geiger,
+\emph{Center twists and electric flux on isotropic Wilson lattices.
+Area bounds with one short periodic direction},
+preprint, 16 December 2026,
+\href{https://doi.org/10.5281/zenodo.25267381}{doi:10.5281/zenodo.25267381}.
+\bibitem{Odd} K. Rémondière,
+\emph{Electric screening in the SU(2) Wilson model with one periodic time step},
+version 1.0, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25694870}{doi:10.5281/zenodo.25694870}.
+\bibitem{AP} T. Appelquist and R. D. Pisarski,
+\emph{High-temperature Yang--Mills theories and three-dimensional quantum
+chromodynamics},
+Physical Review D \textbf{23} (1981), 2305--2317,
+\href{https://doi.org/10.1103/PhysRevD.23.2305}{doi:10.1103/PhysRevD.23.2305}.
+\bibitem{Reisz} T. Reisz,
+\emph{Realization of dimensional reduction at high temperature},
+Zeitschrift f\"ur Physik C \textbf{53} (1992), 169--176,
+\href{https://doi.org/10.1007/BF01483886}{doi:10.1007/BF01483886}.
+\bibitem{Bialas} P. Bialas, A. Morel, B. Petersson, K. Petrov and T. Reisz,
+\emph{High temperature 3D QCD: dimensional reduction at work},
+Nuclear Physics B \textbf{581} (2000), 477--498,
+\href{https://doi.org/10.1016/S0550-3213(00)00263-7}{doi:10.1016/S0550-3213(00)00263-7}.
+Preprint \href{https://arxiv.org/abs/hep-lat/0003004v1}{arXiv:hep-lat/0003004v1}.
+\bibitem{BF} D. C. Brydges and P. Federbush,
+\emph{Debye screening},
+Communications in Mathematical Physics \textbf{73} (1980), 197--246,
+\href{https://doi.org/10.1007/BF01197700}{doi:10.1007/BF01197700}.
+\bibitem{AC} A. Adhikari and S. Cao,
+\emph{Correlation decay for finite lattice gauge theories at weak coupling},
+The Annals of Probability \textbf{53} (2025), 140--174,
+\href{https://doi.org/10.1214/24-AOP1702}{doi:10.1214/24-AOP1702}.
+\bibitem{Misumi} T. Misumi,
+\emph{Glueball bound state and mass gap at weak coupling in SU(2)
+lattice gauge theory on $\R^2\times T^2$ with 't Hooft flux},
+preprint (2026), \href{https://arxiv.org/abs/2612.00849}{arXiv:2612.00849}.
+\bibitem{Ursachi} A. Ursachi,
+\emph{A mass gap at every coupling: SU(2) on a small torus with flux},
+preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25624415}{doi:10.5281/zenodo.25624415}.
+\bibitem{Eriksson} L. Eriksson,
+\emph{Constructive simultaneous temporal deconfinement and spatial
+confinement in (2+1)- and (3+1)-dimensional anisotropic SU(2) lattice
+Yang--Mills theory (AIRR)}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.24651507}{doi:10.5281/zenodo.24651507}.
+\bibitem{YatesWalk} B. Yates,
+\emph{Adjoint transport along walks with a common exit decays
+exponentially in lattice gauge fields}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25552028}{doi:10.5281/zenodo.25552028}.
+\bibitem{YatesGreen} B. Yates,
+\emph{Averaged covariant Green functions decay exponentially in SU(2)
+lattice gauge theory}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25556403}{doi:10.5281/zenodo.25556403}.
+\bibitem{Doublet} K. Rémondière,
+\emph{Mass gap for the SU(2) lattice gauge theory with a frozen
+doublet Higgs field at coupling $K\ge C(\beta\ln\beta)^{1/2}$},
+version 1.0, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25683275}{doi:10.5281/zenodo.25683275}.
+\bibitem{Migdal} A. A. Migdal,
+\emph{Recursion equations in gauge field theories},
+Zh. Eksp. Teor. Fiz. \textbf{69} (1975), 810--822. English translation in
+Soviet Physics JETP \textbf{42} (1975), 413--418.
+\bibitem{Witten} E. Witten,
+\emph{On quantum gauge theories in two dimensions},
+Communications in Mathematical Physics \textbf{141} (1991), 153--209,
+\href{https://doi.org/10.1007/BF02100009}{doi:10.1007/BF02100009}.
+\bibitem{FL} J. Fröhlich and E. H. Lieb,
+\emph{Phase transitions in anisotropic lattice spin systems},
+Communications in Mathematical Physics \textbf{60} (1978), 233--267,
+\href{https://doi.org/10.1007/BF01612891}{doi:10.1007/BF01612891}.
+\bibitem{FILS} J. Fröhlich, R. Israel, E. H. Lieb and B. Simon,
+\emph{Phase transitions and reflection positivity. I. General theory
+and long range lattice models},
+Communications in Mathematical Physics \textbf{62} (1978), 1--34,
+\href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}.
+\bibitem{Biskup} M. Biskup,
+\emph{Reflection positivity and phase transitions in lattice spin models},
+in R. Kotecký (ed.), \emph{Methods of Contemporary Mathematical
+Statistical Physics}, Lecture Notes in Mathematics \textbf{1970},
+Springer, 2009, 1--86,
+\href{https://arxiv.org/abs/math-ph/0610025v2}{arXiv:math-ph/0610025v2}.
+\bibitem{Gross} L. Gross,
+\emph{Logarithmic Sobolev inequalities},
+American Journal of Mathematics \textbf{97} (1975), 1061--1083,
+\href{https://doi.org/10.2307/2373688}{doi:10.2307/2373688}.
+\bibitem{Ledoux} M. Ledoux,
+\emph{Concentration of measure and logarithmic Sobolev inequalities},
+in \emph{S\'eminaire de Probabilit\'es XXXIII}, Lecture Notes in Mathematics
+\textbf{1709}, Springer, 1999, 120--216,
+\href{https://doi.org/10.1007/BFb0096511}{doi:10.1007/BFb0096511},
+\href{http://www.numdam.org/item?id=SPS_1999__33__120_0}{numdam:SPS\_1999\_\_33\_\_120\_0}.
+\bibitem{Chatterjee} S. Chatterjee,
+\emph{Fluctuations of eigenvalues and second order Poincar\'e inequalities},
+Probability Theory and Related Fields \textbf{143} (2009), 1--40,
+\href{https://doi.org/10.1007/s00440-007-0118-6}{doi:10.1007/s00440-007-0118-6}.
+Preprint \href{https://arxiv.org/abs/0705.1224v3}{arXiv:0705.1224v3}.
+\bibitem{BFS} D. Brydges, J. Fröhlich and E. Seiler,
+\emph{On the construction of quantized gauge fields. I. General results},
+Annals of Physics \textbf{121} (1979), 227--284,
+\href{https://doi.org/10.1016/0003-4916(79)90098-8}{doi:10.1016/0003-4916(79)90098-8}.
+\end{thebibliography}
+\end{document}

@@ -41,6 +41,7 @@
 > | [Entropy contraction of the Gibbs sampler from a logarithmic Sobolev inequality](papers/Paper_GibbsEntropy/) | [10.5281/zenodo.25683381](https://doi.org/10.5281/zenodo.25683381) |
 > | [Two plaquettes on a common link: a loss of correlation uniform in the coupling for SU(2), and none for U(1)](papers/Paper_TwoPlaquettes/) | [10.5281/zenodo.25690991](https://doi.org/10.5281/zenodo.25690991) |
 > | [Lean 4 proof of the main theorem on electric screening, version 1.1.0](papers/Paper_ElectricScreening_SU2/lean/) | [10.5281/zenodo.25702142](https://doi.org/10.5281/zenodo.25702142) |
+> | [Permutation copies in SU(2) lattice gauge theory: a gap uniform in the lattice spacing on a small twisted slab, and a one-inequality criterion, a Lean 4 package](papers/Lean_PermutationCopies_SU2/) | [10.5281/zenodo.25760979](https://doi.org/10.5281/zenodo.25760979) |
 
 > **This repository is a dated record. It contains no proof of the Yang–Mills
 > mass gap.** The corrected archive is v10.0.1 (25 December 2026,

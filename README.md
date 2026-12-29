@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Zeros of the partition functions of cubes and the volume-uniform gap in lattice gauge theory](papers/Paper_ZerosAndGap/) | [10.5281/zenodo.25734610](https://doi.org/10.5281/zenodo.25734610) |
 > | [A volume-uniform bound on the response of every level of the SU(2) lattice transfer to weak spatial plaquettes](papers/Paper_LevelResponse_SU2/) | [10.5281/zenodo.25725586](https://doi.org/10.5281/zenodo.25725586) |
 > | [Three-dimensional SU(2) lattice gauge theory with widely spaced or stiff spatial layers](papers/Paper_SpacedOrStiffLayers_SU2/) | [10.5281/zenodo.25731301](https://doi.org/10.5281/zenodo.25731301) |
 > | [From a certified gap in three dimensions to a gap in four dimensions with one weakly coupled axis](papers/Paper_WeakAxisGap_SU2_4D/) | [10.5281/zenodo.25730483](https://doi.org/10.5281/zenodo.25730483) |

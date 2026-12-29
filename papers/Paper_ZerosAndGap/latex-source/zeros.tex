@@ -1,0 +1,646 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[hmargin=2.3cm,vmargin=2.1cm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{153D50}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Kévin Rémondière},pdftitle={Zeros of the partition functions of cubes and the volume-uniform gap in lattice gauge theory},pdfsubject={Version 1.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bs}{\beta_{*}}
+\setlist[enumerate]{label=\textup{(\roman*)},nosep,leftmargin=2.2em}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Zeros of cubes and the gap\quad\textbar\quad Version 1.0}}
+\title{\vspace{-2em}\textcolor{ink}{Zeros of the partition functions of cubes\\ and the volume-uniform gap in lattice gauge theory}}
+\author{Kévin Rémondière\\[2pt]{\small Independent researcher}}
+\date{\small 29 December 2026\quad $\cdot$\quad Version 1.0}
+\begin{document}
+\setlength{\abovedisplayskip}{7.5pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7.5pt plus 2pt minus 3pt}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+At fixed lattice spacing, follow the coupling $\beta$ of a lattice gauge theory
+upwards from $0$. We prove that a spectral gap uniform in the volume can be lost
+only if complex zeros of the partition function pinch the real axis, and that they
+then do so for every sufficiently large cube. This is a proved form of a suggestion
+of Y.~Meurice (December 2026). A quantitative version bounds the gap from below by
+four times the Green function of a symmetric, simply connected region that contains
+$\beta=0$ and is free of zeros of infinitely many cubes. The gap counts all sectors of the
+periodic box, so its loss does not by itself mean a massless particle. The mechanism is due to Penrose
+and Lebowitz (1974). Bhattacharjee et al.\ and Canli have close results for gauge
+theory. The converse is open. We do not prove that the zeros of $\SU$ stay away from
+the axis at weak coupling. We take no continuum limit, and this is not the Clay
+problem.
+\end{abstract}
+
+\section{The question, credits, and what is added}
+
+\paragraph{The question.}
+Take a periodic box as spatial section and let $\lambda_0\ge\lambda_1\ge\cdots$ be the eigenvalues of the
+transfer operator. The gap is $\log(\lambda_0/\lambda_1)$. It is uniform in the volume if one positive
+number bounds it from below on all large sections. We say that a size $n$ \emph{passes} at $\beta$ if,
+on the section with all sides $2n$, the sum of $(\lambda_j/\lambda_0)^n$ over $j\ge1$ is below a fixed
+small number. One passing size gives a uniform gap at this $\beta$ (Proposition~\ref{one}). At $\beta=0$
+every size passes. We let $\beta$ grow. The \emph{first failing coupling} is the first $\beta$ at which no
+size passes. Either there is none, or the zeros of all large cubes approach it
+(Theorem~\ref{pinch}).
+
+\paragraph{Credits.}
+The mechanism behind this dichotomy is not ours. Penrose and Lebowitz
+\cite[Theorem~1]{PL} proved by subharmonicity, for finite-range lattice gases, that a
+region of the complex fugacity plane which contains the origin and is free of zeros of
+all large periodic partition functions yields a transfer-matrix gap that survives the
+thermodynamic limit. Section~6 of that paper states exponential decay for the Ising
+ferromagnet below the first inverse temperature at which zeros reach the physical
+point. Dobrushin and Shlosman \cite{DS} established the equivalence of zero-freeness and
+decay under all boundary conditions. We know this last paper only through \cite{HMS}.
+Lemma~28 of \cite{HMS}, traced there to \cite{DS}, already combines vanishing derivatives at
+$\beta=0$ with a conformal map.
+
+For lattice gauge theory, Bhattacharjee et al.\ \cite{Bh} transport a finite-torus
+estimate through zero-free domains (Theorems 19.21 and 19.34). They observe that zeros
+accumulate on a real segment when that estimate fails at all large sizes (Corollary
+19.52 for $\Z_2$ and the text after Corollary 19.53, in the version of 25~November
+2026). Canli \cite{Ca} proves a disc-by-disc version (\texttt{OBSERVABLE}, Theorem~5$'$)
+from which pinching at the first failing coupling follows, for pairs of cubes with sides $n$ and $2n$,
+$n=4\cdot2^k$, by contraposition. This deduction is ours and is not stated there. Canli also has a version
+of Theorem~\ref{pair} below (\texttt{TOOLS}, Lemma~Z), and the constant of
+Theorem~\ref{green} under a hypothesis on the zeros of long tubes over each fixed section
+(\texttt{FLOW}, Theorem~4).
+
+Meurice \cite{Me} wrote on 4 December 2026 that ``the presence of a gap could be
+established by showing that the zeros of the partition function do not pinch the real
+axis when the volume becomes infinite''. The argument sketched there is that in a long box a
+zero needs two eigenvalues of the transfer matrix with almost equal moduli. See also
+\cite{De10,De11}.
+
+\paragraph{What is added.}
+We add a refinement. The zeros approach the first failing coupling for every
+sufficiently large cube, not only along pairs or subsequences. The quantitative bound
+uses infinitely many cubes and no long tubes. We have not found this form in the sources
+that we consulted. We could not read versions 5 to 7 of the preprint of Bhattacharjee et al.,
+and we make no claim of priority.
+
+\section{Setting, and a test at one size}
+
+\paragraph{Models.}
+Let $d\ge2$, let $G$ be a compact group with normalised Haar measure, and let $\varrho$ be
+a continuous unitary representation of dimension $N$ without trivial component. Put
+${\chi(U)=\Re\tr\varrho(U)/N}$. Then $|\chi|\le1$, $\chi(U^{-1})=\chi(U)$ and
+$\int\chi\,dU=0$. For $\SU$ with the Wilson action, $\chi(U)=\frac12\tr U$ and
+$\beta=4/g^2$. On a periodic box $\Lambda$ with $|\Lambda|$ sites and integer sides at
+least $2$ put
+\begin{equation}\label{Z}
+ Z_\Lambda(z)=\int e^{zS}\,dU,\qquad S=\sum_{P}\chi(U_P),\qquad z\in\C,
+\end{equation}
+where $P$ runs over the plaquettes. We also treat spins, for $d\ge1$. These are unit
+vectors in $\R^r$, $r\ge1$, with uniform a priori measure, $P$ runs over the
+nearest-neighbour links, and $\chi(U_P)$ is the scalar product of the two spins. For
+$r=1$ this is the Ising model. Put $\kappa=4$ for gauge theory and $\kappa=1$ for spins. The
+number of terms of $S$ per site is $\nu=d(d-1)/2$ for gauge theory and $\nu=d$ for spins. The
+function $Z_\Lambda$ is entire. By $|\chi|\le1$ and Jensen's inequality
+\begin{equation}\label{elem}
+ Z_\Lambda(0)=1,\qquad |Z_\Lambda(z)|\le e^{\nu|\Lambda|\,|\Re z|},\qquad
+ Z_\Lambda(\beta)\ge1\quad(\beta\in\R).
+\end{equation}
+On the real axis let $f_\Lambda=|\Lambda|^{-1}\log Z_\Lambda$. We write $Z_L$ and $f_L$ for
+the cube with all sides $L$, and $f_\infty=\lim_{L\to\infty}f_L$, which exists by the standard
+argument.
+
+\paragraph{Transfer operator.}
+Let $\beta\ge0$. A \emph{section} $A$ is a periodic box of dimension $d-1$ with integer
+sides at least $2$ (a point if $d=1$). For integers $t\ge2$ one has
+$Z_{t\times A}(\beta)=\Tr T_A^{\,t}$ with a trace class operator $T_A\ge0$, because
+$e^{\beta\chi}$ is of positive type \cite{OS}. In gauge theory $T_A$ includes the
+projection onto gauge-invariant functions. Let $\lambda_0\ge\lambda_1\ge\cdots$ be its
+eigenvalues with multiplicity, $\lambda_0>0$. The \emph{gap} of $A$ is
+$\log(\lambda_0/\lambda_1)\in[0,\infty]$. It counts all sectors of the periodic box. So it also closes when
+several ground states become degenerate, as in an ordered phase of a spin model or through the topological
+sectors of a gauge theory on a torus, and its loss does not imply a massless particle. The \emph{tail} of $A$ is
+\begin{equation}\label{tail}
+ q_A(t)=\sum_{j\ge1}(\lambda_j/\lambda_0)^t=Z_{t\times A}(\beta)\,\lambda_0^{-t}-1 .
+\end{equation}
+The tail decreases in $t$, and $q_A(st)\le q_A(t)^s$ for $s\ge1$. All directions have the
+same weight, so every side of a box can serve as time.
+
+We say that the gap is \emph{uniform on} $E\subset[0,\infty)$ if there are $n$ and $m>0$
+such that, at every $\beta\in E$, every section with all sides at least $n$ has a gap at
+least $m$. Let $m(\beta)$ be the limit, as $n\to\infty$, of the infimum of the gaps at
+$\beta$ over the sections with all sides at least $n$.
+
+\paragraph{A test at one size.}
+Put $K=(2.1)^{d-1}$. For $n\ge2$ let $q_n(\beta)$ be the tail at time $n$ of the section
+with all sides $2n$. We say that \emph{size $n$ passes at $\beta$} if
+$K^2q_n(\beta)\le1/100$. We compare cubes by
+\begin{equation}\label{D}
+ D_L=2^d\log Z_L-\log Z_{2L}=(2L)^d(f_L-f_{2L}).
+\end{equation}
+
+\begin{proposition}[one size controls all larger sizes]\label{one}
+Suppose that size $n$ passes at $\beta\ge0$, and put $\varepsilon=K^2q_n(\beta)\le1/100$.
+\begin{enumerate}
+\item Every section with all sides at least $2n$ has a gap at least
+$\frac1n\log\frac1\varepsilon$ at $\beta$.
+\item $q_L(\beta)\le K^{-1}\varepsilon^{L/n}$ for every integer $L\ge2n$.
+\item $0\le f_L(\beta)-f_\infty(\beta)\le2K^{-1}L^{-d}\varepsilon^{L/n}$ for every integer
+$L\ge2n$.
+\end{enumerate}
+For all $\beta\ge0$ and $n\ge2$ one has $f_n\ge f_{2n}\ge f_\infty$ and
+$q_n\le e^{D_n}-1$, whether or not a size passes.
+\end{proposition}
+
+By (ii), some size passes at $\beta$ if and only if $q_L(\beta)\to0$ as $L\to\infty$, and
+then every large size passes. So the set of couplings at which some size passes does not
+depend on the constants in the test. Tests of this kind have many authors. The doubling
+argument is in \cite[Proposition~2.2]{OA} for a two-dimensional model. Daugherty, Ward and Ryan \cite{DWR}
+use the defect $D_n$ in every dimension and point to earlier texts. See
+\cite[Theorem~11.2]{Bh} and \cite{Ca} for $d=4$, and \cite[Theorem~BH]{SA} and \cite{Fr}
+for rectangular sections in $d=3$. We include a short proof for completeness.
+
+\section{Results}
+
+\begin{theorem}[pinching]\label{pinch}
+Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Some size passes at every $\beta\ge0$. Then the gap is uniform on $[0,B]$ for every
+$B>0$.
+\item There is $\bs\in(0,\infty)$ such that some size passes at every
+$\beta\in[0,\bs)$ and no size passes at $\bs$. Then the gap is uniform on $[0,B]$ for every
+$B<\bs$. For every $\rho>0$ there is $L_0$ such that, for every integer $L\ge L_0$, the
+function $Z_L$ has a zero $z$ with $|z-\bs|<\rho$.
+\end{enumerate}
+\end{theorem}
+
+By \eqref{elem} the zeros are not real, and they come in conjugate pairs. So in case (b) the
+zeros of all large cubes pinch the real axis at $\bs$. If the gap is not uniform on $[0,B]$
+for some $B$, then (b) holds with $\bs\le B$. In this sense a volume-uniform gap can be lost
+only through pinching. Two things are not claimed. The test sums over all excited states, so
+its failure at $\bs$ does not prove that the gap closes there. And we do not claim that zeros
+which approach the axis destroy the gap.
+
+\begin{corollary}[no pinching, no loss]\label{nopinch}
+Let $B>0$. Suppose that every $\beta\in[0,B]$ has a neighbourhood in $\C$ that contains no
+zero of $Z_L$ for infinitely many $L$. The neighbourhood and the infinite set of sizes may
+depend on $\beta$. Then the gap is uniform on $[0,B]$.
+\end{corollary}
+
+The same proof works upwards from any coupling at which some size passes, instead of $0$.
+
+For the quantitative version let $\Omega\subset\C$, $\Omega\ne\C$, be open, simply connected,
+symmetric about the real axis, with $0\in\Omega$. Let $\varphi$ map $\Omega$ conformally onto
+the unit disc with $\varphi(0)=0$, and put $G_\Omega(\beta,0)=-\log|\varphi(\beta)|$. This is
+the Green function of $\Omega$ with pole at $0$. It increases with $\Omega$. For the disc
+$|z|<R$ it is $\log(R/\beta)$.
+
+\begin{theorem}[gap and Green function]\label{green}
+Suppose that for every compact $C\subset\Omega$ there are infinitely many $L$ such that $Z_L$
+has no zero in $C$. Let $\beta\in\Omega$, $\beta>0$. Then some size passes at $\beta$, and
+$m(\beta)\ge\kappa\,G_\Omega(\beta,0)$.
+\end{theorem}
+
+\begin{theorem}[one pair of cubes]\label{pair}
+Let $n\ge4$, let $\Omega\subset\{\Re z>-a\}$ with $a>0$, and suppose that $Z_n$ and $Z_{2n}$
+have no zero in $\Omega$. Let $\beta\in\Omega$, $\beta>0$. Then
+\begin{equation}\label{pairbound}
+ 0\le D_n(\beta)\le(2n)^d\,\frac{\nu(\beta+4a)^2}{2a}\,e^{-\kappa n\,G_\Omega(\beta,0)} .
+\end{equation}
+If the right side is at most $1/(101K^2)$, then size $n$ passes at $\beta$.
+\end{theorem}
+
+\begin{corollary}[strips]\label{strip}
+Let $r>0$ and $B>0$.
+\begin{enumerate}
+\item Suppose that for infinitely many $L$ the function $Z_L$ has no zero at distance less
+than $r$ from $[0,B]$. Then $m(\beta)\ge\frac98\kappa\,e^{-1.75\,\beta/r}$ for
+$0<\beta\le B$.
+\item Suppose that for every $b>0$ there are infinitely many $L$ such that $Z_L$ has no zero
+with $|\Re z|<b$ and $|\Im z|<r$. Then
+$m(\beta)\ge\kappa\log\coth\frac{\pi\beta}{4r}\ge2\kappa\,e^{-\pi\beta/(2r)}$ for all
+$\beta>0$.
+\end{enumerate}
+\end{corollary}
+
+In gauge theory the two bounds are $4.5\,e^{-1.75\beta/r}$ and $8\,e^{-\pi\beta/(2r)}$.
+
+\section{Proofs}
+
+The idea is short. Where a size passes, the difference $f_L-f_{L'}$ with $L<L'$ is exponentially
+small in $L$. A zero-free disc carries this smallness across $\bs$, at a smaller rate, by the
+two-constants theorem. At $\beta=0$ gauge theory feels the size of a cube only at order $z^{4L}$,
+the first order at which a closed surface can wrap around the torus.
+
+\subsection{One size controls all larger sizes}
+
+\begin{lemma}\label{long}
+Let $\beta\ge0$ and $n\ge2$, let $A=2n\times A'$ and $A^+=M\times A'$ be sections, with an
+integer $M\in[2n,4n]$. If $q_A(n)\le1/100$, then $q_{A^+}(n)\le2.1\,q_A(n)$.
+\end{lemma}
+
+\begin{proof}
+Write $q=q_A(n)$ and $y=q_{A^+}(n)$. Use the side $M$ as time. Since
+$\sum x_j^s\le(\sum x_j)^s$ for $x_j\ge0$ and $s\ge1$,
+\[
+ Z_{n\times A^+}=\Tr T_{n\times A'}^{\,M}\le\bigl(\Tr T_{n\times A'}^{\,2n}\bigr)^{M/2n}
+ =Z_{n\times A}^{\,M/2n},\qquad
+ Z_{2n\times A^+}=\Tr T_A^{\,M}\ge\lambda_0(A)^M .
+\]
+By \eqref{tail} for $A$ and for $A^+$,
+\[
+ \frac{(1+y)^2}{1+q_{A^+}(2n)}=\frac{Z_{n\times A^+}^2}{Z_{2n\times A^+}}
+ \le(1+q)^{M/n}\le(1+q)^4 .
+\]
+As $q_{A^+}(2n)\le y$, this gives $y\le1.01^4-1<0.041$. As $q_{A^+}(2n)\le y^2$, it also
+gives $2y(1-y)\le2\log(1+y)-\log(1+y^2)\le4q$. So $y\le2q/(1-0.041)\le2.1\,q$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{one}]
+Put $n_j=2^jn$ and $q_j=K^{-2}\varepsilon^{2^j}$. Let $\Sigma$ be a section with sides $M_i\ge2n$, and
+let $\Sigma_j$ be the section with sides $\min(M_i,2n_j)$. We show $q_{\Sigma_j}(n_j)\le q_j$ by induction.
+For $j=0$ this is the definition of $\varepsilon$. From $\Sigma_j$ to $\Sigma_{j+1}$ one lengthens at most
+$d-1$ sides, each from $2n_j$ to at most $4n_j$. Lemma~\ref{long} applies each time, because
+$(2.1)^{d-2}q_j\le1/100$. Hence
+\begin{equation}\label{step}
+ q_{\Sigma_{j+1}}(n_j)\le Kq_j,\qquad q_{\Sigma_{j+1}}(n_{j+1})\le(Kq_j)^2=q_{j+1}.
+\end{equation}
+
+(i) For large $j$ we have $\Sigma_j=\Sigma$ and $(\lambda_1/\lambda_0)^{n_j}\le q_\Sigma(n_j)\le\varepsilon^{2^j}$.
+Take logarithms.
+
+(ii) Let $L\ge2n$. We treat every $\Sigma$ whose sides are all $L$ or $2L$. Choose $j$ with
+$n_j\le L<2n_j$. Then $\Sigma_{j+1}=\Sigma$, and \eqref{step} gives
+\begin{equation}\label{LtwoL}
+ q_\Sigma(L)\le q_\Sigma(n_j)^{L/n_j}\le(Kq_j)^{L/n_j}\le K^{-1}\varepsilon^{L/n}.
+\end{equation}
+
+(iii) Let $\Lambda_i$ be the box with $i$ sides $2L$ and $d-i$ sides $L$, and let
+$E_i=2\log Z_{\Lambda_i}-\log Z_{\Lambda_{i+1}}$ for $0\le i<d$. Then
+$D_L=\sum_{i<d}2^{d-1-i}E_i$. Take the side that changes as time, and let $A_i$ be the section, with
+$i$ sides $2L$ and $d-1-i$ sides $L$. Then
+\begin{equation}\label{Ei}
+ E_i=2\log(1+q_{A_i}(L))-\log(1+q_{A_i}(2L)),\qquad 0\le E_i\le2q_{A_i}(L).
+\end{equation}
+If $L\ge2n$, then $E_i\le2K^{-1}\varepsilon^{L/n}$ by \eqref{LtwoL}, so
+$0\le f_L-f_{2L}\le2K^{-1}\varepsilon^{L/n}(2^d-1)(2L)^{-d}$. Sum over the sizes $L,2L,4L,\dots$ and
+use $(2^d-1)\sum_{k\ge0}2^{-(k+1)d}=1$.
+
+For the last claim let $L=n\ge2$ be arbitrary. All $E_i$ are nonnegative by \eqref{Ei}, so
+$f_n\ge f_{2n}\ge f_{4n}\ge\cdots\ge f_\infty$. Moreover $D_n\ge E_{d-1}\ge\log(1+q_n)$, because
+$A_{d-1}$ has all sides $2n$ and $q_{A_{d-1}}(2n)\le q_n$.
+\end{proof}
+
+\subsection{Two estimates from complex analysis}
+
+\begin{lemma}\label{two}
+Let $\Omega\subset\{\Re z>-a\}$, $a>0$, be open, simply connected and symmetric about the real axis.
+Let $\Lambda_1,\Lambda_2$ be boxes whose partition functions have no zero in $\Omega$, and let
+$\beta\in\Omega$, $\beta\ge0$. Then $f_{\Lambda_1}$ and $f_{\Lambda_2}$ extend from $\Omega\cap\R$ to
+holomorphic functions on $\Omega$. Let $F$ be their difference and $C_a(\beta)=\nu(\beta+4a)^2/(2a)$.
+\begin{enumerate}
+\item If $0\in\Omega$ and $F=O(z^k)$ at $0$, then
+$|F(\beta)|\le C_a(\beta)\,e^{-kG_\Omega(\beta,0)}$.
+\item If $|F|\le\delta$ on a segment $E\subset\Omega\cap[0,\infty)$, with $\delta\le8\nu a$, then
+$|F(\beta)|\le C_a(\beta)\,(\delta/8\nu a)^{\omega}$, where $\omega$ is the harmonic measure of $E$ in
+$\Omega\setminus E$ seen from $\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The set $\Omega\cap\R$ is an interval. Otherwise some arc in $\Omega$ joins two of its components inside one
+open half-plane, and together with its mirror image it winds around a real point outside $\Omega$. As
+$Z_{\Lambda_i}>0$ on $\R$, its logarithm has one holomorphic branch on $\Omega$ that is real on
+$\Omega\cap\R$. This gives the extension $f_i$ of $f_{\Lambda_i}$, and $F=f_1-f_2$. By \eqref{elem},
+$\Re f_i\le\nu|\Re z|$ on $\Omega$, and $0\le f_i(t)\le\nu t$ for real $t\ge0$ in $\Omega$. Put
+$b=2\nu a$ and
+\[
+ h_i(z)=\nu(z+2a)-f_i(z),\qquad w_i=\frac{h_i-b}{h_i+b}.
+\]
+Since $|\Re z|<\Re z+2a$ on $\Omega$, we have $\Re h_i>0$ and $|w_i|<1$ there. For real $t\ge0$ in
+$\Omega$ we have $b\le h_i(t)\le\nu(t+2a)$. Now
+\begin{equation}\label{w}
+ w_1-w_2=\frac{2b\,(h_1-h_2)}{(h_1+b)(h_2+b)},\qquad h_1-h_2=-F .
+\end{equation}
+At $\beta$ the denominator is at most $\nu^2(\beta+4a)^2$, so
+$|F(\beta)|\le C_a(\beta)\,|w_1-w_2|(\beta)/2$.
+
+(i) The function $(w_1-w_2)/2$ is bounded by $1$ and vanishes to order $k$ at $0$. By Schwarz's lemma in
+the variable $\varphi$ it is at most $|\varphi(\beta)|^k$ at $\beta$.
+
+(ii) On $E$ the denominator in \eqref{w} is at least $4b^2$, so
+$|w_1-w_2|/2\le\delta/(4b)=\delta/(8\nu a)$. The function $\log(|w_1-w_2|/2)$ is subharmonic and at most
+$0$ in $\Omega$. Apply the two-constants theorem.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{pinch} and Corollary~\ref{nopinch}}
+
+Let $\cP$ be the set of $\beta\ge0$ at which some size passes.
+
+\emph{The set $\cP$ contains $0$ and is open in $[0,\infty)$.} At $\beta=0$ the operator $T_A$ is the
+projection onto the constants, so all tails vanish. For fixed $n$ the function $q_n$ is continuous,
+because the kernel of $T_A$ is continuous in $\beta$ and in the fields, on a compact space. If some size
+passes at $\beta$, then $K^2q_L(\beta)<1/100$ for a large $L$ by Proposition~\ref{one}(ii), and this
+persists near $\beta$.
+
+\emph{One size serves on a compact set.} Let $E\subset\cP$ be compact. Cover $E$ by finitely many
+relatively open sets such that on each of them one size passes, and let $M$ be the largest of these sizes.
+By Proposition~\ref{one}(ii), $K^2q_L\le K\,100^{-L/M}$ on $E$ for $L\ge2M$. So every large size passes on
+all of $E$, and by Proposition~\ref{one}(i) the gap is uniform on $E$.
+
+This gives (a) if $\cP=[0,\infty)$. Otherwise let $\bs=\sup\{B:[0,B]\subset\cP\}$. Since $\cP$ is open and
+contains $0$, we have $0<\bs<\infty$, $[0,\bs)\subset\cP$ and $\bs\notin\cP$. It remains to find the zeros.
+
+\emph{The zeros.} Suppose that the last claim in (b) is false. Then there are $\rho\in(0,\bs)$ and an
+infinite set $\cL$ of sizes such that, for $L\in\cL$, the function $Z_L$ has no zero in the disc
+$\Omega=\{|z-\bs|<\rho\}$. Let $E=[\bs-\frac\rho2,\bs-\frac\rho4]$ and let $n$ be a size that passes on all
+of $E$. By Proposition~\ref{one}(iii), $0\le f_L-f_\infty\le100^{-L/n}$ on $E$ for $L\ge2n$. Hence
+$|f_L-f_{L'}|\le100^{-L/n}$ on $E$ for $2n\le L<L'$. If $L$ and $L'$ are in $\cL$, Lemma~\ref{two}(ii) with
+$a=1$ gives
+\[
+ |f_L-f_{L'}|(\bs)\le C_1(\bs)\,100^{-\omega L/n},
+\]
+where $\omega>0$ is the harmonic measure of $E$ in $\Omega\setminus E$ seen from $\bs$. Let $L'\to\infty$ in
+$\cL$ and use $f_{2L}\ge f_\infty$. Then
+\[
+ D_L(\bs)\le(2L)^d(f_L-f_\infty)(\bs)\le(2L)^dC_1(\bs)\,100^{-\omega L/n}.
+\]
+The right side tends to $0$ as $L\to\infty$ in $\cL$. By the last part of Proposition~\ref{one} a size passes
+at $\bs$, a contradiction. This proves Theorem~\ref{pinch}.
+
+Under the hypothesis of Corollary~\ref{nopinch}, case (b) with $\bs\le B$ is impossible. So
+$[0,B]\subset\cP$, and one size serves on $[0,B]$. \qed
+
+\subsection{Two boxes agree to a high order at the origin}
+
+\begin{lemma}[{for $\SU$ and two special tori see \cite[Lemma~19.19]{Bh}}]\label{order}
+Let all sides of $\Lambda$ and $\Lambda'$ be at least $\ell$. In gauge theory, if $\ell\ge4$, then
+$f_\Lambda-f_{\Lambda'}=O(z^{4\ell})$ at $0$. For spins, if $\ell\ge3$, then
+$f_\Lambda-f_{\Lambda'}=O(z^{\ell})$.
+\end{lemma}
+
+\begin{proof}
+Take gauge theory first. The $j$th derivative of $\log Z_\Lambda$ at $0$ is the sum, over all $j$-tuples of
+plaquettes, of the joint cumulants of the variables $\chi(U_P)$ under Haar measure. Let $X$ be the set of
+plaquettes in the tuple. A joint cumulant vanishes if its variables split into two independent groups. This
+happens if $X$ is not connected through common links. It also happens if $|X|\ge2$ and some link lies in only
+one plaquette $P$ of $X$. Indeed, given all other links, $U_P$ is then Haar distributed, so $\chi(U_P)$ is
+independent of the other variables. So only sets with $|X|=1$ and \emph{closed} sets contribute. A tuple that repeats one plaquette contributes the $j$th cumulant of
+$\chi$ under Haar measure, for each of the $\nu|\Lambda|$ plaquettes. This is the same number per site in every box. A closed set
+is connected, has $|X|\ge2$, and each of its links lies in at least two of its plaquettes.
+
+Let $X\subset\Lambda$ be closed. Fix a direction $i$ and a height $t$, and let $X_i(t)$ be the set of plaquettes
+in $X$ that contain a link from height $t$ to height $t+1$ in direction $i$. Such a plaquette contains exactly
+two such links. So it is an edge of the transverse torus, whose vertices are these links. In $X_i(t)$ every
+vertex that is touched has degree at least two, so $X_i(t)$ is empty or contains a cycle. A cycle has at least
+four edges, because the transverse sides are at least $4$. Hence $|X_i(t)|\ge4$ if $X_i(t)$ is not empty.
+
+Now let $|X|<4\ell$. In each direction some height is not used, and we cut the torus there. This identifies $X$
+with a closed set in $\Z^d$, with the same incidences and orientations. The lift is unique up to translation, because $X$ is
+connected. Conversely, a closed set in $\Z^d$ with fewer than $4\ell$ plaquettes uses fewer than $\ell$ heights in
+each direction. They are consecutive, because the set is connected. So it fits into a box with $\ell$ sites on
+each side and projects injectively to $\Lambda$. A finite set in $\Z^d$ is not invariant under a nonzero
+translation, so each translation class of tuples has exactly $|\Lambda|$ members in $\Lambda$. The cumulants do
+not change under this identification. So for $j<4\ell$ the $j$th derivative of $f_\Lambda$ at $0$ is the same number for all
+boxes with sides at least $\ell$.
+
+For spins replace plaquettes by links and links by sites. If a site lies in only one link of $X$, then, given all
+other spins, the law of the scalar product on this link does not depend on them. A closed set that uses every
+height in one direction has at least $\ell$ links.
+\end{proof}
+
+\subsection{Proofs of the quantitative statements}
+
+\begin{proof}[Proof of Theorem~\ref{pair}]
+By Lemma~\ref{order} with $\ell=n$, $f_n-f_{2n}=O(z^{\kappa n})$ at $0$. Lemma~\ref{two}(i) with $k=\kappa n$ bounds
+$(f_n-f_{2n})(\beta)$. Multiply by $(2n)^d$. The left inequality is in Proposition~\ref{one}. If
+$D_n\le1/(101K^2)$, then $K^2q_n\le K^2(e^{D_n}-1)\le1/100$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{green}]
+Let $|\varphi(\beta)|<s<1$ and $\Omega_s=\{z\in\Omega:|\varphi(z)|<s\}$. This set is symmetric and simply connected.
+Its closure is a compact subset of $\Omega$, so it lies in some half-plane $\{\Re z>-a\}$. Moreover
+$G_{\Omega_s}(\beta,0)=G_\Omega(\beta,0)+\log s=:g_s>0$. Let $\cL$ be the infinite set of sizes $L\ge4$ such that
+$Z_L$ has no zero in the closure of $\Omega_s$. For $L<L'$ in $\cL$, Lemmas~\ref{order} and~\ref{two}(i) give
+$|f_L-f_{L'}|(\beta)\le C_a(\beta)e^{-\kappa Lg_s}$. Let $L'\to\infty$ in $\cL$ and use $f_{2L}\ge f_\infty$. Then
+\[
+ D_L(\beta)\le(2L)^d(f_L-f_\infty)(\beta)\le(2L)^dC_a(\beta)\,e^{-\kappa Lg_s}\qquad(L\in\cL).
+\]
+For large $L\in\cL$ size $L$ passes, with $K^2q_L\le K^2(e^{D_L}-1)\le2K^2D_L$. By Proposition~\ref{one}(i) every
+section with all sides at least $2L$ has a gap at least $\frac1L\log\frac1{2K^2D_L}$, and this is at least
+$\kappa g_s-\frac1L\log(2K^2(2L)^dC_a(\beta))$. Let $L\to\infty$ in $\cL$, then $s\to1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{strip}]
+The map $\tanh(\pi z/4h)$ takes the strip $\{|\Im z|<h\}$ onto the unit disc. So its Green function between two
+real points at distance $t$ is
+$g(t)=\log\coth\frac{\pi t}{4h}=2\sum_{k\ge0}\frac{e^{-(2k+1)\pi t/2h}}{2k+1}$. With $h=r$, (ii) is
+Theorem~\ref{green} for the strip.
+
+For (i) let $h=0.9\,r$, $s=0.4358\,r$ and $R=\{-s<\Re z<B+s,\ |\Im z|<h\}$. As $s^2+h^2<r^2$, all points of $R$ are
+at distance less than $r$ from $[0,B]$. Let $g(z,w)$ be the Green function of the strip of half-width $h$. The
+function $u(z)=g(z,0)-g(z,-2s)-g(z,2B+2s)$ is harmonic in $R$ apart from the pole at $0$, and $u\le0$ on the
+boundary of $R$. On the left side the first two terms cancel, and on the right side the first and the third. So
+$G_R(z,0)\ge u(z)$ by the maximum principle. For $0<\beta\le B$ the points $-2s$ and $2B+2s$ are at distance at least
+$\beta+2s$ from $\beta$. Hence
+\[
+ G_R(\beta,0)\ge g(\beta)-2g(\beta+2s)\ge2\bigl(1-2e^{-\pi s/h}\bigr)e^{-\pi\beta/2h}\ge\tfrac98\,e^{-1.75\beta/r}.
+\]
+The second step uses the series, whose terms are all nonnegative here because $2e^{-\pi s/h}<1$. Apply
+Theorem~\ref{green} with $\Omega=R$.
+\end{proof}
+
+\section{Exact examples, and a control}
+
+\paragraph{Ising model, $d=1$.}
+The section is a point, $\kappa=1$ and $Z_L(z)=\cosh^Lz+\sinh^Lz$. At a zero $|\tanh z|=1$, that is,
+$\Im z\in\frac\pi4+\frac\pi2\Z$. So no $Z_L$ has a zero in the strip $|\Im z|<\frac\pi4$, which $\tanh$ maps
+conformally onto the unit disc. Theorem~\ref{green} gives $m(\beta)\ge-\log\tanh\beta$. The eigenvalues of the
+transfer matrix are $\cosh\beta$ and $\sinh\beta$, so $m(\beta)=\log\coth\beta$. The bound is an equality at every
+$\beta>0$. Canli noted this case (\cite{Ca}, \texttt{FLOW}, Section~6).
+
+\paragraph{Ising model, $d=2$.}
+Let $s=\sinh2z$. Kaufman's formula \cite{Ka} is
+\[
+ Z_L=\tfrac12\bigl(\Pi_{aa}+\Pi_{ap}+\Pi_{pa}-\Pi_{pp}\bigr),\qquad
+ \Pi=\prod_{\theta,\phi}\bigl(1+s^2-s(\cos\theta+\cos\phi)\bigr)^{1/2},
+\]
+with roots equal to $1$ at $s=0$, where $\theta$ and $\phi$ run over the antiperiodic ($a$) or periodic ($p$) momenta of a
+ring of $L$ sites. For $|s|<1$ no factor vanishes, even if the momenta have a small imaginary part. So the logarithms of the four products
+are Riemann sums of one analytic periodic function, and their differences tend to $0$ as $L\to\infty$, uniformly for
+$s$ in compact subsets of the unit disc. Hence, for every compact subset of this disc, $Z_L$ has no zeros there if $L$ is large. Let $\Omega$ be the component
+of $\{|\sinh2z|<1\}$ that contains $0$. The map $\sinh2z$ takes it conformally onto the unit disc. Let
+$\beta_c=\frac12\log(1+\sqrt2)$. For $0<\beta<\beta_c$, Theorem~\ref{green} and Onsager's formula \cite{On} for the gap give
+\[
+ -\log\sinh2\beta\ \le\ m(\beta)=\log\coth\beta-2\beta,\qquad
+ m(\beta)+\log\sinh2\beta=\log\tfrac{(1+e^{-2\beta})^2}2 .
+\]
+The difference decreases from $\log2$ at $\beta=0$ to $0$ at $\beta_c$. At $\beta_c$ the gap of long rings tends to
+$0$, so no size passes. This is case (b) of Theorem~\ref{pinch}, with $\bs=\beta_c$. For $L=4,8,16,32$ we find
+numerically that the nearest zero of $Z_L$ is at distance about $0.86/L$ from $\beta_c$.
+
+\paragraph{Gauge groups $\Z_2$ and U(1), $d=4$.}
+Case (b) does occur in gauge theory. For $\Z_2$, Bhattacharjee et al.\ \cite[Proposition~19.51]{Bh} prove an estimate
+which implies $2\log(1+q_n(\beta))\ge0.69$ for all $n\ge3$ and $\beta\ge2.495$. So no size passes there. This loss comes from the sectors of the torus, which become nearly degenerate, and no massless
+particle is expected. The group
+$\mathrm U(1)$ with $\chi(U)=\Re U$ is our control. It satisfies all hypotheses of Section~2. One expects a massless
+photon at large $\beta$. If no size passes there, which we do not prove, then the zeros of all large cubes must approach
+some $\bs$. Canli drew a similar conclusion for neighbourhoods of a real segment (\cite{Ca}, \texttt{TOOLS}, Section~2).
+The lowest zeros computed by Bazavov, Berg, Du and Meurice \cite[Tables VI and VIII]{Ba} do approach the axis,
+near $1.011$, so the theorems give no false gap.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$L$ & 4 & 6 & 8 & 10 & 12 & 14 & 20\\
+\midrule
+$\Re z$ & 0.97912 & 1.00180 & 1.00744 & 1.00947 & 1.01027 & 1.01064 & 1.01101\\
+$\Im z$ & 0.02601 & 0.00758 & 0.00307 & 0.00148 & 0.00080 & 0.00045 & 0.00012\\
+\bottomrule
+\end{tabular}
+\end{center}
+Absence of zeros alone does not give a gap. A massless Gaussian field has no such zeros and no gap \cite[after
+Corollary~19.53]{Bh}. What is missing there is a coupling at which some size passes. In our setting
+$\beta=0$ is such a coupling.
+
+\section{The measured zeros of SU(2)}
+
+For $\SU$, $d=4$ and the Wilson action, zeros were computed from Monte Carlo data on $4^4$ and $6^4$. The lowest ones, read
+off Figure~3 of \cite{De10} and Figure~3 of \cite{De11}, are $2.19+0.165\,i$ and $2.197+0.149\,i$ for $L=4$, and
+$2.28+0.168\,i$ and $2.314+0.122\,i$ for $L=6$. Canli (\cite{Ca}, \texttt{ZEROS}) reports $2.204+0.137\,i$ for $L=4$. The
+sources differ by more than their plotted errors, and we found no measurement beyond $6^4$. Meurice \cite{Me} says that the
+zeros appear to stabilise at a distance greater than $0.15$.
+
+These data support no conclusion on the gap, because the theorems concern large cubes. Suppose for example that $Z_n$ and
+$Z_{2n}$ had no zero in the rectangle $|\Re z|<5$, $|\Im z|<4$, cut along the horizontal rays that start at
+$\pm2.20\pm0.14\,i$ and go outwards. A numerical solution on a grid, which is not a certified bound, gives
+$4G_\Omega(\beta,0)\approx0.37$, $0.21$ and $0.045$ at $\beta=2.20$, $2.26$ and $2.40$. Theorem~\ref{pair} would then ask for
+$n$ of roughly $100$, $190$ and $1000$.
+
+The distance should not be extrapolated either. A heuristic argument in \cite[Remark~19.48]{Bh} and in \cite{Ca}
+(\texttt{ZEROS}) says that flux tubes wound around the torus bring zeros of large cubes to
+$|\Im\beta|\approx11/(12\pi)\approx0.29$ at large $\beta$. For a strip of this half-width Corollary~\ref{strip}(ii) gives
+$8\,e^{-5.4\beta}$, while asymptotic freedom suggests a gap of order $e^{-2.7\beta}$ up to powers of $\beta$. If this heuristic is right, this route could
+at best give some gap at each $\beta$, not the physical scale. We know a volume-uniform zero-free neighbourhood only at small
+$\beta$. Bhattacharjee et al.\ announce one for $|\beta|\le0.4507$ in the README of their repository.
+
+\section{The converse is open}
+
+Does a volume-uniform gap keep the zeros away from the real axis? For spin systems of finite range with finitely many spin
+values, decay in all finite volumes and under all boundary conditions is equivalent to a zero-free neighbourhood
+\cite{DS,HMS}. For periodic boxes only, and for gauge theory, we know no such theorem. What our test gives is much weaker.
+
+\begin{proposition}\label{back}
+Let $J\subset(0,\infty)$ be a compact interval such that some size passes at every $\beta\in J$. Then there is $c>0$ such
+that $Z_L(\beta+iy)\ne0$ for all $L\ge2$, $\beta\in J$ and $|y|<c\,L^{-d/2}$.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Theorem~\ref{pinch}, one size $n$ passes on a compact interval that contains $J$ in its interior. There
+$|g_L|\le100^{-L/n}$ for $g_L=f_L-f_{2L}$ and $L\ge2n$. Put $\rho_L=\pi/(4\nu(2L)^d)$. If $|y|\le\rho_L$, then
+$|yS|\le\pi/4$ and $\Re Z(\beta+iy)=\int e^{\beta S}\cos(yS)\,dU\ge Z(\beta)/\sqrt2$ on the cubes $L$ and $2L$. So $g_L$ is
+holomorphic and bounded, uniformly in large $L$, on the disc of radius $\rho_L$ around each $\beta\in J$. The two-constants
+theorem in the two half-discs gives $|g_L|\le Ce^{-c'L}$ on the disc of half the radius, and Cauchy's estimate gives
+$|g_L''|\le C'L^{2d}e^{-c'L}$ on $J$. Since $f_L=f_\infty+\sum_{k\ge0}g_{2^kL}$, one fixed $L$ shows that $f_\infty$ is $C^2$ on $J$, and then
+$f_L''=f_\infty''+\sum_kg_{2^kL}''$ is bounded on $J$ uniformly in $L$. This means $\Var_\beta(S)\le C''L^d$ for the probability measure with density $e^{\beta S}/Z_L(\beta)$. If
+$Z_L(\beta+iy)=0$, the mean of $\cos(y(S-\langle S\rangle_\beta))$ is $0$, but it is at least $1-\frac12y^2\Var_\beta(S)$, as
+in \cite[Proposition~19.28]{Bh}. So $y^2\ge2/(C''L^d)$.
+\end{proof}
+
+For $\SU$ and $d=4$, zero-free discs of radius $\mathrm{const}/\log L$ around suitable couplings are enough for a gap at every
+coupling (\cite{Ca}, \texttt{OBSERVABLE}, Theorem~5$'$). In return the test gives only the radius $c\,L^{-d/2}$. We do not
+know what is true between the two. To use the theorems for $\SU$ at weak coupling one would have to show that the mean of
+$e^{iyS}$ at $\beta$ does not vanish, for infinitely many cubes and for $y$ in a range independent of $L$, or of order $1/\log L$ in
+the setting of Canli's theorem.
+We have no method for this.
+
+\section*{Status}
+
+\paragraph{Statements.}
+Proved on paper here: the lemmas, propositions, theorems and corollaries. Checked by program in exact arithmetic:
+Lemma~\ref{order} on small boxes, for the Ising model and for $\Z_2$ gauge theory with $d=3$. Checked in floating point: the
+numerical constants, Proposition~\ref{one} on small spectra, the nearest zeros for the Ising model with $d=2$, and
+\eqref{pairbound} for this model and for $\SU$ and U(1) gauge theory with $d=2$. Measured by others: the zeros of U(1) and $\SU$. Not proved: any absence of zeros for $\SU$ at weak coupling, the converse,
+and anything about the continuum limit.
+
+\paragraph{Authorship and review.}
+The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI
+agents and the adversarial reviews. The statements and the proofs were found and written by large language models of two
+companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Ba}
+A.~Bazavov, B.~A.~Berg, D.~Du and Y.~Meurice, \emph{Density of states and Fisher's zeros in compact $\mathrm U(1)$ pure
+gauge theory}, Phys. Rev. D 85 (2012) 056010, \href{https://arxiv.org/abs/1202.2109}{arXiv:1202.2109}.
+\bibitem{Bh}
+D.~Bhattacharjee, U.~Bhattacharya, J.~M.~Lockwood, T.~Romanov, I.~J.~Sessford and S.~Singha Roy, \emph{Proof of the
+Yang--Mills mass gap $\Delta>0$ under quasi-Lee--Yang channels}, manuscript of 25 November 2026,
+\href{https://github.com/anaxia-research/4Y-M/tree/7929492869b55b91d475f3348f50f1e03804c125}{repository 4Y-M, revision
+\texttt{7929492}}. Preprint series \href{https://doi.org/10.20944/preprints202611.1282.v5}{Preprints.org 202611.1282},
+versions 5 to 7 not read. README read at revision \texttt{a395a75}, 27 December 2026.
+\bibitem{Ca}
+A.~Canli, \emph{Yang--Mills mass gap}, research notes, revision \texttt{f81981ce}, 23 December 2026,
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/one-observable/OBSERVABLE.md}{\texttt{OBSERVABLE}},
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/gap-flow/FLOW.md}{\texttt{FLOW}},
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/tools/TOOLS.md}{\texttt{TOOLS}} and
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/zeros/ZEROS.md}{\texttt{ZEROS}}. Unrefereed.
+\bibitem{DWR}
+B.~W.~Daugherty, G.~Ward and S.~Ryan, \emph{A partition-function finite-size criterion for Wilson lattice gauge theory},
+\href{https://doi.org/10.5281/zenodo.25452048}{Zenodo 25452048}, 20 December 2026.
+\bibitem{De10}
+A.~Denbleyker, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, \emph{Fisher's zeros as boundary of renormalization group flows in
+complex coupling spaces}, Phys. Rev. Lett. 104 (2010) 251601, \href{https://arxiv.org/abs/1005.1993}{arXiv:1005.1993}.
+\bibitem{De11}
+A.~Denbleyker, A.~Bazavov, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, \emph{Fisher's zeros, complex RG flows and confinement in
+LGT models}, \href{https://arxiv.org/abs/1112.2734}{arXiv:1112.2734}, 2011.
+\bibitem{DS}
+R.~L.~Dobrushin and S.~B.~Shlosman, \emph{Completely analytical interactions: constructive description}, J. Stat. Phys. 46
+(1987) 983--1014. Not read, cited after \cite{HMS}.
+\bibitem{Fr}
+A.~Francescato, \emph{A spectral criterion for the gap on every rectangular slice, a unique limit along all periodic tori,
+and the string tension for three-dimensional Wilson SU(2) lattice gauge theory},
+\href{https://hexagonmath.org/abs/2612.03348v3}{hexagon:2612.03348v3}, 2026.
+\bibitem{HMS}
+A.~W.~Harrow, S.~Mehraban and M.~Soleimanifar, \emph{Classical algorithms, correlation decay, and complex zeros of partition
+functions of quantum many-body systems}, \href{https://arxiv.org/abs/1910.09071}{arXiv:1910.09071}, 2019.
+\bibitem{Ka}
+B.~Kaufman, \emph{Crystal statistics. II. Partition function evaluated by spinor analysis}, Phys. Rev. 76 (1949) 1232--1243.
+\bibitem{Me}
+Y.~Meurice, \emph{Roadmap for proving the Yang--Mills gap with the Tensor Renormalization Group},
+\href{https://arxiv.org/abs/2612.06189}{arXiv:2612.06189}, dated 4 December 2026.
+\bibitem{On}
+L.~Onsager, \emph{Crystal statistics. I. A two-dimensional model with an order-disorder transition}, Phys. Rev. 65 (1944)
+117--149.
+\bibitem{OA}
+OpenAI, \emph{Sharp mass bounds for the two-dimensional $\mathrm O(4)$ model}, 23 September 2026,
+\href{https://github.com/openai/math}{repository \texttt{openai/math}}.
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann. Phys. 110 (1978) 440--471.
+\bibitem{PL}
+O.~Penrose and J.~L.~Lebowitz, \emph{On the exponential decay of correlation functions}, Commun. Math. Phys. 39 (1974)
+165--184.
+\bibitem{SA}
+E.~W.~Sussman and L.~Alp\"oge, \emph{Curvature observables, dynamics, and conditional confinement in three-dimensional lattice
+Yang--Mills theory}, preprint,
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/0507d38/YM3/YM3_II.tex}{revision \texttt{0507d38}}, 24
+December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

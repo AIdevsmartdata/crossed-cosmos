@@ -1,0 +1,160 @@
+\section{The public construction for the group of copies}
+\label{cp:public-construction}
+
+The construction in \cite{oai} uses a simplicity hypothesis on the Lie algebra of the gauge group. The Lie algebra of \(\cG\) is not simple when \(k>1\). The relevant replacement is that no proper nonzero ideal is preserved by the whole group. We first verify the algebra needed with this replacement. We then state the construction used in the small-slab theorem and prove the estimate for sector probabilities.
+
+\subsection{The algebraic hypothesis}
+
+Let \(G\subset U(d)\) be a closed subgroup with real Lie algebra \(\mathfrak g\). We use the inner product
+\[
+  \langle X,Y\rangle=-\frac{1}{d}\operatorname{Re}\Tr(XY)
+  \qquad (X,Y\in\mathfrak g).
+\]
+It is positive definite and invariant under \(\Ad(G)\). In this section the weakened simplicity hypothesis means that \(\mathfrak g\) is nonabelian and that every ideal invariant under \(\Ad(u)\) for all \(u\in G\) is either \(0\) or \(\mathfrak g\). The usual simplicity hypothesis implies this one. For connected \(G\) the two hypotheses agree: an ideal is invariant under each \(\exp(\operatorname{ad}X)=\Ad(\exp X)\), and these group elements generate the connected group in the adjoint representation.
+
+\begin{lemma}
+\label{cp:invariant-forms}
+Suppose that \(G\) satisfies the weakened simplicity hypothesis. Then
+\[
+ [\mathfrak g,\mathfrak g]=\mathfrak g,
+ \qquad
+ \mathfrak z(\mathfrak g)=0,
+\]
+where the first expression denotes the linear span of the brackets and the second denotes the center. In particular, a linear map that vanishes on all brackets is zero. Every real bilinear form invariant under \(\Ad(G)\) is a scalar multiple of \(\langle\cdot,\cdot\rangle\). In particular, there is a constant \(C_{\mathrm{ad}}>0\) such that
+\[
+ -\operatorname{tr}_{\mathfrak g}(\operatorname{ad}X\,\operatorname{ad}Y)
+   = C_{\mathrm{ad}}\langle X,Y\rangle .
+\]
+Here \(\operatorname{tr}_{\mathfrak g}\) is the trace of a real linear operator on \(\mathfrak g\).
+\end{lemma}
+
+\begin{proof}
+The span of the brackets and the center are ideals invariant under every automorphism. The first is nonzero and the second is proper because \(\mathfrak g\) is nonabelian. The weakened hypothesis gives both assertions.
+
+The symmetric and alternating parts of an invariant bilinear form are invariant separately. For the alternating part \(B\), differentiate the invariance along \(\exp(tY)\). This gives
+\[
+ B([X,Y],Z)=B(X,[Y,Z])=-B([Y,Z],X).
+\]
+Three cyclic applications show that \(B([X,Y],Z)=0\). The brackets span \(\mathfrak g\), so \(B=0\).
+
+Write the symmetric part as \(\langle AX,Y\rangle\), where \(A\) is self-adjoint. Invariance implies that \(A\) commutes with every \(\Ad(u)\). Each eigenspace is therefore invariant under \(\Ad(G)\) and, by differentiation, is an ideal. Any nonzero eigenspace is all of \(\mathfrak g\). Hence \(A\) is a scalar operator. Finally, the negative Killing form is invariant under \(\Ad(G)\). Each \(\operatorname{ad}X\) is skew-adjoint, so
+\[
+ -\operatorname{tr}_{\mathfrak g}\bigl((\operatorname{ad}X)^2\bigr)
+   =\sum_a\|[X,X_a]\|^2
+\]
+for any orthonormal basis \((X_a)\) of \(\mathfrak g\). This is positive for \(X\ne0\), since the center is zero.
+\end{proof}
+
+For the group of copies, \(\mathfrak g=\mathfrak{su}(2)^{\Om}\). If an ideal contains an element with a nonzero component in copy \(i\), bracketing with elements supported in copy \(i\) gives a nonzero element of the ideal supported there. The intersection with that copy is an ideal of \(\mathfrak{su}(2)\), hence contains the whole copy. The permutations in \(\cG\) act transitively on \(\Om\). An ideal invariant under \(\Ad(\cG)\) must therefore contain every copy. This proves the weakened hypothesis for \(\cG\).
+
+The trace inner product on \(\mathfrak g\) is \(1/k\) times the sum of the unit-quaternion inner products in the copies. An orthonormal basis consists of \(\sqrt{k}\) times each of the three imaginary quaternion units in each copy. For such a basis vector \(X\), \(\operatorname{ad}X\) is zero on the other copies, and on its own copy it is zero along \(X\) and a rotation generator of speed \(2\sqrt{k}\) on the orthogonal plane. Thus \(C_{\mathrm{ad}}=8k\). The slope constant in the public normalization is \(11C_{\mathrm{ad}}/(24\pi^2)\). In particular, for \(\cG\) it is
+\begin{equation}
+ \kappa_k=\frac{11k}{3\pi^2}.
+ \label{cp:public-copy-slope}
+\end{equation}
+Since \(\beta^c=k\beta\), the slope per copy is \(11/(3\pi^2)\).
+
+\subsection{Where simplicity is used}
+
+The change is made in \texttt{Gauge/Lie.lean}. In \texttt{Gauge/Casimir.lean}, the ideal test \texttt{Simple.ideals} now requires invariance under the whole group. The corresponding scalar-form statement \texttt{invariant\_scalar} also requires this invariance, as does its use in \texttt{StressFlux.bilinear\_real}. This extra hypothesis is necessary. For example, on two permuted copies the form given by the inner product on the first copy alone is invariant under the Lie algebra, but is not a scalar multiple of the full inner product.
+
+The modified applications to the bracket span, the center, the Killing form, and the eigenspaces use the invariance proved in Lemma~\ref{cp:invariant-forms}. In the applications to color forms, the callers already have invariance under the whole group for the form they pass to the scalar-form lemma. This includes the call to \texttt{bilinear\_real} in the file \texttt{Projection.lean} under \texttt{AnalyticBridge/VERIFIED\_RESET\_STEP}. The uses of noncommutativity alone are unchanged.
+
+The definition of the public release is kept under the name \texttt{SimpleStrict}. It implies the new one, and the public example \(\SU\) satisfies both. Section~\ref{cp:lean} describes the formal checks.
+
+\subsection{The construction and the small initial torus}
+
+We use the following statement as an input to the small-slab theorem. The derivation below identifies the statements of the modified public source that supply it.
+
+\begin{theorem}[Theorem E]
+\label{cp:engine}
+Let \(G\subset U(d)\) be closed and satisfy the weakened simplicity hypothesis. Fix a penalty \(\mathrm{pen}>0\), and let \(\kappa=11C_{\mathrm{ad}}/(24\pi^2)\) be the slope constant of \(G\). There are positive integers \(S_1,g_1,L_\star\), with \(L_\star\ge3\), an integer \(j_0\ge4\), and constants
+\[
+ x_1>1,\qquad c_{\mathrm{dir}},c_{\mathrm{lin}},C_0,w_0>0,
+ \qquad \theta\in(0,1/4],
+\]
+depending only on \(G\) and \(\mathrm{pen}\), with the following property.
+
+For every real \(x\ge x_1\), set \(c(s)=\lceil(\log(x+\kappa s))^2\rceil\) for \(s\ge0\). For every integer \(K\) such that
+\begin{equation}
+ S_1\bigl(1+c(s)+c(s+\log L_\star)\bigr)^{g_1}
+ +100(c(s)+1)+100((j_0+3)L_\star+1)
+ \le K e^s
+ \qquad(s\ge0),
+ \label{cp:period-bill}
+\end{equation}
+there is a sequence of odd integers \(L_m\ge3\), \(m\ge0\). It is chosen before the cutoff \(J\). Put \(D_0=1\), \(D_{m+1}=L_mD_m\), and \(b=4(K+1)\). Then \(\log L_m/\log D_m\to0\) as \(m\to\infty\). For every \(J\ge0\) there are couplings \(\beta^c_{J,m}\) and nonnegative densities \(\rho_{J,m}\) on fields on \((\Z/(bD_m)\Z)^4\), \(0\le m\le J\), with the following properties.
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item The fine density is
+\[
+ \rho_{J,J}(U)=\exp\!\left(-\beta^c_{J,J}\sum_f\price(U_f)\right).
+\]
+The sum is over plaquettes, and the densities are with respect to products of probability Haar measures.
+\item Each step satisfies the pointwise identity
+\[
+ \rho_{J,m}(V)=
+ \int \mathrm{density}(\beta^c_{J,m+1};U,V)\,
+       \rho_{J,m+1}(U)\,dU .
+\]
+Here \(\mathrm{density}\) is the public probability kernel with penalty \(\mathrm{pen}\). Its data satisfy \texttt{Branches}, which gives uniqueness in the minimizing branches of the frame and predictor.
+\item The bottom coupling and the drift satisfy
+\[
+ \beta^c_{J,0}=x,\qquad
+ \left|\beta^c_{J,m+1}-\beta^c_{J,m}-\kappa\log L_m\right|
+       \le \frac{1}{16}\log L_m .
+\]
+For \(x\) fixed, \(\beta^c_{J,m}/\log D_m\to\kappa\) as \(m\to\infty\), uniformly in \(J\ge m\).
+\item The level-zero density is \texttt{Rep.eval} for the representation of this history, with the level-zero \texttt{Lawful} bounds and constants \(c_{\mathrm{dir}},c_{\mathrm{lin}},C_0,w_0,\theta\). More precisely, \texttt{Rep.beta} is \(x\), \texttt{Rep.p} is \texttt{levels.budget 0}, \texttt{Rep.clip} is \texttt{(levels.params 0).clip}, and the representation satisfies \texttt{Conv.good}.
+\end{enumerate}
+\end{theorem}
+
+In (E4), the level-zero profile has \(w=\exp((\log\log x)^2)\) and threshold \(t=x^{-1/2}w\). The direct term uses the clip \(c_{\mathrm{dir}}r^2/2\) for \(r\le t\) and \(c_{\mathrm{lin}}tr\) for \(r>t\), where \(r\) is the plaquette chord. The transported curvature rows have coefficient bound \(\sum_j|\lambda_j|e^{w_0\ell_j}\le C_0\) in each row, where \(\ell_j\) is the length of the transport path plus four for coefficient \(\lambda_j\). The direct term and the rows together have the identity metric at zero momentum. The row mask is the public mask \texttt{kept}: it is one when all plaquette chords are at most \(t\). The argument does not require it to be zero on all other fields.
+
+\begin{proof}[Derivation from the modified public construction]
+The choice of penalty is made first. The kernel and its branch data come from \texttt{Branch/Pick.lean}. The stage data, block sizes, protection, and delays are then fixed before the coupling \(x\) is chosen. The first stage \(j_0\), its block size \(L_\star\), and its shell and growth bounds \(S_1,g_1\) come from these data. The left side of \eqref{cp:period-bill} is the first-stage bill in \texttt{Price/Length.lean}, evaluated at \(s\). The first-stage profile also fixes the constants in (E4) before \(x\) is chosen.
+
+The order matters. In \texttt{SharpGram/Assembly/Expenditures.lean}, the statement \texttt{multitude\_foot} accepts, after the preceding data have been fixed, every allowed \texttt{Bar}, every \texttt{Wait}, and every paid level system for that wait satisfying \texttt{AsDivisors}. Thus one can set the bar to the given \(x\) and supply the calendar below. It is not necessary to use a wait chosen later by a stronger construction.
+
+Use the wait with minimum length zero and periods
+\[
+ b_p=4(K+p+1),\qquad p=0,1,2,\ldots .
+\]
+At level \(m\) the side is \(b_pD_m\). At the first stage, \eqref{cp:period-bill} at \(s=\log D_m\) bounds the bill by \(KD_m\le b_pD_m\). This verifies the first-stage payment, including the size and patch-radius requirements in the bill, without any bound on the number of levels spent at that stage. At later stages the entrance condition \texttt{Bar.enters} bounds the corresponding bill by \(D_m\), which also fits. These are the checks in \texttt{Wait.engineSmall} in \texttt{Pane/PetitCote.lean}, with the calendar from \texttt{Price/Waits.lean}. The sides are divisible by four. Also, for every positive integer \(r\) there are arbitrarily large \(p\) with \(K+p+1\) divisible by \(r\), so \(r\) divides arbitrarily late periods. This is the required \texttt{AsDivisors} condition. It does not require each period to divide the next one. In particular the period at \(p=0\) is exactly \(b\).
+
+The factor for this paid system gives a history \texttt{Selected} through \texttt{worksNow} in \texttt{Roost/Foundry.lean} and \texttt{winning} in \texttt{Org/Input.lean}. The scale data in \texttt{Lattice/Scale.lean} give the odd block factors, the sides \(b_pD_m\), and the asserted limit for the block sizes. The fields \texttt{starts} and \texttt{steps} of \texttt{Selected} in \texttt{RG/History.lean} give (E1) and (E2). The kernel in \texttt{RG/Block.lean} is normalized against probability Haar measure. The field \texttt{reaches} gives the bottom coupling, and \texttt{adm} and \texttt{Fits.driftSmall} give the error \(1/16\) in (E3). The uniform limit in (E3) uses \texttt{running}, not the drift bound alone. For each \(\eta>0\), at sufficiently large \(m\) the quotient differs from \(\kappa\) by at most \(\eta+x/\log D_m\), uniformly in the cutoff and period.
+
+Finally, \texttt{Selected.represents}, \texttt{reaches}, \texttt{Conv.vac}, and \texttt{Conv.clip} identify the coupling, budget, and clip of the representation and supply \texttt{Conv.good}. The initial profile is the one fixed by \texttt{Paid.firstZero} and \texttt{Paid.stage}. The clip, row bounds, and zero-momentum metric are specified in \texttt{RG/PathActions.lean}, and the activity bounds in \texttt{RG/Activities.lean}. This gives (E4). Restricting this history to \(p=0\) gives the statement of the theorem.
+\end{proof}
+
+\paragraph{Choice of the period in Lean.}
+The lemma \texttt{Wait.engineSmall} accepts any integer \(K\) satisfying \eqref{cp:period-bill}. For every closed matrix group satisfying the weakened hypothesis and each fixed positive penalty, \texttt{smallTorus} supplies one such choice for each sufficiently large \(x\). It makes no minimality claim. For the copies group, \texttt{coupling\_law} states the diagonal case \(m=J\) of (E3), divided by \(k\). The uniform estimate used in the proof comes from \texttt{Selected.running}.
+
+\paragraph{The density on the copies group.}
+To obtain Definition~\ref{cp:last-class} from (E4), retain the clipped term and the squares of the masked rows in the principal action, averaging the latter over the \(384\) signed permutations. The loop, cubic and quartic terms together have absolute value at most
+\(b^4[2w^\theta t^2+xC_0(t^3+t^4)]\). The additive activity costs at most \(b^4x^{-11/10}\). The gas factor has modulus at most one and equals one when all flags are absent.
+On good fields the row masks equal one. For large \(x\) each plaquette then belongs to the identity component. Its skew part lies in the Lie algebra and reads the imaginary quaternion in each block. The four extra links in the length bound allow one to change the base of a reflected plaquette. Record the words on \(\Z^4\) before reducing modulo any period. At zero momentum each signed permutation acts on the input two-form coordinates by a signed permutation and relabels the rows, possibly reversing their signs. Conjugating the metric identity \texttt{metric\_zero} by this permutation and averaging gives \eqref{cp:last-metric}.
+
+\begin{lemma}
+\label{cp:initial-side}
+For fixed \(G\) and \(\mathrm{pen}\) there are \(A,C>0\) such that for every \(x\ge\max(x_1,e^e)\), the least integer \(K\) satisfying \eqref{cp:period-bill} exists. Its side \(b=4(K+1)\) satisfies
+\[
+ 100(\log x)^2\le b\le C(\log x)^A.
+\]
+For the copy group with \(x=k\bar\beta\), the same bounds hold with \(\log\bar\beta\) in place of \(\log x\), after increasing \(C\) and taking \(\bar\beta\ge e\).
+\end{lemma}
+
+\begin{proof}
+Set \(A=2\max(1,g_1)\) and
+\[
+ a(s)=1+\log\bigl(1+\kappa(s+\log L_\star)\bigr).
+\]
+For \(s\ge0\), both \(c(s)\) and \(c(s+\log L_\star)\) are at most \(2(\log x)^2a(s)^2\). Indeed, \(x+\kappa(s+\log L_\star)\le x(1+\kappa(s+\log L_\star))\), and \(\log x\ge1\). The left side of \eqref{cp:period-bill} is consequently at most \(H_0(\log x)^A a(s)^A\), where
+\[
+ H_0=S_1 5^{g_1}+300+100((j_0+3)L_\star+1).
+\]
+The number \(H_1=\sup_{s\ge0}e^{-s}a(s)^A\) is finite: \(a(s)\) grows at most linearly and the function under the supremum is continuous. Thus \(\lceil H_0H_1(\log x)^A\rceil\) is an admissible integer \(K\), and the least such integer gives \(b\le4(H_0H_1+2)(\log x)^A\). At \(s=0\), \eqref{cp:period-bill} gives \(K\ge100c(0)\ge100(\log x)^2\). Finally, for \(\bar\beta\ge e\),
+\[
+ \log\bar\beta\le \log(k\bar\beta)\le (1+\log k)\log\bar\beta .
+\]
+These inequalities give the bounds in terms of \(\bar\beta\).
+\end{proof}

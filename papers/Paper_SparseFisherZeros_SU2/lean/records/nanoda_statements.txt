@@ -1,3 +1,93 @@
+theorem YM.Zeros.gap_or_pinching :
+  forall {N₀ : Nat},
+  LE.le (OfNat.ofNat 2) N₀ → (forall (B : Real),
+  Or
+    (Exists
+      (fun (n : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) n)
+        (And (Dvd.dvd (OfNat.ofNat 4) n)
+          (forall (β : Real),
+          Membership.mem (Set.Icc (OfNat.ofNat 0) B) β → And (OneSmallBox.Wide β n)
+            (OneSmallBox.GapConclusion β n)))))
+    (Exists
+      (fun (b : Real) =>
+      And (Membership.mem (Set.Icc (OfNat.ofNat 0) B) b)
+        (forall (r : Real),
+        LT.lt (OfNat.ofNat 0) r → Filter.Eventually
+          (fun (k : Nat) =>
+          Exists
+            (fun (z : Complex) =>
+            And (Membership.mem (Metric.ball (Complex.ofReal b) r) z)
+              (Or
+                (Eq (YM.Zeros.Zcube (HMul.hMul (OfNat.ofNat 2) (HMul.hMul (HPow.hPow (OfNat.ofNat 2) k) N₀)) z)
+                  (OfNat.ofNat 0))
+                (Eq
+                  (YM.Zeros.Zcube
+                    (HMul.hMul (OfNat.ofNat 2)
+                      (HMul.hMul (OfNat.ofNat 2) (HMul.hMul (HPow.hPow (OfNat.ofNat 2) k) N₀))) z) (OfNat.ofNat 0)))))
+          Filter.atTop)))) :=
+  _
+
+theorem YM.Zeros.gap_or_many_zeros :
+  forall {N₀ : Nat},
+  LE.le (OfNat.ofNat 2) N₀ → (forall {B c η : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt η (OfNat.ofNat 1) → Or
+    (Exists
+      (fun (n : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) n)
+        (And (Dvd.dvd (OfNat.ofNat 4) n)
+          (forall (β : Real),
+          Membership.mem (Set.Icc (OfNat.ofNat 0) B) β → And (OneSmallBox.Wide β n)
+            (OneSmallBox.GapConclusion β n)))))
+    (Filter.Eventually
+      (fun (k : Nat) =>
+      forall (m : Nat),
+      LE.le (Nat.cast m) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul η (Nat.cast k))) → Not
+        (YM.Zeros.FewZeros N₀ B c k m)) Filter.atTop)) :=
+  _
+
+theorem YM.Zeros.uniform_gap_of_few_zeros :
+  forall {N₀ : Nat},
+  LE.le (OfNat.ofNat 2) N₀ → (forall {B c η : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt η (OfNat.ofNat 1) → Filter.Frequently
+      (fun (k : Nat) =>
+      Exists
+        (fun (m : Nat) =>
+        And (LE.le (Nat.cast m) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul η (Nat.cast k))))
+          (YM.Zeros.FewZeros N₀ B c k m))) Filter.atTop →
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) n)
+      (And (Dvd.dvd (OfNat.ofNat 4) n)
+        (forall (β : Real),
+        Membership.mem (Set.Icc (OfNat.ofNat 0) B) β → And (OneSmallBox.Wide β n)
+          (OneSmallBox.GapConclusion β n))))) :=
+  _
+
+theorem YM.Zeros.uniform_gap_of_log_tube :
+  forall {N₀ : Nat},
+  LE.le (OfNat.ofNat 2) N₀ → (forall {B c : Real},
+  LT.lt (OfNat.ofNat 0) c → Filter.Frequently (fun (k : Nat) => YM.Zeros.LogTube N₀ B c k) Filter.atTop → Exists
+    (fun (n : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) n)
+      (And (Dvd.dvd (OfNat.ofNat 4) n)
+        (forall (β : Real),
+        Membership.mem (Set.Icc (OfNat.ofNat 0) B) β → And (OneSmallBox.Wide β n)
+          (OneSmallBox.GapConclusion β n))))) :=
+  _
+
+theorem YM.Zeros.uniform_gap_of_no_pinching :
+  forall {N₀ : Nat},
+  LE.le (OfNat.ofNat 2) N₀ → (forall {B : Real},
+  (forall (b : Real), Membership.mem (Set.Icc (OfNat.ofNat 0) B) b → YM.Zeros.NoPinch N₀ b) → Exists
+    (fun (n : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) n)
+      (And (Dvd.dvd (OfNat.ofNat 4) n)
+        (forall (β : Real),
+        Membership.mem (Set.Icc (OfNat.ofNat 0) B) β → And (OneSmallBox.Wide β n)
+          (OneSmallBox.GapConclusion β n))))) :=
+  _
+
 theorem YM.TroisCylindres.cubes_from_A :
   forall {β₀ β C : Real},
   LT.lt (OfNat.ofNat 0) β₀ → LE.le β₀ β → LE.le OneSmallBox.threshold C → OneSmallBox.R C →

@@ -24,7 +24,7 @@ for N in sorted({k[1] for k in R}):
     for b,x,y in T:
         d=16*x[0]-y[0]; v=256*x[1]+y[1]; s=v**.5; pts.append((b,d,v))
         if len(pts)>1: I+=(b-pts[-2][0])/2*(d+pts[-2][1])
-        # variance de la somme : chaque point interieur entre dans deux trapezes (correction de Codex, 19 h 15)
+        # variance of the sum: every interior point enters two trapezoids
         w=[((pts[i][0]-pts[i-1][0] if i else 0)+(pts[i+1][0]-pts[i][0] if i+1<len(pts) else 0))/2 for i in range(len(pts))]; V=sum(c*c*q[2] for c,q in zip(w,pts))
         print(f"  {b:5.2f}  {d/(96*N**4):.3e} ({s/(96*N**4):.0e})   {d:9.3f} ({s:.3f})   {b*d:9.2f} ({b*s:.2f})   {d/s:6.1f}   {I:9.3f} ({V**.5:.3f})")
 print(f"seuil du test : D_N <= {thr:.5f}")

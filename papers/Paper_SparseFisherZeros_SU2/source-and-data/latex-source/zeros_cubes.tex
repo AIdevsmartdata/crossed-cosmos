@@ -3,7 +3,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Starting from the finite-volume transfer theorem of our note of 29 December 2026, we prove a sufficient criterion for a uniform periodic transfer gap in four-dimensional Wilson \(\mathrm{SU}(2)\) lattice gauge theory at fixed lattice spacing. It suffices that, for infinitely many pairs of cubes of sides \(N\) and \(2N\), the derivative of the normalized pressure difference has at most \(N^\eta\) distinct poles, \(\eta<1\), in a tube of width \(c/\log N\) about the real coupling interval. The constant \(c>0\) may be arbitrarily small, and no restriction is imposed on the spacing of the witnessing sizes. The proof removes the poles and propagates smallness from a lower coupling, with a bound independent of the larger comparison volume. For zero-free discs at all large dyadic sizes a criterion of this width is due to Canli; the extension concerns the allowed poles and the sparse sizes. We also give unconditional local zero-exclusion estimates, a Lean-checked form of the two-cube test and of a conditional descent in the coupling, and measurements of the mean-plaquette difference on cube pairs up to sides \(12\) and \(24\). The gap criteria are conditional on the stated zero or plaquette information; they do not establish a continuum mass gap.
+Starting from the finite-volume transfer theorem of our note of 29 December 2026, we prove a sufficient criterion for a uniform periodic transfer gap in four-dimensional Wilson \(\mathrm{SU}(2)\) lattice gauge theory at fixed lattice spacing. It suffices that, for infinitely many pairs of cubes of sides \(N\) and \(2N\), the derivative of the normalized pressure difference has at most \(N^\eta\) distinct poles, \(\eta<1\), in a tube of width \(c/\log N\) about the real coupling interval. The constant \(c>0\) may be arbitrarily small, and no restriction is imposed on the spacing of the witnessing sizes. The proof removes the poles and propagates smallness from a lower coupling, with a bound independent of the larger comparison volume. For zero-free discs at all large dyadic sizes a criterion of this width is due to Canli; the extension concerns the allowed poles and the sparse sizes. We also give unconditional local zero-exclusion estimates, and measurements of the mean-plaquette difference on cube pairs up to sides \(12\) and \(24\). For dyadic sizes a form of the zero criterion, and with it the alternative between a uniform gap and zeros accumulating at a real coupling, is proved in Lean~4, as are the two-cube test and a conditional descent in the coupling. The gap criteria are conditional on the stated zero or plaquette information; they do not establish a continuum mass gap.
 \end{abstract}
 
 \section{Results}
@@ -355,13 +355,15 @@ Lean~4 proofs of the static comparison, of the plaquette identity, of the integr
 accompany this article. The names are \texttt{cube\_sandwich}, \texttt{gap\_of\_cube}, \texttt{cube\_deriv},
 \texttt{cube\_eq\_integral}, \texttt{gap\_of\_integral} and \texttt{cubes\_from\_A}. Lean counts pairs of links, so its
 variable is \(n=N/2\). The sources contain no \texttt{sorry} and use the three standard axioms. They were accepted by the
-kernel of Lean 4.32.0 and by the independent checker \texttt{nanoda} (\(48\,207\) declarations, no error). The formal integral test uses \(h\); the implication at \(\delta\) uses \cite{Z} on paper. The entry
-hypothesis and the slope bound appear there as assumptions. Theorems~\ref{thm:main} and~\ref{thm:budget} and
+kernel of Lean 4.32.0 and by the independent checker \texttt{nanoda} (\(53\,913\) declarations, no error). The formal integral test uses \(h\); the implication at \(\delta\) uses \cite{Z} on paper. The entry
+hypothesis and the slope bound appear there as assumptions.
+
+Version~1.1 adds a Lean proof of the criterion on zeros for dyadic sizes. Let \(N_k=2^{k+1}N_0\), \(N_0\ge2\). Suppose that for some \(c>0\), \(\eta<1\) and infinitely many \(k\) at most \(2^{\eta k}\) distinct points at distance less than \(c/(k+1)\) from \([0,B]\) are zeros of \(Z_{N_k}\) or of \(Z_{2N_k}\). Then there is one \(n\), a multiple of \(4\), such that for every \(b\in[0,B]\) the even-period one-box test \(G_{2n}(b)\le h\) holds and the transfer gap is at least \(1/(5n)\) on every periodic section whose sides are even and at least \(2n\) links (\texttt{uniform\_gap\_of\_few\_zeros}). This is a form of Theorem~\ref{thm:main} for dyadic sizes, weaker in two ways: the hypothesis counts zeros of the two partition functions instead of poles of \(D_N'\), and the gap is obtained on sections with even sides only. The formal proof divides by the zeros and uses the maximum principle, and it propagates smallness by a chain of discs instead of a conformal map. Two corollaries have no hypothesis (\texttt{gap\_or\_pinching}, \texttt{gap\_or\_many\_zeros}): for every \(B\), either the same conclusion holds on \([0,B]\), or some real \(b\in[0,B]\) is approached by zeros of \(Z_{N_k}Z_{2N_k}\) at every large \(k\), and then, for all \(c>0\) and \(\eta<1\), more than \(2^{\eta k}\) distinct zeros of \(Z_{N_k}Z_{2N_k}\) lie within \(c/(k+1)\) of \([0,B]\) for all large \(k\). No hypothesis on zeros is verified in the Lean sources for any \(B>0\). Theorem~\ref{thm:main} for general sizes, Theorem~\ref{thm:budget} and
 Proposition~\ref{prop:local} are proved on paper only.
 
 \section{Plaquette measurements}
 
-Table~\ref{tab:plaquette} gives selected measurements on cube pairs, all with smaller side below the admissible minimum for the even-period one-box test at threshold \(h\). The reported simulation used heat-bath updates with overrelaxation, zero-mean control variates, and block error estimates. The data are from the first \(25\) minutes on \(92\) threads. Parentheses give the reported errors in the displayed units. The last column is obtained from the plaquette difference by \eqref{eq:plaquettes}.
+Table~\ref{tab:plaquette} gives selected measurements on cube pairs, all with smaller side below the admissible minimum for the even-period one-box test at threshold \(h\). The reported simulation used heat-bath updates with overrelaxation, zero-mean control variates, and block error estimates. Version~1.1 uses four successive slices of the same run, about \(3.8\) hours on \(92\) threads in all; version~1.0 had only the first, of \(25\) minutes. Every slice starts again from an ordered configuration with new seeds and discards an initial segment, from \(3000\) sweeps at side \(4\) to \(200\) at side \(24\). The errors come from block variances and assume independent blocks; a residual serial correlation or a bias from the short initial segment at the largest side is not controlled. Parentheses give the reported errors in the displayed units. The last column is obtained from the plaquette difference by \eqref{eq:plaquettes}.
 
 \begin{table}[htbp]
 \centering
@@ -371,36 +373,37 @@ Table~\ref{tab:plaquette} gives selected measurements on cube pairs, all with sm
 \toprule
  \(N\)&\(b\)&\(10^5(\bar P_N-\bar P_{2N})\)&\(bD_N'(b)\)\\
 \midrule
- 4&1.90& \(4.807\)&\(2.24\ (0.48)\)\\
- 4&2.10& \(133.1\)&\(68.68\ (0.81)\)\\
- 4&2.30& \(718.6\)&\(406.18\ (0.90)\)\\
- 4&9.00& \(13.80\)&\(30.52\ (0.17)\)\\
+ 4&1.90& \(4.106\)&\(1.92\ (0.16)\)\\
+ 4&2.10& \(131.9\)&\(68.07\ (0.27)\)\\
+ 4&2.30& \(718.4\)&\(406.07\ (0.30)\)\\
+ 4&9.00& \(13.86\)&\(30.66\ (0.06)\)\\
 \addlinespace
- 6&2.00& \(-2.947\)&\(-7.33\ (3.12)\)\\
- 6&2.20& \(2.787\)&\(7.63\ (4.65)\)\\
- 6&2.30& \(71.61\)&\(204.90\ (4.70)\)\\
- 6&2.40& \(159.9\)&\(477.50\ (3.58)\)\\
+ 6&2.00& \(-1.026\)&\(-2.55\ (1.04)\)\\
+ 6&2.20& \(3.134\)&\(8.58\ (1.56)\)\\
+ 6&2.30& \(69.30\)&\(198.32\ (1.57)\)\\
+ 6&2.40& \(159.9\)&\(477.51\ (1.20)\)\\
 \addlinespace
- 8&2.30& \(0.2550\)&\(2.31\ (13.57)\)\\
- 8&2.40& \(33.27\)&\(314.00\ (12.61)\)\\
- 8&2.50& \(46.39\)&\(456.00\ (8.74)\)\\
- 8&2.70& \(14.05\)&\(149.12\ (5.31)\)\\
+ 8&2.30& \(0.8415\)&\(7.61\ (4.53)\)\\
+ 8&2.40& \(29.72\)&\(280.44\ (4.29)\)\\
+ 8&2.50& \(46.50\)&\(457.14\ (2.87)\)\\
+ 8&2.70& \(14.42\)&\(153.11\ (1.79)\)\\
 \addlinespace
- 12&2.40& \(-0.03317\)&\(-1.58\ (47.48)\)\\
- 12&2.50& \(4.602\)&\(229.02\ (35.58)\)\\
- 12&2.60& \(9.228\)&\(477.63\ (28.06)\)\\
+ 12&2.40& \(0.09620\)&\(4.60\ (16.05)\)\\
+ 12&2.50& \(4.446\)&\(221.28\ (12.86)\)\\
+ 12&2.60& \(8.915\)&\(461.41\ (9.64)\)\\
+ 12&2.80& \(3.287\)&\(183.21\ (6.65)\)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Every sampled slope that differs from zero by more than three reported standard errors is positive. For \(N=4\) this is the case at every sampled \(b\) from \(1.9\) to \(9\). At lower \(b\) the slope is not resolved; the two lowest values are \(-2.4\) standard errors at \(N=6\), \(b=2.0\), and \(-2.2\) at \(N=4\), \(b=1.4\). The largest sampled values of \(bD_N'\) are \(406(1)\), \(478(4)\), \(456(9)\) and \(478(28)\), at \(b=2.3,2.4,2.5,2.6\) for \(N=4,6,8,12\). They are of the same size, but the grid in \(b\) is too coarse to compare the true maxima. No plateau is resolved on the sampled rise. At \(N=4\) the values then decrease to \(30.5(2)\) at \(b=9\); the limit \(b\to\infty\) at fixed \(N\) is \(45/2\) \cite[\texttt{SIGN}, Theorem~1]{Ca}.
+Every sampled slope that differs from zero by more than three reported standard errors is positive; these are \(32\) of the \(44\) sampled points. For \(N=4\) this is the case at every sampled \(b\) from \(1.8\) to \(9\). At lower \(b\) the slope is not resolved; the lowest values, in reported standard errors, are \(-2.5\) at \(N=6\), \(b=2.0\) and \(-0.6\) at \(N=4\), \(b=1.4\). The largest sampled values of \(bD_N'\) are \(406.1(3)\), \(478(1)\), \(457(3)\) and \(461(10)\), at \(b=2.3,2.4,2.5,2.6\) for \(N=4,6,8,12\). They are of the same size, but the grid in \(b\) is too coarse to compare the true maxima. No plateau is resolved on the sampled rise. At \(N=4\) the values then decrease to \(30.7(1)\) at \(b=9\); the limit \(b\to\infty\) at fixed \(N\) is \(45/2\) \cite[\texttt{SIGN}, Theorem~1]{Ca}.
 
 The integrated values in the measurement file are relative to different starting couplings. They do not certify that any particular point lies in the exact band \(h\le D_N\le203C\), and the observed slopes do not establish \eqref{eq:slope}, either between sampled couplings or as the size grows. These measurements are not proofs of passing, of zero exclusion, or of descent.
 
 \section{Relation to earlier work}
 
 \paragraph{Zeros and gaps.}
-Propagation of smallness by complex analyticity is due to Penrose and Lebowitz \cite{PL}. For lattice gauge theory, Bhattacharjee et al.\ \cite{Bh} transport a finite-torus estimate through zero-free domains, including domains with isolated zeros removed. Canli \cite{Ca} proves the criterion with discs of radius \(c/\log n\) at all large dyadic sizes quoted in Section~1; the step back to a much smaller passing size, which we use as the choice \(l<k\), is his. The note \cite{Z} contains the pinching statement at the first failing coupling. What we add is the removal of poles without regard to multiplicity and to the ratio of the two sizes, and the summation of the resulting budget over ranks, which gives Theorems~\ref{thm:main} and~\ref{thm:budget} and Corollary~\ref{cor:slice}. Complete analyticity in the sense of Dobrushin and Shlosman \cite{DS} and the results on spatial mixing in \cite{Regts} use information on boundary conditions that is not needed here, and give more. Meurice \cite{Me} asks for a relation between absence of pinching and the transfer gap. Denbleyker et al.\ \cite{De10} report numerical evidence that the zeros of four-dimensional Wilson \(\mathrm{SU}(2)\) stabilize at a distance larger than \(0.15\) from the real axis as the volume increases. This is not an exclusion of all zeros in the relevant volumes.
+Propagation of smallness by complex analyticity is due to Penrose and Lebowitz \cite{PL}. For lattice gauge theory, Bhattacharjee et al.\ \cite{Bh} transport a finite-torus estimate through zero-free domains, including domains with isolated zeros removed. Canli \cite{Ca} proves the criterion with discs of radius \(c/\log n\) at all large dyadic sizes quoted in Section~1; the step back to a much smaller passing size, which we use as the choice \(l<k\), is his. The note \cite{Z} contains the pinching statement at the first failing coupling. What we add is the removal of poles without regard to multiplicity and to the ratio of the two sizes, and the summation of the resulting budget over ranks, which gives Theorems~\ref{thm:main} and~\ref{thm:budget} and Corollary~\ref{cor:slice}. Complete analyticity in the sense of Dobrushin and Shlosman \cite{DS} and the results on spatial mixing in \cite{Regts} use information on boundary conditions that is not needed here, and give more. Meurice \cite{Me} asks for a relation between absence of pinching and the transfer gap. A zero-free strip around \([0.5,2.5]\), as a way to cross the intermediate couplings of \(\mathrm{SU}(2)\), was put forward as a numerical programme in a note of the present author dated 18 May 2026 \cite{R26}. That note asked in addition for the weak continuity of the spectral measure with a uniform positive lower bound of its support. Theorem~\ref{thm:main} has no such hypothesis, and its condition on zeros is much weaker than a strip. Denbleyker et al.\ \cite{De10} report numerical evidence that the zeros of four-dimensional Wilson \(\mathrm{SU}(2)\) stabilize at a distance larger than \(0.15\) from the real axis as the volume increases. This is not an exclusion of all zeros in the relevant volumes.
 
 \paragraph{Two cubes and mean plaquettes.}
 The static defect \(D_N\) at equal bare coupling is used in the notes of Canli \cite{Ca} and of DrEli7 \cite{DrE}, and in the references given in \cite{Z}. The identities \eqref{eq:plaquettes} are in \cite[\texttt{OBSERVABLE}, (1.1)]{Ca}. The sign of \(\bar P_N-\bar P_{2N}\) is the subject of \cite[\texttt{SIGN}]{Ca}: it is proved there that \(bD_N'(b)\to45/2\) as \(b\to\infty\) at fixed \(N\), with the next terms, that the sign holds in two-dimensional gauge theories, that it fails in the ordered phase of the two-dimensional Ising model, and slopes are measured for \(N=2\) and \(3\). Here we add the upper comparison \(D_N\le203G_N\), which connects the cubes to the entry hypothesis of \cite{A}, the descent of Proposition~\ref{prop:cubes}, the Lean proofs, and the measurements for \(4\le N\le12\) through the crossover.
@@ -464,6 +467,10 @@ K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann. Phy
 \bibitem{PL}
 O.~Penrose and J.~L.~Lebowitz, \emph{On the exponential decay of correlation functions}, Commun. Math. Phys. 39 (1974)
 165--184.
+
+\bibitem{R26}
+K.~R\'emondi\`ere, \emph{Lee--Yang strip width for $\mathrm{SU}(2)$ lattice Yang--Mills at $\beta\in[0.5,2.5]$}, note dated 18 May 2026,
+\href{https://github.com/AIdevsmartdata/crossed-cosmos/tree/master/papers/Paper_LeeYang_SU2}{repository crossed-cosmos}.
 
 \bibitem{Regts}
 G.~Regts, \emph{Absence of zeros implies strong spatial mixing}, Probab. Theory Related Fields 186 (2023) 621--641,

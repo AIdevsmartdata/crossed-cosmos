@@ -9,6 +9,8 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [A slope criterion at fixed box size for a spectral gap on four-dimensional SU(2) Wilson lattices](papers/Paper_FixedBoxSlope_4D/) | [10.5281/zenodo.25796478](https://doi.org/10.5281/zenodo.25796478) |
+> | [A slope criterion at fixed box size, Lean 4 sources](papers/Lean_FixedBoxSlope_4D/) | [10.5281/zenodo.25796476](https://doi.org/10.5281/zenodo.25796476) |
 > | [A one-box inequality implies a mass gap in the four-dimensional Yang–Mills theories constructed from Wilson lattices](papers/Paper_OneBoxMassGap_4D/) | [10.5281/zenodo.25790855](https://doi.org/10.5281/zenodo.25790855) |
 > | [From a Wilson box to spectral projections in four dimensions, Lean 4 sources](papers/Lean_OneBoxMassGap_4D/) | [10.5281/zenodo.25790853](https://doi.org/10.5281/zenodo.25790853) |
 > | [Local twist insertions and electric flux tension on a refining SU(2) slab](papers/Paper_TwistedSlabTension_SU2/) | [10.5281/zenodo.25784154](https://doi.org/10.5281/zenodo.25784154) |

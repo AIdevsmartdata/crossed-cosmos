@@ -1,0 +1,88 @@
+\section{Exploratory measurements}\label{sec:data}
+
+The homogeneous Wilson measurements play no role in the proofs.
+All three sizes permit both durations. Only $N=8$ satisfies
+$8\mid N$ in \eqref{eq:wide}.
+
+\paragraph{Protocol.}
+The C program \texttt{su2\_4d.c} starts at the identity. Each sweep
+has a heat-bath pass and an overrelaxation pass. After 2,000 warm-up
+sweeps the program measures the sum $A_T=\sum_p\tau(U_p)$ after
+each sweep and forms blocks of 64. Only chain summaries with sweep counts survive. With $k=100\beta$,
+the seeds are $1000T+k$ at $N=8$ and
+$100000b+1000g+10T+k$ at $N=12$, with batch $b$ starting at one and
+replica $g=1,\ldots,7$. At $N=12$ the sets of seeds are known by
+batch, geometry and coupling. The individual rows in a set are in
+completion order and cannot be assigned uniquely. At $N=4$ the first
+four batches used seeds $1000b+3j+T-1$ with $j=(k-60)/10$ from 0 to 18.
+The fifth batch lacks a launch record.
+It carries 75--82\% of the inverse-variance weight where present.
+The archive also gives the results without it. The source and a fixed-count
+wrapper accompany the archived summaries. A time limit, compiler
+optimizations and processor differences affect replication.
+
+\paragraph{Two estimates.}
+Use $\widehat G'=4\widehat A_s-3\widehat A_N$, with the two
+geometries averaged separately. For chain $i$, let $a_i$ be the
+sample mean and $e_i$ the standard error from the empirical variance
+of its block means divided by the number of blocks. The first estimate
+uses weights $e_i^{-2}$ and internal standard error
+$(\sum_i e_i^{-2})^{-1/2}$ at each extent. The second uses equal
+weights and the sample standard deviation of the $a_i$ divided by
+the square root of the chain count. In both cases combine the two
+standard errors as $(16s_s^2+9s_N^2)^{1/2}$. These estimates assume
+independent equilibrated chains. The summaries cannot rule out a
+common warm-up bias or correlations across blocks.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\input{measurements/table}
+\end{center}
+
+Here $n$ counts chains per duration, unrelated to the half-side in
+Theorem~A. IV denotes inverse-variance weighting, eq denotes equal
+weights. A dash means that the between-chain estimate is unavailable.
+The table reports all $N=8,12$ points and the part $\beta\ge1.80$ at
+$N=4$. The last column integrates IV slopes by trapezoids over the
+full grids. At $N=4$ set the initial estimate to zero at $0.60$.
+At $N=8,12$ take $d_0/r$ where $d_i$ are the first two slopes and
+$r=\log(d_1/d_0)/(\beta_1-\beta_0)$ if $0<d_0<d_1$, otherwise $r=10$.
+Both this offset and the quadrature error are uncontrolled. The negative
+initial estimate at $N=8$ illustrates the problem. The table cannot
+locate a threshold crossing or establish a bound uniform in $N$.
+
+\paragraph{Separate mixed-action control.}
+For comparison with the fundamental--adjoint model \cite{lucini},
+take $N=8$ and plaquette log weight
+$t[1.2229w+1.2460(4w^2-1)/3]$, where $w=\tfrac12\operatorname{Tr}U_p$.
+The derivative below is along this ray in $t$. The constant in the
+adjoint character cancels between durations. For each point and each
+duration we used nine cold-start chains. One sweep refreshes a Gaussian
+auxiliary variable per plaquette, then uses a heat bath and two
+overrelaxation passes. After 3000 warm-up sweeps, groups of 64 sweeps
+were combined into about 32 batches per chain. We use the same IV and
+trapezoid conventions as above, including the fallback $r=10$.
+
+\begin{center}
+\small
+\begin{tabular}{r@{\quad}r@{ $\pm$ }l@{\qquad}r}
+\hline
+$t$ & \multicolumn{2}{c}{$dG/dt$ (IV)} & $\widehat G$\\
+\hline
+0.940 & $-0.82$ & 1.58 & $-0.082$\\
+0.965 & $2.04$ & 2.08 & $-0.066$\\
+0.985 & $-4.46$ & 4.02 & $-0.091$\\
+1.000 & $313.50$ & 32.27 & $2.227$\\
+1.015 & $31.98$ & 2.00 & $4.818$\\
+1.035 & $16.02$ & 1.46 & $5.298$\\
+1.070 & $8.89$ & 0.93 & $5.734$\\
+\hline
+\end{tabular}
+\end{center}
+
+The narrow peak makes quadrature particularly uncertain. A common
+initialization bias or slow switching between phases could affect
+all chains. This comparison establishes neither criticality nor a
+sign change. It supplies no bound for the Wilson action.
+

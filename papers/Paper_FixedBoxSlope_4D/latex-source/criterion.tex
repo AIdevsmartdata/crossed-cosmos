@@ -1,0 +1,220 @@
+\section{Two durations on the same spatial section}
+\label{sec:setup}
+
+Use probability Haar measure independently on each positive link of
+the periodic lattice $(T,N,N,N)$. A reversed link carries the inverse
+matrix. Write $U_p$ for the ordered product around an elementary square,
+$\tau(U)=\operatorname{Tr}(U)/2$, and count each square once. Define
+\[
+ S=\sum_p(1-\tau(U_p)),\qquad Z_T(\beta)=\int e^{-\beta S}\,dU,\qquad
+ \bar w_T=\frac{1}{6TN^3}\mathbb E_\beta\sum_p\tau(U_p).
+\]
+The spatial side $N$ is implicit in $Z_T$ and $\bar w_T$. The coupling
+$\beta$ is real. For $4\mid N$ and $N>0$, set
+\begin{equation}\label{eq:G}
+ s=3N/4,\qquad G_N=4\log Z_s-3\log Z_N,\qquad
+ \ell=\log(1.01402).
+\end{equation}
+All logarithms are natural. The shift in the action cancels since
+$4s=3N$. We will use the stronger divisibility $8\mid N$ for the
+spectral implication.
+
+\begin{proposition}[Plaquette identity]\label{prop:plaq}
+At fixed periods,
+\begin{equation}\label{eq:plaq}
+ G_N'(\beta)=18N^4\big(\bar w_s(\beta)-\bar w_N(\beta)\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The integrand is positive and $0\le S\le12TN^3$. On compact coupling
+intervals every derivative is dominated by a constant. Thus
+$(\log Z_T)'=-6TN^3(1-\bar w_T)$. The factors of the two means are
+$4\cdot6sN^3$ and $3\cdot6N^4$, both equal to $18N^4$.
+\end{proof}
+
+\subsection{The spectral assertion}
+
+On a periodic spatial section of sides $M_1,M_2,M_3$, write $U,V$ for
+spatial link configurations. With the same one-plaquette cost, let $A$
+be the sum on the spatial section and put
+\[
+ B(U,h,V)=\sum_{e=(x,y)}\big(1-\tau(U_e h_y V_e^{-1}h_x^{-1})\big).
+\]
+Here $e$ runs over positive spatial edges and $h$ over one group element
+per vertex. On real $L^2$ of the spatial links the transfer operator
+$T_\beta$ has symmetric continuous kernel
+\[
+ K_\beta(U,V)=e^{-\beta(A(U)+A(V))/2}\int e^{-\beta B(U,h,V)}\,dh.
+\]
+All section integrals use probability Haar measure.
+Write $\mathcal G(\beta,n)$ if for \emph{every} even $M_1,M_2,M_3\ge 2n$
+there exist a continuous strictly positive function $\psi$ and
+$\lambda>0$ with
+\begin{equation}\label{eq:gap}
+ T_\beta\psi=\lambda\psi\ \text{pointwise},\qquad
+ \|T_\beta f\|_2\le\lambda e^{-1/(5n)}\|f\|_2
+ \quad(f\perp\psi).
+\end{equation}
+The eigenfunction and eigenvalue can depend on the section. The exponent
+is in lattice units and is common to all these sections.
+
+\paragraph{Finite-box input.}
+We use the following finite-volume implication from
+\texttt{B2BoxPure.lean} of \cite{b2} and its application in
+\texttt{BoiteLarge.lean}. See \cite{rem4d} for the earlier threshold. For $n>0$ with
+$4\mid n$ and $N=2n$,
+\begin{equation}\label{eq:wide}
+ G_N(\beta)\le\ell
+ \ \Longleftrightarrow\
+ Z_s(\beta)^4\le 1.01402\, Z_N(\beta)^3
+ \quad\Longrightarrow\quad\mathcal G(\beta,n).
+\end{equation}
+The equivalence is elementary. For the implication we use
+\texttt{wide\_gap}. Both conventions use probability Haar.
+The lemma \texttt{Bridge.wide\_iff} handles the extensive factor
+from the shift in the action and the permutation of the time coordinate.
+Given the trace identities on each rectangular section,
+\texttt{OneBox4.ratio\_gapWide} bounds every eigenvalue except the
+leading one in modulus. Then \texttt{Bridge.gap\_of\_trace\_ratio}
+gives \eqref{eq:gap}. The older constant $1.014$ alone would not justify
+\eqref{eq:wide}.
+
+A useful interpretation follows directly on the section $N^3$. For
+$8\mid N$ the two powers are even. By the spectral theorem and the
+cyclic integral of the kernel, $Z_T=\sum_i\lambda_i^T$ for $T=s,N$,
+where $\lambda_i$ are the eigenvalues with multiplicity. Indeed the
+kernel is Hilbert--Schmidt and the expansion can be taken after
+splitting the cycle in half. With $p_i=|\lambda_i|^s/Z_s$,
+\[
+ G_N=-3\log\sum_i p_i^{4/3}.
+\]
+Thus $G_N$ is a R\'enyi entropy of order $4/3$ in nats. The target
+$\ell$ is about $0.0201$ bits. This interpretation counts the full
+spectrum and requires no choice of a particular local observable.
+
+\subsection{Which levels contribute to the derivative?}
+
+For $\beta>0$ the transfer operator is positive semidefinite. Indeed
+$e^{\beta\tau(UV^{-1})}$ is a positive kernel by its power series in the
+Euclidean inner product of unit quaternions. The product kernel
+commutes with projection onto gauge invariants, and multiplication
+on both sides by the spatial factor preserves positivity.
+On the section $N^3$ use the positive eigenvalues $\lambda_i$ with
+multiplicity. At this $\beta$ choose an orthonormal eigenbasis that
+diagonalizes the compression of $T_\beta'$ within each positive
+eigenspace. Set
+\[
+ E_i=-\log\lambda_i,\qquad
+ v_i=\frac{\langle e_i,T_\beta'e_i\rangle}{\lambda_i},\qquad
+ \langle X\rangle_t=\frac{\sum_i\lambda_i^t X_i}{\sum_i\lambda_i^t}.
+\]
+Thus $v_i=-\partial_\beta E_i$ on differentiable branches, with the
+displayed compression convention at a crossing. For $8\mid N$,
+\begin{equation}\label{eq:covariance}
+ G_N'=3N\big(\langle v\rangle_s-\langle v\rangle_N\big)
+     =3N\int_s^N\operatorname{Cov}_t(E,v)\,dt .
+\end{equation}
+Indeed, the kernel differentiates in Hilbert--Schmidt norm. For the
+two integer endpoints $u=s,N$, cyclicity gives
+$Z_u'=u\operatorname{Tr}(T_\beta^{u-1}T_\beta')=u Z_u\langle v\rangle_u$.
+Zero eigenvalues make no contribution. For $s\le t\le N$ the bound
+$|v_i|\le\|T_\beta'\|/\lambda_i$, $s\ge6$ and
+$\sum_i\lambda_i^2<\infty$ justify differentiating
+$\langle v\rangle_t$ in $t$, giving $-\operatorname{Cov}_t(E,v)$.
+Subtracting the respective vacuum values from $E$ and $v$ leaves this
+formula unchanged. The sign of this covariance is not assumed.
+
+\paragraph{Thermodynamic reading.}
+If $E_i=h\,\varepsilon_i(V)$ with $V=(Nh)^3$, $q=-\partial_\beta\log h$
+and $\mathfrak p_i=-\partial_V\varepsilon_i$, then $v_i=q(E_i-3hV\mathfrak p_i)$.
+This scaling ansatz suggests a thermodynamic analogy. At zero chemical
+potential write $\theta=\epsilon-3p$, $w=\epsilon+p$ and the entropy
+density as a constant times $\mathcal T^3 N_{\rm eff}(\mathcal T)$ at
+temperature $\mathcal T$. On a smooth branch with positive temperature,
+positive entropy density and $0<c_s^2=dp/d\epsilon$,
+\[
+ c_s^2<1/3\ \Longleftrightarrow\ d\theta/dw>0,\qquad
+ 1/c_s^2=3+\mathcal T N_{\rm eff}'/N_{\rm eff}
+ \quad\text{\cite[Eq.~(3)]{hohler}, \cite[p.~3]{sound}}.
+\]
+The bound $c_s^2\le1/3$ is conjectural beyond specific models and
+regimes \cite{sound}. Lattice results at finite isospin density show
+a violation in a different setting \cite{iso}. We neither identify a
+finite-box response with a sound speed nor use a sound bound in the proof.
+
+\section{Descent at fixed box size}\label{sec:counter}
+
+Call $n$ admissible if $n>0$ and $4\mid n$. The convention $N=2n$
+matches the Lean statements. Fix real $\beta_0$ and $C\ge\ell$.
+
+\paragraph{Entry $\mathcal R(C)$.}
+For every $n_0\in\mathbb N$ and every $B\in\mathbb R$ there is an
+admissible $n\ge n_0$ and a $b\ge B$ with $G_{2n}(b)\le C$.
+The two lower bounds must be met by the same pair.
+
+\paragraph{Slope $\mathcal S_w(\beta_0,C)$.}
+There are $n_1\in\mathbb N$ and $m>0$ such that for every admissible
+$n\ge n_1$ and every $b\ge\beta_0$,
+\begin{equation}\label{eq:signal}
+ \ell\le G_{2n}(b)\le C
+ \quad\Longrightarrow\quad
+ 18w(b)(2n)^4(\bar w_{3n/2}(b)-\bar w_{2n}(b))\ge m .
+\end{equation}
+The two weights are $w(b)=b$ and $w(b)=1$. By \eqref{eq:plaq} this is
+equivalent to requiring on the same band
+\[
+ w(b)G_{2n}'(b)\ge\varphi(G_{2n}(b))
+\]
+for a single continuous function $\varphi$ strictly positive on
+$[\ell,C]$. Indeed, take its positive minimum, or take the constant
+function $m$ in the other direction. There is no slope requirement
+outside the band.
+
+\begin{mainthm}[Fixed-coupling lattice gap]
+Assume $\mathcal R(C)$.
+\begin{enumerate}
+\item Assume $\mathcal S_w(\beta_0,C)$ with $w(b)=b$. Fix any
+$\beta>0$ with $\beta\ge\beta_0$.
+\item Alternatively, assume $\mathcal S_w(\beta_0,C)$ with $w(b)=1$.
+Fix any real $\beta\ge\beta_0$.
+\end{enumerate}
+In either case, for every $n_0\in\mathbb N$ there exists an admissible
+$n\ge n_0$ such that $Z_{3n/2}(\beta)^4\le1.01402\,Z_{2n}(\beta)^3$
+on spatial side $2n$, and $\mathcal G(\beta,n)$ holds.
+\end{mainthm}
+
+\begin{lemma}\label{lem:line}
+Let $f$ be continuous on $[a,d]$, where $a<d$ and $f(d)\le C$.
+At every $t\in(a,d]$ with $f(t)\in[\ell,C]$ assume that a left
+derivative exists and is at least $m>0$. If $m(d-a)>C-\ell$, then
+$f(a)\le\ell$.
+\end{lemma}
+\begin{proof}
+Subtract the line joining $(a,\ell)$ to $(d,C)$. If $f(a)>\ell$,
+the difference is positive at $a$ and nonpositive at $d$. By
+continuity it has a first zero in $(a,d]$. There its left derivative
+is nonpositive. At that zero $f$ belongs
+to the band and the difference has left derivative at least
+$m-(C-\ell)/(d-a)>0$. This also covers a first zero at $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+Let $D=1+(C-\ell)/m$. In the first case choose an entry with
+$n\ge\max(n_0,n_1)$ and $b\ge\beta e^D$. Apply Lemma~\ref{lem:line}
+to $f(t)=G_{2n}(e^t)$ from $\log\beta$ to $\log b$. Its derivative
+on the band is $e^tG_{2n}'(e^t)\ge m$. In the second case choose the
+entry with the same lower bound on $n$ and $b\ge\beta+D$. Apply the
+lemma directly to $G_{2n}$ from $\beta$ to $b$. Both arguments give
+$G_{2n}(\beta)\le\ell$. Equation~\eqref{eq:wide} finishes the proof.
+\end{proof}
+
+Once an admissible $n$ has been obtained for a fixed $\beta$, keep it
+fixed in \eqref{eq:gap}. Allowing $n$ to increase in the conclusion
+does not give a positive lower bound independent of $\beta$.
+
+\paragraph{Why a sign at every point is insufficient.}
+For a scalar example take $C>\ell$, $A\in(\ell,C)$ and
+$f_n(b)=A+b/n^2$ on $b\ge0$. Entries exist at $b=n$ for arbitrarily
+large admissible $n$ and $f_n'>0$ everywhere, yet $f_n(1)>\ell$.
+This example only concerns the logic of descent. It makes no claim
+about Wilson measures.

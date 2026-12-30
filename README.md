@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25810420](https://doi.org/10.5281/zenodo.25810420) |
 > | [Elastic walls and flux stiffness in four-dimensional SU(2) lattice gauge theory](papers/Paper_ElasticWalls_SU2/) | [10.5281/zenodo.25808662](https://doi.org/10.5281/zenodo.25808662) |
 > | [Curvature lowers the stiffness in the four-dimensional Migdal–Kadanoff recursion](papers/Paper_CurvatureStiffness_SU2/) | [10.5281/zenodo.25807800](https://doi.org/10.5281/zenodo.25807800) |
 > | [Sparse Fisher zeros, mean plaquettes and the gap of lattice Yang–Mills theory](papers/Paper_SparseFisherZeros_SU2/) | [10.5281/zenodo.25803786](https://doi.org/10.5281/zenodo.25803786) |

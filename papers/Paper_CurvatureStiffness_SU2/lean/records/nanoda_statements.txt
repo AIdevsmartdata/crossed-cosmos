@@ -1,0 +1,125 @@
+theorem YM.MK.haar_stiff_step :
+  forall {f : YM.MK.Q → Real},
+  YM.MK.Adm f → (forall {J : Real},
+  LE.le (OfNat.ofNat 0) J → YM.MK.Stiff f J → YM.MK.Stiff (YM.MK.T YM.MK.haarG f)
+    (HSub.hSub J (HDiv.hDiv J (HAdd.hAdd (OfNat.ofNat 12) (HMul.hMul (OfNat.ofNat 6) J))))) :=
+  _
+
+theorem YM.MK.stiff_iterate :
+  forall {β : Real}, LE.le (OfNat.ofNat 0) β → (forall (n : Nat), YM.MK.Stiff (YM.MK.F β n) (YM.MK.Jseq β n)) :=
+  _
+
+theorem YM.MK.enters :
+  forall {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall {n : Nat},
+  LE.le (YM.MK.nstar β) n → (forall {U : YM.MK.Q},
+  Eq (Norm.norm U) (OfNat.ofNat 1) → LE.le (abs (HSub.hSub (YM.MK.F β n U) (OfNat.ofNat 1)))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)))) :=
+  _
+
+theorem YM.MK.confinement_explicit :
+  forall {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall {n : Nat},
+  LE.le (HAdd.hAdd (YM.MK.nstar β) (OfNat.ofNat 1)) n → (forall {U : YM.MK.Q},
+  Eq (Norm.norm U) (OfNat.ofNat 1) → LE.le (abs (HSub.hSub (YM.MK.F β n U) (OfNat.ofNat 1)))
+    (Real.exp (HMul.hMul (Neg.neg (YM.MK.sigma β)) (HPow.hPow (OfNat.ofNat 4) n))))) :=
+  _
+
+theorem YM.MK.confinement (β : Real) (hβ : LE.le (OfNat.ofNat 0) β) :
+  Exists
+    (fun (σ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) σ)
+      (Exists
+        (fun (n₀ : Nat) =>
+        forall (n : Nat),
+        GE.ge n n₀ → (forall (U : YM.MK.Q),
+        Eq (Norm.norm U) (OfNat.ofNat 1) → LE.le (abs (HSub.hSub (YM.MK.F β n U) (OfNat.ofNat 1)))
+          (Real.exp (HMul.hMul (Neg.neg σ) (HPow.hPow (OfNat.ofNat 4) n))))))) :=
+  _
+
+theorem YM.MK.fundamental_area_law (β : Real) (hβ : LE.le (OfNat.ofNat 0) β) :
+  Exists
+    (fun (σ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) σ)
+      (Exists
+        (fun (n₀ : Nat) =>
+        forall (n : Nat),
+        GE.ge n n₀ → LE.le
+          (abs
+            (MeasureTheory.integral YM.MK.haarG
+              (fun (V : Set.Elem YM.MK.G) =>
+              HMul.hMul (QuaternionAlgebra.re (Subtype.val V)) (YM.MK.F β n (Subtype.val V)))))
+          (Real.exp (HMul.hMul (Neg.neg σ) (HPow.hPow (OfNat.ofNat 4) n)))))) :=
+  _
+
+theorem YM.MK.fundamental_area_law_explicit :
+  forall {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall {n : Nat},
+  LE.le (HAdd.hAdd (YM.MK.nstar β) (OfNat.ofNat 1)) n → LE.le
+    (abs
+      (MeasureTheory.integral YM.MK.haarG
+        (fun (V : Set.Elem YM.MK.G) =>
+        HMul.hMul (QuaternionAlgebra.re (Subtype.val V)) (YM.MK.F β n (Subtype.val V)))))
+    (Real.exp (HMul.hMul (Neg.neg (YM.MK.sigma β)) (HPow.hPow (OfNat.ofNat 4) n)))) :=
+  _
+
+theorem YM.MK.block_stiff :
+  forall {ι ε κ : Type 0} [inst._@.ZK_Block.3723993118._hygCtx._hyg.5 : Fintype ι]
+    [inst._@.ZK_Block.3723993118._hygCtx._hyg.8 : DecidableEq ι]
+    [inst._@.ZK_Block.3723993118._hygCtx._hyg.11 : Fintype ε]
+    [inst._@.ZK_Block.3723993118._hygCtx._hyg.14 : Fintype κ] {f : YM.MK.Q → Real},
+  YM.MK.Adm f → (forall {J : Real},
+  LE.le (OfNat.ofNat 0) J → YM.MK.Stiff f J → (forall {s t : ε → ι},
+  (forall (e : ε), Ne (s e) (t e)) → (forall {k : Nat},
+  (forall (i : ι),
+    LE.le (Finset.card (Finset.filter (fun (e : ε) => Or (Eq (s e) i) (Eq (t e) i)) Finset.univ)) k) →
+  (forall {W : ε → (κ → Set.Elem YM.MK.G) → Set.Elem YM.MK.G},
+  (forall (e : ε), Continuous (W e)) → (forall {g : (κ → Set.Elem YM.MK.G) → Real},
+  Continuous g → (forall («ω» : κ → Set.Elem YM.MK.G), LT.lt (OfNat.ofNat 0) (g «ω»)) → (forall (B :
+      ε → YM.MK.Q),
+  (forall (e : ε), Eq (Norm.norm (B e)) (OfNat.ofNat 1)) → (forall (X : ε → YM.MK.Q),
+  (forall (e : ε), YM.MK.UnitIm (X e)) → (forall (a : ε → Real),
+  LE.le
+    (Neg.neg
+      (deriv
+        (deriv
+          (fun (τ : Real) =>
+          Real.log (YM.MK.Zblock f s t W g (fun (e : ε) => HMul.hMul (B e) (YM.MK.rot (X e) (HMul.hMul (a e) τ))))))
+        (OfNat.ofNat 0)))
+    (HMul.hMul
+      (HSub.hSub J
+        (HDiv.hDiv J
+          (HAdd.hAdd (OfNat.ofNat 12)
+            (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Nat.cast k)) J))))
+      (Finset.sum Finset.univ (fun (e : ε) => HPow.hPow (a e) (OfNat.ofNat 2)))))))))))) :=
+  _
+
+theorem YM.MK.block24_stiff :
+  forall {f : YM.MK.Q → Real},
+  YM.MK.Adm f → (forall {J : Real},
+  LE.le (OfNat.ofNat 0) J → YM.MK.Stiff f J → (forall (B : YM.MK.Face → YM.MK.Q),
+  (forall (e : YM.MK.Face), Eq (Norm.norm (B e)) (OfNat.ofNat 1)) → (forall (X : YM.MK.Face → YM.MK.Q),
+  (forall (e : YM.MK.Face), YM.MK.UnitIm (X e)) → (forall (a : YM.MK.Face → Real),
+  LE.le
+    (Neg.neg
+      (deriv
+        (deriv
+          (fun (τ : Real) =>
+          Real.log
+            (YM.MK.Zblock f (fun (e : YM.MK.Face) => Prod.fst (Subtype.val e))
+              (fun (e : YM.MK.Face) => Prod.snd (Subtype.val e))
+              (fun (x._@.ZK_Block.3340284887._hygCtx._hyg.100 : YM.MK.Face)
+                (x._@.ZK_Block.3340284887._hygCtx._hyg.102 : Empty → Set.Elem YM.MK.G) =>
+              OfNat.ofNat 1)
+              (fun (x._@.ZK_Block.3340284887._hygCtx._hyg.109 : Empty → Set.Elem YM.MK.G) => OfNat.ofNat 1)
+              (fun (e : YM.MK.Face) => HMul.hMul (B e) (YM.MK.rot (X e) (HMul.hMul (a e) τ)))))) (OfNat.ofNat 0)))
+    (HMul.hMul (HSub.hSub J (HDiv.hDiv J (HAdd.hAdd (OfNat.ofNat 12) (HMul.hMul (OfNat.ofNat 9) J))))
+      (Finset.sum Finset.univ (fun (e : YM.MK.Face) => HPow.hPow (a e) (OfNat.ofNat 2)))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amsthm,amssymb,microtype}
+\usepackage[margin=24mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143953}
+\usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Kévin Rémondière},pdftitle={Curvature lowers the stiffness in the four-dimensional Migdal--Kadanoff recursion}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\su}{\mathrm{SU}}
+\newcommand{\kaut}{\lambda_{\rm ad}}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{K. R\'emondi\`ere\qquad Curvature and the Migdal--Kadanoff recursion}}
+\title{\vspace{-2em}\color{ink}Curvature lowers the stiffness in the\\four-dimensional Migdal--Kadanoff recursion}
+\author{K\'evin R\'emondi\`ere\\[-1pt]\small Independent researcher\quad
+\href{https://orcid.org/0009-0008-2443-7166}{ORCID 0009-0008-2443-7166}}
+\date{\small 30 December 2026\\[1pt]\href{https://doi.org/10.5281/zenodo.25807800}{doi:10.5281/zenodo.25807800}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ito, and M\"uller and Schiemann, proved in 1985--1988 that the Migdal--Kadanoff iterations of four-dimensional hierarchical lattice gauge models converge to strong coupling, the latter authors with a rate estimate on compact groups. We give an explicit one-step bound for the largest second derivative of the potential of a smooth positive class function on a compact connected simple Lie group. It uses a transverse curvature deficit on each root subgroup and an integration by parts weighted by the adjoint action. On the unit three-sphere, for the fourth power followed by fourfold convolution, the stiffness \(J\) drops by at least \(J/(12+6J)\), and by at least \(1/4-C/J\) for large \(J\). Starting there from the Wilson weight \(e^{b\Tr V/2}\), the number of steps to the neighborhood \(\|f-1\|_\infty\le1/100\) of the constant density is \(4b+O(\log b)\). As a consequence, for every \(h>\pi/(16\log2)\) and every sufficiently large depth, one of two partition functions of the model has a zero in the complex coupling plane at distance less than \(h\) from the real axis. The number \(\pi/(16\log2)\) is the half-width predicted by Canli. We prove no matching zero-free strip. For \(\mathrm{SU}(2)\) the drop \(J/(12+6J)\) and the exponential decay in the area of the boundary Wilson loop of the hierarchical lattice, at every coupling, are proved in Lean~4 with explicit constants. For one block of the ordinary four-dimensional Wilson lattice the same argument, checked in Lean as a statement on finite graphs, bounds the second derivatives of the boundary potential with the factor \(J-J/(12+9J)\), for every boundary field and at every coupling. This step cannot be iterated as it stands, and nothing is proved here on confinement or on the mass gap of the Wilson theory.
+\end{abstract}
+
+\section{The estimate}
+Let \(G\) be compact and connected with simple nonabelian Lie algebra \(\mathfrak g\), with a bi-invariant Riemannian metric and Haar probability. Write \(D_X\) for differentiation along \(V\exp(tX)\). For smooth positive \(f\) set
+\[
+ J(f)=\max_{V\in G,\,|X|=1} -D_X^2\log f(V),\qquad
+ \kaut |X|^2=\Tr(\ad_X^*\ad_X).
+\]
+Here \(\kaut>0\) is the adjoint Casimir. The first quantity is nonnegative by evaluating at a maximum of \(f\). Both the power \(f^m\) and convolution \(f^{*m}\) will occur. Multiplicative constants are immaterial for \(J\).
+
+\begin{theorem}\label{main}
+Let \(f\) be a smooth strictly positive class function. Fix an integer \(m\ge2\) and \(a>0\), and set \(T_{m,a}f=((f^a)^{*m})^{m/a}\). Write \(J=J(f)\) and \(D=amJ/(m-1)\). Then
+\[
+ J(T_{m,a}f)\le J-\frac J6\left(1-\sqrt{\frac{D}{\kaut+D}}\right)
+ \le J-\frac{J}{12+12D/\kaut}.
+\]
+\end{theorem}
+
+The choices \(a=m\) and \(a=1\) give the two orders of the operations in the four-dimensional recursions. For \(\su(n)\) with metric \(-\Tr(XY)/2\), the Killing form is \(2n\Tr(XY)\), so \(\kaut=4n\). At \(m=a=4\) this gives
+\[
+ J(T_{4,4}f)\le J-\frac{J}{12+16J/n}.
+\]
+In particular \(n=2\) gives the unit round sphere with \(J(\exp(b\Tr V/2))=b\) for \(b\ge0\). There the denominator is \(12+8J\), and two binary steps improve it to \(12+6J\), see Section~4. No inversion symmetry or positivity of character coefficients is needed.
+
+\newpage
+\section{The angular deficit}
+The inequality below is the part of the proof that uses noncommuting directions. We identify tangent vectors with their left translates from the identity.
+
+\begin{lemma}\label{deficit}
+If \(q=-\log f\) for a class function as in Theorem~\ref{main}, then
+\[
+ D_X^2q(V)\le J|X|^2-\frac J{12}\,|\Ad_V X-X|^2 .
+\]
+\end{lemma}
+\begin{proof}
+First work on the unit round \(\su(2)\), viewed as the unit quaternions. Write \(V=\cos r+\nu\sin r\) with \(|\nu|=1\) imaginary, \(0<r<\pi\). The potential is a function \(Q(r)\). Smoothness gives \(Q'(0)=Q'(\pi)=0\), and the upper bound \(Q''\le J\) gives
+\[
+ -J(\pi-r)\le Q'(r)\le Jr.
+\]
+The Hessian has radial eigenvalue \(Q''\) and transverse eigenvalue \(Q'\cot r\), as follows from the metric \(dr^2+\sin^2r\,d\Omega^2\). Put \(u=\min(r,\pi-r)\). Using the appropriate derivative bound on each side of the equator yields
+\[
+ Q'(r)\cot r\le Ju\cot u\le J(1-\sin^2 r/3).
+\]
+Indeed, \(\sin u-u\cos u=\int_0^u t\sin t\,dt\ge\int_0^u\cos t\sin^2t\,dt=\sin^3u/3\).
+The radial component of \(VX\) is \(\ip{\nu}{X}\). Conjugation by \(V\) rotates its orthogonal plane in the Lie algebra through \(2r\), so
+\[
+ |\Ad_V X-X|^2=4\sin^2r\,(|X|^2-\ip{\nu}{X}^2).
+\]
+This proves the lemma on the sphere, including the endpoints by continuity. The same calculation works with any nonnegative upper bound on the Hessian.
+
+For the general case, choose a maximal torus containing \(V\). In left coordinates the Hessian at \(V\) is invariant under that torus. It splits as a form on its Lie algebra and forms on the real root planes, one for each pair of opposite roots. There are no cross terms, since these nontrivial real torus representations are pairwise inequivalent. On the toral part the claim is the original upper bound.
+
+For a root \(\alpha\), use the root homomorphism \(\varphi:\su(2)\to G\) with diagonal circle in the chosen torus and \( \alpha(\varphi(\operatorname{diag}(e^{ir},e^{-ir})))=e^{2ir}\). Choose \(r\) so that the latter equals \(\alpha(V)\), and call the image of this diagonal element \(t_\alpha\). Then \(V_0=Vt_\alpha^{-1}\) centralizes the root subgroup, since it acts trivially on its Lie algebra. Thus \(g\mapsto q(V_0\varphi(g))\) is a class function on the sphere. The translated immersion is totally geodesic, and its pullback metric is \(c_\alpha\) times the unit metric. Apply the sphere argument with upper bound \(c_\alpha J\). Both squared norms acquire the same factor on passage to the root plane in \(G\). This proves the claimed bound there, and summation finishes the proof.
+\end{proof}
+
+The real estimate is unchanged by a finite central quotient with its quotient metric. In particular it applies to \(\mathrm{SO}(3)\) with \(\kaut=8\) in the metric induced from the unit sphere. On a circle the deficit term vanishes.
+
+\newpage
+\section{Distributing a variation and estimating the marginal}
+
+Write \(g=f^a\). Fix \(U\in G\) and a unit vector \(X\). On \(V_1\cdots V_m=U\) take the probability proportional to \(\prod_i g(V_i)\) against Haar on the last \(m-1\) factors, with the first determined by the constraint. Let \(S_i=V_{i+1}\cdots V_m\), so \(S_m=1\). The substitution
+\[
+ V_i\mapsto V_i S_i\exp(tX/m)S_i^{-1}
+\]
+changes the product to \(U\exp(tX)\) by telescoping. It is triangular in the free factors and preserves their product Haar measure. Put \(X_i=\Ad_{S_i}X\), using the original factors. Differentiating twice with \(q=-\log f\) yields
+\begin{equation}\label{transport}
+ -D_X^2\log g^{*m}(U)=\frac a{m^2}\sum_{i=1}^m\E D_{X_i}^2 q(V_i)
+ -\operatorname{Var}\left(\frac a m\sum_{i=1}^m D_{X_i}q(V_i)\right).
+\end{equation}
+In particular \(J(g^{*l})\le aJ/l\) for any \(l\ge1\), including the trivial case \(l=1\).
+
+Fix an index \(i\). Set \(P=V_1\cdots V_{i-1}\) and \(W=S_i^{-1}V_i S_i\). Remove \(V_i\) from the list and append \(W\), keeping the other factors in order.
+Its ordered product is \(P S_i W=P V_i S_i=U\). For fixed remaining factors the substitution is conjugation, preserving Haar measure and the weight. Disintegration followed by continuity gives the identity at every product. Each summand in the expectation in \eqref{transport} thus has the same mean as \(D_X^2q(W)\) under the density
+\[
+ w(W)=\frac{g(W)\,g^{*(m-1)}(UW^{-1})}{g^{*m}(U)},\qquad
+ J(w)\le aJ+\frac{aJ}{m-1}=D.
+\]
+We used that inversion and translation are isometries. The density \(w\) need not be central.
+
+Set \(h(W)=\ip{\Ad_W X}{X}\), \(s=\E_w h\). By Lemma~\ref{deficit}, after multiplying \eqref{transport} by \(m/a\) and dropping the variance, we get
+\begin{equation}\label{target}
+ -D_X^2\log T_{m,a}f(U)\le J-\frac J6(1-s).
+\end{equation}
+It remains to bound \(s\) uniformly in \(U,X\). Write \(Y=\nabla\log w\) in left coordinates. For every fixed \(Z\), integration by parts gives
+\[
+ \E_w\ip{Y}{Z}^2=\E_w[-D_Z^2\log w]\le D|Z|^2,\qquad
+ \E_w|[Y,X]|^2\le D\Tr(\ad_X^*\ad_X)=D\kaut .
+\]
+The second inequality follows by taking the trace against the positive operator \(\ad_X^*\ad_X\). The group Laplacian satisfies \(-\Delta h=\kaut h\), by summing the squares of the infinitesimal adjoint actions in an orthonormal basis. Since \(D_Z h=\ip{\Ad_{W^{-1}}X}{[Z,X]}\), another integration by parts gives
+\[
+ \kaut s=\E_w\ip{\Ad_{W^{-1}}X-hX}{[Y,X]}.
+\]
+The first vector has squared norm \(1-h^2\). Thus \(\kaut^2 s^2\le (1-s^2)D\kaut\) by Cauchy--Schwarz. Substitution in \eqref{target} and \(1-\sqrt{v}\ge(1-v)/2\) for \(0\le v\le1\) prove Theorem~\ref{main}.\hfill\(\square\)
+
+\newpage
+\section{Depth, complex coupling and scope}
+
+Put \(K=12+12am/((m-1)\kaut)\). For \(J\ge1\) the drop per iteration is at least \(1/K\), and for \(J\le1\) the next stiffness is at most \((1-1/K)J\). Starting from a minimum of the potential and integrating its second derivative along a shortest geodesic gives
+\[
+ \operatorname{osc}\log f\le\tfrac12\operatorname{diam}(G)^2 J(f).
+\]
+Thus for fixed accuracy the number of steps to a uniform neighborhood of the constant density after normalization is \(O_{G,m,a}(1+J(f))\).
+
+\medskip\noindent\textbf{A strip for the normalized recursion.}
+Fix \(m=a=4\), \(G=\su(2)\) with the unit metric and \(B\ge0\). Consider the unnormalized entire kernels
+\[
+ F_0(V;z)=e^{z\Tr V/2},\qquad F_{j+1}=(F_j^4)^{*4},\qquad n_B=\lceil20 B\rceil+200.
+\]
+For \(0\le\Re z\le B\) and \(|\Im z|\le10^{-3}16^{-n_B}\), every \(F_j(V;z)\), its Haar integral and every normalization \(\int F_j^4\) are nonzero.
+
+Indeed, at real \(b\in[0,B]\), by step \(n_B\) the stiffness is at most \((19/20)^{200}\). The oscillation bound shows that the normalized real kernel is within \(10^{-3}\) of 1. For fixed \(V\), \(F_j\) is the exponential transform of a positive measure supported in \([-16^j,16^j]\), by induction using products and Haar integration. For \(j\le n_B\) and \(z=b+iy\) as above we have
+\[
+ |F_j(V;z)/F_j(V;b)-1|\le |y|16^j\le10^{-3}.
+\]
+The ratio of the integrals of \(F_j\) obeys the same bound. For the integrals of \(F_j^4\), the bound is \(4|y|16^j\le 4\cdot10^{-3}\). Hence the normalized complex kernel is within \(1/100\) of 1 at step \(n_B\). If \(\|f-1\|_\infty=\delta\le1/100\), then \(\|f^4-1\|_\infty\le 4.1\delta\). Write \(f^4/\int f^4=1+u\), so \(\int u=0\) and \(\|u\|_\infty\le10\delta\). Since \(1*u=u*1=\int u=0\), every mixed convolution vanishes. The next normalized kernel is \(1+u^{*4}\), within \(10^4\delta^4\le\delta/2\) of 1. This closes the induction since \(\int F_{j+1}=(\int F_j^4)^4\). The width depends on \(B\). The specified initial kernel is for \(\su(2)\) only.
+
+\medskip\noindent\textbf{Two binary steps on the unit three-sphere.}
+For positive real weights \(T_{4,4}=T_{2,2}\circ T_{2,4}\). Denote the intermediate and final stiffnesses by \(J_1,J_2\). Applying Theorem~\ref{main} with \(D=8J,4J_1\) and using \(1-1/\sqrt{1+t}\ge t/(2+3t/2)\) for \(t\ge0\) gives
+\[
+ J-J_1\ge J/(12J+9),\qquad J_1-J_2\ge J_1/(6J_1+9).
+\]
+In particular \(J_2\le J-J/(12+6J)\) by monotonicity of \(s-s/(6s+9)\), and \(J_2\le J-1/4+C/J\) for large \(J\). To control the depth, stop at \(J\le1\). As long as \(J_2>1\), concavity gives a drop of \(4s+5\log s\) over the two steps of at least
+\(1+2/(12J+9)-1/(6J_1+9)\).
+This is at least one if \(J-J_1\le3/4\). Otherwise the linear term alone drops by more than three. Thus for \(B\ge1\), the choice \(n_B=\lceil4B+5\log B\rceil+200\) also works in the preceding strip estimate.
+ 
+\medskip\noindent\textbf{Formal proof.}
+Let \(F_0(q)=e^{\beta\Re q}\) on the unit quaternions, \(\beta\ge0\), and \(F_{n+1}=(F_n^4/\int F_n^4)^{*4}\). The following is proved in Lean~4 with Mathlib, without further hypotheses.
+\begin{theorem}\label{lean}
+The stiffness of \(F_n\) is at most \(J_n\), where \(J_0=\beta\) and \(J_{n+1}=J_n-J_n/(12+6J_n)\). If \(n\ge\lceil18\beta\rceil+140\), then \(\|F_n-1\|_\infty\le1/100\). If \(n\ge n_*=\lceil18\beta\rceil+141\), then
+\[
+ \|F_n-1\|_\infty\le e^{-\sigma4^n},\qquad \Bigl|\int \Re(q)\,F_n(q)\,dq\Bigr|\le e^{-\sigma4^n},\qquad \sigma=4^{-n_*}\log100>0 .
+\]
+\end{theorem}
+For \(n\ge1\), \(F_n\) is by construction the density of the holonomy \(q\) of the boundary loop of the hierarchical lattice of depth \(n\), so the second quantity is the expectation of the normalized trace of that loop, whose side is \(2^n\) and whose area is \(4^n\) in units of the initial plaquette. In this sense the theorem is an area law at every coupling. This reading is not part of the Lean files, which concern the recursion. The statements are \texttt{stiff\_iterate}, \texttt{enters}, \texttt{confinement\_explicit} and \texttt{fundamental\_area\_law\_explicit}; the one-step bound is \texttt{haar\_stiff\_step}. The sources (18 modules, no \texttt{sorry}, the three standard axioms) accompany this text. They were replayed with the kernel of Lean 4.32.0 and checked by the independent program \texttt{nanoda} (\(45\,550\) declarations, no error). The value of \(\sigma\) is only a lower bound. By the previous paragraph the paper proof allows \(n_*=\lceil4\beta+5\log\beta\rceil+201\) for \(\beta\ge1\).
+
+\medskip\noindent\textbf{Prior work and limitation.}
+Convergence to strong coupling is not new, and neither is confinement in this model. Ito \cite{Ito} proved it for the four-dimensional hierarchical models with groups \(\mathrm{SU}(N)\) and \(\mathrm U(N)\), with a supremum of directional log curvature and a strict decrement under a putative positive limiting stiffness, see Eqs.~(12)--(18) and \cite{review}. According to their abstracts, M\"uller and Schiemann treated dimensions below four \cite{MS85}, the continuum limit and the weak-coupling flow of the four-dimensional hierarchical \(\mathrm{SU}(2)\) model \cite{MS87}, and general compact connected Lie groups, with a rate estimate and lower bounds on the string tension and the mass gap \cite{MS88}. Horn and Zachos \cite{HZ} found the additive shift in a weak-coupling Gaussian approximation. Rayn-McLean \cite{RM} proved with interval arithmetic a uniform drift of a heat-kernel comparison parameter for \(\mathrm{SU}(2)\), and for Wilson weights of coupling at most \(3.67\) a number of steps linear in the coupling to a region where Dobrushin's condition holds. We could consult only the abstracts of \cite{MS85,MS87,MS88}, and we have not compared the quantitative estimates. We make no claim of novelty for the form of the rate and no claim of priority. Exact blocking on a Wilson lattice produces interactions between blocks and volume-dependent normalization factors. The estimates of this paper, including Theorem~\ref{block}, give no bound on these terms. See also \cite{IS}.
+
+\section{The flow time from below, and the width of a strip}
+From now on \(G=\su(2)\) is the unit three-sphere, \(m=a=4\), \(F_0=e^{z\Re V}\), \(F_{j+1}=(F_j^4)^{*4}\). Write \(I_j=F_j(1;\cdot)\), \(M_j=\int F_j\), and \(f_j=F_j/M_j\) on the real axis. Let \(n(b)\) be the first \(j\) with \(\|f_j-1\|_\infty\le 1/100\). Section~4 gives \(n(b)\le4b+5\log b+O(1)\) for \(b\ge1\).
+\begin{lemma}\label{time}
+There is a constant \(C_0\) such that \(n(b)\ge 4b-C_0\log(2+b)\) for all \(b\ge0\).
+\end{lemma}
+\begin{proof}
+Put \(B'=B-1/4\). Represent central functions by radial profiles \(v(x)\) on \(\mathbb R^3\), \(|x|=\sqrt B\,r\), where \(r\) is the distance to the identity, extended by zero, with the norm \(\|v\|=\sup e^{|x|}|v(x)|\). Let \(R_B\) be the step \(f\mapsto(f^4)^{*4}\) read at the scale \(B'\) and multiplied by \((2\pi^2B^{3/2})^3\). If \(t_i\) are the rescaled distances of the four factors, then \(\sum t_i\ge|x|\) at the output point. After paying \(e^{|x|}\) there remains \(e^{-3\sum t_i}\). So \(R_B\) and its derivatives are bounded on bounded sets uniformly in \(B\), and cutting the inputs at \(r\le\pi/8\) costs \(O(e^{-c\sqrt B})\).
+
+\emph{One step on Gaussians.} Let \(\jmath(r)=\sin r/r\). If the radii of the supports of two central functions have sum less than \(\pi\), then on \(0\le r\le\pi\)
+\[
+ \jmath\,(f*g)=\frac{1}{2\pi^2}\,(\jmath f)*_{\mathbb R^3}(\jmath g),
+\]
+since both sides equal \((\pi r)^{-1}\int\sin s\,f(s)\int_{|r-s|}^{r+s}\sin t\,g(t)\,dt\,ds\). For the cut inputs this gives, for \(|x|\le\pi\sqrt{B'}/2\) and zero beyond,
+\[
+ R_B(v)(x)=\jmath\bigl(|x|/\sqrt{B'}\bigr)^{-1}\Bigl[\bigl(\jmath(|\cdot|/\sqrt B)\,v^4\bigr)^{*4}\Bigr]\bigl(\sqrt{B/B'}\,x\bigr).
+\]
+Put \(G_\lambda=e^{-\lambda|x|^2/2}\) and \(\Gamma=G_1\). As \(\jmath(r)=e^{-r^2/6}+O(r^4)\), the function under the convolution for \(v=G_\lambda\) is \(G_{4\lambda+1/(3B)}+O(B^{-2})\). A fourfold convolution divides the precision by four and the outer factor subtracts \(1/3\) from \(B'\) times the precision. Hence, uniformly for \(\lambda\) near \(1\),
+\begin{equation}\label{gauss}
+ R_B(G_\lambda)=c_{B,\lambda}\,G_{(B\lambda-1/4)/B'}+O(B^{-2}),
+\end{equation}
+with \(c_{B,\lambda}\) between two positive constants, because \(B\lambda+1/12-1/3=B\lambda-1/4\). For the derivative at \(\Gamma\), one of the four factors \(\jmath v^4\) of the cut formula is replaced by \(4\jmath\,\Gamma^3h\) with \(\|h\|\le1\), and the three others are \(\jmath\,\Gamma^4\). Take the position of the varied factor as an integration variable, so that the argument of \(h\) does not depend on \(B\). The convolution of the three others, read at \(\sqrt{B/B'}\,x\) minus this variable, converges to its Euclidean limit uniformly on compact sets, and the bound \(e^{-3\sum t_i}\) controls the complement uniformly in \(x\). Hence \(DR_B(\Gamma)\) converges, uniformly over the unit ball of \(h\), to the derivative of \(v\mapsto(v^4)^{*4}\) on \(\mathbb R^3\).
+
+\emph{Contraction.} Let \(\gamma=N(0,I_3/5)\). Write \(v=A(G_\lambda+h)\) with \(\int(h/\Gamma)\,d\gamma=\int|x|^2(h/\Gamma)\,d\gamma=0\). The ratio of these two moments is \(3/(4+\lambda)\) for \(G_\lambda/\Gamma\), so \(A,\lambda,h\) are smooth functions of \(v\) near the positive multiples of \(\Gamma\). In the Euclidean limit, after division by the amplitude, the derivative of the component \(h\) is
+\[
+ Lh=16\,\Gamma\,P_{1/4}(h/\Gamma),\qquad P_su(x)=\E\,u\bigl(sx+\sqrt{1-s^2}\,Y\bigr),\quad Y\sim\gamma ,
+\]
+because one of four independent centered Gaussian vectors of covariance \(I_3/4\), conditioned on their sum \(x\), has mean \(x/4\) and covariance \(3I_3/16\); the factor \(16\) comes from the fourth power and from the four factors of the convolution. The operator \(P_{1/4}\) is self-adjoint in \(L^2(\gamma)\) and preserves the span of \(1\) and \(|x|^2\), so \(Lh\) again satisfies the two moment conditions and the extraction of the coordinates adds nothing. Expand the density of \(sx+\sqrt{1-s^2}\,Y\) at \(s=0\). The terms of order at most three are polynomials of degree at most three times the density of \(\gamma\), and \(h/\Gamma\) annihilates them, being radial with two vanishing moments. The remainder of order four, bounded by \(C(1+|x|+|y|)^8e^{-5|y|^2/4+5|x|^2/32}\), gives \(\|\Gamma P_s(h/\Gamma)\|\le Cs^4\|h\|\) for \(0\le s\le1/4\). As \(P_sP_t=P_{st}\), \(\|L^kh\|\le C16^{-k}\|h\|\), and \(\|h\|_*=\sup_{k\ge0}4^k\|L^kh\|\) is an equivalent norm with \(\|L\|_*\le1/4\).
+
+\emph{Iteration.} By \eqref{gauss}, the convergence of the derivative, the uniform bound on second derivatives and the mean value theorem in \(h\), there is a fixed \(\rho>0\) such that, if \(|\lambda-1|+\|h\|_*\le\rho\) and \(B\) is large, the next coordinates satisfy
+\[
+ \|h'\|_*\le\tfrac12\|h\|_*+C/B^2,\qquad B'|\lambda'-1|\le B|\lambda-1|+C(B\|h\|_*+1/B).
+\]
+Put \(B_j=b-j/4\) and stop at the last \(j\) with \(B_j\ge K\log b\). At the start \(e^{b(\cos r-1)}=\Gamma+O(1/b)\). For \(u_j=B_j\|h_j\|_*\) and \(a_j=B_j|\lambda_j-1|\) we get \(u_{j+1}\le u_j/2+C/B_j\) and \(a_{j+1}\le a_j+C(u_j+1/B_j)\). As long as the condition with \(\rho\) holds, the first recursion gives \(u_j\le C_1\) and \(\sum_{k<j}u_k\le2u_0+2C\sum_{k<j}1/B_k=O(\log b)\), and the second one gives \(a_j\le C_2\log b\), with \(C_1,C_2\) independent of \(K\ge1\). Since \(B_j\ge K\log b\), this gives \(|\lambda_j-1|\le C_2/K\) and \(\|h_j\|_*\le C_1/(K\log b)\), also at the next step. For \(K\) large, then \(b\) large, the condition therefore propagates up to the stop. At each of these steps the profile divided by its amplitude is \(G_{\lambda_j}+h_j\), at least \(1/2\) at the origin, and its Haar integral is at most \((2\pi^2)^{-1}B_j^{-3/2}\int(G_{\lambda_j}+|h_j|)\,dx\le CB_j^{-3/2}\). The normalized density at the identity is thus at least \(cB_j^{3/2}>1.01\), so there is no earlier entrance and \(n(b)>4b-4K\log b-1\). For bounded \(b\) enlarge \(C_0\).
+\end{proof}
+
+Canli \cite[Lemma F and the hierarchical examples]{Canli} used the two-constants method for a pair of partition functions, predicted the half-width \(\pi/(4C)\) for this recursion, where \(C\) is the growth rate of the length scale in the coupling, and found zeros near this height numerically. Lemma~\ref{time} and Section~4 give \(C=4\log2\). Bhattacharjee et al.\ \cite{BH} have the analogous heuristic value \(11/(12\pi)\) for the four-dimensional theory. For zeros as the boundary of basins of the renormalization group see \cite{DDLMZ}.
+\begin{theorem}\label{zeros}
+For any \(h>\pi/(16\log 2)\) there exists \(C_h\) such that at every
+sufficiently large depth \(j\) the entire function \(I_j M_j\) has a zero in
+\[
+  |\Re z-j/4|\le C_h\log j,\qquad |\Im z|<h .
+\]
+\end{theorem}
+This bounds from above the half-width of a zero-free strip that is uniform in the depth.
+No matching lower bound is proved. We use the two-constants argument of
+Canli~\cite[Lemma F]{Canli}, moving the short real interval with the depth.
+\begin{proof}
+Choose \(\pi/(16\log 2)<h'<h\), set \(\alpha=\pi/(2h')<4\log 4\),
+and write \(a=j/4-D\log j,\ b=j/4+A\log j\).
+First choose \(A>0\) large enough for \(j<n(b)\) by Lemma~\ref{time}.
+Then choose \(D>0\) so that \(\nu=(4D-5)\log 4\) satisfies
+\(\nu-\alpha(A+D)>1\).
+Suppose \(I_j M_j\) has no zero in
+\(a<\Re z<b+1+h,\ |\Im z|<h\). Take logs real on the axis
+and put \(q=\log I_j-\log M_j\).
+On the positive axis \(F_0\) has nonnegative character coefficients, being the
+exponential of a nonnegative multiple of the fundamental character, and products and
+convolutions preserve this property. Thus \(f_j-1=\sum_{\chi\ne1}c_\chi\chi\) with
+\(c_\chi\ge0\), and \(|\chi(V)|\le\chi(1)\) gives \(\|f_j-1\|_\infty=f_j(1)-1\), so
+\(q(b)>\log(1.01)\).
+
+On \(a+h<\Re z<b+1,\ |\Im z|<h'\), Borel--Carath\'eodory on discs of
+radius \(h\) centered on the axis gives \(|q|\le C16^j(1+b)\).
+Each log has real part at most \(16^j\Re z\) and on the positive axis
+each has absolute value at most \(16^j\Re z\), by bounding each elementary
+weight above and below. On \(E=a+[2h,3h]\) the upper bound in Section~4
+gives \(n(x)\le j-(4D-5)\log j+O(1)\). From entrance onward the error
+\(u=\|f-1\|_\infty\) obeys \(u_{\rm next}\le (10u)^4\), hence
+\(|q|\le\exp(-c j^\nu)\) on \(E\).
+
+Slit the smaller rectangle along \(E\). On \(x=a+4h\) the harmonic
+measure of \(E\) dominates \(c_1\cos(\alpha y)\) by comparison with the
+translated slit rectangle \(a+h<x<a+6h,\ |y|<h'\) and the Hopf lemma at
+the two smooth boundary points. Indeed, restriction to a subrectangle decreases
+harmonic measure, and on that segment compactness and the Hopf lemma at \(y=\pm h'\)
+give a positive multiple of \(\cos(\alpha y)\). To the right, the maximum principle in
+\(a+4h<x<b+1,\ |y|<h'\) allows the comparison with
+\[
+ c_1\cos(\alpha y)\,
+ \frac{\sinh(\alpha(b+1-x))}{\sinh(\alpha(b+1-a-4h))}.
+\]
+Thus at \(b\) the harmonic measure is at least
+\(c_2 e^{-\alpha(b-a)}=c_2 j^{-\alpha(A+D)}\).
+The two-constants theorem for \(\log|q|\) gives
+\(\log|q(b)|\le O(j)-c_3 j^{\nu-\alpha(A+D)}\), a contradiction.
+Enlarging \(C_h\) absorbs the fixed right margin.
+\end{proof}
+
+\section{One block of the Wilson lattice}
+The gain does not need the tree structure of the hierarchical model. Let \(d\ge2\) and consider an \(\su(2)\) lattice gauge field on the box \(\prod_\mu[0,n_\mu]\) of \(\mathbb Z^d\), \(n_\mu\ge2\). A site is interior if \(0<x_\mu<n_\mu\) for all \(\mu\). Keep the plaquettes with at least one interior vertex and give them the weight \(f(U_p)\), with \(f\) as in Theorem~\ref{main} and \(J=J(f)\). A \emph{ray} is a link from an interior site to a boundary site. If two neighbors \(c+e_\mu,c+e_\nu\) of an interior site \(c\) are interior, so is \(c+e_\mu+e_\nu\). Hence a kept plaquette either has four interior vertices, or contains exactly two rays, and then its holonomy is up to conjugation and inversion
+\[
+ V_p=U_\rho^{-1}W_pU_{\rho'}B_p .
+\]
+Here \(W_p\) is \(1\) or the link joining two interior sites, and \(B_p\) is a product of one or two boundary links. A link with two boundary end points belongs to at most one kept plaquette, since at most one direction leads from it into the interior. So the \(B_p\) are independent coordinates of the boundary field. Let \(F(B)=-\log\int\prod_pf(U_p)\), where the integral is over the rays and the links between interior sites.
+\begin{theorem}\label{block}
+Let \(p\) run over the kept plaquettes that contain rays. For every boundary field, all \(b_p\in\mathfrak{su}(2)\) and \(B_p(t)=B_pe^{tb_p}\),
+\[
+ \frac{d^2}{dt^2}F(B(t))\Big|_{t=0}\le\Bigl(J-\frac{J}{12+3(d-1)J}\Bigr)\sum_p|b_p|^2 .
+\]
+For the Wilson weight \(f=e^{\beta\Re}\), \(\beta\ge0\), the factor can be replaced by \(\beta-3\beta/(6+4(d-1)\beta)\), that is \(\beta-\beta/(2+4\beta)\) for \(d=4\).
+\end{theorem}
+\begin{proof}
+Differentiate under the integral and drop the variance as in Section~3. The left side is at most \(\sum_p|b_p|^2\,\E D_X^2q(V_p)\) with \(X=b_p/|b_p|\), \(q=-\log f\), and the expectation at boundary field \(B\). Fix \(p\), one of its rays \(\rho\), and all variables except \(U_\rho\). Then \(V=V_p\) is Haar distributed when \(U_\rho\) is. The \(2(d-1)\) plaquettes that contain \(\rho\) are all kept, and their weights are \(f(VM_i)\) with \(M_i\) fixed, because \(f\) is central and invariant under inversion. The conditional density of \(V\) thus has stiffness at most \(D=2(d-1)J\). The argument of Section~3, which does not use that the density is central, gives \(\E\ip{\Ad_VX}{X}\le\sqrt{D/(8+D)}\). With Lemma~\ref{deficit},
+\[
+ \E D_X^2q(V)\le J-\frac J6\Bigl(1-\sqrt{\tfrac{D}{8+D}}\Bigr)\le J-\frac{J}{12+12D/8}.
+\]
+For the Wilson weight \(D_X^2q(V)=\beta\Re V\), and the conditional law of \(U_\rho\) is proportional to \(\exp(\beta\Re(U_\rho^{-1}S))\), where \(S\) is a sum of \(2(d-1)\) unit quaternions. Write \(V=U_\rho^{-1}C\) with \(C\) fixed and \(r=I_2/I_1\). The conditional mean of \(\Re V\) is \(r(\beta|S|)\,\Re(\bar SC)/|S|\) if \(S\ne0\), and zero otherwise. Since \(|S|\le2(d-1)\) and \(r\) is increasing, \(\E\Re V\le r(2(d-1)\beta)\). From \(r'=1-3r/x-r^2>0\) one gets \(r(x)\le x/(3/2+\sqrt{x^2+9/4})\le1-3/(2x+6)\).
+\end{proof}
+In dimension four the denominator is \(12+9J\), against \(12+8J\) from Theorem~\ref{main}: this is all that the sharing of links costs in one block. The estimate behind the first inequality is also proved in Lean, as a statement on finite graphs (\texttt{block\_stiff}): the rays are the vertices, the plaquettes with two rays are the edges, at most \(k\) edges meet at a vertex, the interior links carry an arbitrary positive continuous weight, and the denominator is \(12+\frac32kJ\). The box \([0,2]^4\), with eight rays and \(24\) plaquettes, is the case \texttt{block24\_stiff}. The reduction of a box of the lattice to such a graph is on paper, so this is not by itself a formal verification of Theorem~\ref{block}. Three limits must be kept in mind. The function \(F\) is invariant under the gauge transformations of the end points of the rays, so the bound is of interest for velocities orthogonal to these orbits. No comparison with the classical cost of the variation, that is with the minimum of the linearized plaquette variations over the rays and interior links at the flat field, is proved here. When the links between interior sites form loops, this minimum can be strictly smaller than \(\sum|b_p|^2\), and the theorem does not bound the derivative by it. Finally \(e^{-F}\) need not be a product of weights of single plaquettes, so the theorem does not give a second step.
+
+\medskip\noindent\small\textbf{Authorship and review.} The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements, the proofs and the Lean code were found and written by large language models of several companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+\begin{thebibliography}{11}\small\setlength{\itemsep}{1pt}
+\bibitem{Ito} K. R. Ito, Permanent quark confinement in four-dimensional hierarchical lattice gauge theories of Migdal--Kadanoff type, \href{https://doi.org/10.1103/PhysRevLett.55.558}{\emph{Phys. Rev. Lett.} \textbf{55} (1985), 558--561}.
+\bibitem{review} K. R. Ito, Renormalization group methods on hierarchical lattices and beyond, \href{https://doi.org/10.1143/PTPS.92.46}{\emph{Prog. Theor. Phys. Suppl.} \textbf{92} (1987), 46--71}.
+\bibitem{HZ} D. Horn and C. K. Zachos, Lattice action forms stable under renormalization, \href{https://inspirehep.net/files/d7842731c8a6d145e23334fbabf07b01}{SLAC-PUB-3268 (1983)}, Eq.~(17).
+\bibitem{IS} K. R. Ito and E. Seiler, Critical discussion of Tomboulis's approach to the confinement problem, \href{https://arxiv.org/abs/0901.4246}{arXiv:0901.4246}.
+\bibitem{Canli} A. Canli, \emph{Yang--Mills mass gap}, research notes, revision \texttt{f81981ce}, \href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/zeros/ZEROS.md}{\texttt{ZEROS}}, December 2026.
+\bibitem{MS85} V. F. M\"uller and J. Schiemann, Convergence of Migdal--Kadanoff iterations in non-abelian lattice gauge models, \href{https://doi.org/10.1007/BF01221221}{\emph{Commun. Math. Phys.} \textbf{97} (1985), 605--614}.
+\bibitem{MS87} V. F. M\"uller and J. Schiemann, Continuum limit of a hierarchical \(\mathrm{SU}(2)\) lattice gauge theory in 4 dimensions, \href{https://doi.org/10.1007/BF01207367}{\emph{Commun. Math. Phys.} \textbf{110} (1987), 261--286}.
+\bibitem{MS88} V. F. M\"uller and J. Schiemann, Convergence of Migdal--Kadanoff iterations: a simple and general proof, \href{https://doi.org/10.1007/BF00419586}{\emph{Lett. Math. Phys.} \textbf{15} (1988), 289--295}.
+\bibitem{RM} T. Rayn-McLean, A certified uniform drift for the \(\mathrm{SU}(2)\) Migdal--Kadanoff recursion, preprint, version 1.0, October 2026, \href{https://doi.org/10.5281/zenodo.23816440}{doi:10.5281/zenodo.23816440}, \href{https://github.com/HaveMindHive/su2-mk-curvature-drift}{github.com/HaveMindHive/su2-mk-curvature-drift}.
+\bibitem{BH} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov, I. J. Sessford and S. Singha Roy, Proof of the Yang--Mills mass gap from a finite-volume bound, Preprints.org 202611.1282, version 4 (December 2026), not peer reviewed.
+\bibitem{DDLMZ} A. Denbleyker, D. Du, Y. Liu, Y. Meurice and H. Zou, Fisher's zeros as the boundary of renormalization group flows in complex coupling spaces, \href{https://arxiv.org/abs/1005.1993}{\emph{Phys. Rev. Lett.} \textbf{104} (2010), 251601}.
+\end{thebibliography}
+\end{document}

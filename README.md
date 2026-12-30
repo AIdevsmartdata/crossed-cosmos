@@ -9,6 +9,8 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Local twist insertions and electric flux tension on a refining SU(2) slab](papers/Paper_TwistedSlabTension_SU2/) | [10.5281/zenodo.25784154](https://doi.org/10.5281/zenodo.25784154) |
+> | [Spectral tension and Wilson loops on a twisted SU(2) slab, a Lean 4 package](papers/Lean_TwistedSlabTension_SU2/) | [10.5281/zenodo.25784152](https://doi.org/10.5281/zenodo.25784152) |
 > | [The string tension of SU(2) lattice gauge theory on a small twisted torus times a plane: the exponent at weak coupling](papers/Paper_VortexStringTension_SU2/) | [10.5281/zenodo.25749159](https://doi.org/10.5281/zenodo.25749159) |
 > | [Small twisted boxes in SU(2) lattice gauge theory: long slabs in four dimensions and squares of fixed physical size in three](papers/Paper_SmallTwistedBoxes_SU2/) | [10.5281/zenodo.25747985](https://doi.org/10.5281/zenodo.25747985) |
 > | [Zeros of the partition functions of cubes and the volume-uniform gap in lattice gauge theory](papers/Paper_ZerosAndGap/) | [10.5281/zenodo.25734610](https://doi.org/10.5281/zenodo.25734610) |

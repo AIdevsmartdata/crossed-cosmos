@@ -1,0 +1,180 @@
+\section{Guide to the formal statements}\label{sec:formal}
+
+The four theorems below in \texttt{TwistedSlab} take no hypotheses.
+The proofs supply the local disk bound and identify the Wilson integrals.
+
+\paragraph{One common sequence.}
+The proof of \texttt{SlabSpectrum} is the theorem
+\texttt{twisted\_slab\_spectrum} in \path{NuitCoupeTotal.lean}. The definitions \texttt{Refined},
+\texttt{Calibrated} and \texttt{Resolved} specify the quantifiers.
+There are constants $U>0$ and $p\in\mathbb N$ such that, for every
+sufficiently large $B$, the chosen sequence has
+\[
+  D_0=1,\quad \beta_0=B,\quad 4\mid b,\quad
+  100\log^2(81B)\le b\le U\log^p(81B),\quad N=bD_J.
+\]
+The positive integers $D_J$ strictly increase, $\beta_J\ge B$ and
+\[
+ \left|\beta_J-B-\frac{11}{3\pi^2}\log D_J\right|
+       \le \frac{\log D_J}{1296}.
+\]
+Lean also asserts the limit in Theorem~\ref{th:slab} separately.
+In \path{GasWait.lean} the proof uses a polylogarithmic cost bound and
+a fixed divisibility factor. It may choose a larger $b$ than the rounding
+rule in Section~\ref{sec:history}. All the formal conclusions hold along
+one selected sequence.
+The 81 copies are auxiliary. The predicate \texttt{WilsonTraces}
+identifies the sum and difference of the two sector traces with the
+one-copy integrals $Z_0$ and $Z_1$ for every positive $M,t$. Both
+integrals carry the prescribed short-plane flux. The Boolean flag
+selects the additional long-plane twist. In \path{Interface.lean}
+each sector trace has the form $\nu^t(1+\sum_i q_i^t)$, with $\nu>0$,
+$0\le q_i\le1$ and $\sum_i q_i<\infty$. The equality
+\texttt{YM.Copies.C5.boxZ\_last} in \path{NuitGazDecalage.lean}
+accounts for the ordering of the axes and the placement of the stacks
+at the last sites by a translation of the periodic coordinates.
+
+\paragraph{From traces to eigenvalues.}
+Fix $M$ and one parity. By the transfer identity of Section~\ref{sec:transport}
+the sums give the physical traces at all positive integer times. Since
+$r(t)=\sum_i q_i^t\le r(1)$, the $t$-th root of the trace tends to $\nu$.
+For the positive transfer $T$ in this parity with top eigenvalue $\Lambda$,
+$\Lambda^t\le\Tr(T^t)\le\Lambda^{t-1}\Tr T$, so $\Lambda=\nu$.
+If $q_i\le e^{-g}<1$ for every $i$, then $r(t)\le r(1)e^{-g(t-1)}$.
+This excludes a second occurrence of $\nu$. Any remaining eigenvalue
+$\alpha$ satisfies $(\alpha/\nu)^t\le r(t)$, hence $\alpha/\nu\le e^{-g}$.
+The predicate \texttt{FullGap} also bounds the splitting between parities.
+
+At every cutoff \texttt{HasTension} takes $M\to\infty$ at fixed
+$N,\beta_J$. The same $c(B)>0$ works in the bounds on $N^2\sigma_N$
+and the full gap for all cutoffs. The explicit estimates with
+$\rho,d$ in Theorem~\ref{th:slab} start at $J_0(B)$.
+The predicate \texttt{Tension.Sectors.Doublet} gives the gap in each parity and the trace
+estimates of Proposition~\ref{pair:th}. In particular at $M=9N$ it gives
+\[
+       N\Delta(9N)\le 2.4\cdot10^{-9},\qquad
+       N^2\sigma_N\le 5.5\cdot10^{-9}.
+\]
+The number $1.51/N$ is a lower bound for the excitation energy above the leading state
+\emph{within each parity}. The odd leading state itself must be included
+when taking the full gap.
+
+\paragraph{Loops and the small splitting.}
+In \path{NuitAireTotal.lean}, \texttt{twisted\_slab\_with\_loops} proves
+\texttt{SlabWithLoops}. For every short position and rectangle of
+positive integer sides $u,v$ in the long plane along that sequence, the projected and ordinary
+readings have the same iterated limit. For each sufficiently large $M$,
+take time to infinity first. The two resulting values have a common
+limit as $M$ tends to infinity. Its absolute value is at most
+$\exp(-uv\sigma_N)\le\exp(-c(B)uv/N^2)$. The formal statement uses the full set of estimates on this sequence. The more general implication from (H) at an individual cutoff in Corollary~\ref{area:cor} is argued on paper.
+In \path{NuitLargeTotal.lean}, \texttt{twisted\_slab\_thin\_doublet}
+proves \texttt{ThinDoublet}, including the previous conclusions and
+\[
+  \sup_J\bigl(N^2\sigma_N+N\Delta(9N)\bigr)\longrightarrow0
+                      \qquad (B\to\infty)
+\]
+for the selected family. Since $0<c(B)\le N^2\sigma_N$, the constant $c(B)$ tends to zero in this limit.
+The exponential rate of Proposition~\ref{upper:prop} and the one-sided
+coefficients $\pi^2$ and $26.9$ require the additional arguments in
+Sections~\ref{sec:upper}, \ref{sec:cost} and~\ref{sec:square}.
+
+\paragraph{A separate lattice detector.}
+The declaration \texttt{twisted\_slab\_signal} in
+\path{NuitSignTotal.lean} proves \texttt{SlabSignal}. At each cutoff
+and $M\ge9N$ one may use a gauge-invariant observable on one spatial
+slice, odd under the third cut, equal almost everywhere to the sign of
+the product of the leading even and leading odd real wave functions. Write $\delta=\Delta(M)$.
+The vacuum weight of zero is at most $2N\delta$. Use the vacuum law of the normalized transfer and resolve each zero independently by a fair binary choice. For $n$ observations after successive nonnegative waits $s_i$ in
+units of the inverse splitting, use $\lfloor s_i/\delta\rfloor$ lattice
+steps for each wait. For each prescribed binary word of length $n$, the absolute
+error of its probability relative to the stationary two-state chain
+with flip probability $(1-e^{-s})/2$ over a wait $s$ is at most
+\[
+ \frac{n}{2}\bigl(\sqrt{4N\delta}+\delta\bigr).
+\]
+At $M=9N$ the bound tends to zero for fixed $n$ as $B\to\infty$,
+uniformly in $J$. This detector uses eigenfunctions and can involve
+the entire spatial slice. Section~\ref{sec:detect} instead studies
+subsequences as $J\to\infty$ at fixed $B$ and constructs a limiting
+reflection space. That construction remains on paper.
+
+\paragraph{Verification record.}
+The records predate the edits to comments in the companion sources.
+Lean 4.32.0 compiled 637 modules over 38 imports. Of 11,707 entries,
+107 were identical repeats and 16 unsafe or partial entries were excluded.
+The official kernel replayed the remaining 11,584.
+All 35 selected modules passed \texttt{leanchecker}, which uses the
+same kernel. The four theorems depend only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Nanoda independently checked 126,097 exported declarations without
+error. Its report covers \texttt{SlabSpectrum}, \texttt{SlabWithLoops}
+and \texttt{ThinDoublet}. There is no independent check of \texttt{SlabSignal}.
+The original export is unavailable and the records disagree on the input
+build identifier. The report cannot establish that Nanoda checked this
+exact source distribution. No \texttt{lean4lean} check was run.
+Matching the definitions to the physical model still requires human review.
+
+\paragraph{Verification boundary.}
+The Wilson densities and the construction of the sequence of couplings come from the public Lean development of OpenAI \cite{engine}. Its original formulation uses a simplicity condition. We rely on the specified modification from \cite{copies,lean}. We retain the original group of copies and use a blocking noise penalty of 401. The one-step argument of Section~\ref{sec:gas} reopens the construction to compare unnormalized weights. The present development supplies additional proof terms for these steps. We invite independent comparison of the paper with the formal definitions, especially the common absolute normalization in the two applications of the step, the extension across the collar in Section~\ref{sec:disk}, and the conditional averaging that relates the coarse insertion to the fine one. The insertion test itself can be read separately.
+
+\paragraph{Software credit.}
+OpenAI's Wilson Yang--Mills source distribution \cite{engine} uses the
+Apache License, Version 2.0. Its
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/NOTICE}{\texttt{NOTICE}}
+credits earlier challenge and solution sources for parts of the public
+interfaces and proof adapters, and Mathlib contributors for the adapted
+proofs. See also the distribution's \path{THIRD_PARTY.md} and
+\path{third_party_licenses/}.
+
+\clearpage
+\subsection*{Correspondence between the paper and Lean}
+Names without a namespace below belong to \texttt{TwistedSlab}.
+The table compares statements. The formal proof need not use the same
+intermediate estimates as the paper.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper} & \textbf{Lean declaration} & \textbf{Scope and differences}\\
+\midrule
+Theorem~\ref{th:slab}, gap and tension &
+\path{twisted_slab_spectrum} &
+Lean gives the sector traces at every positive integer time. Section~\ref{sec:transport} identifies them with transfer traces. The bounds with $\rho,d$ start at $J_0(B)$.\\
+\addlinespace
+Proposition~\ref{prop:test}, insertion test &
+\path{Tension.proposition_two} &
+Lean uses spectral data for the reflected bands, a cubic ratio at most $23/20$ and a numerical smallness test on the square. Any admissible $d$ works here.\\
+\addlinespace
+Sections~\ref{sec:history}--\ref{sec:end}, common sequence and disk &
+\path{gasFamilies81_AC}, \path{disk_wilson}, \path{allGlued81}, \path{centers_wilson} &
+The formal proof supplies the inputs for 81 copies. Its initial side $b$ can differ from the rounding choice in Section~\ref{sec:history}.\\
+\addlinespace
+Corollary~\ref{area:cor}, bare loops &
+\path{twisted_slab_with_loops} &
+Lean uses the selected sequence. The implication from (H) alone at a fixed cutoff is on paper only. Time tends to infinity before $M$.\\
+\addlinespace
+Proposition~\ref{upper:prop}, upper bounds &
+\path{twisted_slab_thin_doublet} &
+Lean gives uniform convergence to zero of $N^2\sigma_N+N\Delta(9N)$ as $B\to\infty$. The exponential rate is on paper only.\\
+\addlinespace
+Proposition~\ref{pair:th}, sector gaps and traces &
+\path{Tension.Sectors.Doublet} in \path{twisted_slab_spectrum} &
+The bound $1.51/N$ is relative to each sector's leading level. The two leading levels can be much closer.\\
+\addlinespace
+Section~\ref{sec:cost} and Appendix~\ref{sec:square} &
+Paper only &
+The coefficients $\pi^2$ and $26.9$ and the obstruction for smooth fillings are outside the formal claims.\\
+\addlinespace
+Appendix~\ref{sec:detect}, limiting reflection space &
+Paper only &
+This construction takes a subsequence as $J\to\infty$ at fixed $B$.\\
+\addlinespace
+Appendix~\ref{sec:formal}, sign observable &
+\path{twisted_slab_signal} &
+Lean bounds probabilities of finite words on the lattice. At $M=9N$ the error vanishes as $B\to\infty$, uniformly in $J$.\\
+\bottomrule
+\end{tabularx}\par
+\endgroup

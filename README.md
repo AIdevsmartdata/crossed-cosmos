@@ -9,6 +9,8 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [A one-box inequality implies a mass gap in the four-dimensional Yang–Mills theories constructed from Wilson lattices](papers/Paper_OneBoxMassGap_4D/) | [10.5281/zenodo.25790855](https://doi.org/10.5281/zenodo.25790855) |
+> | [From a Wilson box to spectral projections in four dimensions, Lean 4 sources](papers/Lean_OneBoxMassGap_4D/) | [10.5281/zenodo.25790853](https://doi.org/10.5281/zenodo.25790853) |
 > | [Local twist insertions and electric flux tension on a refining SU(2) slab](papers/Paper_TwistedSlabTension_SU2/) | [10.5281/zenodo.25784154](https://doi.org/10.5281/zenodo.25784154) |
 > | [Spectral tension and Wilson loops on a twisted SU(2) slab, a Lean 4 package](papers/Lean_TwistedSlabTension_SU2/) | [10.5281/zenodo.25784152](https://doi.org/10.5281/zenodo.25784152) |
 > | [The string tension of SU(2) lattice gauge theory on a small twisted torus times a plane: the exponent at weak coupling](papers/Paper_VortexStringTension_SU2/) | [10.5281/zenodo.25749159](https://doi.org/10.5281/zenodo.25749159) |

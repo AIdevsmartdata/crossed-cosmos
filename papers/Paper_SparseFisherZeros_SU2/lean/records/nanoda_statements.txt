@@ -1,0 +1,56 @@
+theorem YM.TroisCylindres.cubes_from_A :
+  forall {β₀ β C : Real},
+  LT.lt (OfNat.ofNat 0) β₀ → LE.le β₀ β → LE.le OneSmallBox.threshold C → OneSmallBox.R C →
+  YM.TroisCylindres.CubeBand β₀ C → (forall (N : Nat),
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le N k)
+      (And (LT.lt (OfNat.ofNat 0) k)
+        (And (Dvd.dvd (OfNat.ofNat 4) k) (And (OneSmallBox.Wide β k) (OneSmallBox.GapConclusion β k)))))) :=
+  _
+
+theorem YM.TroisCylindres.gap_of_integral :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 8) n → Dvd.dvd (OfNat.ofNat 4) n → (forall {β : Real},
+  LE.le
+      (intervalIntegral (fun (b : Real) => YM.TroisCylindres.cubeSignal (HMul.hMul (OfNat.ofNat 2) n) b) (OfNat.ofNat 0)
+        β MeasureTheory.MeasureSpace.volume) OneSmallBox.threshold →
+  And (OneSmallBox.Wide β (HMul.hMul (OfNat.ofNat 2) n))
+    (OneSmallBox.GapConclusion β (HMul.hMul (OfNat.ofNat 2) n))) :=
+  _
+
+theorem YM.TroisCylindres.gap_of_cube :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 8) n → Dvd.dvd (OfNat.ofNat 4) n → (forall {β : Real},
+  LE.le (YM.TroisCylindres.cube (Grand.boite β) n) OneSmallBox.threshold → And
+    (OneSmallBox.Wide β (HMul.hMul (OfNat.ofNat 2) n)) (OneSmallBox.GapConclusion β (HMul.hMul (OfNat.ofNat 2) n))) :=
+  _
+
+theorem YM.TroisCylindres.cube_eq_integral :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (β : Real),
+  Eq (YM.TroisCylindres.cube (Grand.boite β) n)
+    (intervalIntegral (fun (b : Real) => YM.TroisCylindres.cubeSignal (HMul.hMul (OfNat.ofNat 2) n) b) (OfNat.ofNat 0)
+      β MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem YM.TroisCylindres.cube_sandwich :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 8) n → Dvd.dvd (OfNat.ofNat 4) n → (forall (β : Real),
+  And (LE.le (OneSmallBox.G (HMul.hMul (OfNat.ofNat 2) n) β) (YM.TroisCylindres.cube (Grand.boite β) n))
+    (LE.le (YM.TroisCylindres.cube (Grand.boite β) n) (HMul.hMul (OfNat.ofNat 203) (OneSmallBox.G n β)))) :=
+  _
+
+theorem YM.TroisCylindres.cube_deriv :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (β : Real),
+  HasDerivAt (fun (b : Real) => YM.TroisCylindres.cube (Grand.boite b) n)
+    (YM.TroisCylindres.cubeSignal (HMul.hMul (OfNat.ofNat 2) n) β) β) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

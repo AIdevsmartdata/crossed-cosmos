@@ -1,0 +1,473 @@
+\input{style}
+\title{\vspace{-2em}\color{ink}Sparse Fisher zeros, mean plaquettes\\ and the gap of lattice Yang--Mills theory}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from the finite-volume transfer theorem of our note of 29 December 2026, we prove a sufficient criterion for a uniform periodic transfer gap in four-dimensional Wilson \(\mathrm{SU}(2)\) lattice gauge theory at fixed lattice spacing. It suffices that, for infinitely many pairs of cubes of sides \(N\) and \(2N\), the derivative of the normalized pressure difference has at most \(N^\eta\) distinct poles, \(\eta<1\), in a tube of width \(c/\log N\) about the real coupling interval. The constant \(c>0\) may be arbitrarily small, and no restriction is imposed on the spacing of the witnessing sizes. The proof removes the poles and propagates smallness from a lower coupling, with a bound independent of the larger comparison volume. For zero-free discs at all large dyadic sizes a criterion of this width is due to Canli; the extension concerns the allowed poles and the sparse sizes. We also give unconditional local zero-exclusion estimates, a Lean-checked form of the two-cube test and of a conditional descent in the coupling, and measurements of the mean-plaquette difference on cube pairs up to sides \(12\) and \(24\). The gap criteria are conditional on the stated zero or plaquette information; they do not establish a continuum mass gap.
+\end{abstract}
+
+\section{Results}
+
+The note \cite{Z} gives a finite-volume transfer-tail test and proves two zero-free results that we use as background. If each coupling in a compact real interval starting at zero has a fixed complex neighborhood that is zero-free for infinitely many cube sizes, then the transfer gap is uniform on that interval. Conversely, if there is a first coupling at which no size passes the test, Fisher zeros of \emph{every} sufficiently large cube approach that coupling. Neither statement identifies failure of the test with closure of the gap.
+
+Canli \cite[\texttt{OBSERVABLE}, Theorem~5$'$]{Ca} reached shrinking neighborhoods: if, for all large dyadic \(n\), the functions \(Z_n\) and \(Z_{2n}\) have no zero in certain discs of radius \(c/\log n\), then the gap is present at every coupling. The criterion below keeps this width and changes the hypothesis in three ways. It allows up to \(N^\eta\) poles, \(\eta<1\), counted without multiplicity. It needs only an infinite sequence of pairs, however sparse. And with one single cube in each dyadic block, the radius \(c/(\log L\log\log L)\) is enough. The quantitative estimate behind it also applies when the larger side is an arbitrary integer \(M\ge 2N\), with no upper bound on \(M/N\). The remaining results concern local zero exclusion and the use of mean plaquettes to evaluate the two-cube defect; the plaquette identity itself is Canli's \cite{Ca}.
+
+\paragraph{Setting.}
+We work at fixed lattice spacing in four-dimensional periodic Wilson \(\mathrm{SU}(2)\) theory. Periods are measured in links and are integers at least \(2\). With product Haar probability on the links, put
+\[
+ S_L=\sum_p \tfrac12\operatorname{Tr}U_p,\qquad
+ Z_L(z)=\int e^{zS_L}\,dU,\qquad
+ p_L(b)=L^{-4}\log Z_L(b)\quad(b\in\mathbb R).
+\]
+There are \(6L^4\) plaquettes on the cube. The shifted Wilson action replaces \(Z_L(z)\) by \(e^{-6L^4z}Z_L(z)\); this changes neither the zeros nor any normalized pressure difference considered below. Denote the infinite-volume pressure by \(p_\infty\). Off the real axis we use \(p_L'\) to mean the single-valued meromorphic function \(L^{-4}Z_L'/Z_L\).
+
+At \(b\ge0\), let \(\lambda_0(A)\ge\lambda_1(A)\ge\cdots\) be the eigenvalues, counted with multiplicity, of the positive transfer operator for the periodic spatial section \(A\). Its gap is \(\log(\lambda_0/\lambda_1)\), with the value \(+\infty\) if \(\lambda_1=0\). The tail at time \(t\) is
+\[
+ q_A(t)=\sum_{j\ge1}\bigl(\lambda_j(A)/\lambda_0(A)\bigr)^t.
+\]
+Set \(K=2.1^3\), and let \(q_n\) be the tail at time \(n\) for the section with all three sides \(2n\). Size \(n\) passes at \(b\) if \(K^2q_n(b)\le10^{-2}\). A uniform gap means a common positive lower bound for the gaps of all periodic sections with sufficiently large sides, at every coupling under consideration. For a real interval \(J\), write
+\[
+ T_r(J)=\{z\in\mathbb C:\operatorname{dist}(z,J)<r\}.
+\]
+
+\begin{theorem}[Sparse poles at logarithmic width]\label{thm:main}
+Let \(B,c>0\) and \(0\le\eta<1\). Suppose that for infinitely many integers \(N\ge2\), the function \((p_N-p_{2N})'\) has at most \(N^\eta\) distinct poles in \(T_{c/\log N}([0,B])\). Then some size passes at every coupling in \([0,B]\), and the periodic transfer gap is uniform there.
+
+The pole hypothesis holds, in particular, if the union of the zero sets of \(Z_N\) and \(Z_{2N}\) in that tube has at most \(N^\eta\) elements. No lower bound on \(c>0\) or density assumption on the witnessing sizes is required.
+\end{theorem}
+
+To state the quantitative result, suppose that \(b_*>0\) is the first coupling at which no size passes. Put
+\[
+ D_n=16\log Z_n-\log Z_{2n}=(2n)^4(p_n-p_{2n}),\qquad
+ \delta=10^{-5}.
+\]
+Let \(t_n\) be the first crossing of \(D_n=\delta\) on \([0,b_*]\), and define \(s_i=\max_{2\le n<2^{i+1}}t_n\), \(i\ge1\). The crossings exist and \(s_i\uparrow b_*\), as proved below. We write \([u]_+=\max(u,0)\).
+
+\begin{theorem}[Pole budget]\label{thm:budget}
+Fix \(0<\rho<b_*\) and \(I=[b_*-\rho,b_*]\). There are constants \(C,C'>0\), independent of the comparison sizes, with the following property. Suppose \(2^k\le N<2^{k+1}\), \(M\ge2N\) is any integer, and \((p_N-p_M)'\) has at most \(m\) distinct poles in \(T_r(I)\), where \(r\ge2^{-k}\). If \(1\le l<k\) and \(s_l\in I\), then
+\begin{equation}\label{eq:budget}
+ r\bigl[k-l-\log_2(Ck(m+1))\bigr]_+
+ \le C'(s_k-s_l).
+\end{equation}
+
+Fix \(0\le\theta<1\), and let \(r_k\) be the supremum of the radii \(0<r<\min(1,b_*)\) for which at least one such pair in block \(k\) has at most \(2^{\theta k}\) distinct poles in \(T_r(I)\); take \(r_k=0\) if there is no such radius. Then
+\begin{equation}\label{eq:sums}
+ \sum_{k\ge1}r_k<\infty,\qquad
+ \sum_{j\ge0}\ \sup_{\lambda^j\le k<\lambda^{j+1}} k r_k<\infty
+\end{equation}
+for each fixed \(\lambda>1\). An empty block contributes zero.
+\end{theorem}
+
+\begin{corollary}[One cube per dyadic block]\label{cor:slice}
+Let \(B,c>0\) and \(0\le\eta<1\). Suppose that for every sufficiently large \(k\) there is an integer \(L_k\in[2^k,2^{k+1})\) for which \(Z_{L_k}\) has at most \(L_k^\eta\) distinct zeros in \(T_{c/(k\log k)}([0,B])\). Then some size passes at every coupling in \([0,B]\), and the periodic transfer gap is uniform there.
+\end{corollary}
+
+\begin{proposition}[Local zero exclusion without a gap hypothesis]\label{prop:local}
+Let \(\mathcal Z_L=\{z:Z_L(z)=0\}\), with distance to the empty set interpreted as \(+\infty\).
+\begin{enumerate}
+\item At every real \(b\) at which \(p_\infty\) is differentiable,
+\[
+ L^4\operatorname{dist}(b,\mathcal Z_L)\longrightarrow\infty .
+\]
+Since \(p_\infty\) is a finite convex function, this holds outside a set of couplings which is at most countable.
+\item For every \(\epsilon>0\) and almost every real \(b\), for all sufficiently large \(k\),
+\[
+ \mathcal Z_{2^k}\cap
+ \Bigl\{z:|z-b|<\frac{2^{-2k} k^{-(1+\epsilon)/2}}{2(1+e^{1/2})}\Bigr\}
+ =\varnothing .
+\]
+The starting rank may depend on \(b\) and \(\epsilon\).
+\end{enumerate}
+\end{proposition}
+
+For the two-cube comparison write \(F_b(t,s)=\log Z_{t\times s\times s\times s}(b)\). For \(8\mid N\), \(N\ge16\), define
+\[
+ G_N(b)=4F_b(3N/4,N)-3F_b(N,N),\qquad h=\log(1.01402).
+\]
+Call such sizes admissible. The entry hypothesis \(\mathcal R(C)\) of \cite{A} is that, above any prescribed size and coupling cutoffs, there are an admissible \(N\) and a coupling \(B\) with \(G_N(B)\le C\). We distinguish the test of \cite{Z} from the separate even-period one-box input used with \(h\): the latter, stated and proved in \cite{A}, gives a simple top eigenvalue and a gap at least \(1/(5N)\) on sections with even sides at least \(2N\) from \(G_{2N}(b)\le h\), at \(b>0\) and admissible \(N\). We use this implication as an input only in the two-cube criterion at threshold \(h\).
+
+\begin{proposition}[Two cubes and mean plaquettes]\label{prop:cubes}
+For admissible \(N\) and \(b\ge0\),
+\begin{equation}\label{eq:sandwich}
+ 0\le D_N(b),\qquad G_{2N}(b)\le D_N(b)\le203G_N(b).
+\end{equation}
+Let \(\bar P_L(b)\) be the expectation of the average of \(\tfrac12\operatorname{Tr}U_p\) over the cube. For real \(b\),
+\begin{equation}\label{eq:plaquettes}
+ D_N'(b)=96N^4(\bar P_N(b)-\bar P_{2N}(b)),\qquad
+ D_N(b)=\int_0^b D_N'(u)\,du.
+\end{equation}
+Thus one finite integral suffices: \(D_N(b)\le\delta\) implies passing in the sense of \cite{Z}, while \(D_N(b)\le h\), at \(b>0\), implies the even-period conclusion of the separate one-box input.
+
+Fix \(b_0>0\) and \(C\ge h\). Assume \(\mathcal R(C)\), and suppose there is \(a>0\) such that for all sufficiently large admissible \(N\) and all \(b\ge b_0\),
+\begin{equation}\label{eq:slope}
+ h\le D_N(b)\le203C\quad\Longrightarrow\quad bD_N'(b)\ge a .
+\end{equation}
+Then for every fixed \(b\ge b_0\) there are arbitrarily large admissible \(N\) with \(D_N(b)\le h\). In particular, fixing one such \(N\) gives the even-period gap conclusion at \(b\).
+\end{proposition}
+
+We do not prove the sparse-zero hypothesis for Wilson \(\mathrm{SU}(2)\) at intermediate coupling, the entry hypothesis, or the slope bound. All gap conclusions are at fixed lattice coupling and concern the indicated periodic sections. Failure of the tail test does not prove that the gap closes: the test sums over the full excited spectrum. No continuum limit is taken, and these results do not solve the Clay problem.
+
+\section{Transfer inputs and monotonicity for integer periods}
+
+We use the positive transfer representation
+\[
+ Z_{t\times A}(b)=\operatorname{Tr}T_A(b)^t
+ =\lambda_0(A)^t(1+q_A(t)),\qquad t\ge2,\quad b\ge0,
+\]
+on the gauge-invariant space, in the integer-period form used in \cite{Z}; see also \cite{OS} for the Wilson transfer construction. Each direction can serve as time. The following finite-volume transfer theorem is an input to the present paper. It is proved in \cite{Z} and not proved again here. We use it in its integer-period form: the estimates apply to every integer \(L\ge2n\), without a divisibility condition, and the gap conclusion applies to arbitrary periodic spatial sections whose three sides are at least \(2n\). These quantifiers are essential below. The parts of Proposition~1 of \cite{Z} needed here are
+\begin{equation}\label{eq:inputs}
+ \begin{gathered}
+ q_n\le e^{D_n}-1,\\
+ K^2q_n=\varepsilon\le10^{-2}
+ \quad\Longrightarrow\quad
+ q_L\le K^{-1}\varepsilon^{L/n},\qquad
+ 0\le p_L-p_\infty\le2K^{-1}L^{-4}\varepsilon^{L/n}
+ \quad(L\ge2n).
+ \end{gathered}
+\end{equation}
+Under the same passing condition the gap is at least \(n^{-1}\log(1/\varepsilon)\) on every section with all sides at least \(2n\), read as \(+\infty\) when \(\varepsilon=0\). In particular, \(D_n\le\delta\) implies strict passing since \(K^2(e^\delta-1)<10^{-2}\).
+
+For fixed \(A\), the bound on the action implies
+\[
+ |\log Z_{t\times A}(b)-\log Z_{t\times A}(b')|
+ \le6t|A|\,|b-b'|.
+\]
+Taking \(t^{-1}\) times this inequality and letting \(t\to\infty\) shows continuity of \(\log\lambda_0(A)\), and the transfer formula then gives continuity of \(q_A(t)\). By \eqref{eq:inputs}, at any coupling where a size passes, a sufficiently large size passes strictly. The passing set is therefore relatively open in \([0,\infty)\). At zero every size passes, since the partition functions equal one and all tails vanish. On a compact set of passing couplings, finitely many strict passing neighborhoods suffice. If \(n_{\max}\) is the largest of their witness sizes, the gap is at least \(\log(100)/n_{\max}\) on all sections with sides at least \(2n_{\max}\).
+
+We will need a comparison of cubes without a divisibility assumption. With \(A\) fixed, the pressure on \(t\times A\) is
+\[
+ \frac{1}{t|A|}\log Z_{t\times A}
+ =\frac{1}{|A|}\log\|(\lambda_j(A))_{j\ge0}\|_{\ell^t}.
+\]
+The norm on the right decreases with \(t\): divide the sequence by its \(\ell^t\) norm, so that each entry is in \([0,1]\) and the sum of its \(t\)-th powers is one. The sum of its \(u\)-th powers is then at most one for \(u\ge t\). Changing one period at a time proves monotonicity of the pressure in every integer side. In particular, for \(M\ge2N\) and \(b\ge0\),
+\begin{equation}\label{eq:ordered}
+ p_N\ge p_{2N}\ge p_M\ge p_\infty .
+\end{equation}
+This comparison is for normalized pressures, not for the unnormalized partition functions.
+
+\section{Proof of the pole budget}
+
+\begin{proof}[Proof of Theorem~\ref{thm:budget}]
+\step{First crossings.}
+If any coupling fails, relative openness and passing at zero give a positive first failure \(b_*\). At \(b_*\), \eqref{eq:inputs} and failure at every \(n\) give \(D_n(b_*)>\delta\), whereas \(D_n(0)=0\). Thus \(t_n\in(0,b_*)\) exists, and size \(n\) passes throughout \([0,t_n]\), not just at \(t_n\). On a compact interval \([0,B_0]\) with \(B_0<b_*\), a finite cover by strict passing neighborhoods and \eqref{eq:inputs} give, for \(n\ge2n_{\max}\),
+\[
+ 0\le D_n\le(2n)^4(p_n-p_\infty)
+ \le32K^{-1}(10^{-2})^{n/n_{\max}}.
+\]
+Consequently \(t_n\to b_*\). The finite running maxima \(s_i\) are nondecreasing and tend to \(b_*\); no monotonicity of \(t_n\) is needed.
+
+Write \(x=s_l\), \(Q=2^{k-l}\) and \(g=p_N-p_M\). A maximizing size \(n<2^{l+1}\) passes throughout \([0,x]\), and \(N/n\ge Q/2\). If \(Q\ge4\), \eqref{eq:inputs} and \eqref{eq:ordered} give constants \(A_0,a_0>0\) such that
+\begin{equation}\label{eq:start}
+ 0\le g\le p_N-p_\infty\le A_0e^{-a_0 Q}=:\varepsilon
+ \qquad\text{on }[0,x].
+\end{equation}
+In the other direction, \eqref{eq:ordered} gives
+\begin{equation}\label{eq:height}
+ g(t_N)\ge\frac{\delta}{(2N)^4}\ge\delta\,2^{-4k-8}.
+\end{equation}
+If \(Q\ge C_1 k\) with \(C_1\) sufficiently large, these estimates force \(x<t_N\le s_k\). Thus \([x,t_N]\subset I\) whenever \(x\in I\). All constants in \eqref{eq:start} and \eqref{eq:height} are independent of \(M\).
+
+\step{Removing the poles.}
+Use the auxiliary radius
+\[
+ R=\min(r,R_0),\qquad R_0=\min(1,b_*-\rho)>0.
+\]
+For every \(a\in\mathbb C\) the residue of \(g'\) at \(a\) is \(\operatorname{mult}_{Z_N}(a)/N^4-\operatorname{mult}_{Z_M}(a)/M^4\), where the multiplicity is zero if the partition function does not vanish at \(a\). Let \(\mathcal A\) be the set of points of \(T_R(I)\) at which this residue is nonzero. Only the single-valued function \(g'\) is used, so no complex branch of \(g\) is needed. Put
+\[
+ D=4+2b_*,\qquad
+ P(z)=\prod_{a\in\mathcal A}\frac{z-a}{D},\qquad H(z)=P(z)g'(z).
+\]
+There are at most \(m\) factors. Every pole of a logarithmic derivative is simple, regardless of the zero multiplicity; hence \(H\) is holomorphic on the tube. Its diameter is at most \(\rho+2R<D\), and throughout it
+\begin{equation}\label{eq:products}
+ |P|\le1,\qquad |P(z)/(z-a)|\le D^{-1}\quad(a\in\mathcal A),
+\end{equation}
+where the second function is continued at \(a\).
+
+We claim a bound \(|H|\le A_1\) on \(|z-y|\le R/2\) for every \(y\in I\), uniform in \(R,N,M\) and the pole count. For \(L=N,M\), the real Gibbs measure at \(y\) gives
+\[
+ F_L(w)=Z_L(y+Rw)/Z_L(y),\qquad
+ F_L(0)=1,\qquad |F_L(w)|\le e^{6RL^4}\quad(|w|\le1).
+\]
+Jensen's formula bounds the number of zeros in \(|w|\le3/4\), \emph{with multiplicity}, by \(6RL^4/\log(4/3)\). Divide \(F_L\) by the unit-disc Blaschke factors for these zeros, with repetitions. The quotient has modulus at most \(e^{6RL^4}\) on the unit disc by the maximum principle; its modulus at zero is at least one. Its logarithm on \(|w|<3/4\), minus its value at zero, has real part bounded above by \(6RL^4\). Borel--Carath\'eodory and Cauchy's estimate, at fixed intermediate radii, bound its derivative on \(|w|\le1/2\) by a constant times \(RL^4\). The regular term \(\bar u/(1-\bar u w)\) from a Blaschke factor at \(u\) is bounded on the same disc by an absolute constant. Changing back to \(z\) gives
+\[
+ p_L'(z)=U_L(z)+
+ \sum_{|a-y|\le3R/4}\frac{\operatorname{mult}_{Z_L}(a)}{L^4(z-a)},
+ \qquad |U_L(z)|\le A_2\quad (|z-y|\le R/2).
+\]
+The sum of the normalized multiplicities in either expansion is at most \(6R/\log(4/3)\). On subtraction the two local sums use the same cutoff; canceled residues disappear and surviving poles belong to \(\mathcal A\). By \eqref{eq:products},
+\[
+ |H(z)|\le 2A_2+\frac{12R}{D\log(4/3)}\le 2A_2+\frac{12}{D\log(4/3)}\qquad(|z-y|\le R/2),
+\]
+also at the removable singularities of \(H\). This bound does not depend on \(N,M,R\), on the number of poles or on their multiplicities. The multiplicity count is used only for this local bound, not for the degree of \(P\).
+
+\step{Initial smallness and transport.}
+The constants below may depend on \(b_*,\rho\) and on the constants of \eqref{eq:inputs}, but not on \(k,l,N,M,r,m\). First choose \(C_2\ge C_1\) so large that \(Q>C_2 k(m+1)\) implies \(Q\ge4\), \(x<t_N\), \(a_0Q>(4\log2+1)k\), \(d<R/16\) for the step \(d\) below, and the curvature estimate below with a fixed positive exponential rate. This is possible because \(R\ge R_0\,2^{-k}\), \(N<2^{k+1}\) and \(Q>C_2k\). We may assume \(Q>C_2 k(m+1)\): otherwise \eqref{eq:budget} holds with a zero left-hand side once \(C\ge C_2\). The constants \(C_3,C_4\) and finally \(C\) are chosen afterwards. On the real axis \(0\le p_L''\le36L^4\) by the variance formula. For \(u\in E=[x-R/4,x-R/8]\) take a secant step \(d=\sqrt{\varepsilon}\). Since \(r\ge2^{-k}\), \(R\ge\min(1,R_0)2^{-k}\); increasing \(C_2\) ensures \(d<R/16\). The secants lie in \([0,x]\), since \(x\ge b_*-\rho\ge R\). Convexity traps \(p_M'(u)\) between the left and right secants of \(p_M\). Each is within \(2\varepsilon/d\) of the corresponding secant of \(p_N\), which is within \(36N^4d\) of \(p_N'(u)\). Thus, using \(N<2^{k+1}\) and the assumed lower bound on \(Q\),
+\[
+ |H(u)|\le|g'(u)|\le36N^4d+2\varepsilon/d\le A_3e^{-a_3 Q}.
+\]
+In particular, the curvature estimate is used only for \(N\).
+
+Apply the two-constants theorem to \(H\) in the disc \(B(x,R/2)\) slit along \(E\). On \(|z-x|\le R/16\), the harmonic measure of the slit has a positive lower bound independent of \(R,x\), by rescaling to a fixed domain and taking the minimum on a compact subset. Increasing a common bound \(A\) if necessary, we obtain
+\[
+ \sup_{|z-x|\le R/16}|H(z)|\le A e^{-aQ}
+\]
+with \(a>0\). At any center \(y\in[x,t_N]\), three circles at radii \(R/16,R/8,R/4\) give weight \(1/2\) to the inner bound at the middle radius; the outer bound remains \(A\). A move of length at most \(R/16\) puts the next inner disc inside the preceding middle disc. A chain of \(J=\lceil16(t_N-x)/R\rceil\) such moves therefore gives on the entire segment
+\begin{equation}\label{eq:transport}
+ |H|\le A\exp(-aQ2^{-J}),\qquad J\le1+16(t_N-x)/R.
+\end{equation}
+
+\step{Recovering the real pressure difference.}
+Delete the real intervals of radius \(2^{-6k}\) about the projections \(\Re a\) of the poles in \(\mathcal A\). Their total length is at most \(2m2^{-6k}\), and \(|g'|\le12\) on the real axis. Since \(m+1<Q/(C_2 k)\le 2^k/(C_2k)\), the deleted contribution is \(O(2^{-5k}/(C_2 k))\). On the complement,
+\[
+ |P|\ge(2^{-6k}/D)^{|\mathcal A|}\ge e^{-A_4 km}.
+\]
+Put \(h_k=\delta2^{-4k-8}\). The deleted contribution is at most \(24m2^{-6k}\le24\cdot2^{-5k}/(C_2k)=o(h_k)\), uniformly in the sizes and in \(m\). On the complement
+\[
+ |g'|\le A\exp\{-aQ2^{-J}+A_4km\},\qquad A_4=6\log2+\log D .
+\]
+Choose \(C_3\) with \(aC_3>A_4+4\log2+1\). If \(Q2^{-J}\ge C_3k(m+1)\), the contribution of the complement is at most \(A\rho\exp\{-(4\log2+1)k\}=o(h_k)\). By the choice of \(C_2\) one also has \(g(x)\le A_0e^{-a_0Q}=o(h_k)\). These three estimates are uniform in the admissible parameters. Hence \(g(t_N)<h_k\) for all large \(k\), contrary to \eqref{eq:height}, and therefore \(Q2^{-J}<C_3k(m+1)\). Finitely many smaller ranks can be made vacuous in the budget inequality by enlarging \(C\).
+
+Using the upper bound on \(J\), this contradiction gives
+\begin{equation}\label{eq:capped}
+ \bigl[k-l-\log_2(C_4 k(m+1))\bigr]_+
+ \le16(t_N-x)/R
+\end{equation}
+with \(C_4\ge\max(C_2,2C_3)\). If \(r\le R_0\), this proves \eqref{eq:budget} with \(t_N-x\le s_k-s_l\). If \(r>R_0\), then \(R=R_0\) and \(0\le t_N-x\le\rho\), so \(k-l-\log_2(C_4k(m+1))\le16\rho/R_0\). Taking \(C=C_4\,2^{16\rho/R_0}\) makes the bracket in \eqref{eq:budget} zero for every such comparison. The statement for unrestricted radii is thus valid, and vacuous for \(r>R_0\). In both cases one may take \(C'=16\).
+
+\step{Summation.}
+Fix \(\theta<\alpha<1\) and \(l=\lfloor(1-\alpha)k\rfloor\), so that \(s_l\in I\) for large \(k\). With \(m\le2^{\theta k}\), the bracket in \eqref{eq:budget} is at least \((\alpha-\theta)k-O(\log k)\). Taking the supremum over admissible radii, allowing for those below \(2^{-k}\), yields
+\begin{equation}\label{eq:rank}
+ r_k\le2^{-k}+A_5\frac{s_k-s_{\lfloor(1-\alpha)k\rfloor}}{k}.
+\end{equation}
+There is no assumption that a supremum is attained. Write \(\Delta_i=s_i-s_{i-1}\ge0\) for \(i\ge2\), so that \(s_k-s_{\lfloor(1-\alpha)k\rfloor}\) is the sum of the \(\Delta_i\) with \(\lfloor(1-\alpha)k\rfloor<i\le k\) for large \(k\). In the sum of the second terms, the coefficient of \(\Delta_i\) is bounded, up to \(A_5\), by \(\sum_{i\le k<i/(1-\alpha)}1/k=O_\alpha(1)\). The increments are nonnegative and have finite total sum. This proves the first assertion of \eqref{eq:sums}.
+
+For the second assertion, fix \(\lambda>1\). In each nonempty geometric block of ranks choose an integer \(k\) maximizing \(kr_k\); the block is finite. For all large blocks the increment interval \((\lfloor(1-\alpha)k\rfloor,k]\) is contained, as a set of integer indices, in the range
+\[
+ (1-\alpha)\lambda^j<i<\lambda^{j+1}.
+\]
+These ranges have bounded overlap as \(j\) varies: for a fixed \(i\) the possible \(\lambda^j\) lie in an interval whose endpoint ratio is at most \(\lambda/(1-\alpha)\). Apply \eqref{eq:rank} and sum over the chosen ranks, using also \(\sum_k k2^{-k}<\infty\). The total is finite, as claimed.
+\end{proof}
+
+\section{Logarithmic width and one cube per block}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If passing fails somewhere on \([0,B]\), there is a first failure \(b_*\le B\). Fix \(I\) as in Theorem~\ref{thm:budget}. For a witnessing pair \(N,2N\) put \(k=\lfloor\log_2 N\rfloor\) and \(r=c/\log N\). The tube about \(I\) is contained in the hypothesized tube. Choose \(\eta<\theta<\alpha<1\); then \(N^\eta\le2^{\theta k}\) eventually. Take \(l=\lfloor(1-\alpha)k\rfloor\). Along the witnessing sequence \(k\to\infty\), \(s_l\in I\) eventually, and \(r\ge2^{-k}\). The bracket in \eqref{eq:budget} is bounded below by a positive multiple of \(k\), while \(kr\ge ck/((k+1)\log 2)\). The left-hand side therefore has positive lower limit, whereas \(s_k-s_l\to0\). This contradiction proves passing, and the compactness argument of Section~2 gives the uniform gap.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:slice}]
+At a putative first failure \(b_*\le B\) use \(N=L_k\), \(M=L_{k+2}\), so \(M>2N\). Both zero counts apply in \(T_{R_k}(I)\) for \(R_k=c/((k+2)\log(k+2))\). The number of distinct poles is bounded by
+\[
+ L_k^\eta+L_{k+2}^\eta\le 2^{\eta(k+1)}+2^{\eta(k+3)}
+ \le 2^{\theta k}
+\]
+for all large \(k\), with any fixed \(\eta<\theta<1\). Hence \(r_k\ge R_k\), contradicting the first sum in \eqref{eq:sums}. Passing and the uniform gap follow.
+\end{proof}
+
+The interval in these arguments is fixed before the sizes are chosen. A shrinking zero-free disc about \(b_*\) alone need not give a tube about the segment from \(s_l\) to \(t_N\). In particular, Theorem~\ref{thm:main} does not assert the same logarithmic-width criterion for discs centered at a single real coupling.
+
+\section{Local zero exclusion}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Put \(V=L^4\). The pressure is convex on the real axis and the standard thermodynamic limit for the bounded finite-range interaction exists there. Its limit is convex and has at most countably many points of nondifferentiability. Suppose \(u=p_\infty'(b)\) exists. Under the real Gibbs measure at \(b\), for \(t>0\) and \(\xi>0\),
+\[
+ \mathbb P_{L,b}(S_L/V\ge u+\xi)
+ \le \exp\{V[p_L(b+t)-p_L(b)-t(u+\xi)]\}.
+\]
+For sufficiently small fixed \(t>0\), the limiting bracket is negative. The lower tail is treated with a negative tilt. Hence \(S_L/V\to u\) in probability. Since \(|S_L|/V\le6\), the entire functions
+\[
+ w\longmapsto Z_L(b+w/V)/Z_L(b)
+ =\mathbb E_{L,b} e^{wS_L/V}
+\]
+converge locally uniformly to \(e^{wu}\): on each compact \(w\)-set the exponential is uniformly Lipschitz in the real variable \(S_L/V\) on \([-6,6]\). The limit is nonvanishing, so every fixed compact disc is eventually zero-free, by Hurwitz's theorem or uniform convergence on that disc. This proves (a).
+
+For (b), the variance identity and the bounded slope give
+\[
+ p_L''(y)=V^{-1}\operatorname{Var}_{L,y}(S_L),\qquad
+ |p_L'(y)|\le6,\qquad
+ \int_{\mathbb R}p_L''(y)\,dy\le12.
+\]
+The integral bound follows first on finite intervals and then by monotone convergence. In particular it holds on \([0,B]\). The pointwise Borel--Cantelli estimate for \(p_{2^k}''(b)\) alone controls the characteristic function at \(b\), but not its real tilts. To obtain a disc use the centered maximal average
+\[
+ \mathcal M_L(b)=
+ \sup_{u>0}\frac{1}{2u}\int_{b-u}^{b+u}p_L''(y)\,dy .
+\]
+Its superlevel set at height \(a>0\) has measure at most \(36/a\): for a compact subset of the superlevel set, take a finite cover by witnessing intervals and select disjoint intervals in decreasing order of length, discarding those meeting a selected interval. Their triples cover the compact subset, and the sum of the selected lengths is at most \(12/a\). Exhaustion by compact subsets gives the bound. With \(L=2^k\) and \(a=k^{1+\epsilon}\), Borel--Cantelli gives \(\mathcal M_{2^k}(b)\le k^{1+\epsilon}\) eventually for almost every \(b\).
+
+Let \(X=S_L-\mathbb E_{L,b}S_L\). Integrating the pressure curvature along the segment from \(b\) to \(b+t\) gives, for real \(t\),
+\[
+ \log\mathbb E_{L,b}e^{tX}
+ =V[p_L(b+t)-p_L(b)-tp_L'(b)]
+ \le 2V\mathcal M_L(b)t^2.
+\]
+Indeed, the integral of \(p_L''\) over this segment is at most \(2|t|\mathcal M_L(b)\). For the dyadic sizes above set \(R=(4Vk^{1+\epsilon})^{-1/2}\). The centered transform \(F(w)=\mathbb E_{L,b}e^{wX}\) satisfies \(|F(w)|\le e^{1/2}\) on \(|w|\le R\), by applying the real bound at \(\Re w\). Since \(F(0)=1\), Schwarz's lemma for \(\zeta\mapsto(F(R\zeta)-1)/(1+e^{1/2})\) on the unit disc gives \(|F(w)-1|\le(1+e^{1/2})|w|/R<1\) for \(|w|<R/(1+e^{1/2})\). The zeros of \(F(w)\) are those of \(Z_L(b+w)\), since the centering factor never vanishes. This proves (b).
+\end{proof}
+
+These unconditional estimates do not establish the hypotheses of Theorem~\ref{thm:main} or Corollary~\ref{cor:slice}. Their radii are much smaller than the logarithmic widths required there, and the estimates are local in the real coupling, not uniform on an interval.
+
+\section{What the scalar bounds do not imply}
+
+The exponential one-size estimate in \eqref{eq:inputs} cannot be replaced in the transport proof by pressure monotonicity and the scalar inequality \(q_L\le e^{D_L}-1\). The following entire functions satisfy elementary partition-function bounds and the weaker scalar inequalities, but have a first failure of the assigned test despite zero-free tubes of width \(c/\log L\).
+
+Choose \(C_0>0\) large, then \(A>0\) large, and let \(2\log\cosh b_*=A\). Define
+\[
+ m_j=\left\lceil\frac{\log j+2\log\log(j+e)+C_0}{A}\right\rceil,\qquad
+ F_L(z)=\prod_{j=1}^L(1-\cosh^{-2m_j}z)^4,\qquad
+ W_L(z)=\cosh^{L^4}z\,[1+F_L(z)/2] .
+\]
+We can arrange \(m_1=m_2=1\) and \(1\le m_j\le j\); then \(8\sum_{j\le L}m_j\le L^4\) for \(L\ge2\). Thus \(W_L\) is an entire exponential polynomial with frequencies in \([-L^4,L^4]\). On the real axis \(W_L>0\), \(W_L(0)=1\), and its normalized pressure
+\[
+ \pi_L(\beta)=\log\cosh\beta+L^{-4}\log(1+F_L(\beta)/2)
+\]
+decreases with \(L\), since \(F_L(\beta)\) is nonnegative and decreases with \(L\). The correction vanishes to order at least \(8L\) at the origin. For \(u=|\cos y|\), the modulus of the correction to \(\cosh^{L^4}(iy)\) in \(W_L(iy)\) is at most \((1-u^2)/2\): after clearing denominators, the nonnegative power of \(u\) and all but one of the product factors are bounded by one. Thus \(|W_L(iy)|\le u^{L^4}+(1-u^2)/2\le1\). Applying the maximum principle to the polynomials obtained by factoring out \(e^{L^4z}\) on the right half-plane and \(e^{-L^4z}\) on the left gives \(|W_L(z)|\le e^{L^4|\Re z|}\).
+
+At \(b_*\), the sum \(\sum_j e^{-A m_j}\) is bounded by \(e^{-C_0}\sum_j[j(\log(j+e))^2]^{-1}\). We can therefore arrange \(F_L(b_*)\ge1/2\) for all \(L\). The defect \(D_L^W=16\log W_L-\log W_{2L}\) then satisfies \(D_L^W(b_*)\ge15\log(5/4)\), since \(F_{2L}\le F_L\) on the real axis. For \(0<\beta<b_*\), \(\sum_j\cosh^{-2m_j}\beta\) diverges: its summands are bounded below by a constant multiple of \(j^{-\sigma}(\log(j+e))^{-2\sigma}\) with \(\sigma=2\log\cosh\beta/A<1\). It follows that \(F_L(\beta)\to0\) and \(D_L^W(\beta)\to0\). If one assigns \(q_L^W=e^{D_L^W}-1\), the scalar passing test therefore has its first failure at \(b_*\). These assigned quantities are not asserted to be transfer tails.
+
+Nevertheless the \(W_L\) have no zeros in \(T_{c/\log L}([0,b_*])\) for sufficiently small fixed \(c>0\). To see this, use the branch of \(\log\cosh z\) real on the real axis in a fixed narrow strip. For \(v_j=\cosh^{-2m_j}z\) on the tube, the argument determined by this branch is \(O(m_j|\Im z|)\), and \(\log|v_j|\le O(m_j|\Im z|^2)\). The latter follows by expansion about \(\Re z\), where \(\log\cosh(\Re z)\ge0\) and the linear imaginary increment has zero real part. Uniformly for \(j\le L\) we have \(m_j=O(\log L)\). Taking \(c\) small gives \(|v_j|\le2\cos(\arg v_j)\), hence \(|1-v_j|\le1\). It follows that \(|F_L|\le1\) in the tube and neither factor of \(W_L\) vanishes there.
+
+This example is not a counterexample to \cite{Z} or to the present criteria. At fixed \(0<\beta<b_*\), the individual terms in \(-\log F_L(\beta)=\sum_{j\le L}-4\log(1-\cosh^{-2m_j}\beta)\) tend to zero, so their sum is \(o(L)\). The finite-volume correction to \(\pi_L\) therefore does not have the exponential one-size decay in \eqref{eq:inputs}, even though the scalar test passes at that \(\beta\). The example is an analytic scalar construction, not a Wilson model or a representation by a positive transfer spectrum.
+
+\section{The static two-cube comparison and descent}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cubes}]
+For fixed transverse periods, the logarithm of the partition function satisfies the convex chord inequality in the time period, by H\"older's inequality applied to the transfer power sums. It also satisfies the doubling inequality \(\log Z(2t,\cdot)\le2\log Z(t,\cdot)\), since the sum of the squared eigenvalue weights is at most the square of their sum. Four coordinate doublings give \(D_N\ge0\). The chord at \(N,3N/2,2N\) gives
+\[
+ G_{2N}\le2F_b(N,2N)-F_b(2N,2N).
+\]
+Doubling the other three periods starting from the cube of side \(N\) gives \(F_b(N,2N)\le8F_b(N,N)\), proving the lower comparison.
+
+For the upper comparison let \(B_j\) be the log partition function with \(j\) periods \(2N\) and \(4-j\) periods \(N\). Put \(E_j=2^jB_0-B_j\) for \(0\le j\le4\). For \(0\le j\le3\), let \(S_j\) be the log partition function obtained from \(B_j\) by shortening one \(N\) period to \(3N/4\). The chord is \(5B_j\le4S_j+B_{j+1}\); doubling gives \(S_j\le2^j S_0\). Thus
+\[
+ E_{j+1}\le 5E_j+2^j(4S_0-3B_0)=5E_j+2^jG_N .
+\]
+Starting at \(E_0=0\) gives successive coefficients \(1,7,39,203\), and \(E_4=D_N\). This proves \eqref{eq:sandwich}. The test at \(\delta\) follows from \eqref{eq:inputs}; the implication at \(h\) uses \(G_{2N}\le D_N\) and the separate one-box input, not the threshold in \eqref{eq:inputs}.
+
+Differentiation under the finite-volume integral gives \((\log Z_L)'=6L^4\bar P_L\). In shifted normalization \(\bar P_L\) is replaced by \(\bar P_L-1\), with the constant canceling in \(D_N'\). Since \((2N)^4=16N^4\), this proves the derivative identity in \eqref{eq:plaquettes}. Integrating from \(D_N(0)=0\) proves the second identity. There is no pointwise sign requirement on the integrand for the integral test.
+
+For descent put \(U=203C\), fix \(b\ge b_0\), and prescribe an arbitrarily large size cutoff, above the cutoff in \eqref{eq:slope}. The entry hypothesis and the upper static comparison give an admissible \(N\) above this cutoff and \(B>b\) with
+\[
+ D_N(B)\le U,\qquad \log(B/b)>(U-h)/a .
+\]
+Set \(f(x)=D_N(e^x)\) on \([\log b,\log B]\). If \(f(\log b)>h\), then \(f\) cannot hit \(h\) from above: at a first such hit its derivative would be nonpositive, whereas \eqref{eq:slope} gives \(f'\ge a\). Nor can \(f\) be greater than \(U\) anywhere on the interval, since it would then have to hit \(U\) from above before or at \(\log B\). Consequently \(h<f\le U\) throughout, and integration gives \(U-h\ge f(\log B)-f(\log b)\ge a\log(B/b)\), a contradiction. Thus \(D_N(b)\le h\). The argument uses no derivative estimate outside the band. In particular, \eqref{eq:sandwich} is not used as a comparison of derivatives.
+\end{proof}
+
+\paragraph{Formal verification.}
+Lean~4 proofs of the static comparison, of the plaquette identity, of the integral test and of the conditional descent
+accompany this article. The names are \texttt{cube\_sandwich}, \texttt{gap\_of\_cube}, \texttt{cube\_deriv},
+\texttt{cube\_eq\_integral}, \texttt{gap\_of\_integral} and \texttt{cubes\_from\_A}. Lean counts pairs of links, so its
+variable is \(n=N/2\). The sources contain no \texttt{sorry} and use the three standard axioms. They were accepted by the
+kernel of Lean 4.32.0 and by the independent checker \texttt{nanoda} (\(48\,207\) declarations, no error). The formal integral test uses \(h\); the implication at \(\delta\) uses \cite{Z} on paper. The entry
+hypothesis and the slope bound appear there as assumptions. Theorems~\ref{thm:main} and~\ref{thm:budget} and
+Proposition~\ref{prop:local} are proved on paper only.
+
+\section{Plaquette measurements}
+
+Table~\ref{tab:plaquette} gives selected measurements on cube pairs, all with smaller side below the admissible minimum for the even-period one-box test at threshold \(h\). The reported simulation used heat-bath updates with overrelaxation, zero-mean control variates, and block error estimates. The data are from the first \(25\) minutes on \(92\) threads. Parentheses give the reported errors in the displayed units. The last column is obtained from the plaquette difference by \eqref{eq:plaquettes}.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected finite-volume measurements. The third column is in units of \(10^{-5}\).}
+\label{tab:plaquette}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+ \(N\)&\(b\)&\(10^5(\bar P_N-\bar P_{2N})\)&\(bD_N'(b)\)\\
+\midrule
+ 4&1.90& \(4.807\)&\(2.24\ (0.48)\)\\
+ 4&2.10& \(133.1\)&\(68.68\ (0.81)\)\\
+ 4&2.30& \(718.6\)&\(406.18\ (0.90)\)\\
+ 4&9.00& \(13.80\)&\(30.52\ (0.17)\)\\
+\addlinespace
+ 6&2.00& \(-2.947\)&\(-7.33\ (3.12)\)\\
+ 6&2.20& \(2.787\)&\(7.63\ (4.65)\)\\
+ 6&2.30& \(71.61\)&\(204.90\ (4.70)\)\\
+ 6&2.40& \(159.9\)&\(477.50\ (3.58)\)\\
+\addlinespace
+ 8&2.30& \(0.2550\)&\(2.31\ (13.57)\)\\
+ 8&2.40& \(33.27\)&\(314.00\ (12.61)\)\\
+ 8&2.50& \(46.39\)&\(456.00\ (8.74)\)\\
+ 8&2.70& \(14.05\)&\(149.12\ (5.31)\)\\
+\addlinespace
+ 12&2.40& \(-0.03317\)&\(-1.58\ (47.48)\)\\
+ 12&2.50& \(4.602\)&\(229.02\ (35.58)\)\\
+ 12&2.60& \(9.228\)&\(477.63\ (28.06)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every sampled slope that differs from zero by more than three reported standard errors is positive. For \(N=4\) this is the case at every sampled \(b\) from \(1.9\) to \(9\). At lower \(b\) the slope is not resolved; the two lowest values are \(-2.4\) standard errors at \(N=6\), \(b=2.0\), and \(-2.2\) at \(N=4\), \(b=1.4\). The largest sampled values of \(bD_N'\) are \(406(1)\), \(478(4)\), \(456(9)\) and \(478(28)\), at \(b=2.3,2.4,2.5,2.6\) for \(N=4,6,8,12\). They are of the same size, but the grid in \(b\) is too coarse to compare the true maxima. No plateau is resolved on the sampled rise. At \(N=4\) the values then decrease to \(30.5(2)\) at \(b=9\); the limit \(b\to\infty\) at fixed \(N\) is \(45/2\) \cite[\texttt{SIGN}, Theorem~1]{Ca}.
+
+The integrated values in the measurement file are relative to different starting couplings. They do not certify that any particular point lies in the exact band \(h\le D_N\le203C\), and the observed slopes do not establish \eqref{eq:slope}, either between sampled couplings or as the size grows. These measurements are not proofs of passing, of zero exclusion, or of descent.
+
+\section{Relation to earlier work}
+
+\paragraph{Zeros and gaps.}
+Propagation of smallness by complex analyticity is due to Penrose and Lebowitz \cite{PL}. For lattice gauge theory, Bhattacharjee et al.\ \cite{Bh} transport a finite-torus estimate through zero-free domains, including domains with isolated zeros removed. Canli \cite{Ca} proves the criterion with discs of radius \(c/\log n\) at all large dyadic sizes quoted in Section~1; the step back to a much smaller passing size, which we use as the choice \(l<k\), is his. The note \cite{Z} contains the pinching statement at the first failing coupling. What we add is the removal of poles without regard to multiplicity and to the ratio of the two sizes, and the summation of the resulting budget over ranks, which gives Theorems~\ref{thm:main} and~\ref{thm:budget} and Corollary~\ref{cor:slice}. Complete analyticity in the sense of Dobrushin and Shlosman \cite{DS} and the results on spatial mixing in \cite{Regts} use information on boundary conditions that is not needed here, and give more. Meurice \cite{Me} asks for a relation between absence of pinching and the transfer gap. Denbleyker et al.\ \cite{De10} report numerical evidence that the zeros of four-dimensional Wilson \(\mathrm{SU}(2)\) stabilize at a distance larger than \(0.15\) from the real axis as the volume increases. This is not an exclusion of all zeros in the relevant volumes.
+
+\paragraph{Two cubes and mean plaquettes.}
+The static defect \(D_N\) at equal bare coupling is used in the notes of Canli \cite{Ca} and of DrEli7 \cite{DrE}, and in the references given in \cite{Z}. The identities \eqref{eq:plaquettes} are in \cite[\texttt{OBSERVABLE}, (1.1)]{Ca}. The sign of \(\bar P_N-\bar P_{2N}\) is the subject of \cite[\texttt{SIGN}]{Ca}: it is proved there that \(bD_N'(b)\to45/2\) as \(b\to\infty\) at fixed \(N\), with the next terms, that the sign holds in two-dimensional gauge theories, that it fails in the ordered phase of the two-dimensional Ising model, and slopes are measured for \(N=2\) and \(3\). Here we add the upper comparison \(D_N\le203G_N\), which connects the cubes to the entry hypothesis of \cite{A}, the descent of Proposition~\ref{prop:cubes}, the Lean proofs, and the measurements for \(4\le N\le12\) through the crossover.
+
+No claim of priority is made.
+
+\paragraph{Methods.}
+The author proposed ideas, leads and analogies, among them the question whether the obstruction in the middle is a true singularity or a fast but regular crossover, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The statements, the proofs and the Lean code were found and written by large language models of several companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed.
+
+\begin{thebibliography}{99}
+
+\bibitem[Z]{Z}
+K.~R\'emondi\`ere, \emph{Zeros of the partition functions of cubes and the volume-uniform gap in lattice gauge theory},
+version 1.0, 29 December 2026, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25734610}{doi:10.5281/zenodo.25734610}.
+
+\bibitem[A]{A}
+K.~R\'emondi\`ere, \emph{A slope criterion at fixed box size for a spectral gap on four-dimensional $\mathrm{SU}(2)$ Wilson
+lattices}, 30 December 2026, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25796478}{doi:10.5281/zenodo.25796478}.
+
+\bibitem{Bh}
+D.~Bhattacharjee, U.~Bhattacharya, J.~M.~Lockwood, T.~Romanov, I.~J.~Sessford and S.~Singha Roy, \emph{Proof of the
+Yang--Mills mass gap $\Delta>0$ under quasi-Lee--Yang channels}, manuscript of 25 November 2026,
+\href{https://github.com/anaxia-research/4Y-M/tree/7929492869b55b91d475f3348f50f1e03804c125}{repository 4Y-M, revision
+\texttt{7929492}}. Preprint series \href{https://doi.org/10.20944/preprints202611.1282.v5}{Preprints.org 202611.1282},
+versions 5 to 7 not read. README read at revision \texttt{a395a75}, 27 December 2026, and again on 30 December 2026, after the
+version of 29 December, whose text was not read.
+
+\bibitem{Ca}
+A.~Canli, \emph{Yang--Mills mass gap}, research notes, revision \texttt{f81981ce}, 23 December 2026,
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/one-observable/OBSERVABLE.md}{\texttt{OBSERVABLE}},
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/box-number/sign/SIGN.md}{\texttt{SIGN}},
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/tools/TOOLS.md}{\texttt{TOOLS}} and
+\href{https://github.com/arhancanli/yang-mills-mass-gap/blob/f81981ce/zeros/ZEROS.md}{\texttt{ZEROS}}. Unrefereed.
+
+\bibitem{De10}
+A.~Denbleyker, D.~Du, Y.~Liu, Y.~Meurice and H.~Zou, \emph{Fisher's zeros as boundary of renormalization group flows in
+complex coupling spaces}, Phys. Rev. Lett. 104 (2010) 251601, \href{https://arxiv.org/abs/1005.1993}{arXiv:1005.1993}.
+\href{https://doi.org/10.1103/PhysRevLett.104.251601}{doi:10.1103/PhysRevLett.104.251601}.
+
+\bibitem[DrE]{DrE}
+DrEli7, \emph{Yang--Mills lattice notes},
+\url{https://github.com/DrEli7/yang-mills-lattice-notes} (29 December 2026).
+
+\bibitem{DS}
+R.~L.~Dobrushin and S.~B.~Shlosman, \emph{Completely analytical interactions: constructive description}, J. Stat. Phys. 46
+(1987) 983--1014. Not read, cited after \cite{HMS}.
+
+\bibitem{HMS}
+A.~W.~Harrow, S.~Mehraban and M.~Soleimanifar, \emph{Classical algorithms, correlation decay, and complex zeros of partition
+functions of quantum many-body systems}, \href{https://arxiv.org/abs/1910.09071}{arXiv:1910.09071}, 2019.
+
+\bibitem{Me}
+Y.~Meurice, \emph{Roadmap for proving the Yang--Mills gap with the Tensor Renormalization Group},
+\href{https://arxiv.org/abs/2612.06189}{arXiv:2612.06189}, dated 4 December 2026.
+
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann. Phys. 110 (1978) 440--471.
+
+\bibitem{PL}
+O.~Penrose and J.~L.~Lebowitz, \emph{On the exponential decay of correlation functions}, Commun. Math. Phys. 39 (1974)
+165--184.
+
+\bibitem{Regts}
+G.~Regts, \emph{Absence of zeros implies strong spatial mixing}, Probab. Theory Related Fields 186 (2023) 621--641,
+\href{https://doi.org/10.1007/s00440-023-01190-z}{doi:10.1007/s00440-023-01190-z}.
+
+\end{thebibliography}
+\end{document}

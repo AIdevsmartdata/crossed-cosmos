@@ -57,6 +57,23 @@ theorem YM.MK.one_div_best_superadditive.{u_1} :
   LE.le (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) j₁) (HDiv.hDiv (OfNat.ofNat 1) j₂)) (HDiv.hDiv (OfNat.ofNat 1) j)) :=
   _
 
+theorem YM.Ring.ring_one.{u_1 u_2} :
+  forall {I : Type u_1} {E : Type u_2} [inst._@.KC_Ring.79805752._hygCtx._hyg.4 : Fintype I]
+    [inst._@.KC_Ring.79805752._hygCtx._hyg.7 : DecidableEq I] [inst._@.KC_Ring.79805752._hygCtx._hyg.10 : Fintype E]
+    [inst._@.KC_Ring.79805752._hygCtx._hyg.13 : DecidableEq E] (src tgt : E → I) (m : E → YM.MK.Q) (φ : E → Real)
+    {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (e : E), Eq (Norm.norm (m e)) (OfNat.ofNat 1)) → (forall (x : I),
+    LE.le (Finset.card (YM.Ring.star' src tgt x)) (OfNat.ofNat 6)) →
+  (forall (e : E), Ne (φ e) (OfNat.ofNat 0) → Ne (src e) (tgt e)) → (forall {X : YM.MK.Q},
+  YM.MK.UnitIm X → LE.le
+    (Neg.neg (deriv (deriv (fun (Θ : Real) => Real.log (YM.Ring.Zr src tgt m φ β X Θ))) (OfNat.ofNat 0)))
+    (HMul.hMul
+      (HMul.hMul β
+        (Real.sqrt
+          (HDiv.hDiv (HMul.hMul (OfNat.ofNat 6) β) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 6) β) (OfNat.ofNat 3)))))
+      (Finset.sum Finset.univ (fun (e : E) => HPow.hPow (φ e) (OfNat.ofNat 2))))) :=
+  _
+
 theorem YM.Ring.ring_two.{u_1 u_2} :
   forall {I : Type u_1} {E : Type u_2} [inst._@.KC_Ring.2717235289._hygCtx._hyg.4 : Fintype I]
     [inst._@.KC_Ring.2717235289._hygCtx._hyg.7 : DecidableEq I] [inst._@.KC_Ring.2717235289._hygCtx._hyg.10 : Fintype E]
@@ -240,6 +257,253 @@ theorem YM.Doux.tendsto_along_chain :
     Dvd.dvd (s k) (s (HAdd.hAdd k (OfNat.ofNat 1)))) →
   (forall (n : Nat), LE.le (OfNat.ofNat 1) n → Exists (fun (k : Nat) => Dvd.dvd n (s k))) → Filter.Tendsto
     (fun (k : Nat) => YM.Doux.J F (s k)) Filter.atTop (nhds (OfNat.ofNat 0))) :=
+  _
+
+theorem YM.Positif.positive_type_control.{u_1} :
+  forall {V : Type u_1} [inst._@.KC_Positif.3680819369._hygCtx._hyg.3 : TopologicalSpace V]
+    [inst._@.KC_Positif.3680819369._hygCtx._hyg.6 : CompactSpace V]
+    [inst._@.KC_Positif.3680819369._hygCtx._hyg.9 : MeasurableSpace V]
+    [inst._@.KC_Positif.3680819369._hygCtx._hyg.12 : OpensMeasurableSpace V] (ν : MeasureTheory.Measure V)
+    [inst._@.KC_Positif.3680819369._hygCtx._hyg.17 : MeasureTheory.IsFiniteMeasure ν] {f f1 f2 : Real → Real}
+    {w : V → Real} {R : Real → V → Real},
+  (forall (x : Real), HasDerivAt f (f1 x) x) → (forall (x : Real), HasDerivAt f1 (f2 x) x) → Continuous f2 →
+  Function.Periodic f (HMul.hMul (OfNat.ofNat 2) Real.pi) → Continuous w → Continuous (Function.uncurry R) →
+  (forall (v : V), LE.le (OfNat.ofNat 0) (w v)) → (forall (θ θ' : Real),
+    Eq (f (HSub.hSub θ θ'))
+      (MeasureTheory.integral ν (fun (v : V) => HMul.hMul (w v) (HMul.hMul (R θ v) (R θ' v))))) →
+  And (forall (m : Int), LE.le (OfNat.ofNat 0) (YM.Positif.bm f m))
+    (And
+      (forall (θ : Real),
+      HasSum (fun (m : Int) => HMul.hMul (YM.Positif.bm f m) (Real.cos (HMul.hMul (Int.cast m) θ))) (f θ)
+        (SummationFilter.unconditional Int))
+      (And (LE.le (OfNat.ofNat 0) (Neg.neg (f2 (OfNat.ofNat 0))))
+        (forall (θ : Real),
+        And (LE.le (f θ) (f (OfNat.ofNat 0)))
+          (And (LE.le (HSub.hSub (f (OfNat.ofNat 0)) (f θ)) (HMul.hMul (OfNat.ofNat 2) (Neg.neg (f2 (OfNat.ofNat 0)))))
+            (LE.le
+              (HSub.hSub (f (OfNat.ofNat 0))
+                (HDiv.hDiv (HMul.hMul (Neg.neg (f2 (OfNat.ofNat 0))) (HPow.hPow θ (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+              (f θ)))))) :=
+  _
+
+theorem YM.Ring.cylinder_positive (b ℓ₂ ℓ₃ : Nat) :
+  forall [inst._@.KC_Positif.2085978200._hygCtx._hyg.11 : NeZero b]
+    [inst._@.KC_Positif.2085978200._hygCtx._hyg.14 : NeZero ℓ₂]
+    [inst._@.KC_Positif.2085978200._hygCtx._hyg.17 : NeZero ℓ₃] (hb : LE.le (OfNat.ofNat 2) b) {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall {X : YM.MK.Q},
+  YM.MK.UnitIm X → And
+    (forall (m : Int), LE.le (OfNat.ofNat 0) (YM.Positif.bm (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X) m))
+    (And
+      (forall (Θ : Real),
+      HasSum
+        (fun (m : Int) =>
+        HMul.hMul (YM.Positif.bm (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X) m) (Real.cos (HMul.hMul (Int.cast m) Θ)))
+        (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X Θ) (SummationFilter.unconditional Int))
+      (And (LE.le (OfNat.ofNat 0) (YM.Ring.Kcyl b ℓ₂ ℓ₃ _ β X))
+        (forall (Θ : Real),
+        And (LE.le (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X Θ) (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X (OfNat.ofNat 0)))
+          (And
+            (LE.le
+              (HSub.hSub (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X (OfNat.ofNat 0)) (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X Θ))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (YM.Ring.Kcyl b ℓ₂ ℓ₃ _ β X))
+                (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X (OfNat.ofNat 0))))
+            (LE.le
+              (HMul.hMul
+                (HSub.hSub (OfNat.ofNat 1)
+                  (HDiv.hDiv (HMul.hMul (YM.Ring.Kcyl b ℓ₂ ℓ₃ _ β X) (HPow.hPow Θ (OfNat.ofNat 2)))
+                    (OfNat.ofNat 2))) (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X (OfNat.ofNat 0)))
+              (YM.Ring.Zcyl b ℓ₂ ℓ₃ _ β X Θ))))))) :=
+  _
+
+theorem YM.Mur.ginibre_phase.{u_1 u_2} :
+  forall {G : Type u_1} [inst._@.KC_Mur1.1028472631._hygCtx._hyg.3 : AddCommGroup G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.6 : TopologicalSpace G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.9 : IsTopologicalAddGroup G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.12 : CompactSpace G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.15 : SecondCountableTopology G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.18 : MeasurableSpace G]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.21 : BorelSpace G] (μ : MeasureTheory.Measure G)
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.26 : MeasureTheory.IsProbabilityMeasure μ]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.29 : MeasureTheory.Measure.IsAddHaarMeasure μ]
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.31 : MeasureTheory.Measure.IsNegInvariant μ] {κ : Type u_2}
+    [inst._@.KC_Mur1.1028472631._hygCtx._hyg.34 : Fintype κ] (A : κ → AddMonoidHom G YM.Mur.T),
+  (forall (k : κ), Continuous (DFunLike.coe (A k))) → Function.Surjective
+      (fun (p : Prod G G) => Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))) →
+  (forall {K : κ → Real},
+  (forall (k : κ), LE.le (OfNat.ofNat 0) (K k)) → (forall (a : κ → Real) {B : AddMonoidHom G YM.Mur.T},
+  Continuous (DFunLike.coe B) → (forall (b : Real),
+  LE.le (HMul.hMul (YM.Mur.N μ A K a B b) (YM.Mur.Z μ A K (OfNat.ofNat 0)))
+    (HMul.hMul (YM.Mur.N μ A K (OfNat.ofNat 0) B (OfNat.ofNat 0)) (YM.Mur.Z μ A K a))))) :=
+  _
+
+theorem YM.Mur.ginibre_cov.{u_1 u_2} :
+  forall {G : Type u_1} [inst._@.KC_Mur1.1917476999._hygCtx._hyg.3 : AddCommGroup G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.6 : TopologicalSpace G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.9 : IsTopologicalAddGroup G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.12 : CompactSpace G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.15 : SecondCountableTopology G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.18 : MeasurableSpace G]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.21 : BorelSpace G] (μ : MeasureTheory.Measure G)
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.26 : MeasureTheory.IsProbabilityMeasure μ]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.29 : MeasureTheory.Measure.IsAddHaarMeasure μ]
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.31 : MeasureTheory.Measure.IsNegInvariant μ] {κ : Type u_2}
+    [inst._@.KC_Mur1.1917476999._hygCtx._hyg.34 : Fintype κ] (A : κ → AddMonoidHom G YM.Mur.T),
+  (forall (k : κ), Continuous (DFunLike.coe (A k))) → Function.Surjective
+      (fun (p : Prod G G) => Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))) →
+  (forall {K : κ → Real},
+  (forall (k : κ), LE.le (OfNat.ofNat 0) (K k)) → (forall {B C : AddMonoidHom G YM.Mur.T},
+  Continuous (DFunLike.coe B) → Continuous (DFunLike.coe C) → LE.le
+    (HMul.hMul (YM.Mur.N μ A K (OfNat.ofNat 0) B (OfNat.ofNat 0)) (YM.Mur.N μ A K (OfNat.ofNat 0) C (OfNat.ofNat 0)))
+    (HMul.hMul
+      (MeasureTheory.integral μ
+        (fun (θ : G) =>
+        HMul.hMul (HMul.hMul (YM.Mur.cosT (DFunLike.coe B θ)) (YM.Mur.cosT (DFunLike.coe C θ)))
+          (Real.exp (YM.Mur.H A K (OfNat.ofNat 0) θ)))) (YM.Mur.Z μ A K (OfNat.ofNat 0))))) :=
+  _
+
+theorem YM.Mur.fkg_cube.{u_1} :
+  forall {I : Type u_1} [inst._@.KC_Mur2.1408660961._hygCtx._hyg.3 : Fintype I]
+    [inst._@.KC_Mur2.1408660961._hygCtx._hyg.6 : DecidableEq I] {ρ : (I → Real) → Real} {F : (I → Real) → Real}
+    {G : (I → Real) → Real},
+  Continuous ρ → Continuous F → Continuous G → (forall (r : I → Real),
+    Membership.mem (YM.Mur.Cube I) r → LE.le (OfNat.ofNat 0) (ρ r)) →
+  (forall (r : I → Real),
+    Membership.mem (YM.Mur.Cube I) r → (forall (s : I → Real),
+    Membership.mem (YM.Mur.Cube I) s → LE.le (HMul.hMul (ρ r) (ρ s))
+      (HMul.hMul (ρ (Min.min r s)) (ρ (Max.max r s))))) →
+  MonotoneOn F (YM.Mur.Cube I) → MonotoneOn G (YM.Mur.Cube I) → LE.le
+    (HMul.hMul (MeasureTheory.integral (YM.Mur.cube I) (fun (r : I → Real) => HMul.hMul (ρ r) (F r)))
+      (MeasureTheory.integral (YM.Mur.cube I) (fun (r : I → Real) => HMul.hMul (ρ r) (G r))))
+    (HMul.hMul (MeasureTheory.integral (YM.Mur.cube I) (fun (r : I → Real) => ρ r))
+      (MeasureTheory.integral (YM.Mur.cube I) (fun (r : I → Real) => HMul.hMul (ρ r) (HMul.hMul (F r) (G r))))) :=
+  _
+
+theorem YM.Mur.R_antitone.{u_1 u_2 u_3 u_4} :
+  forall {I : Type u_1} {E : Type u_2} {F : Type u_3} {P : Type u_4}
+    [inst._@.KC_Mur3.3474462383._hygCtx._hyg.6 : Fintype I] [inst._@.KC_Mur3.3474462383._hygCtx._hyg.9 : DecidableEq I]
+    [inst._@.KC_Mur3.3474462383._hygCtx._hyg.12 : Fintype E] [inst._@.KC_Mur3.3474462383._hygCtx._hyg.15 : Fintype F]
+    [inst._@.KC_Mur3.3474462383._hygCtx._hyg.18 : Fintype P] (d : YM.Mur.Data I E F P) (f : F → Real)
+    (g : P → Real),
+  AntitoneOn (fun (lam : Real) => HDiv.hDiv (YM.Mur.Zs d lam f g) (YM.Mur.Zs d lam (OfNat.ofNat 0) (OfNat.ofNat 0)))
+    (Set.Ici (OfNat.ofNat 0)) :=
+  _
+
+theorem YM.Mur.frozen_le_free.{u_1 u_2 u_3 u_4} :
+  forall {I : Type u_1} {E : Type u_2} {F : Type u_3} {P : Type u_4}
+    [inst._@.KC_Mur4.4254614858._hygCtx._hyg.6 : Fintype I] [inst._@.KC_Mur4.4254614858._hygCtx._hyg.9 : DecidableEq I]
+    [inst._@.KC_Mur4.4254614858._hygCtx._hyg.12 : Fintype E] [inst._@.KC_Mur4.4254614858._hygCtx._hyg.15 : Fintype F]
+    [inst._@.KC_Mur4.4254614858._hygCtx._hyg.18 : Fintype P] (d : YM.Mur.Data I E F P),
+  Function.Injective (YM.Mur.Data.t d) → (forall (p : P), LT.lt (OfNat.ofNat 0) (YM.Mur.Data.a d p)) → (forall (f :
+      F → Real) (g : P → Real),
+  LE.le (HDiv.hDiv (YM.Mur.Zfr d f g) (YM.Mur.Zfr d (OfNat.ofNat 0) (OfNat.ofNat 0)))
+    (HDiv.hDiv (YM.Mur.Zs d (OfNat.ofNat 0) f g) (YM.Mur.Zs d (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem YM.Mur.slab_series.{u_1 u_2} :
+  forall {V : Type u_1} {Et : Type u_2} [inst._@.KC_Couche.2448207411._hygCtx._hyg.4 : Fintype V]
+    [inst._@.KC_Couche.2448207411._hygCtx._hyg.7 : DecidableEq V]
+    [inst._@.KC_Couche.2448207411._hygCtx._hyg.10 : Fintype Et] (p q : Et → V) (β : Real),
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) (Θ Θ' : Real),
+  LE.le
+    (HSub.hSub (YM.Mur.Fsl p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) (HAdd.hAdd Θ Θ'))
+      (YM.Mur.Fsl p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) (OfNat.ofNat 0)))
+    (HAdd.hAdd (HSub.hSub (YM.Mur.Fsl p q β m Θ) (YM.Mur.Fsl p q β m (OfNat.ofNat 0)))
+      (HSub.hSub (YM.Mur.Fsl p q β m' Θ') (YM.Mur.Fsl p q β m' (OfNat.ofNat 0))))) :=
+  _
+
+theorem YM.Mur.curvature_series.{u_1 u_2} :
+  forall {V : Type u_1} {Et : Type u_2} [inst._@.KC_Couche.3524797352._hygCtx._hyg.4 : Fintype V]
+    [inst._@.KC_Couche.3524797352._hygCtx._hyg.7 : DecidableEq V]
+    [inst._@.KC_Couche.3524797352._hygCtx._hyg.10 : Fintype Et] (p q : Et → V) (β : Real),
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) (x y : Real),
+  LE.le
+    (HMul.hMul (YM.Mur.Ksl p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)))
+      (HPow.hPow (HAdd.hAdd x y) (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (YM.Mur.Ksl p q β m) (HPow.hPow x (OfNat.ofNat 2)))
+      (HMul.hMul (YM.Mur.Ksl p q β m') (HPow.hPow y (OfNat.ofNat 2))))) :=
+  _
+
+theorem YM.Mur.Ktilde_double.{u_1 u_2} :
+  forall {V : Type u_1} {Et : Type u_2} [inst._@.KC_Couche.1743994254._hygCtx._hyg.4 : Fintype V]
+    [inst._@.KC_Couche.1743994254._hygCtx._hyg.7 : DecidableEq V]
+    [inst._@.KC_Couche.1743994254._hygCtx._hyg.10 : Fintype Et] (p q : Et → V) (β : Real),
+  LE.le (OfNat.ofNat 0) β → (forall (m : Nat),
+  LE.le
+    (HDiv.hDiv
+      (HMul.hMul (HAdd.hAdd (Nat.cast (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1))) (OfNat.ofNat 1))
+        (YM.Mur.Ksl p q β (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1)))) (Nat.cast (Fintype.card V)))
+    (HDiv.hDiv (HMul.hMul (HAdd.hAdd (Nat.cast m) (OfNat.ofNat 1)) (YM.Mur.Ksl p q β m))
+      (Nat.cast (Fintype.card V)))) :=
+  _
+
+theorem YM.Mur.hopf_haar :
+  forall {f : Set.Elem YM.MK.G → Real},
+  Continuous f → Eq
+    (MeasureTheory.integral YM.Mur.muS (fun (z : YM.Mur.S) => HMul.hMul (Prod.fst z) (f (YM.Mur.hopf z))))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (MeasureTheory.integral YM.MK.haarG (fun (g : Set.Elem YM.MK.G) => f g))) :=
+  _
+
+theorem YM.Mur.su2_slab_series.{u_2 u_3} :
+  forall {V : Type u_2} {Et : Type u_3} [inst._@.KC_HopfSU2.900499506._hygCtx._hyg.11 : Fintype V]
+    [inst._@.KC_HopfSU2.900499506._hygCtx._hyg.14 : DecidableEq V]
+    [inst._@.KC_HopfSU2.900499506._hygCtx._hyg.17 : Fintype Et] (p q : Et → V) {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) {X : YM.MK.Q} (hX : YM.MK.UnitIm X) (Θ Θ' : Real),
+  LE.le
+    (HSub.hSub (YM.Mur.Fg p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) X _ (HAdd.hAdd Θ Θ'))
+      (YM.Mur.Fg p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) X _ (OfNat.ofNat 0)))
+    (HAdd.hAdd (HSub.hSub (YM.Mur.Fg p q β m X _ Θ) (YM.Mur.Fg p q β m X _ (OfNat.ofNat 0)))
+      (HSub.hSub (YM.Mur.Fg p q β m' X _ Θ') (YM.Mur.Fg p q β m' X _ (OfNat.ofNat 0))))) :=
+  _
+
+theorem YM.Mur.su2_curvature_series.{u_2 u_3} :
+  forall {V : Type u_2} {Et : Type u_3} [inst._@.KC_HopfSU2.3299642631._hygCtx._hyg.11 : Fintype V]
+    [inst._@.KC_HopfSU2.3299642631._hygCtx._hyg.14 : DecidableEq V]
+    [inst._@.KC_HopfSU2.3299642631._hygCtx._hyg.17 : Fintype Et] (p q : Et → V) {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) {X : YM.MK.Q} (hX : YM.MK.UnitIm X) (x y : Real),
+  LE.le
+    (HMul.hMul (YM.Mur.Kg p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) X _)
+      (HPow.hPow (HAdd.hAdd x y) (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (YM.Mur.Kg p q β m X _) (HPow.hPow x (OfNat.ofNat 2)))
+      (HMul.hMul (YM.Mur.Kg p q β m' X _) (HPow.hPow y (OfNat.ofNat 2))))) :=
+  _
+
+theorem YM.Mur.su2_one_div_series.{u_2 u_3} :
+  forall {V : Type u_2} {Et : Type u_3} [inst._@.KC_HopfSU2.2046212835._hygCtx._hyg.11 : Fintype V]
+    [inst._@.KC_HopfSU2.2046212835._hygCtx._hyg.14 : DecidableEq V]
+    [inst._@.KC_HopfSU2.2046212835._hygCtx._hyg.17 : Fintype Et] (p q : Et → V) {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) {X : YM.MK.Q} (hX : YM.MK.UnitIm X),
+  LT.lt (OfNat.ofNat 0) (YM.Mur.Kg p q β m X _) → LT.lt (OfNat.ofNat 0) (YM.Mur.Kg p q β m' X _) → LT.lt
+      (OfNat.ofNat 0) (YM.Mur.Kg p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) X _) →
+  LE.le
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (YM.Mur.Kg p q β m X _))
+      (HDiv.hDiv (OfNat.ofNat 1) (YM.Mur.Kg p q β m' X _)))
+    (HDiv.hDiv (OfNat.ofNat 1) (YM.Mur.Kg p q β (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) X _))) :=
+  _
+
+theorem YM.Mur.su2_Ktilde_double.{u_2 u_3} :
+  forall {V : Type u_2} {Et : Type u_3} [inst._@.KC_HopfSU2.2745677268._hygCtx._hyg.11 : Fintype V]
+    [inst._@.KC_HopfSU2.2745677268._hygCtx._hyg.14 : DecidableEq V]
+    [inst._@.KC_HopfSU2.2745677268._hygCtx._hyg.17 : Fintype Et] (p q : Et → V) {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (m : Nat) {X : YM.MK.Q} (hX : YM.MK.UnitIm X),
+  LE.le
+    (HDiv.hDiv
+      (HMul.hMul (HAdd.hAdd (Nat.cast (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1))) (OfNat.ofNat 1))
+        (YM.Mur.Kg p q β (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1)) X _)) (Nat.cast (Fintype.card V)))
+    (HDiv.hDiv (HMul.hMul (HAdd.hAdd (Nat.cast m) (OfNat.ofNat 1)) (YM.Mur.Kg p q β m X _))
+      (Nat.cast (Fintype.card V)))) :=
+  _
+
+theorem YM.Mur.su2_slab_series_torus :
+  forall {β : Real},
+  LE.le (OfNat.ofNat 0) β → (forall (m m' : Nat) {X : YM.MK.Q} (hX : YM.MK.UnitIm X) (ℓ₂ ℓ₃ : Nat)
+    [inst._@.KC_HopfSU2.4243340275._hygCtx._hyg.49 : NeZero ℓ₂]
+    [inst._@.KC_HopfSU2.4243340275._hygCtx._hyg.52 : NeZero ℓ₃] (Θ Θ' : Real),
+  let F : Nat → Real → Real := fun (a : Nat) (t : Real) => YM.Mur.Fg Prod.fst (YM.Mur.tq ℓ₂ ℓ₃) β a X _ t;
+  LE.le
+    (HSub.hSub (F (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) (HAdd.hAdd Θ Θ'))
+      (F (HAdd.hAdd (HAdd.hAdd m m') (OfNat.ofNat 1)) (OfNat.ofNat 0)))
+    (HAdd.hAdd (HSub.hSub (F m Θ) (F m (OfNat.ofNat 0))) (HSub.hSub (F m' Θ') (F m' (OfNat.ofNat 0))))) :=
   _
 
 axiom propext {a b : Sort 0} : Iff a b → Eq a b

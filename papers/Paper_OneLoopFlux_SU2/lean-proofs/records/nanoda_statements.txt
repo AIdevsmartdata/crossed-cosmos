@@ -2,6 +2,16 @@ theorem OneLoop.positive_integrand : OneLoop.QPositive := _
 
 theorem OneLoop.heat_identities : OneLoop.HeatIdentities := _
 
+theorem OneLoop.strict_cut : OneLoop.QSuperadditive := _
+
+theorem OneLoop.strict_doubling :
+  forall {dim a b : Nat},
+  LE.le (OfNat.ofNat 2) dim → LE.le dim (OfNat.ofNat 4) → LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b →
+  (forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → LT.lt (HMul.hMul (OfNat.ofNat 2) (OneLoop.Q dim a b t))
+    (OneLoop.Q dim a (HMul.hMul (OfNat.ofNat 2) b) t)) :=
+  _
+
 theorem OneLoop.cut_b (a b : Nat) (ha : LE.le (OfNat.ofNat 1) a) (hb : LE.le (OfNat.ofNat 1) b) :
   forall {u v : Real}, LE.le (OfNat.ofNat 0) u → LE.le (OfNat.ofNat 0) v → OneLoop.CutB a b u v :=
   _
@@ -12,6 +22,68 @@ theorem OneLoop.mono (n : Nat) (hn : LE.le (OfNat.ofNat 1) n) :
 
 theorem OneLoop.current (n : Nat) (hn : LE.le (OfNat.ofNat 1) n) :
   forall {u v : Real}, LE.le (OfNat.ofNat 0) u → LE.le (OfNat.ofNat 0) v → OneLoop.Current n u v :=
+  _
+
+theorem OneLoop.Integrated.torus_sign :
+  forall {periods : List Nat},
+  (forall (r : Nat), Membership.mem periods r → LT.lt (OfNat.ofNat 0) r) → (forall {a b : Nat},
+  LE.le (List.length periods) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b → LT.lt
+      (OfNat.ofNat 1) (HMul.hMul a b) →
+  LT.lt (OfNat.ofNat 0)
+    (OneLoop.Integrated.C (OneLoop.Integrated.torus periods) (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a b)) :=
+  _
+
+theorem OneLoop.Integrated.torus_cut :
+  forall {periods : List Nat},
+  (forall (r : Nat), Membership.mem periods r → LT.lt (OfNat.ofNat 0) r) → (forall {a b₁ b₂ : Nat},
+  LE.le (List.length periods) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b₁ → LE.le
+      (OfNat.ofNat 1) b₂ →
+  LT.lt
+    (HAdd.hAdd
+      (HMul.hMul (HPow.hPow (Nat.cast b₁) (OfNat.ofNat 2))
+        (OneLoop.Integrated.C (OneLoop.Integrated.torus periods) (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a
+          b₁))
+      (HMul.hMul (HPow.hPow (Nat.cast b₂) (OfNat.ofNat 2))
+        (OneLoop.Integrated.C (OneLoop.Integrated.torus periods) (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a
+          b₂)))
+    (HMul.hMul (HPow.hPow (Nat.cast (HAdd.hAdd b₁ b₂)) (OfNat.ofNat 2))
+      (OneLoop.Integrated.C (OneLoop.Integrated.torus periods) (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a
+        (HAdd.hAdd b₁ b₂)))) :=
+  _
+
+theorem OneLoop.Integrated.torus_doubling_margin :
+  forall {periods : List Nat},
+  (forall (r : Nat), Membership.mem periods r → LT.lt (OfNat.ofNat 0) r) → (forall {a b : Nat},
+  LE.le (List.length periods) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b → LE.le
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 20) (Nat.cast a)) (Nat.cast b)))
+    (HSub.hSub
+      (OneLoop.Integrated.normalized (OneLoop.Integrated.torus periods) (Nat.cast (List.prod periods))
+        (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a (HMul.hMul (OfNat.ofNat 2) b))
+      (OneLoop.Integrated.normalized (OneLoop.Integrated.torus periods) (Nat.cast (List.prod periods))
+        (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a b))) :=
+  _
+
+theorem OneLoop.Integrated.torus_series :
+  forall {periods : List Nat},
+  (forall (r : Nat), Membership.mem periods r → LT.lt (OfNat.ofNat 0) r) → (forall {K : Nat → Real → Real}
+    {a b₁ b₂ : Nat},
+  LE.le (List.length periods) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b₁ → LE.le
+      (OfNat.ofNat 1) b₂ →
+  OneLoop.Integrated.Expansion K (OneLoop.Integrated.torus periods) (Nat.cast (List.prod periods))
+      (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a (HAdd.hAdd b₁ b₂) →
+  OneLoop.Integrated.Expansion K (OneLoop.Integrated.torus periods) (Nat.cast (List.prod periods))
+      (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a b₁ →
+  OneLoop.Integrated.Expansion K (OneLoop.Integrated.torus periods) (Nat.cast (List.prod periods))
+      (HAdd.hAdd (List.length periods) (OfNat.ofNat 2)) a b₂ →
+  Filter.Eventually
+    (fun (β : Real) =>
+    LT.lt (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (K b₁ β)) (HDiv.hDiv (OfNat.ofNat 1) (K b₂ β)))
+      (HDiv.hDiv (OfNat.ofNat 1) (K (HAdd.hAdd b₁ b₂) β))) Filter.atTop) :=
+  _
+
+theorem OneLoop.Integrated.C_sym (p : Real → Real) (dim a b : Nat) (ha : LE.le (OfNat.ofNat 1) a)
+  (hb : LE.le (OfNat.ofNat 1) b) :
+  Eq (OneLoop.Integrated.C p dim a b) (OneLoop.Integrated.C p dim b a) :=
   _
 
 axiom propext {a b : Sort 0} : Iff a b → Eq a b

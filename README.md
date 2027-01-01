@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [A neutral transfer gap and a thermal trace bound for a continuum mass gap in SU(2) Yang–Mills theory](papers/Paper_NeutralGap_SU2/) | [10.5281/zenodo.25865308](https://doi.org/10.5281/zenodo.25865308) |
 > | [Asymptotic freedom of a flux response in lattice gauge theory: one loop in every box](papers/Paper_OneLoopFlux_SU2/) | [10.5281/zenodo.25865306](https://doi.org/10.5281/zenodo.25865306) |
 > | [A pinning inequality for O(4) spins and SU(2) lattice gauge fields at every coupling](papers/Paper_Pinning_SU2/) | [10.5281/zenodo.25814327](https://doi.org/10.5281/zenodo.25814327) |
 > | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25814328](https://doi.org/10.5281/zenodo.25814328) |

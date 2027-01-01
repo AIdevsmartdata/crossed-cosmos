@@ -1,0 +1,79 @@
+theorem Neutral.same_character (X : Nat → Type 0) :
+  forall [inst._@.UB_N_Final.446735052._hygCtx._hyg.7 : (forall (i : Nat), Fintype (X i))]
+    (M : (forall (i : Nat), Neutral.Chain (X i))) (r : (forall (i : Nat), X i → X i → Sort 0))
+    (f g : (forall (i : Nat), X i → Real)) (lam gamma : Nat → Real) {a : Real},
+  LE.le (OfNat.ofNat 0) a → LT.lt a (OfNat.ofNat 1) → (forall (i : Nat) (u : X i → Real),
+    Neutral.Fixed (r i) u → Neutral.Fixed (r i) (Neutral.Chain.P (M i) u)) →
+  (forall (i : Nat) (u : X i → Real),
+    Neutral.Fixed (r i) u → LE.le
+      (Neutral.Chain.E (M i)
+        (fun (x : X i) => HPow.hPow (HSub.hSub (Neutral.Chain.P (M i) u x) (Neutral.Chain.E (M i) u)) (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow a (OfNat.ofNat 2))
+        (Neutral.Chain.E (M i)
+          (fun (x : X i) => HPow.hPow (HSub.hSub (u x) (Neutral.Chain.E (M i) u)) (OfNat.ofNat 2))))) →
+  (forall (i : Nat), Neutral.SameSign (r i) (f i) (g i)) → (forall (i : Nat) (x : X i),
+    Eq (Neutral.Chain.P (M i) (f i) x) (HMul.hMul (lam i) (f i x))) →
+  (forall (i : Nat) (x : X i), Eq (Neutral.Chain.P (M i) (g i) x) (HMul.hMul (gamma i) (g i x))) → (forall (i : Nat),
+    Eq (Neutral.Chain.E (M i) (fun (x : X i) => HPow.hPow (f i x) (OfNat.ofNat 2))) (OfNat.ofNat 1)) →
+  (forall (i : Nat),
+    Eq (Neutral.Chain.E (M i) (fun (x : X i) => HPow.hPow (g i x) (OfNat.ofNat 2))) (OfNat.ofNat 1)) →
+  (forall (i : Nat), Eq (Neutral.Chain.E (M i) (fun (x : X i) => HMul.hMul (f i x) (g i x))) (OfNat.ofNat 0)) →
+  Filter.Tendsto lam Filter.atTop (nhds (OfNat.ofNat 1)) → (forall (b : Real),
+  LT.lt a b → Filter.Eventually (fun (i : Nat) => LT.lt (gamma i) b) Filter.atTop) :=
+  _
+
+theorem Neutral.same_bound :
+  forall {X : Type 0} [inst._@.UB_N_Same.2143128664._hygCtx._hyg.3 : Fintype X] (M : Neutral.Chain X)
+    {r : X → X → Sort 0} {a b lam gamma : Real} (f g : X → Real),
+  Neutral.Gap M r a → Neutral.SameSign r f g → (forall (x : X),
+    Eq (Neutral.Chain.P M f x) (HMul.hMul lam (f x))) →
+  (forall (x : X), Eq (Neutral.Chain.P M g x) (HMul.hMul gamma (g x))) → Eq
+      (Neutral.Chain.E M (fun (x : X) => HPow.hPow (f x) (OfNat.ofNat 2))) (OfNat.ofNat 1) →
+  Eq (Neutral.Chain.E M (fun (x : X) => HPow.hPow (g x) (OfNat.ofNat 2))) (OfNat.ofNat 1) → Eq
+      (Neutral.Chain.E M (fun (x : X) => HMul.hMul (f x) (g x))) (OfNat.ofNat 0) →
+  LT.lt (OfNat.ofNat 0) b → LE.le b gamma → (forall (n : Nat),
+  let d : Real :=
+    Real.sqrt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (OfNat.ofNat 1) lam)) (HSub.hSub (OfNat.ofNat 1) a));
+  LE.le gamma
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd a (HPow.hPow d (OfNat.ofNat 2)))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (HPow.hPow b (HMul.hMul (OfNat.ofNat 2) n)))
+          (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) lam) (HMul.hMul (OfNat.ofNat 2) d))))
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HDiv.hDiv a b) (HMul.hMul (OfNat.ofNat 2) n))))) :=
+  _
+
+theorem Neutral.Walsh.classify_weights (d : Neutral.Walsh.Table) :
+  Iff (Neutral.Walsh.fourCuts d)
+    (Exists
+      (fun (a : Neutral.Walsh.Letter) =>
+      Exists
+        (fun (b : Neutral.Walsh.Letter) =>
+        Exists (fun (c : Neutral.Walsh.Letter) => Eq d (Neutral.Walsh.weights a b c))))) :=
+  _
+
+theorem Neutral.Walsh.card_weights :
+  Eq (Nat.card (Subtype (fun (d : Neutral.Walsh.Table) => Neutral.Walsh.fourCuts d))) (OfNat.ofNat 27) :=
+  _
+
+theorem Neutral.Walsh.eight_sectors (d : Neutral.Walsh.Table) (h : Neutral.Walsh.fourCuts d) :
+  And
+    (forall (x y z : Neutral.Walsh.K),
+    Or (Eq (Neutral.Walsh.sectors d x y z) (OfNat.ofNat 0)) (Eq (Neutral.Walsh.sectors d x y z) (OfNat.ofNat 1)))
+    (Eq
+      (Finset.sum Finset.univ
+        (fun (x : Neutral.Walsh.K) =>
+        Finset.sum Finset.univ
+          (fun (y : Neutral.Walsh.K) =>
+          Finset.sum Finset.univ (fun (z : Neutral.Walsh.K) => Neutral.Walsh.sectors d x y z)))) (OfNat.ofNat 8)) :=
+  _
+
+theorem Neutral.Walsh.weights_symmetric (d : Neutral.Walsh.Table) (h : Neutral.Walsh.fourCuts d) :
+  And (Eq (Neutral.Walsh.flip₁ d) d) (And (Eq (Neutral.Walsh.flip₂ d) d) (Eq (Neutral.Walsh.flip₃ d) d)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

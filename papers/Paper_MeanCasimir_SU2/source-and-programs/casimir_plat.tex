@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amsthm,amssymb,microtype}
+\usepackage[margin=23mm,top=21mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143953}
+\usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Kévin Rémondière},pdftitle={The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\su}{\mathrm{SU}}
+\newcommand{\Kt}{\widetilde K}
+\newcommand{\cT}{\mathsf T}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{K. R\'emondi\`ere\qquad The mean Casimir of the flux between flat walls}}
+\title{\vspace{-2em}\color{ink}The mean Casimir of the flux between flat walls\\in four-dimensional \(\su(2)\) lattice gauge theory}
+\author{K\'evin R\'emondi\`ere\\[-1pt]\small Independent researcher\quad
+\href{https://orcid.org/0009-0008-2443-7166}{ORCID 0009-0008-2443-7166}}
+\date{\small Version 1.2, 1 January 2027\quad\href{https://doi.org/10.5281/zenodo.25866534}{doi:10.5281/zenodo.25866534}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In four-dimensional \(\su(2)\) Wilson lattice gauge theory we freeze the lateral wall of a cylinder, a rectangle times a two-dimensional torus, to a flat connection of holonomy \(h\). The curvature of the free energy at \(h=1\) is, up to the factor \(4/3\), the mean Casimir of the electric flux through the cylinder. If it is small, the partition function hardly depends on \(h\), for every \(h\) and in particular for the centre element. Normalized so that classical doubling costs nothing, it equals \(\beta\) for the unit square. At every coupling and for every transverse torus we prove that it is at most \(\beta-3\beta/(7\beta+6)\) for every rectangle with one side equal to two and the other at least two (checked in Lean~4), and at most \(\beta-\min(\beta,1)/20000\) for the square of side three, the first one whose free links form a loop (on paper, with the numerical steps checked in Lean~4). One open inequality, that a flat median wall is most probable when no flux passes, would extend the bound to all rectangles with both sides at least two and one side even. We prove it at width one (checked in Lean~4 as well), and its second-order form in the first case with fluctuating transverse links. We also transpose an argument of Li for the \(O(3)\) model: two open comparisons would make the stiffness of boxes vanish along divisibility chains of scales. Several facts separate a small value from an area law. At strong coupling the leading term follows the perimeter, because gluons screen the adjoint charge. If one transverse period stays fixed, the value decays whatever the interior does, by a theorem of D.~Z.~Liu on charged correlations. No bound here improves with the scale when all sides grow together, and no mass gap follows.
+\end{abstract}
+
+\section{Definition and results}
+
+Identify \(\su(2)\) with the unit quaternions, write \(\Re U=\frac12\Tr U\), and use Haar probability measures. For integers \(a,b\ge1\) and a torus \(\cT=\mathbb Z_{\ell_2}\times\mathbb Z_{\ell_3}\) of \(|\cT|=\ell_2\ell_3\) sites consider the cylinder \([0,a]\times[0,b]\times\cT\) of \(\mathbb Z^4\), with periodic multiplicities when \(\ell_\mu\le2\). The links contained in the lateral wall \(\partial([0,a]\times[0,b])\times\cT\) are frozen: transverse links to 1, and links along the contour of the rectangle to values that do not depend on the transverse position and whose ordered product is \(h\). The other links are integrated with weight \(\prod_p\exp(\beta(\Re U_p-1))\) over all plaquettes. A gauge transformation of the wall, constant in the transverse directions, moves the holonomy along the contour. The partition function \(Z(h)=Z_{a,b,\cT}(h)\) is therefore a class function. For a unit imaginary quaternion \(X\) put
+\[
+ K_{a,b}(\cT)=-\partial_\Theta^2\log Z(e^{\Theta X})\big|_{\Theta=0},\qquad
+ \Kt_{a,b}(\cT)=\frac{ab}{|\cT|}\,K_{a,b}(\cT).
+\]
+A uniform abelian flux has energy \(\beta|\cT|\Theta^2/(2ab)\), so \(\Kt=\beta\) classically for every shape. For \(a=b=1\) no link is free, \(Z(h)=e^{\beta|\cT|(\Re h-1)}\), and \(\Kt_{1,1}=\beta\) exactly. Responses to boundary fields define running couplings in the Schr\"odinger functional \cite{LNWW,LSWW}; the flux through a box was used by 't~Hooft \cite{tH} to distinguish the phases of gauge theories. The stiffness of four-dimensional cells with fixed walls, a recursion identity and an upper bound by the direct cost, and the question whether it falls at each change of scale are discussed in a note of Canli \cite{Can}. Yates \cite{Ya} bounds all exponential moments of the representations carried by links that do not share a plaquette, and Geiger \cite{Gei} bounds from both sides the cost of short centre twists on periodic lattices at weak coupling. The boundary condition here is chosen for the following property.
+
+\begin{theorem}\label{casimir}
+\(Z(h)=\sum_{n\ge1}c_n\chi_n(h)\) with \(c_n\ge0\) rapidly decreasing, \(\chi_n\) the character of dimension \(n\). Let \(\PP(n)=nc_n/Z(1)\). Then
+\[
+ K_{a,b}(\cT)=\E\Big[\frac{n^2-1}{3}\Big],\qquad
+ 0\le1-\frac{Z(h)}{Z(1)}\le2\,\PP(n\ge2)\le2K_{a,b}(\cT)\quad\text{for every }h,
+\]
+\(Z(e^{\Theta X})\ge(1-\frac12K_{a,b}(\cT)\Theta^2)Z(1)\) for every \(\Theta\), and \(Z(-1)/Z(1)=1-2\,\PP(n\text{ even})\).
+\end{theorem}
+
+Thus one second derivative controls the whole function. Section~\ref{glue} explains how these quantities compose, Section~\ref{first} proves the following bound, and Section~\ref{one} treats rectangles of width one.
+
+\begin{theorem}\label{doubling}
+Put \(e=\sqrt{7\beta/(7\beta+6)}\) and \(B(\beta)=\beta e-\beta e^2/(24\beta+3)\). For every \(\beta>0\), every \(b\ge2\) and every torus \(\cT\),
+\[
+ \Kt_{2,b}(\cT)\le B(\beta)<\beta-\frac{3\beta}{7\beta+6}\le\beta-\tfrac3{13}\min(1,\beta).
+\]
+\end{theorem}
+
+With \(K_R\) for the square of side \(R\) and the torus of side \(R\), this gives \(K_1-K_2\ge\frac3{13}\min(1,\beta)\) at every coupling. The bound does not improve with \(b\) or \(\cT\). For \(U(1)\) the argument gives no term in \(e^2\). Theorem~\ref{thm:three} in Section~\ref{three} bounds the square of side three, again at every coupling and for every torus. Its four interior links form a loop, and the proof uses the Casimir operator of the group. New in version~1.2 are this theorem, Proposition~\ref{raydecay} on the boundary layer and Proposition~\ref{perimeter} on strong coupling.
+
+\section{Positivity and the Casimir}
+
+\begin{proof}[Proof of Theorem~\ref{casimir}]
+Take direction 0 as time. A slice configuration \(V\) consists of the free links of \([0,b]\times\cT\); the transverse links at \(x_1=0,b\) are 1. Let \(D(V)\) be the square root of the product of the weights of the spatial plaquettes of the slice, \(P\) the average over gauge transformations at the sites with \(0<x_1<b\), and \(C(V,W)=\prod_ef(V_eW_e^{-1})\) with \(f(U)=e^{\beta(\Re U-1)}\). The function \(f\) is \(e^{-\beta}\sum_k(\beta/2)^k\chi_2^k/k!\), a uniformly convergent series of characters with nonnegative coefficients, so \(C\) is a positive operator. It commutes with the projection \(P\), because a common gauge transformation of \(V,W\) conjugates each \(V_eW_e^{-1}\). Integrating the free temporal links of one time step gives the transfer operator \(T=DCPD=DPCPD\ge0\). The flat slice \(\mathbf1\) has \(D=1\).
+
+Let \(B_h\) act on slices by the gauge transformation equal to \(h\) on the whole side \(x_1=b\) and to 1 elsewhere. It keeps the frozen links and commutes with \(T\). With the holonomy placed on one temporal wall link of each transverse position, \(Z(h)=T^a(\mathbf1,B_h\mathbf1)\) and \(Z(g^{-1}h)=T^a(B_g\mathbf1,B_h\mathbf1)\). The kernel of \(T^a\) is continuous and positive, hence its matrices of point values are positive and \(Z\) is a function of positive type. It is a smooth class function. The Peter--Weyl theorem gives \(c_n\ge0\) and rapid decrease, and \(\sum nc_n=Z(1)\).
+
+\(\chi_n(e^{\Theta X})/n\) is the average of \(\cos m\Theta\) over \(m=n-1,n-3,\dots,1-n\), and the average of \(m^2\) is \((n^2-1)/3\). The usual Casimir of this representation is \((n^2-1)/4\). This gives the formula for \(K\), and with \(1-\cos m\Theta\le m^2\Theta^2/2\) the lower bound on \(Z(e^{\Theta X})\). The terms \(1-\chi_n(h)/n\) lie in \([0,2]\) and vanish for \(n=1\), while \((n^2-1)/3\ge1\) for \(n\ge2\). Finally \(\chi_n(-1)/n=(-1)^{n-1}\).
+\end{proof}
+
+The proof shows what is measured. Let \(\mathcal X\) generate \(B_{\exp(\Theta X)}\). It is the component along \(X\) of the colour charge of the wall \(x_1=b\).
+
+\section{Gluing cylinders}\label{glue}
+
+\begin{proposition}[Series]\label{series}
+(a) Let \(\Psi(V)=T^a(\mathbf1,V)\). Then \(K_{a,b}=-\mathcal X^2\log\Psi(\mathbf1)\), while
+\[
+ K_{2a,b}=\frac{\|\mathcal X\Psi\|^2}{\|\Psi\|^2}=\tfrac12\,\E_{\Psi^2}\big[-\mathcal X^2\log\Psi\big],
+\]
+the expectation being for the probability density proportional to \(\Psi^2\).
+
+(b) Let \(j_a\) be the supremum of \(-\partial_\Theta^2\log T^a(V,B_{\exp(\Theta X)}W)\big|_0\) over all slices \(V,W\) and all \(X\). Then \(1/j_{a+a'}\ge1/j_a+1/j_{a'}\).
+\end{proposition}
+\begin{proof}
+(a) \(Z_{2a,b}(h)=\int\Psi(V)\Psi(B_h^{-1}V)\,dV\). Differentiate twice, and use that \(B\) preserves the Haar measure: \(2\|\mathcal X\Psi\|^2=-2\int\Psi\,\mathcal X^2\Psi\) and \(\Psi\mathcal X^2\Psi=\Psi^2\mathcal X^2\log\Psi+(\mathcal X\Psi)^2\).
+
+(b) \(T^a(B_kU,B_kW)=T^a(U,W)\) and the measure on slices is invariant under \(B_k\). Hence
+\[
+ T^{a+a'}(V,B_hW)=\int dU\int dk\;T^a(V,B_kU)\,T^{a'}(U,B_{k^{-1}h}W),
+\]
+a mixture of convolutions on the group. Take \(h=e^{\Theta X}\) and replace \(k\) by \(e^{s\Theta X}k\). The first factor then moves by \(s\Theta\) and the second by \((1-s)\Theta\), in the direction \(k^{-1}Xk\). For a positive family \(F_\Theta\), \(-\partial^2_\Theta\log\int F_\Theta\) is the mean of \(-\partial_\Theta^2\log F_\Theta\) minus a variance. So \(j_{a+a'}\le s^2j_a+(1-s)^2j_{a'}\), and \(s=j_{a'}/(j_a+j_{a'})\) gives the claim.
+\end{proof}
+
+Conductances thus add in series for the supremum over all cut fields, with no frame to transport. The supremum is however not expected to have the right size, because the holonomies of \(V\) and \(W\) at the cut can pin the temporal links. The formula in (a) compares the curvature at the flat slice with its mean in the state \(\Psi^2\).
+
+\begin{proposition}[Widening the torus]\label{parallel}
+Let \(\rho_h=T_h^{\ell_2}/\Tr T_h^{\ell_2}\), \(T_h\) being the transfer operator in direction 2 with wall holonomy \(h\), and \(S_2(h)=-\log\Tr\rho_h^2\). Then
+\[
+ K_{a,b}(2\ell_2,\ell_3)=2K_{a,b}(\ell_2,\ell_3)+\partial_\Theta^2S_2(e^{\Theta X})\big|_0 .
+\]
+On the square \(a=b=2\), for fixed \(\cT\) and \(\beta\to\infty\),
+\[
+ K_{2,2}(\cT)=\frac{\beta|\cT|}4-\frac1{32}\sum_{p}\Big(\frac{12}{2+\lambda_p}+\frac{12}{4+\lambda_p}+\frac{16}{(2+\lambda_p)^2}\Big)+O(\beta^{-1}),
+\]
+with \(\lambda_p=\sum_{\mu=2,3}4\sin^2(p_\mu/2)\) over the momenta \(p\) of \(\cT\). In particular the last term of the first formula is strictly positive for large \(\beta\).
+\end{proposition}
+\begin{proof}
+The first formula is \(\log\Tr T_h^{2\ell_2}=2\log\Tr T_h^{\ell_2}-S_2(h)\). For the second, let \(x_{i,s}\), \(i\in\mathbb Z_4\), be the four links from the centre of the square to the wall at the transverse position \(s\), and \(W_{\mu,s}\) the links between centres. After a gauge transformation of the wall the mobile plaquettes have traces \(\Re(x_{i,s}q\,x_{i+1,s}^{-1})\) with \(q=e^{\Theta X/4}\), \(\Re(x_{i,s}x_{i,s+\mu}^{-1}W_{\mu,s}^{-1})\), and \(\Re W_{23,s}\). Up to gauge the minimum is \(x=W=1\), also for small \(\Theta\). In the gauge \(x_{i,s}=\exp\xi_{i,s}\), \(\sum_i\xi_{i,s}=0\), the Hessian separates the fluctuations of \(W\), which do not see \(\Theta\). For the momentum \(p\) and the cyclic mode \(k\in\{\pi/2,\pi,3\pi/2\}\) the eigenvalues of the other block are \(A\) and \(A\pm2\sin k\sin(\Theta/4)\), with \(A=\lambda_p+(2-2\cos k)\cos(\Theta/4)\). Laplace's method at a nondegenerate minimum, with the classical value \(4\beta|\cT|(1-\cos(\Theta/4))\) and half the logarithm of the determinant, gives the formula. For \(\alpha>0\) and \(r=1,2\) the average of \((\alpha+\lambda_p)^{-r}\) over the momenta is the diagonal of \(((\alpha+4)I-\mathcal A)^{-r}\), \(\mathcal A\) being the sum of the four translations. It is a series in closed walks with positive coefficients. Closed walks on the torus of period \(2\ell_2\) project to closed walks on the torus of period \(\ell_2\), and some closed walks of the latter do not lift, so the average strictly decreases when \(\ell_2\) is doubled.
+\end{proof}
+
+For \(\cT=1\) the constant is \(13/32\), which agrees with the exact sum \(Z(h)=\sum_nn\chi_n(h)(2I_n(\beta)/\beta)^4\) up to a factor. For \(\cT=\mathbb Z_2^2\) one finds \(K_1-K_2\to5231/7200\approx0.727\) as \(\beta\to\infty\), to be compared with the lower bound \(3/7+1/24\approx0.470\) contained in Theorem~\ref{doubling}.
+
+\section{The first doubling}\label{first}
+
+\begin{lemma}\label{plaq}
+In a finite part of the four-dimensional Wilson lattice with any values of the frozen links, let \(p\) be a plaquette with at least \(k\ge1\) free links. Directions orthogonal to \(p\) may be periodic, of period at least two. Then
+\[
+ \E\,\Re U_p\le\sqrt{\frac{(k+5)\beta}{3k+(k+5)\beta}}.
+\]
+\end{lemma}
+\begin{proof}
+Choose \(k\) free links of \(p\), each variable \(U_i\) being taken in the direction in which the boundary of \(p\) runs. For a unit imaginary quaternion \(a\) let \(P_a\) be the vector field that moves each chosen link \(U_i\) as \(U_ie^{sn_i}\), where \(n_i\) is \(a\) transported by the other links of \(p\) so that each motion alone multiplies \(U_p\) on the right by \(e^{sa}\). As \(n_i\) does not depend on \(U_i\), \(P_a\) preserves the Haar measure. The \(n_i\) are constant along the flow of \(P_a\), since that flow multiplies on the right by powers of \(e^{sa}\) the word through which \(a\) is transported. Hence \(P_aU_p=kU_pa\) and \(P_a^2\Re U_p=-k^2\Re U_p\). Every other plaquette \(q\) that is moved contains exactly one chosen link and \(P_a^2\Re U_q=-\Re U_q\). There are at most \(5k\) of them. With \(S=-\beta\sum_q\Re U_q\), integration by parts gives \(\E(P_aS)^2=\E P_a^2S\le\beta(k^2+5k)\). Let \(u=\Re U_p\) and sum over an orthonormal basis of directions \(a\). Then \(\sum_a(P_au)^2=k^2(1-u^2)\), and
+\[
+ 3k^2\,\E u=-\sum_a\E P_a^2u=-\sum_a\E[P_au\,P_aS]\le\Big(k^2(1-(\E u)^2)\cdot3\beta k(k+5)\Big)^{1/2}
+\]
+if \(\E u\ge0\); otherwise there is nothing to prove. Solve for \((\E u)^2\).
+\end{proof}
+
+With \(k=4\) this gives \(\frac12\langle\Tr U_p\rangle\le\sqrt{3\beta/(3\beta+4)}\) in every infinite-volume state, at every coupling.
+
+\begin{proof}[Proof of Theorem~\ref{doubling}]
+Let \(a,b\ge2\). Call rays the links that join an interior site of the rectangle to its contour, oriented towards the wall. At each transverse position there are \(N=2(a+b)-4\) rays \(r_1,\dots,r_N\), in cyclic order. The \(01\)-plaquettes that contain a ray form a cycle \(p_1,\dots,p_N\), \(p_c\) containing \(r_c\) and \(r_{c+1}\) and at most one interior link. The remaining \(01\)-plaquettes contain no ray. Gauge transformations of the wall, constant in the transverse directions, spread the holonomy so that each \(p_c\) has flux \(\Theta/N\), inserted at the wall end of a ray, and every other plaquette is independent of \(\Theta\). Write \(V_c=r_c^{-1}\ell_c\,r_{c+1}\) for the loop of \(p_c\) at \(\Theta=0\), based at the wall, \(\ell_c\) being the interior link or 1. A transverse direction of period one can be ignored: a mixed plaquette then contains a ray twice and its trace does not depend on the ray. Let \(\mathcal N=N|\cT|\) be the number of these loops and \(\bar e\) the average of \(\E\Re V_c\) over them. Then
+\begin{equation}\label{ring}
+ N^2K_{a,b}(\cT)=\beta\bar e\,\mathcal N-\operatorname{Var}\mathcal J,\qquad
+ \mathcal J=\beta\sum X\cdot\Im V_c .
+\end{equation}
+By Lemma~\ref{plaq} with \(k=2\), \(\bar e\le e\); its proof applies here for every period, because no other plaquette contains both chosen rays. We bound the variance from below. Complete \(X\) to an oriented orthonormal basis \(X,Y,Z\) of the imaginary quaternions, \(XY=Z\). Let \(D_c^Y\) be the derivative along \(r_ce^{sY}\). These derivatives are antisymmetric for the Haar measure and commute for different rays. The operator
+\[
+ \mathcal A=\sum\big(D_c^YD_{c+1}^Z-D_c^ZD_{c+1}^Y\big),
+\]
+with the sum over the \(\mathcal N\) consecutive pairs, is symmetric and kills constants. Let \(\rho\propto e^{-S}\) be the density of the state and \(\mathcal S=\rho^{-1}\mathcal A\rho\), so that \(\E\mathcal S=0\) and \(\E[G\mathcal S]=\E[\mathcal AG]\) for smooth \(G\).
+
+\emph{Numerator.} Only the loop \(V_c\) contains both \(r_c\) and \(r_{c+1}\). From \(X\cdot\Im V=-\Re(VX)\), \(ZX=Y\) and \(YX=-Z\) one finds \(\mathcal A(X\cdot\Im V_c)=-2\Re V_c\). Hence \(\E[\mathcal J\mathcal S]=-2\beta\bar e\,\mathcal N\).
+
+\emph{Denominator.} Let \(f_c\) be the sum of the imaginary parts of the loops at the wall that join \(r_c\) to another ray, starting with \(r_c^{-1}\). There are at most six. Then \(D_c^\cdot S=-\beta\,(\cdot)\cdot f_c\), and a direct computation gives
+\[
+ \mathcal S=\beta^2\sum X\cdot(f_c\times f_{c+1})-2\mathcal J,\qquad
+ \E\mathcal S^2=\E\mathcal A\mathcal S=\beta^2\,\E\,\mathcal A\sum X\cdot(f_c\times f_{c+1})+4\beta\bar e\,\mathcal N .
+\]
+Derivatives of \(f_c\) along \(r_c\) have norm at most 6. Along another ray they are at most the number of loops that contain both: 1 for \(r_{c\pm1}\) at the same transverse position, and 1 for \(r_c\) at each neighbouring position, or 2 when the period is two. For a fixed pair \((c,c+1)\) and all pairs of the operator, the products of two first derivatives are therefore at most \(2(36+1+1+1+1)=80\) from the same position and at most \(2\cdot8\) from the neighbouring ones, in total \(96\). In the terms with a second derivative of \(f_c\) or \(f_{c+1}\) replace the other factor by \(f=-\beta^{-1}D S\) and integrate by parts. The result vanishes unless the operator acts on the same pair, because the loop that contains the two differentiated rays must contain the third derivative's ray. For the same pair there remain two choices of the factor, two terms of \(\mathcal A\) and two components, each of absolute value at most \(\beta^{-1}\). Altogether \(\E\mathcal S^2\le(96\beta^2+8\beta+4\beta)\mathcal N\).
+
+By Cauchy--Schwarz, \(\operatorname{Var}\mathcal J\ge(2\beta\bar e\,\mathcal N)^2/\E\mathcal S^2\ge\beta\bar e^2\mathcal N/(24\beta+3)\), and \eqref{ring} gives
+\begin{equation}\label{shape}
+ \Kt_{a,b}(\cT)\le\frac{ab}{2(a+b)-4}\Big(\beta\bar e-\frac{\beta\bar e^2}{24\beta+3}\Big).
+\end{equation}
+The bracket increases with \(\bar e\in[0,1]\). For \(a=2\) the first factor is 1, which gives \(B(\beta)\). Finally \(1-e\ge\frac12(1-e^2)=3/(7\beta+6)\).
+\end{proof}
+
+For large rectangles the first factor in \eqref{shape} grows like the side. The flux then enters only through the outer ring, and spreading it further needs frames inside the cylinder. Even a bound \(\Kt_{a,a}\le C\beta\) with \(C\) independent of \(a\) is not proved here. For \(a=b=3\), using \(k=3\) in Lemma~\ref{plaq} for the four plaquettes with an interior link, \eqref{shape} still gives \(\Kt_{3,3}<\beta\) for \(\beta\le4\).
+
+\section{A square with an interior loop}\label{three}
+
+\begin{theorem}\label{thm:three}
+For every transverse torus, including periods one and two, and every \(\beta\ge0\),
+\[
+ \Kt_{3,3}(\cT)\le\beta-\min(\beta,1)/20000 .
+\]
+\end{theorem}
+\begin{proof}
+Assume \(\beta>0\). Write \(c_U=\Re U,\ v_U=\Im U,\ f(U)=e^{\beta c_U}\). All means below are at zero flux. In each transverse slice number the four interior vertices cyclically. Let \(C_i\) run from \(i\) to \(i+1\), and \(a_i,b_i\) from the wall to \(i\) in contour order. The corner and side plaquettes have traces \(c_{u_i b_i a_i^{-1}}\) and \(c_{w_i a_{i+1} C_i^{-1}b_i^{-1}}\), with wall paths \(u_i,w_i\). Denote the respective averages of \(1-c_P\) by \(\delta_c,\delta_s\), and that of the central plaquette by \(\delta_0\).
+
+\emph{Sharing the flux.}
+Fix \(a_i=1\) by gauge, take \(u_i=e^{\Theta X/9}\), \(w_i=e^{5\Theta X/36}\), and substitute \(C_i e^{\Theta X/36}\) for \(C_i\). Each outer plaquette receives angle \(\Theta/9\). Bound the curvature by the mean negative second derivative of the exponent, dropping a subtracted variance, and average over three orthogonal axes \(X\). On the central plaquette four of the sixteen ordered pairs of insertions give \(c_P\) in units \(\beta/36^2\). For each other pair, with \(AB\) a cyclic shift of \(P\),
+\[
+ -\tfrac13\sum_X\Re(XAXB)=\tfrac43 c_Ac_B-\tfrac13 c_{AB}
+ \le(2+c_P)/3
+\]
+by \(2c_Ac_B=c_{AB}+c_{AB^{-1}}\). This gives at most \(1-\delta_0/2\) in units \(\beta/81\).
+With \(V_j\) a transverse link at \(j\) and a prime denoting the next slice, put \(V=V_{i+1}\), \(W=C_i^{-1}V_i C'_i\), \(Y=WV^{-1}\). The mixed trace is \(c_{e^{\Theta X/36}V e^{-\Theta X/36}W^{-1}}\). Conjugation rotates \(v_V\) through twice the angle, giving cost \(8T/(3\cdot36^2)\), where \(T=\beta\E(v_V\cdot v_W)\). Averaging \(T\) over the eight such faces per slice gives
+\begin{equation}\label{eq:threecontact}
+ \Kt_{3,3}\le\beta-\tfrac4{27}
+ \big[3\beta(\delta_c+\delta_s+\delta_0/8)-\overline T\big].
+\end{equation}
+
+\emph{Plaquette estimates.}
+Before gauge fixing, move links preserving Haar so that the based target plaquette becomes \(e^{t u X}P e^{t(1-u)X}\). If the total cost per axis is at most \(\beta A\), then with \(m=\E c_P\),
+\begin{equation}\label{eq:threemoment}
+ 3m^2\le\beta A\,\E |v_P|^2\le\beta A(1-m^2),\qquad 1-m\ge 6/(4A\beta+9).
+\end{equation}
+Indeed, for the moved exponent \(H\), Haar invariance gives \(\E(\dot H)^2=-\E\ddot H\) and \(\E[(X\cdot v_P)\dot H]=-m\). Sum Cauchy's inequality over the axes. The last bound follows by squaring, using \((4+z)^2(1+z)-(4+3z)^2=z^3\) at \(z=3/(\beta A)\).
+
+First suppose both periods are at least two. For a corner, left multiply its two rays in slice \(\tau\) at opposite speeds \(h_\tau/2\), with \(h_0=1\) on the target slice. The adjacent two sides cost \(h_\tau^2/4\) each. In a mixed face the rotations combine by cyclicity. Thus
+\[
+ A_c=\tfrac32\sum h_\tau^2+\tfrac12\sum_{\tau\to\tau'}(h_\tau-h_{\tau'})^2
+ \le 35/11
+\]
+for the following profile, counting each positive direction. On \(\mathbb Z^2\) set \(44h\) equal to \(44,7,2,1\) at the origin, nearest neighbours, diagonals and axial distance two respectively, zero elsewhere. Direct substitution gives \((7I-\mathrm{Adj})h/2\le(35/11)\mathbf1_{\{0\}}\). Sum over lifts, divide by the new value at zero (at least one), and pair with the resulting nonnegative profile.
+
+For a side rotate in the same way its own two rays \(a_{i+1}\) and \(b_i\), at speeds \(\pm\alpha h_\tau/2\) with \(\alpha=55/79\). The side then has speed \(\alpha h_\tau\) and the two adjacent corners \(\alpha h_\tau/2\), so this costs \(\alpha^2A_c\). On the target slice also replace \(C_i^{-1}\) by \(a_{i+1}^{-1}e^{(1-\alpha)tX}a_{i+1}C_i^{-1}\) using the original ray. This triangular change gives unit total speed on the target. The central and four mixed incidences give \(A_s=1+\alpha^2(A_c-1)+5(1-\alpha)^2\le199/79\).
+For the centre or \(Y\) move the four oriented links \(U_j\) by left multiplication by \(P_{j-1}^{-1}e^{tX/4}P_{j-1}\), with \(P_{j-1}\) the original prefix. This triangular change multiplies the product by \(e^{tX}\). The twenty other incidences cost \(1/16\) each, so \(A_0=9/4\). For \(Y\) only the opposite mixed face at period two can share two links, adding at most \(2/16\) by the product rule. Thus \(A_Y\le19/8\).
+
+\emph{A bound on the mixed cost.}
+Choose the direction of \(V\) as time, of period \(d\ge2\). The joint Haar density of \(V,W\) is proportional to
+\begin{equation}\label{eq:threepd}
+ f(V) f(WV^{-1}) F(V,W),\qquad F\text{ of positive type on }\su(2)^2.
+\end{equation}
+Here are the details of transfer positivity (cf.~\cite{OSSquare}). In every spatial slice use a forest rooted at the wall, replacing the tree edge \(a_i\) by \(C_i\) at the chosen site. Starting from \(a_i=1\), the gauge change \(C_i^{-1}\) at \(i\) makes the temporal links at \(i+1,i\) precisely \(V,W\). Tree links, now 1, contribute factors \(f(g_xg_y^{-1})\) in the temporal variables \(g\), with \(g=1\) at the wall. Each is of positive type since \(c_{g_xg_y^{-1}}\) is a diagonal coefficient of left and right multiplication on quaternions. The remaining temporal kernel is \(C U(g)\), with \(C\) the positive trace-class product convolution by \(f\), commuting with the unitary gauge action \(U(g)\phi(Q)=\phi(g^{-1}\cdot Q)\). With spatial half-weights \(D\), integrating \(D C U(g)D\) against the tree factors gives a positive transfer \(L\) by character orthogonality. Leaving one time step unintegrated, its non-tree part is
+\(\Tr(C^{1/2}D L^{d-1}D C^{1/2}U(g))\), of positive type. Multiply by all tree factors except the displayed two and integrate out the other \(g\)'s, projecting onto their invariant subspace. This proves \eqref{eq:threepd}.
+
+Index irreducibles \(D_n\) by dimension \(n+1\), put \(\lambda_n=n(n+2)\), \(b_n=2I_{n+1}(\beta)/\beta\), \(r_n=I_{n+2}/I_{n+1}\), \(m_n=b_n'/b_n=n/\beta+r_n\). Integrating \(D_n(V)\) against \(f(V)dV/b_n\), the insertions \(1,c_V,|v_V|^2,v_{V,a},c_Vv_{V,a}\) give respectively
+\[
+ I,\quad m_n I,\quad (3\beta m_n-\lambda_n)I/\beta^2,\quad
+ L_a/\beta,\quad (m_n-1/\beta)L_a/\beta,\qquad L_a=dD_n(a).
+\]
+Use the character integral, its derivative, the Laplacian of \(f\), integration by parts under \(V\mapsto e^{ta}V\), and differentiation before normalization.
+
+Expand \(F\) with positive semidefinite coefficients in \(D_j(V)\otimes D_k(W)\). With \(W=YV\) this product is \(I\otimes D_k(Y)\) times the diagonal representation, with summands \(D_l\). The denominator gives positive mixture weights proportional to \(b_k b_l\) times the trace of the coefficient on the corresponding projector. The expansion converges absolutely by positivity and finite trace at the identity. Since \(v_V\cdot v_W=c_Y|v_V|^2+c_V v_V\cdot v_Y\), each contribution to \(T\) is
+\[
+ (3m_l-\lambda_l/\beta)m_k+
+ \frac{m_l-1/\beta}{\beta}\frac{\lambda_j-\lambda_l-\lambda_k}{2}
+ \le 3m_lm_k+\frac{lk r_l-l^2 r_k}{\beta}.
+\]
+Indeed the contraction of the second-factor generators with the diagonal ones is the displayed half-difference of Casimirs, at most \(lk\) since \(j\le l+k\). Its multiplier is nonnegative for \(l\ge1\), and the contraction vanishes at \(l=0\).
+
+The ratios \(r_n(z)\) decrease convexly in \(n\). They start as \(z/(2n+4)\) and satisfy \(r_n'=1-(2n+3)r_n/z-r_n^2\), so adjacent ratios cannot first meet. Also \(r_n'>0\), the variance of \(u\) under density proportional to \(e^{zu}(1-u^2)^{n+1/2}\) on \([-1,1]\), by the integral for \(I_{n+1}\). Thus \(m_{n+1}-m_n=r_n'/r_n>0\), giving \(0<r_n-r_{n+1}<1/z\). At a first zero of the second difference, with adjacent drops both \(d'\), its derivative would be \(2d'(2/z-d')>0\). Hence for \(l\ge k\) the numerator \(lk r_l-l^2r_k\) is nonpositive, and for \(l<k\) the chord from 0 to \(k\) bounds it by \(l(k-l)r_0\le \lambda_k r_0/4\). Averaging gives
+\begin{equation}\label{eq:threet}
+ T\le 3\E(c_V c_Y)+\tfrac14 r_0(3\E c_Y-\beta\E|v_Y|^2),
+\end{equation}
+since the parenthesis averages \(\lambda_k/\beta\) and is nonnegative.
+
+\emph{Comparison.}
+Use \(r_0\le1\), \(c_Vc_Y\le1-(|v_V|^2+|v_Y|^2)/2\), \(T^2\le\beta^2\E|v_V|^2\) and \eqref{eq:threemoment} for \(m=\E c_Y\). Then
+\[
+ T+\frac{3T^2}{2\beta^2}\le 3+\frac34 m-\frac6{19}(1+6/\beta)m^2
+ \le 3+\frac{57\beta}{128(\beta+6)}.
+\]
+Thus \(T<3.45\beta/(\beta+0.83)\). At this threshold, multiplying the difference of the outer expressions by \(1280000(\beta+0.83)^2(\beta+6)\) gives
+\(6000\beta^3-199320\beta^2+3560031\beta+121244544>0\) by the quadratic discriminant.
+For \(A_i=35/11,199/79,9/4\) respectively, set \(x_i=9/(4A_i)\), \(w_i=2x_i\) for the first two and \(w_0=x_0/4\). Then \(\sum w_i>3.4507\), \(\sum w_i x_i<0.83\sum w_i\). By \eqref{eq:threemoment} and Jensen,
+\[
+ 3\beta(\delta_c+\delta_s+\delta_0/8)\ge\sum_i w_i\beta/(\beta+x_i)
+ >3.4507\beta/(\beta+0.83).
+\]
+The difference multiplied by \(4/27\) in \eqref{eq:threecontact} gives the claimed margin.
+
+\emph{A period of length one.}
+For that direction alone use the original forest. The second ray supplies another \(f(V)\) by conjugation. Replacing its convolution kernel by 1 in the trace argument gives density \(e^{2\beta c_V}F_1(V)\) with \(F_1\) of positive type. Integrating the Laplacian of the exponential against \(F_1\) gives \(4\beta^2\E|v_V|^2\le6\beta\E c_V\) by positivity of the Fourier coefficients. Since \(W\) is conjugate to the neighbouring link, Cauchy gives \(T\le3/2\). Any longer direction still satisfies \eqref{eq:threet}, hence \(T\le15/4\). With \(h\) supported at zero, \(\alpha=3/4\), the corner costs at most \(5/2,3/2\) for one or two unit periods respectively. Each loop reads \(C_i\) twice, replacing 5 by 7 or 9, so \(A_s\le47/20\). Thus \eqref{eq:threemoment} with \(A_c\le17/6\) gives \(3\beta(\delta_c+\delta_s)\ge 3.5\beta/(\beta+0.9)\) by clearing denominators. This exceeds \(\min\{\beta,(\beta+3/2)/2,21/8\}\ge\overline T\) by at least \(\min(\beta,1)/34\), using the three entries successively on the intervals cut at \(5/2,3\). Apply \eqref{eq:threecontact}.
+\end{proof}
+
+
+\section{Rectangles of width one}\label{one}
+
+For \(b=1\) the free links are those of direction 1, \(V(x_0,s)\in S^3\) with \(0<x_0<a\). All plaquettes that contain them have their other two links in the wall. The cylinder is the \(O(4)\) spin model on the slab \([0,a]\times\cT\) with coupling \(\beta\), with \(V=1\) at \(x_0=0\) and \(V=h\) at \(x_0=a\). For the two-dimensional \(O(3)\) model Li \cite[Proposition~3.3]{Li} proves that pinning more spins can only raise the stiffness. For four components and flat pinned layers the following argument also gives the statement at finite angles.
+
+\begin{theorem}\label{width}
+Write \(F_a(\Theta)=-\log Z_{a,1,\cT}(e^{\Theta X})\). For all \(\beta>0\), \(\cT\), \(a,a'\ge1\) and all real \(\Theta,\Theta'\),
+\[
+ F_{a+a'}(\Theta+\Theta')-F_{a+a'}(0)\le\big[F_a(\Theta)-F_a(0)\big]+\big[F_{a'}(\Theta')-F_{a'}(0)\big].
+\]
+Hence \(1/K_{a+a',1}\ge1/K_{a,1}+1/K_{a',1}\) and \(\Kt_{2a,1}\le\Kt_{a,1}\).
+\end{theorem}
+\begin{proof}
+Add \(\lambda\sum_s\Re(V(a,s)e^{-\Theta X})\) to the exponent of the slab of length \(a+a'\) with end value \(e^{(\Theta+\Theta')X}\), and \(\lambda\sum_s\Re V(a,s)\) when all angles are zero. Let \(R(\lambda)\) be the ratio of these two partition functions. At \(\lambda=0\) minus its logarithm is the left side. As \(\lambda\to\infty\) the layer \(x_0=a\) freezes and minus the logarithm tends to the right side. We show that \(R\) is nonincreasing.
+
+Write \(V=(z,w)\in\mathbb C^2\) so that \(V\mapsto Ve^{\Theta X}\) multiplies \(z\) by \(e^{i\Theta}\), and put \(|z|=\cos\alpha\), \(|w|=\sin\alpha\), \(\alpha\in[0,\pi/2]\), with phases \(\theta,\varphi\). The coupling of two spins is \(\cos\alpha\cos\alpha'\cos(\theta-\theta')+\sin\alpha\sin\alpha'\cos(\varphi-\varphi')\). The ends of the slab have \(w=0\), so the phases \(\varphi\) see neither the angles nor \(\lambda\). Given all \(\alpha\) there are two ferromagnetic \(XY\) models with partition functions \(Z_1(\alpha;\text{angles})\) and \(Z_2(\alpha)\). By Ginibre's inequality \cite{Gi}, with \(\langle\cdot\rangle\) at zero angles and \(\langle\cdot\rangle'\) at the given ones, \(\langle\cos(\theta_x-\theta_y+\text{const})\rangle'\le\langle\cos(\theta_x-\theta_y)\rangle\) and similarly for the fields. So \(r(\alpha)=Z_1(\alpha;\text{angles})/Z_1(\alpha;0)\) is nonincreasing in each coupling and each field, hence nondecreasing in each \(\alpha_x\).
+
+At zero angles the law of \(\alpha\) has density proportional to \(\prod\sin2\alpha_x\,Z_1(\alpha;0)Z_2(\alpha)\). Its logarithm has nonnegative mixed second derivatives: in \(Z_1\) all couplings and fields decrease in \(\alpha\), in \(Z_2\) they increase, the covariances of the cosines are nonnegative by Ginibre's inequality, and \(\partial_{\alpha_x}\partial_{\alpha_y}\) of the coupling of \(x,y\) is nonnegative in both models. The law therefore satisfies the FKG condition \cite{FKG}. This use of two plane rotator models, with Ginibre's inequality for the angles and the FKG inequality for the moduli, is the method of Kunz, Pfister and Vuillermot \cite{KPV} and of Dunlop \cite{Du}. Let \(M(\alpha)=\sum_s\cos\alpha_{(a,s)}\langle\cos\theta_{(a,s)}\rangle\), which is nonincreasing in \(\alpha\). Then
+\[
+ \partial_\lambda\log R\le\frac{\E[r\,M]}{\E[r]}-\E[M]\le0 .
+\]
+Second derivatives at zero angles give \(K_{a+a',1}(\Theta+\Theta')^2\le K_{a,1}\Theta^2+K_{a',1}\Theta'^2\). Optimize over \(\Theta/\Theta'\).
+\end{proof}
+
+The argument stops at width one. In a plaquette with four free links the terms of the expansion in \(z,w\) have both signs.
+
+\section{The inequality that is missing}\label{wall}
+
+Let \(b=b_1+b_2\) with \(b_1,b_2\ge1\), \(F_{a,b}(\Theta)=-\log Z_{a,b,\cT}(e^{\Theta X})\), and consider
+\begin{equation}\label{W}
+ F_{a,b}(\Theta_1+\Theta_2)-F_{a,b}(0)\le\big[F_{a,b_1}(\Theta_1)-F_{a,b_1}(0)\big]+\big[F_{a,b_2}(\Theta_2)-F_{a,b_2}(0)\big].
+\end{equation}
+Let \(p_\Theta\) be the density, with respect to the Haar measure, of the links of the median wall \(x_1=b_1\) in the cylinder of holonomy \(e^{\Theta X}\). At a flat wall that divides the flux into \(\Theta_1\) and \(\Theta_2\) the cylinder splits, and \(p_{\Theta_1+\Theta_2}(\text{flat})=Z_{a,b_1}(e^{\Theta_1X})Z_{a,b_2}(e^{\Theta_2X})/Z_{a,b}(e^{(\Theta_1+\Theta_2)X})\). So \eqref{W} says exactly that \emph{a flat median wall is most probable when no flux passes}. It holds for \(a=1\) by Theorem~\ref{width}, exchanging the roles of the two directions, and for \(U(1)\) by Ginibre's inequality.
+
+\begin{corollary}[conditional]\label{cond}
+If \eqref{W} holds for \(\su(2)\) at a given \(\beta\), for all \(a,b_1,b_2\) and small angles, then \(\Kt_{a,b}(\cT)\le B(\beta)\) for all \(a\ge2\), all even \(b\) and all \(\cT\).
+\end{corollary}
+\begin{proof}
+Cutting \(b\) into \(b/2\) strips of width two gives \(K_{a,b}\le(2/b)K_{a,2}\). Hence \(\Kt_{a,b}\le\Kt_{a,2}=\Kt_{2,a}\).
+\end{proof}
+
+\paragraph{The inequality without flux.}
+Let \(a\ge2\) and put the holonomy in equal parts on the \(2b\) contour links of the two sides \(x_0=0\) and \(x_0=a\). Let \(c\) run over the \(2b|\cT|\) plaquettes of the \(01\)-plane that contain one of these links, \(U_c\) being the loop based at the wall, and put \(\mathcal J=\beta\sum_cX\cdot\Im U_c\). As in \eqref{ring}, \(4b^2K_{a,b}=\beta\sum_c\langle\Re U_c\rangle-\operatorname{Var}\mathcal J\). Freezing the median wall to its flat value divides this flux in the proportion \(b_1:b_2\), and the same identity holds with the same \(\mathcal J\) in the frozen system. So for \(\Theta_1:\Theta_2=b_1:b_2\) and to second order in the angles, \eqref{W} is equivalent to
+\begin{equation}\label{F}
+ \beta\sum_c\big(\langle\Re U_c\rangle_{\rm frozen}-\langle\Re U_c\rangle\big)+\operatorname{Var}\mathcal J-\operatorname{Var}_{\rm frozen}\mathcal J\ \ge\ 0 .
+\end{equation}
+This form is enough for Corollary~\ref{cond}. It contains neither a flux nor a transport into the interior. It would follow if freezing the wall raised the mean plaquette along the two sides and lowered the fluctuation of the current \(\mathcal J\).
+
+\begin{proposition}\label{gauge}
+Let \(\ell_2,\ell_3\ge4\) be even and \(\beta\ge7\). Then \(\Kt_{2,2}(\cT)\le\Kt_{2,1}(\cT)\). This is \eqref{F} for \(a=2\), \(b_1=b_2=1\).
+\end{proposition}
+\begin{proof}
+By Section~\ref{one}, \(Z_{2,1,\cT}(e^{\Theta X})\) is the partition function of spins \(V_s\in S^3\), \(s\in\cT\), with coupling \(\beta\) in a field of strength \(2\beta\cos(\Theta/2)\) along \(e_0=1\). Hence \(\Kt_{2,1}=\beta m\), with \(m=\langle V_s\cdot e_0\rangle\) at field \(2\beta\). We bound \(m\) from below by Gaussian domination \cite{FSS}. For a unit vector \(v\perp e_0\) and a real function \(\phi\) on \(\cT\) let \(Z(\phi)\) be the integral of
+\[
+ \exp\Big(-\tfrac\beta2\sum_{\langle s,s'\rangle}|V_s-V_{s'}+(\phi_s-\phi_{s'})v|^2-\beta\sum_s|V_s+\phi_sv-e_0|^2\Big).
+\]
+Reflections of the torus bound \(Z(\phi)\) by the geometric mean over \(s\) of its values at the constant functions \(\phi_s\). For constant \(\phi\), \(Z(\phi)/Z(0)=\exp|\cT|\big[q(\sqrt{1+\phi^2})-q(1)-\beta\phi^2\big]\), \(q(t)\) being the pressure in the field \(2\beta t\). As \(q'\le2\beta\) and \(2(\sqrt{1+\phi^2}-1)\le\phi^2\), this is at most 1. Choosing \(\phi\) proportional to the Green function gives
+\[
+ \E\,e^{t\,v\cdot V_s}\le e^{t^2\sigma^2/2},\qquad \sigma^2=\frac G\beta,\qquad G=\frac1{|\cT|}\sum_p\frac1{2+\lambda_p}\le\frac{31}{160}.
+\]
+The last bound is the value for \(\ell_2=\ell_3=4\); \(G\) is a sum over periods of the Green function of \(\mathbb Z^2\), which decreases in each \(|x_\mu|\). Let \(V^\perp\) be the part of \(V_s\) orthogonal to \(e_0\). Then \(\E|V^\perp|^2\le3\sigma^2\), and averaging over \(v\) in the sphere, \(\E[\sinh(t|V^\perp|)/(t|V^\perp|)]\le e^{t^2\sigma^2/2}\), hence \(\E|V^\perp|^4\le120\min_{y>0}(e^{y/2}-1)y^{-2}\sigma^4\le47\sigma^4\). The chessboard estimate gives \(\PP(V_s\cdot e_0<0)\le P_0:=\frac12e^{2\beta}/M\) with \(\log M=\max_t[\log A(t)-t\rho(t)+2\beta\rho(t)+2\beta\rho(t)^2]\), \(A(t)=2I_1(t)/t\), \(\rho=I_2/I_1\), the lower bound for the pressure from product measures. Since \(\sqrt{1-r}\ge1-\frac r2-\frac{r^2}2\) on \([0,1]\),
+\[
+ m\ge1-\tfrac32\sigma^2-\tfrac{47}2\sigma^4-2P_0 .
+\]
+By Theorem~\ref{doubling} it suffices that the right side is at least \(B(\beta)/\beta\). At \(\beta=7\) the trial value \(t=41\) gives \(\log M>22\), and the two numbers are \(0.9402\) and \(0.9387\). For larger \(\beta\) multiply both deficits by \(\beta\). On one side \(\beta-B(\beta)=\frac{6e^2}{7(1+e)}+\frac{\beta e^2}{24\beta+3}\) increases. On the other side \(\frac32\beta\sigma^2\) is constant and \(\frac{47}2\beta\sigma^4\) decreases. So does \(\beta P_0\), because \(\log M\) is convex in \(\beta\) and vanishes at 0, so that its slope beyond 7 exceeds 3.
+\end{proof}
+
+At smaller \(\beta\) the numerical margin is large. With \(g_1,g_3\) two opposite rays and \(v=g_1+g_3\), the comparison would follow for all \(\beta\) and \(\cT\) if the sum \(\sum_sv_s\cdot\langle x_s\rangle\) in the \(O(4)\) model with fields \(\beta v_s\), \(|v_s|\le2\), and couplings \(\beta\,x_s\cdot(U_{s,\mu}x_{s+\mu})\), \(U_{s,\mu}\in\su(2)\), were largest for aligned fields of length two and \(U=1\). We found no violation in small systems and have no proof.
+
+We do not know a proof of \eqref{W} or \eqref{F}. It should not be a general correlation inequality: with \(N_s\) adjoint real scalars the one-loop coefficient of the running coupling is proportional to \(22-N_s\), so with enough scalars the sign should be lost on large sections. This is a one-loop heuristic, not a proof. A decrease to zero at large scales would follow from a strict form, for instance \(\Kt_{2R}\le\Kt_R-c\min(1,\Kt_R)\) for squares with \(\cT\) of side \(R\), with \(c>0\) independent of \(R\) and \(\beta\). Theorem~\ref{doubling} proves it for \(R=1\). By Proposition~\ref{parallel} such an inequality has to compensate the cost of widening the torus.
+
+\section{From monotonicity to zero}\label{soft}
+
+One can aim at a comparison instead of a rate. For the two-dimensional \(O(3)\) model Li \cite{Li} deduces that the stiffness tends to zero from three facts: pinning more spins does not lower the stiffness, with an estimate at finite angles; the stiffness is classically scale invariant; and a large twist \(A\) costs at most \(C\beta A\), because it can be unwound through the third component, while a positive limiting stiffness would require a cost of order \(A^2\). The last fact has an analogue here. We use the box \(Q_L=\{0,\dots,L\}^4\) with all links of its boundary fixed to the abelian field \(\omega_A\) of uniform flux \(t=A/L^2\) in the \(12\)-plane, \(\omega_\ell=\exp(ta_\ell X)\) with \(a_2=x_1\) and \(a_\mu=0\) otherwise, as in \cite{EW}. Boundary plaquettes in \(k\) boundary hyperplanes have weight \(2^{-k}\).
+
+\begin{lemma}[Classical cost of a large flux]\label{unwind}
+There is a constant \(C\) such that for all \(L\ge1\) and \(1\le A\le L^2\) the boundary field \(\omega_A\) extends to an \(\su(2)\) lattice field \(B\) on \(Q_L\) with \(\sum_p(1-\Re B_p)\le CA^{3/2}\).
+\end{lemma}
+\begin{proof}
+Let \(r=\sqrt{2\pi/t}\), so \(r>1\). In the plane the connection \(tx_1dx_2\,X\) defines a \(U(1)\) bundle with flux \(2\pi\) over the torus of side \(r\). As \(\su(2)\) is simply connected, the associated \(\su(2)\) bundle is trivial. Hence a gauge transformation \(g(x_1,x_2)\) turns the connection into an \(r\)-periodic one-form \(\alpha\) with values in the Lie algebra, and by scaling \(|\alpha|\le C/r\), \(|\partial\alpha|\le C/r^2\). If \(L\le2r\) then \(A\le8\pi\), and the abelian extension costs at most \(\frac12t^2L^2(L+1)^2\le2A^2\le CA^{3/2}\). Otherwise let \(\eta\) be a function on \([0,L]^4\) equal to 1 on the boundary and to 0 at distance at least \(r\) from it, with \(|\nabla\eta|\le C/r\). The curvature of \(\eta\alpha\) is \(\eta\,d\alpha+d\eta\wedge\alpha+\eta^2\alpha\wedge\alpha\), at most \(C/r^2\), and vanishes where \(\eta=0\). Let \(B\) be the parallel transports of \(\eta\alpha\) along the links, transformed back by \(g\). On the boundary they equal \(\omega_A\). The holonomy of a unit square differs from 1 by at most the integral of the curvature, so \(1-\Re B_p\le C/r^4\) for the at most \(CL^3r\) plaquettes near the boundary, and 0 for the others. The sum is at most \(C(L/r)^3\).
+\end{proof}
+
+For \(U(1)\) the flux cannot be unwound, and for fixed \(A\) and large \(L\) the cost stays of order \(A^2\). Write \(F_L(A)\) for minus the logarithm of the partition function of \(Q_L\) with boundary field \(\omega_A\), and \(\widetilde J_L=\partial_A^2F_L(0)\). Classically \(\widetilde J_L=\beta\) for every \(L\).
+
+\begin{theorem}[conditional]\label{softthm}
+Fix \(\beta\). Assume that \(\widetilde J_n\ge0\) and that the following holds for all \(m,n\ge1\) and \(1\le A\le(mn)^2\), with \(L=mn\) in (i).
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] \(F_L(A)-F_L(0)\) is at most \(\beta\) times the least classical cost of an extension of \(\omega_A\).
+\item[(ii)] \(\widetilde J_{mn}\le\widetilde J_n\), and
+\[
+ F_{mn}(A)-F_{mn}(0)\ \ge\ m^4\big[F_n(A/m^2)-F_n(0)\big]-\epsilon_A\big(\widetilde J_n-\widetilde J_{mn}\big),
+\]
+where the function \(\epsilon_A\), which may depend on \(\beta\) but not on \(m,n\), vanishes at 0 and satisfies \(\epsilon_A(\delta)\to0\) as \(\delta\to0\).
+\end{enumerate}
+Then \(\inf_n\widetilde J_n=0\), and \(\widetilde J_{n_k}\to0\) along every sequence in which \(n_k\) divides \(n_{k+1}\) and every integer divides some \(n_k\).
+\end{theorem}
+\begin{proof}
+Let \(\widetilde J_*=\inf_n\widetilde J_n\) and choose \(n\) with \(\widetilde J_n\le\widetilde J_*+\delta\). Then \(0\le\widetilde J_n-\widetilde J_{mn}\le\delta\) for all \(m\). As \(m\to\infty\) with \(n\) fixed, \(m^4[F_n(A/m^2)-F_n(0)]\to\frac12A^2\widetilde J_n\), since \(F_n\) is smooth and even. By (i), (ii) and Lemma~\ref{unwind}, \(C\beta A^{3/2}\ge\frac12A^2\widetilde J_*-\sup_{\delta'\le\delta}\epsilon_A(\delta')\). Let \(\delta\to0\), then \(A\to\infty\). The last statement follows from \(\widetilde J_{mn}\le\widetilde J_n\).
+\end{proof}
+
+The first term on the right of (ii) is the cost when all hyperplanes \(x_\mu\in n\mathbb Z\) are pinned to the uniform flux. Condition (ii) is therefore a comparison of free and pinned walls of the same kind as \eqref{W}, together with a stability estimate at finite flux. It contains no rate, but it is not a weaker statement than a decrease: with (i) it forces \(\widetilde J_n>\inf_m\widetilde J_{mn}\) as long as \(\widetilde J_n>0\). For the \(O(3)\) model both parts of (ii) come from one coupling of integer currents, and (i) from Jensen's inequality with a rotation at each site. Here rotations of the links do not see the curl, and Jensen's inequality gives a cost that grows with \(L\). We have no analogue of the coupling either. Neither (i), nor (ii), nor \(\widetilde J_n\ge0\) is proved here. For \(U(1)\) the cost of a flux is quadratic and the conclusion fails, as it should at weak coupling.
+
+Following Li one should compare the ratios \(P=e^{-(F(A)-F(0))}\); a bound \(0\le P_{\rm free}-P_{\rm pinned}\le\frac12A^2(\widetilde J_n-\widetilde J_{mn})\) would, together with (i), imply (ii) at each fixed \(\beta\) when \(\widetilde J_n-\widetilde J_{mn}\) is small, which is all the proof uses: by (i) and the abelian extension \(P_{\rm free}\ge e^{-\beta A^2/2}\), so that \(P_{\rm pinned}\) stays away from zero. A function \(\epsilon_A\) independent of \(\beta\) cannot be expected for the free energies: the classical costs in (ii) already differ for large \(A\), so that at large \(\beta\) the deficit is of order \(\beta\). In simulations the difference of the two costs in (ii) agrees with \(\frac12A^2(\widetilde J_n-\widetilde J_{mn})\) within four per cent for \(n=1\), \(m=2\), \(\beta=1,2.5,6\), \(A\le4\), and within about ten per cent for \(n=2,3\), \(m=2\), \(1.5\le\beta\le4\), \(A\le8\). In all these cases \(\widetilde J_n-\widetilde J_{mn}\ge0.12\), so the regime of small differences is not tested. Cooling of the box of side 8 finds classical costs, boundary plaquettes included with their weights, between \(1.7A^{3/2}\) and \(2.1A^{3/2}\) for \(12\le A\le48\), while up to \(A\approx10\) it finds nothing appreciably below the abelian field.
+
+\section{One transverse period fixed: the boundary layer}\label{raylayer}
+
+The value \(\Kt\) can also tend to zero for a reason that involves only the \emph{rays}, the links joining the wall to the interior. Durhuus and Fr\"ohlich \cite{DF} reduced layers of a gauge theory to spins in a background field. We combine this reduction with a theorem of D.~Z.~Liu \cite[Theorem~2.1]{DYLiu} on charged correlations of two-dimensional models with a non-abelian symmetry, in any invariant background and with any boundary condition. That paper is an unrefereed preprint which builds on the method of OpenAI for the \(O(4)\) model \cite{AO4}.
+
+\begin{proposition}\label{raydecay}
+Let \(a,b\ge2\), \(N=2(a+b)-4\), \(\cT=\mathbb Z_\ell\times\mathbb Z_k\), \(B=k\beta\), and \(s=\exp\{\pi B+C_0\sqrt{(1+B)\log(2+B)}\}\). With absolute constants \(C_0,C,c>0\),
+\[
+ |K_{a,b}(\cT)|\le
+ \begin{cases}
+ C(1+B)^3s^2\,\ell\,e^{-cN/s}&\text{if }\ell\ge N,\\[2pt]
+ CB^2\,\ell^2\min\big\{e^{-c\ell/s},\,e^{-cN/((1+B)\ell)}\big\}&\text{if }\ell<N.
+ \end{cases}
+\]
+Hence \(|K_{a,b}(\cT)|\le C_B\,\ell\,e^{-c_B\sqrt N}\) for every \(\ell\), with \(C_B,c_B>0\) depending only on \(B\). The same bounds hold in dimension three, with \(\cT=\mathbb Z_\ell\) and \(k=1\). They hold as well when the weight of the plaquettes without rays is replaced by any finite positive measure on the interior links that does not depend on \(h\).
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction.} Fix the interior links. Orient the rays from the wall. The \(N\) rays of a transverse slice form a cycle in which neighbours lie on a common plaquette of the outer ring. Write the rays as \(q_xr_{x,j}\) with \(x\in\mathbb Z_N\times\mathbb Z_\ell\), \(j\in\mathbb Z_k\) and \(r_{x,0}=1\). Haar measure factorizes, and we fix the \(r\)'s too. Plaquettes joining two slices \(j\) do not depend on \(q\). On each edge \(e=(x\to y)\) of \(\mathbb Z_N\times\mathbb Z_\ell\) the \(k\) remaining plaquettes add up to \(b_e\Re(u_eq_yU_eq_x^{-1})\) with \(0\le b_e\le B\) and \(U_e\in\su(2)\), since a sum of \(k\) unit quaternions is a quaternion of norm at most \(k\). The factor \(u_e\) is the wall path. By a gauge transformation of the wall, \(u_e=e^{t_1X}\) on the \(\ell\) edges of one seam, \(u_e=e^{t_2X}\) on those of a second seam at distance \(N/2\) along the cycle, and \(u_e=1\) elsewhere. Rotating the columns between the seams from the left shows that the integral over \(q\) is a class function of \(e^{(t_1+t_2)X}\). Its gradient vanishes at 1, and no edge lies on both seams, so its curvature there is
+\begin{equation}\label{seams}
+ -\partial_{t_1}\partial_{t_2}\log\int(\cdots)\Big|_0=-\sum_{e\in1,\,f\in2}\langle j_ej_f\rangle,\qquad j_e=b_e\Re(Xq_yU_eq_x^{-1}),
+\end{equation}
+without contact term. Averaged over the fixed links with their marginal law at \(h=1\), it equals \(K_{a,b}(\cT)\). The measure \(\langle\cdot\rangle\) at \(h=1\) is invariant under \(q\mapsto gq\), and the average of \(j_e(gq)\) over \(g\) is zero. We call such functions charged. Moreover \(|j_e|\le B\). Put \(M=\min(N,\ell)\).
+
+\emph{First bound.} Let \(M\ge12\) and let \(D\) be the set of sites at distance less than \(\lfloor M/6\rfloor\) from \(e\). Then \(D\) and its outer boundary embed in \(\mathbb Z^2\), and \(f\) lies outside \(D\). Given the spins outside \(D\), \cite[Theorem~2.1]{DYLiu} applies inside \(D\), with \(\su(2)\) acting from the left, interactions \(\Re(q_yU_eq_x^{-1})\), couplings in \([0,B]\) and pinned outer boundary; in the notation of that paper \(\kappa_2=1\) and \(\Gamma_{\su(2)}=4\). Hence \(|\langle j_ej_f\rangle|\le B\sup|\langle j_e\mid D^c\rangle|\le CB^2e^{-cM/s}\). For \(M<12\) this is trivial.
+
+\emph{Second bound.} It is self-contained, a Mermin--Wagner argument in strips. Call the longer of the two circles longitudinal, the one of length \(\ell\) if \(\ell=N\); a row is a set of \(M\) sites with the same longitudinal coordinate. Let \(d\) be the distance between the projections of \(e\) and \(f\) to the longitudinal circle. Put \(H=\lceil(1+B)M\rceil\), and as long as \(iH+1<d\) let \(R_i\) be the two rows at distance \(iH+1\) from the projection of \(e\), one on either side. They are distinct, and \(f\) lies outside. We claim that \(m_i=\sup|\langle j_e\mid R_i\rangle|\) satisfies \(m_{i+1}\le(1-e^{-\pi^2})m_i\). Fix the spins on \(R_{i+1}\), and let \(W(g)\) be the integral over the two strips between \(R_i\) and \(R_{i+1}\) when the spins on \(R_i\) are rotated from \(q\) to \(gq\). Join a maximizer \(g_0\) of \(W\) to a minimizer by \(g(\tau)=e^{\tau Y}g_0\), \(|Y|=1\), \(0\le\tau\le\tau_0\le\pi\). Rotate the strip rows by \(e^{\tau'Y}\), with \(\tau'\) interpolating linearly from \(\tau\) to 0 in \(H\) steps. Then \(\tau\) enters only the \(2MH\) edges between successive rows, with rate \(1/H\). Since a variance is nonnegative, \((\log W(g(\tau)))''\ge-2MH\cdot B/H^2\ge-2\), and the first derivative vanishes at \(\tau=0\). So \(\min W\ge e^{-\pi^2}\max W\). Now \(\langle j_e\mid R_{i+1}\rangle\) is the average of \(\varphi=\langle j_e\mid R_i\rangle\) for a density which, on each orbit \(\{gq\}\) of values on \(R_i\), is a constant times \(W(g)\). As \(\varphi\) has mean zero on each orbit, \(W\) may be replaced by \(W-\min W\) in the numerator, which proves the claim. Therefore \(|\langle j_ej_f\rangle|\le CB^2e^{-cd/((1+B)M)}\).
+
+\emph{Summation.} If \(\ell<N\), then \(d=N/2-1\) for all \(\ell^2\) pairs, and the two bounds give the second line of the statement. If \(\ell\ge N\), fix \(e\); there are at most two edges \(f\) for each \(d\). Use the first bound for \(d\le(1+B)N^2/s\) and the second one beyond; the sum over \(f\) is at most \(CB^2(1+B)N^2e^{-cN/s}\), and \(N^2e^{-cN/(2s)}\le Cs^2\). Finally, for \(\ell<N\) write \(\ell^2\le\ell N\) and use the first term of the minimum if \(\ell\ge\sqrt N\), the second one otherwise.
+\end{proof}
+
+Thus in dimension three at fixed \(\beta\), and in dimension four at fixed \(\beta\) when one period stays bounded, \(\Kt_{a,b}(\cT)\) tends to zero faster than any power of \(N\), uniformly in \(\ell\), whatever the interior links do. The frozen wall causes this; it says nothing about the decay of correlations in the interior. In four-dimensional cubes \(k\) grows with \(N\), and the proposition gives no decay at fixed \(\beta\).
+
+
+\section{What a small value does not give}
+
+Even if \(K_{R}\) becomes small, several facts separate it from an area law. The boundary layer of Section~\ref{raylayer} is one. Here are three more. Put a sign \(-1\) on all transverse copies of one \(01\)-plaquette of the rectangle. For a wall field \(\eta\) let \(I_\pm(\eta)\) be the integrals without and with this sign. For the flat wall \(I_-(\mathbf1)/I_+(\mathbf1)=Z(-1)/Z(1)\). A gluing argument over a tiling of the plane has to control \(I_-/I_+\) for typical walls and long tori.
+
+\begin{proposition}\label{notmax}
+Let \(a=b=2\), \(\ell_2=\ell_3=\ell\ge2\). For small \(\varepsilon>0\) let \(\eta_\varepsilon\) be the wall field with contour links 1 and transverse links \(P_2=e^{\varepsilon\mathbf i}\), \(P_3=e^{\varepsilon\mathbf j}\). If \(\varepsilon\) is small enough and \(\beta\ge\beta_0(\varepsilon,\ell)\), then \(I_-(\eta_\varepsilon)/I_+(\eta_\varepsilon)<I_-(\mathbf1)/I_+(\mathbf1)\).
+\end{proposition}
+\begin{proof}
+Let \(E_\pm(\varepsilon)\) be the minima of the action divided by \(\beta\), without the plaquettes inside the wall. In a layer with the sign the four rays satisfy \(g_1\cdot g_2+g_2\cdot g_3+g_3\cdot g_4-g_4\cdot g_1\le|g_1+g_3|+|g_3-g_1|\le2\sqrt2\), with equality only if \(g_1\perp g_3\). Hence \(E_-(0)-E_+(0)=\ell^2(4-2\sqrt2)=:\Delta\). Rays 1 and interior links \(P_\mu\) give \(E_+(\varepsilon)\le2\ell^2\sin^4\varepsilon\). Suppose \(E_-(\varepsilon)-E_+(\varepsilon)\le\Delta\) along a sequence \(\varepsilon\to0\). The \(01\)-plaquettes cost at least \(\Delta\), so in a minimizer each mixed plaquette costs \(O(\varepsilon^4)\), and the interior transverse links are \(g_c(s)P_\mu g_c(s+\mu)^{-1}+O(\varepsilon^2)\) for each ray \(c\). Multiplying along a period, \(g_c(s)P_\mu^{\ell}g_c(s)^{-1}\) is independent of \(c\) up to \(O(\varepsilon^2)\). Divide the differences by \(\varepsilon\) and pass to a limit of the rays: every \(g_c^{-1}g_{c'}\) commutes with \(\mathbf i\) and \(\mathbf j\), so it is \(\pm1\). This contradicts \(g_1\perp g_3\) in the limit. Hence \(E_-(\varepsilon)-E_+(\varepsilon)>\Delta\) for all small \(\varepsilon>0\), and Laplace's principle gives the claim.
+\end{proof}
+
+\begin{proposition}\label{long}
+For \(a=b=2\), \(\ell_2=\ell_3=\ell\ge2\) and every \(\beta>0\), \(Z(-1)/Z(1)\le\exp(-\ell^2\beta^4e^{-72\beta}/640)\).
+\end{proposition}
+\begin{proof}
+Let \(A_s,C_s\) be two opposite rays. Given the transverse links \(U\) between centres, each of the other two rays is a field \(x\) with weight \(D_U(x)=\exp(\beta\sum_{s,\mu}\Re(x_sx_{s+\mu}^{-1}U_\mu(s)^{-1}))\). Put \(f_U(v)=\int D_U(x)e^{\beta\sum v_s\cdot x_s}dx\), and let \(\nu\) collect the Haar measures, the \(23\)-plaquettes, \(D_U(A)\) and \(D_U(C)\). Then \(Z(1)\) and \(Z(-1)\) are proportional to \(\int f_U(A+C)^2d\nu\) and \(\int f_U(A+C)f_U(A-C)d\nu\). As \(C\mapsto-C\) preserves \(\nu\), the ratio is the Hellinger affinity \(\int\sqrt{d\mu_+d\mu_-}\) of the probabilities \(\mu_\pm\propto f_U(A\pm C)^2\nu\).
+
+Choose at least \(\ell^2/5\) pairwise non-adjacent transverse sites. Condition on \(U\) and on the pairs \((A_s,C_s)\) elsewhere, then reveal the pairs at the chosen sites one after the other. For any common past the density of the current pair \((a,c)\) with respect to Haar measure is
+\[
+ p_\pm(a,c)=\frac{d(a,c)}{N_\pm}\int e^{\beta(a\pm c)\cdot(x+y)}\,d\pi_\pm(x,y),
+\]
+where \(x,y\) are the hidden rays at this site in the two factors of the square. The eight couplings to the neighbours give \(e^{-8\beta}\le d\le e^{8\beta}\), so \(N_\pm\le e^{12\beta}\), and the densities of \(\pi_\pm\) are at least \(e^{-16\beta}\). Test with \(G=a\cdot c/d(a,c)\), \(|G|\le e^{8\beta}\). For \(v=x+y\), \(\int\!\int a\cdot c\,e^{\beta(a\pm c)\cdot v}=\pm\big|\int a\,e^{\beta a\cdot v}da\big|^2\), and \(\big|\int a\,e^{\beta a\cdot v}da\big|\ge\beta|v|/4\) by \(\sinh u\ge u\). Since \(\int\!\int|x+y|^2=2\), \(\pm\E_{p_\pm}G\ge\frac{\beta^2}8e^{-28\beta}\). The total variation distance of \(p_+,p_-\) is then at least \(\frac{\beta^2}8e^{-36\beta}\), and their affinity at most \(1-\frac{\beta^4}{128}e^{-72\beta}\). Integrating the pairs from the last to the first, the affinity of \(\mu_+,\mu_-\) is at most the product of these factors.
+\end{proof}
+
+So for a fixed section the parity of the flux becomes visible at every coupling when the torus is long, although \(K_{2,2}\) at \(\ell=2\) tends to zero with \(\beta\). The third fact concerns strong coupling.
+
+\begin{proposition}[Strong coupling: perimeter, not area]\label{perimeter}
+Let \(a,b\ge5\), \(\ell_2,\ell_3\ge2\), \(N=2(a+b)-4\) and \(L=3N-4=6(a+b)-16\). If \(ab>L\), then at fixed sizes, as \(\beta\to0\),
+\[
+ K_{a,b}(\cT)=16\,|\cT|\,(\beta/4)^{L}+O(\beta^{L+1}).
+\]
+For the group \(\mathrm U(1)\) with weight \(e^{\beta\cos}\) and the same walls the response is \(2|\cT|(\beta/2)^{ab}+O(\beta^{ab+1})\).
+\end{proposition}
+\begin{proof}
+Drop the plaquettes inside the wall, so that \(Z=1\) at \(\beta=0\), and expand in occurrences of plaquettes, counted with repetition. Spread the angle over the contour links, \(\Theta=\sum_e\Theta_e\), equally in all slices. By the gauge transformations of the wall each integrated term depends on \(\sum_e\Theta_e\) only, so a term of frequency \(n\) in \(\Theta\) has frequency \(n\) in every \(\Theta_e\). One occurrence changes this frequency by at most one. Hence over each of the \(N\) cells of the rectangle that touch the contour (the crown) there are at least \(|n|\) occurrences. Change the sign of all transverse copies of a free link of the rectangle. Mixed plaquettes contain two copies and do not change. So the numbers of occurrences over any two cells have the same parity, which is that of \(n\). A term with \(n\) odd therefore has order at least \(ab\), and one with \(|n|\ge4\) has order at least \(4N>L\).
+
+Let \(n=\pm2\). The crown takes at least \(2N\) occurrences. Let \(H\) be one of the \(N-4\) links that separate the crown from the remaining cells, the hole. Some copy of \(H\) lies in a mixed plaquette of the term, or there are occurrences, hence at least two, over the cell of the hole adjacent to \(H\). Otherwise each copy of \(H\) is read by one crown plaquette only. Its integration replaces the whole power of this plaquette, however often it occurs, by a constant, and the frequency of the contour link of that cell is zero. A mixed plaquette serves one \(H\), a cell of the hole at most two. So the order is at least \(2N+(N-4)=L\). In case of equality, cells of the hole could only be used at its corners, twice. But such a cell has a link towards the centre which nothing else reads, since \(a,b\ge5\), and integrating it replaces all occurrences over the cell by a constant, so that its links \(H\) are not served. Thus at order \(L\) there are two occurrences over each crown cell, one mixed plaquette for each \(H\), and nothing else.
+
+The mixed plaquette of \(H\) reads \(H\) in two different slices. Changing the sign of one copy of \(H\) shows that the crown cell at \(H\) is occupied once in each of these two slices, and changing the sign of one copy of a ray shows that the two slices are the same all around the crown. Changing the sign of a transverse link at a vertex of the hole shows that the strip of mixed plaquettes uses the same transverse edge all around. This leaves \(2|\cT|\) terms: two crowns in neighbouring slices, joined along the hole by a strip. Each plaquette contributes \((\beta/2)\chi_2\), and integrating the \(d\) rungs of an annulus of \(d\) plaquettes between contours of holonomies \(g\) and \(g'\) gives \((\beta/4)^d\chi_2(g)\chi_2(g')\). With \(C,C'\) the holonomies around the hole in the two slices, a term equals \((\beta/4)^L\chi_2(h)^2\int\chi_2(C)^2\chi_2(C')^2=(\beta/4)^L\chi_2(h)^2\), and \(-\partial_\Theta^2\chi_2(e^{\Theta X})^2|_0=8\).
+
+For \(\mathrm U(1)\), rotate the phase of all copies of a free link. The signed numbers of occurrences over all cells are then equal to \(n\), so the order is at least \(|n|ab\). At order \(ab\) the only terms are full sheets in one slice, with either orientation.
+\end{proof}
+
+The square \(\chi_2(h)^2=1+\chi_3(h)\) contains the adjoint charge, which gluons screen; for \(\mathrm U(1)\) the two sheets have opposite phases and their product does not depend on \(h\). Screening of adjoint charges at strong coupling is classical \cite{HMPW,GrH}. Here it means that, at fixed sizes, the leading power of \(\beta\) in \(K_{a,b}\) is set by the perimeter and not by the area. On such a box, for instance \(11^4\), \(\su(2)\) is stiffer than \(\mathrm U(1)\) at the same \(\beta\) as soon as \(\beta\) is small enough; the estimate is not uniform in the size. The part of \(Z\) that is odd under \(h\mapsto-h\) does not contain this term, which enters \(Z(-1)/Z(1)\) only as a correction of higher order.
+
+An argument from \(K_R\) to an area law has to work at bounded aspect ratio, average over walls and separate the part of \(Z\) that is odd under the centre. A mass gap would require more.
+
+\section{Exploratory measurements}
+
+Table~\ref{mc} gives heat-bath estimates of \(K_R\) for the square of side \(R\) and the torus of side \(R\), a few seconds of computing per point. The parentheses contain statistical errors in the last digit, without a study of autocorrelations. In the measured range a doubling lowers \(K_R\) by \(0.3\) or more, within errors, as long as \(K_R\ge0.5\), and most around \(K_R\approx1\). No proof uses these numbers.
+
+\begin{table}[ht]
+\centering
+\caption{Measured \(K_R(\beta)\), side \(R\) in all four directions.}\label{mc}
+\small
+\begin{tabular}{r|llll|ll}
+\(\beta\)&\(K_2\)&\(K_3\)&\(K_4\)&\(K_6\)&\(K_2-K_4\)&\(K_3-K_6\)\\ \hline
+1&0.157(1)&0.001(1)&0.000(2)& &0.157(2)& \\
+1.5&0.681(1)&0.158(3)&0.005(5)&\(-0.02(2)\)&0.676(5)&0.17(2)\\
+2&1.216(1)&0.857(3)&0.543(7)&0.03(4)&0.672(7)&0.83(4)\\
+2.5&1.730(1)&1.434(3)&1.219(9)&0.91(3)&0.512(9)&0.52(3)\\
+3&2.240(1)&1.956(3)&1.757(6)&1.51(5)&0.483(6)&0.44(5)\\
+4&3.251(1)&2.986(3)&2.807(7)&2.51(4)&0.443(7)&0.48(4)\\
+8&7.263(1)&7.017(3)&6.859(7)&6.71(4)&0.404(7)&0.31(4)\\
+\end{tabular}
+\end{table}
+
+\paragraph{Formal verification.}
+Lean~4 proofs of seven parts accompany this article. (1) Theorem~\ref{doubling} with its full constant, for the lattice \([0,2]\times[0,b]\times\cT\), every \(b\ge2\), all periods and every \(\beta>0\) (\texttt{theorem\_two}). The links and plaquettes are listed in the file, and the holonomy is spread over the \(2b\) plaquettes of each rectangle in the definition; the wall gauge transformation that achieves this is on paper. (2) For finite systems of spins in \(S^3\) with pair couplings \(\beta\Re(\bar q_i\,m\,q_j)\), arbitrary unit quaternions \(m\) and at most six couplings per spin: the analogue of Lemma~\ref{plaq} for a coupling between two different spins, with \(k=1\), and with \(k=2\) when no other coupling joins them; the resulting bound on the response to a flux (\texttt{ring\_two}); and, for such systems with a ring, the bound with the operator \(\mathcal A\), given a bound on the mean ring couplings and a counting condition on the couplings (\texttt{ward\_ring}). (3) The bounds of Theorem~\ref{casimir} for a given law \(\PP(n)\) (\texttt{casimir\_controls\_every\_angle}), and the series step of Proposition~\ref{series}(b) for convolutions fibred over a compact space (\texttt{series\_step}). (4) Theorem~\ref{softthm} as a statement on functions, with Lemma~\ref{unwind} and hypothesis (i) combined into one assumption (\texttt{soft\_theorem}, \texttt{tendsto\_along\_chain}). (5) Theorem~\ref{width} for the slab model of Section~\ref{one}: \(\su(2)\)-valued spins with their Haar measure on \(\{1,\dots,a-1\}\times\cT\), all lengths, all angles, every unit imaginary \(X\) and every \(\beta\ge0\), and with an arbitrary finite graph in place of \(\cT\) (\texttt{su2\_slab\_series}, \texttt{su2\_curvature\_series}, \texttt{su2\_Ktilde\_double}); the inequality for \(1/K\) is stated for positive curvatures. It is deduced from a statement on any finite graph: the ratio of the partition functions with and without twist does not increase when some spins are attached more strongly to a coplanar configuration, up to the limit where they are frozen (\texttt{R\_antitone}, \texttt{frozen\_le\_free}). The files contain proofs of the inequalities of Ginibre with phases and of FKG for continuous functions on a cube, and of the formula for the Haar measure in Hopf coordinates. (6) For the lattice cylinder of (1), \(0\le K\), \(0\le1-Z(e^{\Theta X})/Z(1)\le2K\) and \(Z(e^{\Theta X})\ge(1-\frac12K\Theta^2)Z(1)\) for every \(\Theta\) (\texttt{cylinder\_positive}), by reflection and without characters. New in version 1.2 is part (7), for Theorem~\ref{thm:three}: the passage from \eqref{eq:threecontact}, \eqref{eq:threemoment} and \eqref{eq:threet} to the stated margin, as implications between real numbers, for long periods and for unit periods (\texttt{long\_margin}, \texttt{short\_margin}), and the bound of one term of the mixture behind \eqref{eq:threet}, for every nonnegative, decreasing and convex sequence \(r_n\) (\texttt{casimir\_bound}). The integrals, the changes of variables, the transfer positivity \eqref{eq:threepd} and the properties of the Bessel ratios are on paper. The sources contain no \texttt{sorry} and use the three standard axioms. They were accepted by the kernel of Lean 4.32.0 and by the independent checker \texttt{nanoda}. The positivity of the \(c_n\) in Theorem~\ref{casimir}, Proposition~\ref{series}(a), Proposition~\ref{parallel}, Lemma~\ref{plaq} beyond the systems of (2), the bound \eqref{shape} for \(a>2\), the reduction of the cylinder of width one to the slab model, Corollary~\ref{cond}, the equivalence with \eqref{F}, Proposition~\ref{gauge}, Lemma~\ref{unwind} and Propositions~\ref{raydecay}, \ref{notmax}, \ref{long} and~\ref{perimeter} are proved on paper only, as is the elementary last inequality of Theorem~\ref{doubling}.
+
+\medskip\noindent\small\textbf{Authorship and review.} The author proposed ideas, leads and analogies, guided the research through prompts, and decided on the budget, the AI agents and the adversarial reviews. The question of what memory the vacuum keeps between two walls is the author's. The statements, the proofs and the programs were found and written by large language models of several companies, and checked by other runs of those models. No mathematician has reviewed the text and it is not peer reviewed. We know of no earlier appearance of the statements above other than those cited, but make no claim of priority.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{LNWW} M. L\"uscher, R. Narayanan, P. Weisz and U. Wolff,
+\href{https://arxiv.org/abs/hep-lat/9207009}{The Schr\"odinger functional: a renormalizable probe for non-Abelian gauge theories}, Nucl. Phys. B \textbf{384} (1992), 168--228.
+\bibitem{LSWW} M. L\"uscher, P. Weisz, R. Sommer and U. Wolff,
+\href{https://arxiv.org/abs/hep-lat/9207010}{Computation of the running coupling in the SU(2) Yang--Mills theory}, Nucl. Phys. B \textbf{389} (1993), 247--264.
+\bibitem{tH} G. 't Hooft, \href{https://doi.org/10.1016/0550-3213(79)90595-9}{A property of electric and magnetic flux in non-Abelian gauge theories}, Nucl. Phys. B \textbf{153} (1979), 141--160.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, \href{https://doi.org/10.1007/BF01608557}{Infrared bounds, phase transitions and continuous symmetry breaking}, Commun. Math. Phys. \textbf{50} (1976), 79--95.
+\bibitem{EW} K. R\'emondi\`ere, \href{https://doi.org/10.5281/zenodo.25808662}{Elastic walls and flux stiffness in four-dimensional \(\su(2)\) lattice gauge theory}, preprint (2026).
+\bibitem{Li} R. Li, \href{https://arxiv.org/abs/2612.44513}{A short proof of exponential decay in two-dimensional \(O(N)\) models}, arXiv:2612.44513 (2026), preprint.
+\bibitem{Gi} J. Ginibre, \href{https://doi.org/10.1007/BF01646537}{General formulation of Griffiths' inequalities}, Commun. Math. Phys. \textbf{16} (1970), 310--328.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, \href{https://doi.org/10.1007/BF01651330}{Correlation inequalities on some partially ordered sets}, Commun. Math. Phys. \textbf{22} (1971), 89--103.
+\bibitem{KPV} H. Kunz, C.-E. Pfister and P.-A. Vuillermot, \href{https://doi.org/10.1016/0375-9601(75)90799-9}{Correlation inequalities for some classical spin vector models}, Phys. Lett. A \textbf{54} (1975), 428--430; \href{https://doi.org/10.1088/0305-4470/9/10/019}{Inequalities for some classical spin vector models}, J. Phys. A \textbf{9} (1976), 1673--1683.
+\bibitem{Du} F. Dunlop, \href{https://doi.org/10.1007/BF01608730}{Correlation inequalities for multicomponent rotators}, Commun. Math. Phys. \textbf{49} (1976), 247--256.
+\bibitem{DYLiu} D. Z. Liu, \href{https://doi.org/10.5281/zenodo.23849842}{Exponential decay of charged correlations at all temperatures in two-dimensional lattice sigma models with non-Abelian symmetry}, preprint (2026).
+\bibitem{DF} B. Durhuus and J. Fr\"ohlich, \href{https://doi.org/10.1007/BF01222514}{A connection between \(\nu\)-dimensional Yang--Mills theory and \((\nu-1)\)-dimensional, non-linear \(\sigma\)-models}, Commun. Math. Phys. \textbf{75} (1980), 103--151.
+\bibitem{AO4} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026/paper.pdf}{Sharp mass bounds for the two-dimensional \(O(4)\) model}, preprint, September 23, 2026.
+\bibitem{OSSquare} K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}, Ann. Phys. \textbf{110} (1978), 440--471.
+\bibitem{HMPW} K. Holland, P. Minkowski, M. Pepe and U.-J. Wiese, \href{https://arxiv.org/abs/hep-lat/0302023}{Exceptional confinement in \(G(2)\) gauge theory}, Nucl. Phys. B \textbf{668} (2003), 207--236.
+\bibitem{GrH} J. Greensite and R. H\"ollwieser, \href{https://arxiv.org/abs/1411.5091}{Double-winding Wilson loops and monopole confinement mechanisms}, Phys. Rev. D \textbf{91} (2015), 054509.
+\bibitem{Can} A. Canli, \href{https://github.com/arhancanli/yang-mills-mass-gap/blob/74c2a78e2f062bcd45e0c1906f00b8ada6311301/leads/STIFFNESS_4D.md}{Is there a four-dimensional \(\su(2)\) version of the \(\mathrm O(4)\) stiffness mechanism?}, note of 22 December 2026, with a report of 23 December in the same repository.
+\bibitem{Ya} B. Yates, \href{https://doi.org/10.5281/zenodo.25582704}{Exponential moments of the electric flux in lattice gauge theory with a compact gauge group}, preprint (2026).
+\bibitem{Gei} L. Geiger, \href{https://doi.org/10.5281/zenodo.25267381}{Center twists and electric flux on isotropic Wilson lattices}, preprint (2026).
+\end{thebibliography}
+\end{document}

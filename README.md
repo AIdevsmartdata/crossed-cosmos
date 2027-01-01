@@ -9,10 +9,10 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25866534](https://doi.org/10.5281/zenodo.25866534) |
 > | [A neutral transfer gap and a thermal trace bound for a continuum mass gap in SU(2) Yang–Mills theory](papers/Paper_NeutralGap_SU2/) | [10.5281/zenodo.25865778](https://doi.org/10.5281/zenodo.25865778) |
 > | [Asymptotic freedom of a flux response in lattice gauge theory: one loop in every box](papers/Paper_OneLoopFlux_SU2/) | [10.5281/zenodo.25865694](https://doi.org/10.5281/zenodo.25865694) |
 > | [A pinning inequality for O(4) spins and SU(2) lattice gauge fields at every coupling](papers/Paper_Pinning_SU2/) | [10.5281/zenodo.25814327](https://doi.org/10.5281/zenodo.25814327) |
-> | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25814328](https://doi.org/10.5281/zenodo.25814328) |
 > | [Elastic walls and flux stiffness in four-dimensional SU(2) lattice gauge theory](papers/Paper_ElasticWalls_SU2/) | [10.5281/zenodo.25808662](https://doi.org/10.5281/zenodo.25808662) |
 > | [Curvature lowers the stiffness in the four-dimensional Migdal–Kadanoff recursion](papers/Paper_CurvatureStiffness_SU2/) | [10.5281/zenodo.25807800](https://doi.org/10.5281/zenodo.25807800) |
 > | [Sparse Fisher zeros, mean plaquettes and the gap of lattice Yang–Mills theory](papers/Paper_SparseFisherZeros_SU2/) | [10.5281/zenodo.25808759](https://doi.org/10.5281/zenodo.25808759) |

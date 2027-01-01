@@ -9,7 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
-> | [The flux stiffness of SU(2) lattice gauge theory stays below its classical value: strong coupling in every box, and thin boxes at every coupling](papers/Paper_FluxStiffnessBound_SU2/) | [10.5281/zenodo.25867469](https://doi.org/10.5281/zenodo.25867469) |
+> | [The flux stiffness of SU(2) lattice gauge theory stays below its classical value: strong coupling in every box, and thin boxes at every coupling](papers/Paper_FluxStiffnessBound_SU2/) | [10.5281/zenodo.25870211](https://doi.org/10.5281/zenodo.25870211) |
 > | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25866534](https://doi.org/10.5281/zenodo.25866534) |
 > | [A neutral transfer gap and a thermal trace bound for a continuum mass gap in SU(2) Yang–Mills theory](papers/Paper_NeutralGap_SU2/) | [10.5281/zenodo.25865778](https://doi.org/10.5281/zenodo.25865778) |
 > | [Asymptotic freedom of a flux response in lattice gauge theory: one loop in every box](papers/Paper_OneLoopFlux_SU2/) | [10.5281/zenodo.25865694](https://doi.org/10.5281/zenodo.25865694) |

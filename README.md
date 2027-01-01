@@ -9,6 +9,7 @@
 >
 > | Paper | DOI |
 > |---|---|
+> | [Asymptotic freedom of a flux response in SU(2) lattice gauge theory: one loop in every box](papers/Paper_OneLoopFlux_SU2/) | [10.5281/zenodo.25864632](https://doi.org/10.5281/zenodo.25864632) |
 > | [A pinning inequality for O(4) spins and SU(2) lattice gauge fields at every coupling](papers/Paper_Pinning_SU2/) | [10.5281/zenodo.25814327](https://doi.org/10.5281/zenodo.25814327) |
 > | [The mean Casimir of the flux between flat walls in four-dimensional SU(2) lattice gauge theory](papers/Paper_MeanCasimir_SU2/) | [10.5281/zenodo.25814328](https://doi.org/10.5281/zenodo.25814328) |
 > | [Elastic walls and flux stiffness in four-dimensional SU(2) lattice gauge theory](papers/Paper_ElasticWalls_SU2/) | [10.5281/zenodo.25808662](https://doi.org/10.5281/zenodo.25808662) |
